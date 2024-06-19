@@ -1,22 +1,38 @@
 import React from 'react';
-import {BrowserRouter as Router, Route, Routes, Navigate} from "react-router-dom";
 import "./assets/fonts.css";
+import {authProvider} from "./utils/auth";
+import {
+    RouterProvider,
+    createBrowserRouter,
+    redirect,
+} from "react-router-dom";
+
+
 import LoginPage from "./pages/login";
 import MainPage from "./pages/main";
 
-import ProtectedRoute from './components/ProtectedRoute';
+const router = createBrowserRouter([
+    {
+        id: "root",
+        path: "/",
+        loader: protectedLoader,
+        Component: MainPage
+    },
+    {
+        path: "/login",
+        Component: LoginPage
+    },
+]);
+function protectedLoader() {
+    if (authProvider.isAuthenticated === false) {
+        return redirect("/login");
+    }
+    return null;
+}
 
 function App() {
     return (
-        <Router>
-            <Routes>
-                <Route element={<ProtectedRoute/>}>
-                    <Route path="/" element={<MainPage/>}/>
-                </Route>
-                <Route path="/login" element={<LoginPage/>}/>
-                <Route path="*" element={<Navigate to="/login"/>}/>
-            </Routes>
-        </Router>
+        <RouterProvider router={router}/>
     );
 }
 

@@ -1,6 +1,5 @@
 import React, { useState} from 'react';
-import {signInWithPopup, GoogleAuthProvider} from 'firebase/auth';
-import {auth} from '../../utils/firebaseConfig';
+import { authProvider } from "../../utils/auth";
 import styled from 'styled-components';
 
 import Logo from '../../images/logo_image.svg';
@@ -62,23 +61,9 @@ const LoginPage = () => {
     };
 
     const handleGoogleSignIn = async () => {
-        const googleProvider = new GoogleAuthProvider();
-        googleProvider.addScope('https://www.googleapis.com/auth/calendar');
-        googleProvider.addScope('https://www.googleapis.com/auth/userinfo.email');
-        googleProvider.addScope('https://www.googleapis.com/auth/userinfo.profile');
-        googleProvider.addScope('openid');
-
-        googleProvider.setCustomParameters({
-            prompt: 'select_account consent',
-        });
-
         try {
-            const result = await signInWithPopup(auth, googleProvider);
-            const user = result.user;
-            console.log("Logged in user:", user);
-            navigate('/');
-
-
+          await authProvider.signInGoogle();
+          navigate('/');
         } catch (error) {
             console.log(error.message);
         }
