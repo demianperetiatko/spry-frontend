@@ -1,6 +1,6 @@
 import React, { useState} from 'react';
 import {signInWithPopup, GoogleAuthProvider} from 'firebase/auth';
-import {auth} from '../../lib/firebaseConfig';
+import {auth} from '../../utils/firebaseConfig';
 import styled from 'styled-components';
 
 import Logo from '../../images/logo_image.svg';
