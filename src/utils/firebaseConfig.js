@@ -1,8 +1,7 @@
-import React, {useEffect, useState} from 'react';
 import {initializeApp} from 'firebase/app';
 import {getDatabase} from 'firebase/database';
 import {getAuth} from 'firebase/auth';
-import {onAuthStateChanged} from "firebase/auth";
+
 
 const firebaseConfig = {
     apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
@@ -20,14 +19,3 @@ const auth = getAuth(app);
 
 export {db, auth};
 
-export function useAuth() {
-    //
-    const [currentUser, setCurrentUser] = useState();
-    useEffect(() => {
-        const unSubscribe = onAuthStateChanged(auth, (user) =>
-            setCurrentUser(user)
-        );
-        return unSubscribe;
-    }, []);
-    return currentUser;
-}

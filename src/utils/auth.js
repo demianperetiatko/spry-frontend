@@ -34,27 +34,29 @@ export const authProvider: AuthProvider = {
         const result = await signInWithPopup(auth, googleProvider);
         authProvider.isAuthenticated = true;
         authProvider.username = result.user.email;
+        localStorage.setItem('authUser', JSON.stringify({ isAuthenticated: true, username: result.user.email }));
     },
 
     async signOut() {
         await signOut(auth);
-        authProvider.isAuthenticated = false;
-        authProvider.username = null;
+        this.isAuthenticated = false;
+        this.username = null;
+        localStorage.removeItem('authUser');
+    },
+
+    init() {
+        const authData = localStorage.getItem('authUser');
+        if (authData) {
+            const { isAuthenticated, username } = JSON.parse(authData);
+            this.isAuthenticated = isAuthenticated;
+            this.username = username;
+        }
+        else{
+            this.isAuthenticated = false;
+            this.username = null;
+
+        }
     }
 };
 
-// Function to initialize auth state
-export const initializeAuthState = () => {
-    return new Promise((resolve, reject) => {
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                authProvider.isAuthenticated = true;
-                authProvider.username = user.email;
-            } else {
-                authProvider.isAuthenticated = false;
-                authProvider.username = null;
-            }
-            resolve();
-        }, reject);
-    });
-};
+authProvider.init();
