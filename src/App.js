@@ -1,8 +1,8 @@
 import React from 'react';
 import {BrowserRouter as Router, Route, Routes, Navigate} from "react-router-dom";
 
-import LoginPage from "./page/LoginPage";
-import MainPage from "./page/MainPage";
+import LoginPage from "./page/login";
+import MainPage from "./page/main";
 
 import ProtectedRoute from './components/ProtectedRoute';
 
