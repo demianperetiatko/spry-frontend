@@ -20,11 +20,30 @@ const router = createBrowserRouter([
     },
     {
         path: "/login",
+        loader: loginLoader,
         Component: LoginPage
     },
+    {
+        path: "/logout",
+        loader: logoutPage,
+        Component: () => <div>Logging out...</div>
+    }
 ]);
+
+async function logoutPage() {
+    await authProvider.signOut();
+    return redirect("/login");
+}
+
+async function loginLoader() {
+  if (authProvider.isAuthenticated) {
+    return redirect("/");
+  }
+  return null;
+}
+
 function protectedLoader() {
-    if (authProvider.isAuthenticated === false) {
+    if (!authProvider.isAuthenticated) {
         return redirect("/login");
     }
     return null;
