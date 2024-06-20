@@ -8,7 +8,7 @@ import {
 import {auth} from "./firebaseConfig";
 
 
-async function signInWithGoogle() {
+export async function signInWithGoogle() {
     const googleProvider = new GoogleAuthProvider();
     googleProvider.addScope('https://www.googleapis.com/auth/calendar');
     googleProvider.addScope('https://www.googleapis.com/auth/userinfo.email');
@@ -24,6 +24,6 @@ async function signInWithGoogle() {
     return result;
 }
 
-async function signOutUser() {
+export async function signOutUser() {
     await signOut(auth);
 }
