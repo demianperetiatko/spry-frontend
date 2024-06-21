@@ -1,15 +1,7 @@
 import {browserLocalPersistence, GoogleAuthProvider, setPersistence, signInWithPopup, signOut} from "firebase/auth";
 import {auth} from "./firebaseConfig";
 
-interface AuthProvider
-{
-    accessToken: null | String;
-    signin(): Promise < void >;
-    signout(): Promise < void >;
-    init(): Promise < void >;
-}
-
-export const authProvider: AuthProvider = {
+export const authProvider= {
     accessToken: null,
     async signin() {
         const googleProvider = new GoogleAuthProvider();
