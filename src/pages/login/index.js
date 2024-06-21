@@ -1,5 +1,5 @@
 import React, { useState} from 'react';
-import { signInWithGoogle } from "../../utils/auth";
+import { authProvider } from "../../utils/auth";
 import styled from 'styled-components';
 
 import Logo from '../../images/logo_image.svg';
@@ -62,7 +62,7 @@ const LoginPage = () => {
 
     const handleGoogleSignIn = async () => {
         try {
-          await signInWithGoogle();
+          await authProvider.signin();
           navigate('/');
         } catch (error) {
             console.log(error.message);

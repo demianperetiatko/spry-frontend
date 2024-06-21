@@ -1,36 +1,71 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import "./assets/fonts.css";
 import {authProvider} from "./utils/auth";
-import {AuthContext} from "./contexts/AuthContext";
+import {auth} from "./utils/firebaseConfig";
 import {
     RouterProvider,
     createBrowserRouter,
     redirect,
 } from "react-router-dom";
-import {Protected} from "./components/Protected";
 
 import LoginPage from "./pages/login";
 import MainPage from "./pages/main";
+import {onAuthStateChanged} from "firebase/auth";
 
-const router = createBrowserRouter([
+
+const router = [
     {
         id: "root",
         path: "/",
-        element:<Protected><MainPage/></Protected>
+        children: [
+            {
+                index: true,
+                loader: protectedLoader,
+                Component: MainPage,
+            },
+            {
+                path: "login",
+                loader: loginLoader,
+                Component: LoginPage,
+            },
+        ]
     },
-    {
-        path: "/login",
-        element: <LoginPage/>
-    },
-]);
+];
 
 
 function App() {
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            authProvider.init(user);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, []);
+
+    if (loading) {
+        return <p>Loading...</p>;
+    }
     return (
-        <AuthContext>
-            <RouterProvider router={router}/>
-        </AuthContext>
+        <RouterProvider router={createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
     );
+}
+
+
+async function loginLoader() {
+    if (authProvider.isAuthenticated) {
+        return redirect("/");
+    }
+    return null;
+}
+
+async function protectedLoader() {
+    if (!authProvider.isAuthenticated) {
+        return redirect("/login");
+    }
+    return null;
 }
 
 export default App;
