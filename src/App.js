@@ -55,14 +55,14 @@ function App() {
 
 
 async function loginLoader() {
-    if (authProvider.isAuthenticated) {
+    if (authProvider.accessToken) {
         return redirect("/");
     }
     return null;
 }
 
 async function protectedLoader() {
-    if (!authProvider.isAuthenticated) {
+    if (!authProvider.accessToken) {
         return redirect("/login");
     }
     return null;

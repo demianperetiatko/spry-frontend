@@ -3,14 +3,14 @@ import {auth} from "./firebaseConfig";
 
 interface AuthProvider
 {
-    isAuthenticated: boolean;
+    accessToken: null | String;
     signin(): Promise < void >;
     signout(): Promise < void >;
     init(): Promise < void >;
 }
 
 export const authProvider: AuthProvider = {
-    isAuthenticated: false,
+    accessToken: null,
     async signin() {
         const googleProvider = new GoogleAuthProvider();
         googleProvider.addScope('https://www.googleapis.com/auth/calendar');
@@ -24,19 +24,18 @@ export const authProvider: AuthProvider = {
 
         await setPersistence(auth, browserLocalPersistence);
         const result = await signInWithPopup(auth, googleProvider);
-        console.log(result)
-        authProvider.isAuthenticated = true;
+        authProvider.accessToken = result.accessToken;
     },
     async signout() {
         await signOut(auth);
-        authProvider.isAuthenticated = false;
+        authProvider.accessToken = null;
     },
     init(user) {
         if (user) {
-            authProvider.isAuthenticated = true;
+            authProvider.accessToken = user.accessToken;
         }
         else {
-             authProvider.isAuthenticated = false;
+             authProvider.accessToken = null;
         }
     }
 };
