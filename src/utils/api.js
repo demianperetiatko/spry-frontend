@@ -17,7 +17,7 @@ const getHeaders = (skipAuth = false) => {
         'Content-Type': 'application/json',
     };
     if (!skipAuth) {
-        headers['Authorization'] = `Bearer ${authProvider.accessToken}`;
+        headers['token'] = `${authProvider.accessToken}`;
     }
     return headers;
 };
@@ -32,6 +32,7 @@ const handleResponse = async (response) => {
 
 export const getRequest = async (endpoint, params = {}, skipAuth = false) => {
     const url = new URL(`${BACKEND_URL}${endpoint}`);
+
     Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
 
     const response = await fetch(url, {
