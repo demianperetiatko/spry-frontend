@@ -1,0 +1,9 @@
+.label-container {
+    color: grey;
+}
+
+.input-container input {
+    padding: 10px;
+    border: 2px solid grey;
+    border-radius: 4px;
+}
