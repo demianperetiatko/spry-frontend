@@ -5,7 +5,7 @@ import {ReactComponent as TwitterIcon} from 'assets/images/icons/twitter_icon.sv
 import {ReactComponent as LinkedInIcon} from 'assets/images/icons/linkedin_icon.svg';
 import {ReactComponent as ThreeLines} from "assets/images/icons/three_lines.svg"
 import {ReactComponent as ChromeIcon} from "assets/images/icons/chrome_icon.svg"
-
+import {ReactComponent as GoogleIcon} from "assets/images/icons/google_icon.svg"
 
 const dictWithIcons = {
     "arrow_left": ArrowLeft,
@@ -14,6 +14,7 @@ const dictWithIcons = {
     "twitter": TwitterIcon,
     "linkedin": LinkedInIcon,
     "chrome": ChromeIcon,
+    "google": GoogleIcon,
 
 };
 
