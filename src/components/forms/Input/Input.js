@@ -1,16 +1,17 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const Input = ({label, onChange, placeholder, type = "text"}) => {
+const Input = ({label, value, onChange, placeholder = "", disabled = false}) => {
     return (
         <InputContainer>
             <LabelContainer>
                 <label>{label}</label>
             </LabelContainer>
             <StyledInput
-                type={type}
+                value={value}
                 placeholder={placeholder}
                 onChange={onChange}
+                disabled={disabled}
             />
         </InputContainer>
     );
