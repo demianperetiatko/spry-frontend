@@ -2,13 +2,14 @@ import React from 'react';
 import {authProvider} from "utils/auth";
 import styled from 'styled-components';
 
-import Logo from '../../images/logo_image.svg';
-import LoginButton from '../../images/button.svg';
+import Logo from 'images/logo_image.svg';
+import LoginButton from 'images/button.svg';
 
-import HoveredGoogle from "../../images/hovered_google.svg";
+import HoveredGoogle from "images/hovered_google.svg";
 
 
-const LoginPage = () => {
+const LogInComponent = () => {
+
 
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
@@ -23,7 +24,7 @@ const LoginPage = () => {
     const handleGoogleSignIn = async () => {
         try {
             await authProvider.signin();
-            window.open('/');
+            window.open('/')
         } catch (error) {
             console.log(error.message);
         }
@@ -50,7 +51,7 @@ const LoginPage = () => {
     );
 };
 
-export default LoginPage;
+export default LogInComponent;
 
 const LoginContainer = styled.div`
     display: flex;
@@ -84,7 +85,6 @@ const ChromeLogin = styled.img`
     }
 
 `;
-
 
 const UserInfo = styled.div`
     display: flex;

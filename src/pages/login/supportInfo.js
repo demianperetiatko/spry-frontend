@@ -1,9 +1,7 @@
 import React, {useState} from 'react';
-import {Outlet} from "react-router-dom";
-
 import {Icon} from "components/forms";
-
 import styled from 'styled-components';
+
 
 
 const commentsData = [
@@ -27,7 +25,7 @@ const commentsData = [
     },
 ];
 
-const LoginLayout = () => {
+const LoginPage = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const handleRightClick = () => {
@@ -42,39 +40,32 @@ const LoginLayout = () => {
 
 
     return (
-        <MainContainer>
-            <LeftBox>
-                <StyledDiv>
-                    <NavigationBtn onClick={handleLeftClick}>
-                        <Icon type="arrow_left"/>
-                    </NavigationBtn>
-                    <CommentsContainer>
-                        <BigText>{commentsData[currentIndex].bigText}</BigText>
-                        <Text>{commentsData[currentIndex].text}</Text>
-                        <StyledLink
-                            href={commentsData[currentIndex].link}
-                            target='_blank'
-                        >
-                            {commentsData[currentIndex].name}
-                            <Icon type="arrow_right"/>
-                        </StyledLink>
-                    </CommentsContainer>
-                    <NavigationBtn onClick={handleRightClick}>
-                        <Icon type="arrow_right"/>
-                    </NavigationBtn>
-                </StyledDiv>
-            </LeftBox>
-            <RightBox>
-                <Outlet/>
-            </RightBox>
-        </MainContainer>
+        <StyledDiv>
+            <LeftB onClick={handleLeftClick}>
+                <Icon type="arrow_left"/>
+            </LeftB>
+            <CommentsContainer>
+                <BigText>{commentsData[currentIndex].bigText}</BigText>
+                <Text>{commentsData[currentIndex].text}</Text>
+                <Link
+                    href={commentsData[currentIndex].link}
+                    target='_blank'
+                >
+                    {commentsData[currentIndex].name}
+                    <Icon type="arrow_right"/>
+                </Link>
+            </CommentsContainer>
+            <RightB onClick={handleRightClick}>
+                <Icon type="arrow_right"/>
+            </RightB>
+        </StyledDiv>
     );
 };
 
-export default LoginLayout;
+export default LoginPage;
 
 
-const StyledLink = styled.a`
+const Link = styled.a`
     text-decoration: none;
     color: white;
     margin-right: 8px;
@@ -82,59 +73,54 @@ const StyledLink = styled.a`
     align-items: center;
     margin-top: 16px;
     margin-bottom: 40px;
-    
+
     &:hover {
         color: #ffcf40;
     }
-    
+
     svg {
         margin-left: 8px;
     }
 `;
 
 
-const MainContainer = styled.div`
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: row;
-    position: fixed;
-    top: 0;
-    left: 0;
-`;
-
-const LeftBox = styled.div`
-    height: auto;
-    width: 50%;
-    position: relative;
-    background-color: #140027;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-`;
-
-
-const NavigationBtn = styled.div`
+const LeftB = styled.div`
     width: 40px;
     height: 40px;
-    margin-left: 38px;
+    margin-left:38px;
     display: flex;
     justify-content: center;
     max-width: 40px;
     max-height: 40px;
     align-items: center;
     border-radius: 8px;
-    color: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.2);
-
+    color: rgba(255, 255, 255, 0.2);
+    
     &:hover {
         color: rgba(255, 255, 255, 0.8);
         border-color: rgba(255, 255, 255, 0.8);
     }
 `;
 
+const RightB = styled.div`
+    width: 40px;
+    height: 40px;
+    margin-right: 38px;
+    display: flex;
+    justify-content: center;
+    max-width: 40px;
+    max-height: 40px;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+        color: rgba(255, 255, 255, 0.8);
+        border-color: rgba(255, 255, 255, 0.8);
+    }
+`
 
 const CommentsContainer = styled.div`
     display: flex;
@@ -164,11 +150,6 @@ const StyledDiv = styled.div`
     }
 `;
 
-
-const RightBox = styled.div`
-    
-`;
-
 const BigText = styled.div`
     font-family: 'Inter';
     font-size: 8vh;
@@ -176,4 +157,3 @@ const BigText = styled.div`
     font-weight: 500;
     line-height: 82px;
 `;
-
