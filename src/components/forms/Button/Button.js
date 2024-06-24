@@ -1,6 +1,6 @@
 import React from 'react';
-import './Button.css';
-import {Icon} from "components/forms";
+import styled from 'styled-components';
+import {Icon} from 'components/forms';
 
 const Button = ({
                     onClick,
@@ -12,15 +12,46 @@ const Button = ({
                     iconSize = 16,
                 }) => {
     return (
-        <button
-            className={`custom-button ${className} text-align-${textAlign}`}
+        <StyledButton
+            className={`${className} text-align-${textAlign}`}
             onClick={onClick}
             disabled={disabled}
         >
             {icon && <Icon type={icon} size={iconSize}/>}
             {children}
-        </button>
+        </StyledButton>
     );
 };
+
+const StyledButton = styled.button`
+    width: 100%;
+    padding: 10px;
+    border: 1px solid gray;
+    color: black;
+    background-color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+        color: #FFCF40;
+        border-color: #FFCF40;
+    }
+
+    &.text-align-left {
+        justify-content: flex-start;
+    }
+
+    &.text-align-center {
+        justify-content: center;
+    }
+
+    &.text-align-right {
+        justify-content: flex-end;
+    }
+`;
+
 
 export default Button;
