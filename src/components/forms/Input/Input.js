@@ -1,20 +1,37 @@
-import React, {useState} from 'react';
-import './Input.css';
+import React from 'react';
+import styled from 'styled-components';
 
-const Input = ({label, onChange, placeholder, type="text"}) => {
-
+const Input = ({label, onChange, placeholder, type = "text"}) => {
     return (
-        <div className="input-container">
-            <div className="label-container">
+        <InputContainer>
+            <LabelContainer>
                 <label>{label}</label>
-            </div>
-            <input
+            </LabelContainer>
+            <StyledInput
                 type={type}
                 placeholder={placeholder}
                 onChange={onChange}
             />
-        </div>
+        </InputContainer>
     );
 };
+
+
+export const InputContainer = styled.div`
+    width: 100%;
+`;
+
+export const LabelContainer = styled.div`
+    color: grey;
+    margin-bottom: 8px;
+`;
+
+export const StyledInput = styled.input`
+    width: 100%;
+    padding: 10px;
+    border: 2px solid grey;
+    border-radius: 4px;
+`;
+
 
 export default Input;
