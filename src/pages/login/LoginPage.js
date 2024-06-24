@@ -1,16 +1,14 @@
 import React from 'react';
-import {authProvider} from "../../utils/auth";
+import {authProvider} from "utils/auth";
 import styled from 'styled-components';
 
 import Logo from '../../images/logo_image.svg';
 import LoginButton from '../../images/button.svg';
 
 import HoveredGoogle from "../../images/hovered_google.svg";
-import {useNavigate} from "react-router-dom";
 
 
 const LoginPage = () => {
-    const navigate = useNavigate();
 
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
@@ -25,7 +23,7 @@ const LoginPage = () => {
     const handleGoogleSignIn = async () => {
         try {
             await authProvider.signin();
-            navigate('/');
+            window.open('/');
         } catch (error) {
             console.log(error.message);
         }

@@ -8,7 +8,7 @@ import {
     redirect,
 } from "react-router-dom";
 
-import {LoginLayout, LoginPage} from "pages/login";
+import {LoginLayout, LoginPage, InvitePage} from "pages/login";
 
 import MainPage from "pages/main";
 import {onAuthStateChanged} from "firebase/auth";
@@ -27,14 +27,18 @@ const router = [
         ]
     },
     {
-        path: "/login/",
+        path: "/login",
+        loader: loginLoader,
         Component: LoginLayout,
         children: [
             {
                 index: true,
-                loader: loginLoader,
                 Component: LoginPage,
             },
+            {
+                path: ":token",
+                Component: InvitePage,
+            }
         ],
     },
 ];
