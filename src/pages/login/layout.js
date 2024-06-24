@@ -166,12 +166,7 @@ const StyledDiv = styled.div`
 
 
 const RightBox = styled.div`
-    width: 50%;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: auto;
+    
 `;
 
 const BigText = styled.div`
