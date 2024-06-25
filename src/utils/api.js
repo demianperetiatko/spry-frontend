@@ -3,8 +3,8 @@ import {authProvider} from "./auth";
 
 const BACKEND_URL = (() => {
     switch (process.env.REACT_APP_ENV) {
-        case 'dev':
-            return 'http://localhost:8000';
+        case 'production':
+            return '';
         default:
             return 'http://localhost:8000';
     }
