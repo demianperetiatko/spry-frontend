@@ -6,7 +6,6 @@ import Logo from '../../images/logo_image.svg';
 import LoginButton from '../../images/button.svg';
 import Arrow from '../../images/white_arrow.svg';
 import YellowArrow from '../../images/yellow_arrow.svg';
-import RightArrow from "../../images/hovered_login_button.svg";
 import HoveredGoogle from "../../images/hovered_google.svg";
 import BlankLeft from "../../images/blank_arrow_left.svg";
 import BlankRight from "../../images/blank_right_arrow.svg";
