@@ -261,7 +261,6 @@ const ChromeLogin = styled.img`
     &:hover {
         content: url(${HoveredGoogle});
     }
-
 `;
 
 const BigText = styled.div`
