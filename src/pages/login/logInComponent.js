@@ -13,12 +13,12 @@ const LogInComponent = () => {
 
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
-        window.open('/privacy_policy', '_blank');
+        window.open('https://spryplan.com/privacy_policy', '_blank');
     };
 
     const handleClickTermsOfUse = (e) => {
         e.preventDefault();
-        window.open('/terms_of_use', '_blank');
+        window.open('https://spryplan.com/terms_of_use', '_blank');
     };
 
     const handleGoogleSignIn = async () => {
