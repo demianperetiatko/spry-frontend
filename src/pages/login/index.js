@@ -74,7 +74,7 @@ const LoginPage = () => {
             <LeftBox>
                 <StyledDiv>
                     <LeftB onClick={handleLeftClick}>
-                        <img src={BlankLeft}/>
+                        <img src={BlankLeft} alt="blank_left"/>
                     </LeftB>
                     <CommentsContainer>
                         <BigText>{commentsData[currentIndex].bigText}</BigText>
@@ -86,17 +86,17 @@ const LoginPage = () => {
                             onMouseLeave={() => setIsHovered(false)}
                         >
                             <StyledLink isHovered={isHovered}>{commentsData[currentIndex].name}</StyledLink>
-                            <StyledImage src={isHovered ? YellowArrow : Arrow}/>
+                            <StyledImage src={isHovered ? YellowArrow : Arrow} alt="yellow_arrow"/>
                         </Link>
                     </CommentsContainer>
                     <RightB onClick={handleRightClick}>
-                        <img src={BlankRight}/>
+                        <img src={BlankRight} alt="blank_right"/>
                     </RightB>
                 </StyledDiv>
             </LeftBox>
             <RightBox>
                 <LoginContainer>
-                    <LogoImage src={Logo}/>
+                    <LogoImage src={Logo} alt="logo image"/>
                     <TextHeading>Sign up to get all the features</TextHeading>
                     <ChromeLogin src={LoginButton} onClick={handleGoogleSignIn}/>
                     <UserInfo>
@@ -222,23 +222,6 @@ const StyledDiv = styled.div`
         flex-direction: column;
     }
 `;
-
-const LeftButton = styled.img`
-    cursor: pointer;
-    margin-left: 38px;
-    //margin-left: 2vh;
-`;
-
-const RightButton = styled.img`
-    cursor: pointer;
-    margin-right: 38px;
-    transition: all 0.3s ease-in-out;
-
-    &:hover {
-        content: url(${RightArrow});
-    }
-`;
-
 
 const RightBox = styled.div`
     width: 50%;

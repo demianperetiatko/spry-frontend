@@ -57,15 +57,6 @@ const YellowArrow = styled.img`
 	left: 83vw;
 `;
 
-const Text = styled.div`
-	font-family: 'Roboto';
-	font-weight: 600;
-	font-size: 24px;
-	line-height: 32px;
-	color: #1a1a1a;
-	width: 107px;
-`;
-
 const TextImageContainer = styled.div`
 	display: flex;
 	max-width: 100%;
