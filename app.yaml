@@ -1,3 +1,4 @@
+service: spry-frontend
 runtime: nodejs20
 handlers:
 
