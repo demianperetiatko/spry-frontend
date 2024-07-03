@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Icon} from "components/forms";
+import {Icon} from "../../components/forms";
 import styled from 'styled-components';
 
 
