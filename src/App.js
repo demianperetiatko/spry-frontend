@@ -1,17 +1,17 @@
 import React, {useEffect, useState} from 'react';
-import "./assets/fonts.css";
-import {authProvider} from "./utils/auth";
-import {auth} from "./utils/firebaseConfig";
+import "assets/fonts.css";
+import {authProvider} from "utils/auth";
+import {auth} from "utils/firebaseConfig";
 import {
     RouterProvider,
     createBrowserRouter,
     redirect, Outlet,
 } from "react-router-dom";
 
-import LoginPage from "./pages/login";
-import MainPage from "./pages/main";
+import LoginPage from "pages/login";
+import MainPage from "pages/main";
 import {onAuthStateChanged} from "firebase/auth";
-import NavMenu from "./components/navigation/NavMenu";
+import NavMenu from "components/navigation/NavMenu";
 
 
 const router = [
