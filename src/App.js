@@ -5,13 +5,15 @@ import {auth} from "utils/firebaseConfig";
 import {
     RouterProvider,
     createBrowserRouter,
-    redirect, Outlet,
+    redirect
 } from "react-router-dom";
 
 import LoginPage from "pages/login";
 import MainPage from "pages/main";
+import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
-import NavMenu from "components/navigation/NavMenu";
+
+import ProtectedLayout from "components/layout/ProtectedLayout"
 
 
 const router = [
@@ -19,14 +21,15 @@ const router = [
         id: "root",
         path: "/",
         loader: protectedLoader,
-        Component: Layout,
+        Component: ProtectedLayout,
         children: [
             {
                 index: true,
                 Component: MainPage,
             },
             {
-
+                path: "invite",
+                Component: InvitePage,
             }
         ]
     },
@@ -36,15 +39,6 @@ const router = [
         Component: LoginPage,
     },
 ];
-
-function Layout() {
-    return (
-        <>
-            <NavMenu/>
-            <Outlet/>
-        </>
-    );
-}
 
 
 function App() {
