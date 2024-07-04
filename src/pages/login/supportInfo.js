@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Icon} from "../../components/forms";
+import {Icon} from "components/forms";
 import styled from 'styled-components';
 
 
@@ -96,7 +96,7 @@ const LeftB = styled.div`
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: rgba(255, 255, 255, 0.2);
-    
+
     &:hover {
         color: rgba(255, 255, 255, 0.8);
         border-color: rgba(255, 255, 255, 0.8);
@@ -115,7 +115,7 @@ const RightB = styled.div`
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: rgba(255, 255, 255, 0.2);
-    
+
     &:hover {
         color: rgba(255, 255, 255, 0.8);
         border-color: rgba(255, 255, 255, 0.8);

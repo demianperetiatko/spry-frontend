@@ -1,13 +1,9 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import NavMenuSection from "./NavMenuSection";
-import SpryLogo from "../../images/default_logo.svg"
-import GreyRightArrow from "../../images/grey_arrow_right.svg"
-import GreyLeftArrow from "../../images/grey_arrow_left.svg"
-import Settings from "../../images/settings.svg"
+import Icon from "../forms/Icon/Icon";
 
-
-const NavMenu = ({ menuItems }) => {
+const NavMenu = () => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
 
@@ -15,50 +11,53 @@ const NavMenu = ({ menuItems }) => {
         setIsExpanded(!isExpanded);
     }
 
-    return (
-        <>
-            <SidebarContainer>
-                <SidebarWrapper expanded={isExpanded}>
-                    <SidebarHeader>
-                        <LogoImage
-                            src={isHovered && !isExpanded ? GreyRightArrow : SpryLogo}
-                            onClick={toggleSidebar}
-                            onMouseEnter={() => setIsHovered(true)}
-                            onMouseLeave={() => setIsHovered(false)}
-                            alt="Logo"
-                        />
-                        <SidebarHeaderIcon>
-                            {isExpanded &&
-                                <img src={GreyLeftArrow} onClick={toggleSidebar} alt="arrow"/>}
-                        </SidebarHeaderIcon>
-                    </SidebarHeader>
-                    <SidebarMenu>
-                        {menuItems.map((item, index) => (
-                            <React.Fragment key={index}>
-                                <NavMenuSection
-                                    icon={item.icon}
-                                    hoveredIcon={item.hoveredIcon}
-                                    label={item.label}
-                                    expanded={isExpanded}
-                                />
-                                {index === 1 && <Separator />}
-                            </React.Fragment>
-                        ))}
-                    </SidebarMenu>
-                    <SidebarFooter>
-                        <NavMenuSection
-                            key={11}
-                            icon={Settings}
-                            label="Settings"
-                            expanded={isExpanded}
-                            style={{width: "100%", marginBottom: "16px"}}
-                        />
-                    </SidebarFooter>
-                </SidebarWrapper>
-            </SidebarContainer>
-        </>
-    )
+    const menuItems = [
+        { icon: <Icon type="two_persons" />, hoveredIcon: <Icon type="two_persons_black" />, label: 'Team view' },
+        { icon: <Icon type="one_person" />, hoveredIcon: <Icon type="person_black" />, label: 'Personal view' },
+        { icon: <Icon type="agenda" />, hoveredIcon: <Icon type="black_agenda" />, label: 'Agenda' },
+        { icon: <Icon type="smile" />, hoveredIcon: <Icon type="black_smile" />, label: 'Feedback loop' }
+    ];
 
+    return (
+        <SidebarContainer>
+            <SidebarWrapper expanded={isExpanded}>
+                <SidebarHeader>
+                    <LogoImage
+                        onClick={toggleSidebar}
+                        onMouseEnter={() => setIsHovered(true)}
+                        onMouseLeave={() => setIsHovered(false)}
+                    >
+                        <Icon size={36} type={isHovered && !isExpanded ? "grey_right_arrow" : "spry_logo"} />
+                    </LogoImage>
+                    <SidebarHeaderIcon onClick={toggleSidebar}>
+                        {isExpanded && <Icon size={24} type="grey_left_arrow" />}
+                    </SidebarHeaderIcon>
+                </SidebarHeader>
+                <SidebarMenu>
+                    {menuItems.map((item, index) => (
+                        <React.Fragment key={index}>
+                            <NavMenuSection
+                                icon={item.icon}
+                                hoveredIcon={item.hoveredIcon}
+                                label={item.label}
+                                expanded={isExpanded}
+                            />
+                            {index === 1 && <Separator />}
+                        </React.Fragment>
+                    ))}
+                </SidebarMenu>
+                <SidebarFooter>
+                    <NavMenuSection
+                        key={11}
+                        icon={<Icon type="settings" />}
+                        label="Settings"
+                        expanded={isExpanded}
+                        style={{ width: "100%", marginBottom: "16px" }}
+                    />
+                </SidebarFooter>
+            </SidebarWrapper>
+        </SidebarContainer>
+    );
 };
 
 export default NavMenu;
@@ -95,7 +94,7 @@ const SidebarMenu = styled.div`
     flex: 1;
 `;
 
-const LogoImage = styled.img`
+const LogoImage = styled.div`
     cursor: pointer;
 `;
 

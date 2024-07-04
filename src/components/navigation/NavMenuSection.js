@@ -10,7 +10,7 @@ const NavMenuSection = ({ icon, hoveredIcon, label, expanded, style }) => {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
     >
-        <img src={isHovered && hoveredIcon ? hoveredIcon : icon} alt="icon" />
+        {isHovered ? hoveredIcon : icon}
         <SidebarText expanded={expanded}>{label}</SidebarText>
     </SidebarItem>
     )
