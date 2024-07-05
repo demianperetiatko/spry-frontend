@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import SupportingInfo from "./supportInfo";
-import LogInComponent from "./logInComponent";
+import SupportingInfo from "pages/login/supportInfo";
+import LogInComponent from "pages/login/logInComponent";
 
 
 const LoginPage = () => {
