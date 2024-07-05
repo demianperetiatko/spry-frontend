@@ -1,5 +1,8 @@
 const TeamView = () => {
-    return <></>;
-}
+    return (
+        <>
+            <p>Team view</p>
+        </>
+    )};
 
 export default TeamView;

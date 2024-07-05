@@ -1,5 +1,8 @@
 const FeedbackLoop = () => {
-    return <></>;
-}
+    return (
+    <>
+        <p>Feedback loop</p>
+    </>
+)};
 
 export default FeedbackLoop;

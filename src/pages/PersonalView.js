@@ -1,5 +1,9 @@
 const PersonalView = () => {
-    return <></>;
+    return (
+        <>
+            <p>Personal view</p>
+        </>
+    );
 }
 
 export default PersonalView;

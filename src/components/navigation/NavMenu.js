@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import NavMenuSection from "./NavMenuSection";
-import Icon from "../forms/Icon/Icon";
+import NavMenuSection from "components/navigation/NavMenuSection";
+import Icon from "components/forms/Icon/Icon";
 
 const NavMenu = () => {
     const [isExpanded, setIsExpanded] = useState(false);

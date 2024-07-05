@@ -1,5 +1,8 @@
 const Agenda = () => {
-    return <></>;
-}
+    return (
+    <>
+        <p>Agenda</p>
+    </>
+)};
 
 export default Agenda;

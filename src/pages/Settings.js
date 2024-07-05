@@ -1,5 +1,9 @@
 const Settings = () => {
-    return <></>;
+    return (
+        <>
+            <p>Settings</p>
+        </>
+    );
 }
 
 export default Settings;
