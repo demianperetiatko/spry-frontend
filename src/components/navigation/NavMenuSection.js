@@ -1,16 +1,18 @@
-import React, {useState} from "react";
+import React from "react";
 import styled from "styled-components";
+import {
+    useNavigate
+} from "react-router-dom";
 
-const NavMenuSection = ({ icon, hoveredIcon, label, expanded, style }) => {
-    const [isHovered, setIsHovered] = useState(false);
+const NavMenuSection = ({ onMouseEnter, onMouseLeave, icon, label, expanded, style, linkTo }) => {
+    const navigate = useNavigate();
 
     return (
-    <SidebarItem
+    <SidebarItem onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
+        onClick={() => {navigate(linkTo)}}
         style={style}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
     >
-        {isHovered ? hoveredIcon : icon}
+        {icon}
         <SidebarText expanded={expanded}>{label}</SidebarText>
     </SidebarItem>
     )

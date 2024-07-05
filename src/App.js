@@ -14,6 +14,11 @@ import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
+import Agenda from "./pages/Agenda";
+import FeedbackLoop from "./pages/FeedbackLoop";
+import PersonalView from "./pages/PersonalView";
+import Settings from "./pages/Settings";
+import TeamView from "./pages/TeamView";
 
 
 const router = [
@@ -30,7 +35,27 @@ const router = [
             {
                 path: "invite",
                 Component: InvitePage,
-            }
+            },
+            {
+                path: "/agenda",
+                Component: Agenda,
+            },
+            {
+                path: "/feedback_loop",
+                Component: FeedbackLoop,
+            },
+            {
+                path: "/personal_view",
+                Component: PersonalView,
+            },
+            {
+                path: "/settings",
+                Component: Settings,
+            },
+            {
+                path: "/team_view",
+                Component: TeamView,
+            },
         ]
     },
     {

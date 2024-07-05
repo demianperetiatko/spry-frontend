@@ -39,11 +39,11 @@ const dictWithIcons = {
     "two_persons": TwoPersons,
     "two_persons_black": TwoPersonsBlack,
     "one_person": PersonInBox,
-    "person_black": PersonBlack,
+    "one_person_black": PersonBlack,
     "agenda": Agenda,
-    "black_agenda": BlackAgenda,
+    "agenda_black": BlackAgenda,
     "smile": Smile,
-    "black_smile": BlackSmile
+    "smile_black": BlackSmile
 };
 
 const Icon = ({type, size = 16, fill = 'currentColor'}) => {
