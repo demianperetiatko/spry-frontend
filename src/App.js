@@ -1,34 +1,67 @@
 import React, {useEffect, useState} from 'react';
-import "./assets/fonts.css";
-import {authProvider} from "./utils/auth";
-import {auth} from "./utils/firebaseConfig";
+import "assets/fonts.css";
+import {authProvider} from "utils/auth";
+import {auth} from "utils/firebaseConfig";
 import {
     RouterProvider,
     createBrowserRouter,
-    redirect,
+    redirect
 } from "react-router-dom";
 
-import LoginPage from "./pages/login";
-import MainPage from "./pages/main";
+import LoginPage from "pages/login";
+import MainPage from "pages/main";
+import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
+
+import ProtectedLayout from "components/layout/ProtectedLayout"
+import Agenda from "./pages/Agenda";
+import FeedbackLoop from "./pages/FeedbackLoop";
+import PersonalView from "./pages/PersonalView";
+import Settings from "./pages/Settings";
+import TeamView from "./pages/TeamView";
 
 
 const router = [
     {
         id: "root",
         path: "/",
+        loader: protectedLoader,
+        Component: ProtectedLayout,
         children: [
             {
                 index: true,
-                loader: protectedLoader,
                 Component: MainPage,
             },
             {
-                path: "login",
-                loader: loginLoader,
-                Component: LoginPage,
+                path: "invite",
+                Component: InvitePage,
+            },
+            {
+                path: "/agenda",
+                Component: Agenda,
+            },
+            {
+                path: "/feedback_loop",
+                Component: FeedbackLoop,
+            },
+            {
+                path: "/personal_view",
+                Component: PersonalView,
+            },
+            {
+                path: "/settings",
+                Component: Settings,
+            },
+            {
+                path: "/team_view",
+                Component: TeamView,
             },
         ]
+    },
+    {
+        path: "/login",
+        loader: loginLoader,
+        Component: LoginPage,
     },
 ];
 
@@ -55,14 +88,14 @@ function App() {
 
 
 async function loginLoader() {
-    if (authProvider.isAuthenticated) {
+    if (authProvider.accessToken) {
         return redirect("/");
     }
     return null;
 }
 
 async function protectedLoader() {
-    if (!authProvider.isAuthenticated) {
+    if (!authProvider.accessToken) {
         return redirect("/login");
     }
     return null;

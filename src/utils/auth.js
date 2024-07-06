@@ -1,17 +1,10 @@
+ /*global chrome*/
 import {browserLocalPersistence, GoogleAuthProvider, setPersistence, signInWithPopup, signOut} from "firebase/auth";
 import {auth} from "./firebaseConfig";
 
-interface AuthProvider
-{
-    isAuthenticated: boolean;
-    signin(): Promise < void >;
-    signout(): Promise < void >;
-    init(): Promise < void >;
-}
-
-export const authProvider: AuthProvider = {
-    isAuthenticated: false,
-    async signin() {
+export const authProvider = {
+    accessToken: null,
+    async signInGoogle() {
         const googleProvider = new GoogleAuthProvider();
         googleProvider.addScope('https://www.googleapis.com/auth/calendar');
         googleProvider.addScope('https://www.googleapis.com/auth/userinfo.email');
@@ -24,19 +17,42 @@ export const authProvider: AuthProvider = {
 
         await setPersistence(auth, browserLocalPersistence);
         const result = await signInWithPopup(auth, googleProvider);
-        console.log(result)
-        authProvider.isAuthenticated = true;
+        authProvider.accessToken = result.accessToken;
+    },
+    async signInExtension() {
+        const user = auth.currentUser;
+        const email = user.email;
+        const accessToken = auth.accessToken;
+        const refreshToken = user.refreshToken;
+        const idToken = await user.getIdToken();
+        const displayName = user.displayName;
+        const photoURL = user.photoURL;
+        const userInfo = {
+            accessToken,
+            refreshToken,
+            idToken,
+            email,
+            displayName,
+            photoURL,
+        }
+        chrome.runtime.sendMessage(
+            process.env.REACT_APP_EXTENSION_ID,
+            {user: userInfo, action: 'login'},
+            function (response) {
+                if (!response.success) console.log(response);
+            }
+        );
+
     },
     async signout() {
         await signOut(auth);
-        authProvider.isAuthenticated = false;
+        authProvider.accessToken = null;
     },
     init(user) {
         if (user) {
-            authProvider.isAuthenticated = true;
-        }
-        else {
-             authProvider.isAuthenticated = false;
+            authProvider.accessToken = user.accessToken;
+        } else {
+            authProvider.accessToken = null;
         }
     }
 };
