@@ -5,6 +5,7 @@ import {authProvider} from "../../utils/auth";
 import {useNavigate} from "react-router-dom";
 
 const InvitePage = () => {
+	const navigate = useNavigate();
 	const [value, setValue] = useState('');
 
 	const handleChange = (e) => {
@@ -15,11 +16,13 @@ const InvitePage = () => {
 			"email": value
 		}
 		const response = await postRequest('/user/invite/', t);
+		console.log(response)
 
 	};
 	const handleSignout= async () => {
 		try {
 			await authProvider.signout();
+			navigate(`/login`);
 		} catch (error) {
 			console.log(error.message);
 		}
