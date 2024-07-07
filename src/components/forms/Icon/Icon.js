@@ -9,17 +9,17 @@ import {ReactComponent as GoogleIcon} from "assets/images/icons/google_icon.svg"
 import {ReactComponent as OpenEye} from "assets/images/icons/oppened_eye.svg";
 import {ReactComponent as CloseEye} from "assets/images/icons/closed_eye.svg";
 import {ReactComponent as SpryLogo} from "assets/images/default_logo.svg";
-import {ReactComponent as GreyRightArrow} from "assets/images/grey_arrow_right.svg";
-import {ReactComponent as GreyLeftArrow} from "assets/images/grey_arrow_left.svg";
-import {ReactComponent as Settings} from "assets/images/settings.svg";
-import {ReactComponent as TwoPersons} from "assets/images/two_people.svg";
-import {ReactComponent as TwoPersonsBlack} from "assets/images/two_people_black.svg";
-import {ReactComponent as PersonInBox} from "assets/images/one_person.svg";
-import {ReactComponent as PersonBlack} from "assets/images/person_black.svg";
-import {ReactComponent as Agenda} from "assets/images/agenda.svg";
-import {ReactComponent as BlackAgenda} from "assets/images/black_agenda.svg";
-import {ReactComponent as Smile} from "assets/images/smile.svg";
-import {ReactComponent as BlackSmile} from "assets/images/black_smile.svg";
+import {ReactComponent as GreyRightArrow} from "assets/images/icons/grey_arrow_right.svg";
+import {ReactComponent as GreyLeftArrow} from "assets/images/icons/grey_arrow_left.svg";
+import {ReactComponent as Settings} from "assets/images/icons/settings.svg";
+import {ReactComponent as TwoPersons} from "assets/images/icons/two_people.svg";
+import {ReactComponent as TwoPersonsBlack} from "assets/images/icons/two_people_black.svg";
+import {ReactComponent as PersonInBox} from "assets/images/icons/one_person.svg";
+import {ReactComponent as PersonBlack} from "assets/images/icons/person_black.svg";
+import {ReactComponent as Agenda} from "assets/images/icons/agenda.svg";
+import {ReactComponent as BlackAgenda} from "assets/images/icons/black_agenda.svg";
+import {ReactComponent as Smile} from "assets/images/icons/smile.svg";
+import {ReactComponent as BlackSmile} from "assets/images/icons/black_smile.svg";
 
 
 const dictWithIcons = {
