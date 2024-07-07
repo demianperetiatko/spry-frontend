@@ -1,23 +1,24 @@
-import React, { useState } from "react";
+import React, {useState} from "react";
 import styled from "styled-components";
 import NavMenuSection from "components/navigation/NavMenuSection";
-import Icon from "components/forms/Icon/Icon";
+import {Icon} from "components/forms";
 
 const NavMenu = () => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [isHoveredLogo, setIsHoveredLogo] = useState(false);
-    const [hoveredItemIndex, setHoveredItemIndex] = useState(false);
-
 
     const toggleSidebar = () => {
         setIsExpanded(!isExpanded);
     }
 
     const menuItems = [
-        { icon: "two_persons", label: "Team view", linkTo: "/team_view" },
-        { icon: "one_person", label: "Personal view", linkTo: "/personal_view" },
-        { icon: "agenda", label: "Agenda", linkTo: "/agenda" },
-        { icon: "smile", label: "Feedback loop", linkTo: "/feedback_loop" },
+        [
+            {icon: "two_persons", label: "Team view", linkTo: "/team_view"},
+            {icon: "one_person", label: "Personal view", linkTo: "/personal_view"},
+        ], [
+            {icon: "agenda", label: "Agenda", linkTo: "/agenda"},
+            {icon: "smile", label: "Feedback loop", linkTo: "/feedback_loop"},
+        ]
     ];
 
     return (
@@ -29,35 +30,37 @@ const NavMenu = () => {
                         onMouseEnter={() => setIsHoveredLogo(true)}
                         onMouseLeave={() => setIsHoveredLogo(false)}
                     >
-                        <Icon size={36} type={isHoveredLogo && !isExpanded ? "grey_right_arrow" : "spry_logo"} />
+                        <Icon size={36} type={isHoveredLogo && !isExpanded ? "grey_right_arrow" : "spry_logo"}/>
                     </LogoImage>
                     <SidebarHeaderIcon onClick={toggleSidebar}>
-                        {isExpanded && <Icon size={24} type="grey_left_arrow" />}
+                        {isExpanded && <Icon size={24} type="grey_left_arrow"/>}
                     </SidebarHeaderIcon>
                 </SidebarHeader>
                 <SidebarMenu>
-                    {menuItems.map((item, index) => (
+                    {menuItems.map((block, index) => (
                         <React.Fragment key={index}>
-                            <NavMenuSection
-                                onMouseEnter={() => setHoveredItemIndex(index)}
-                                onMouseLeave={() => setHoveredItemIndex(null)}
-                                icon={<Icon type={hoveredItemIndex === index ? `${item.icon}_black` : item.icon} />}
-                                linkTo={item.linkTo}
-                                label={item.label}
-                                expanded={isExpanded}
-                            />
-                            {index === 1 && <Separator />}
+                            {block.map((item) => (
+                                <NavMenuSection
+                                    key={item.linkTo} // Додано ключ для унікальності кожного елемента
+                                    icon={item.icon}
+                                    linkTo={item.linkTo}
+                                    label={item.label}
+                                    expanded={isExpanded}
+                                />
+                            ))}
+                            <Separator/>
                         </React.Fragment>
                     ))}
                 </SidebarMenu>
+
                 <SidebarFooter>
                     <NavMenuSection
                         key={11}
-                        icon={<Icon type="settings" />}
+                        icon="settings"
                         label="Settings"
                         linkTo="/settings"
                         expanded={isExpanded}
-                        style={{ width: "100%", marginBottom: "16px" }}
+                        style={{width: "100%", marginBottom: "16px"}}
                     />
                 </SidebarFooter>
             </SidebarWrapper>

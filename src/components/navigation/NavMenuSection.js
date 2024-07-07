@@ -1,20 +1,26 @@
-import React from "react";
+import React, {useState} from "react";
 import styled from "styled-components";
+import {Icon} from "components/forms";
 import {
     useNavigate
 } from "react-router-dom";
 
-const NavMenuSection = ({ onMouseEnter, onMouseLeave, icon, label, expanded, style, linkTo }) => {
+const NavMenuSection = ({icon, label, expanded, style, linkTo}) => {
+    const [isHovered, setIsHovered] = useState(false);
     const navigate = useNavigate();
 
     return (
-    <SidebarItem onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
-        onClick={() => {navigate(linkTo)}}
-        style={style}
-    >
-        {icon}
-        <SidebarText expanded={expanded}>{label}</SidebarText>
-    </SidebarItem>
+        <SidebarItem
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onClick={() => {
+                navigate(linkTo)
+            }}
+            style={style}
+        >
+            <Icon type={icon} isHovered={isHovered}/>
+            <SidebarText expanded={expanded}>{label}</SidebarText>
+        </SidebarItem>
     )
 };
 
@@ -23,7 +29,8 @@ export default NavMenuSection;
 const SidebarItem = styled.div`
     display: flex;
     align-items: center;
-    padding: 1rem;
+    padding: 10px;
+    margin: 10px;
     cursor: pointer;
     position: relative;
 
