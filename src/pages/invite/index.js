@@ -5,10 +5,7 @@ import {authProvider} from "../../utils/auth";
 import {useNavigate} from "react-router-dom";
 
 const InvitePage = () => {
-
-	const navigate = useNavigate();
 	const [value, setValue] = useState('');
-	const [tokenLogin, settokenLogin] = useState("");
 
 	const handleChange = (e) => {
 		setValue(e.target.value);
@@ -18,13 +15,11 @@ const InvitePage = () => {
 			"email": value
 		}
 		const response = await postRequest('/user/invite/', t);
-		settokenLogin(response['token'])
 
 	};
 	const handleSignout= async () => {
 		try {
 			await authProvider.signout();
-			navigate(`/login/${tokenLogin}`);
 		} catch (error) {
 			console.log(error.message);
 		}
@@ -38,7 +33,6 @@ const InvitePage = () => {
 				onChange={handleChange}
 			/>
 			<Button icon="google" onClick={handleClick}>click</Button>
-			<p>{tokenLogin}</p>
 			<Button onClick={handleSignout}>Sign Out</Button>
 		</>
 	);
