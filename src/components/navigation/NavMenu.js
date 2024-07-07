@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import NavMenuSection from "components/navigation/NavMenuSection";
-import Icon from "components/forms/Icon/Icon";
+import {Icon} from "components/forms";
 
 const NavMenu = () => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [isHoveredLogo, setIsHoveredLogo] = useState(false);
-    const [hoveredItemIndex, setHoveredItemIndex] = useState(false);
+
 
 
     const toggleSidebar = () => {
@@ -39,9 +39,7 @@ const NavMenu = () => {
                     {menuItems.map((item, index) => (
                         <React.Fragment key={index}>
                             <NavMenuSection
-                                onMouseEnter={() => setHoveredItemIndex(index)}
-                                onMouseLeave={() => setHoveredItemIndex(null)}
-                                icon={<Icon type={hoveredItemIndex === index ? `${item.icon}_black` : item.icon} />}
+                                icon={item.icon}
                                 linkTo={item.linkTo}
                                 label={item.label}
                                 expanded={isExpanded}
@@ -53,7 +51,7 @@ const NavMenu = () => {
                 <SidebarFooter>
                     <NavMenuSection
                         key={11}
-                        icon={<Icon type="settings" />}
+                        icon="settings"
                         label="Settings"
                         linkTo="/settings"
                         expanded={isExpanded}

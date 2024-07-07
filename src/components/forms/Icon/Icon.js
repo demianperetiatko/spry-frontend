@@ -23,35 +23,32 @@ import {ReactComponent as BlackSmile} from "assets/images/icons/black_smile.svg"
 
 
 const dictWithIcons = {
-    "arrow_left": ArrowLeft,
-    "arrow_right": ArrowRight,
-    "three_lines": ThreeLines,
-    "twitter": TwitterIcon,
-    "linkedin": LinkedInIcon,
-    "chrome": ChromeIcon,
-    "google": GoogleIcon,
-    "open_eye": OpenEye,
-    "close_eye": CloseEye,
-    "spry_logo": SpryLogo,
-    "grey_right_arrow": GreyRightArrow,
-    "grey_left_arrow": GreyLeftArrow,
-    "settings": Settings,
-    "two_persons": TwoPersons,
-    "two_persons_black": TwoPersonsBlack,
-    "one_person": PersonInBox,
-    "one_person_black": PersonBlack,
-    "agenda": Agenda,
-    "agenda_black": BlackAgenda,
-    "smile": Smile,
-    "smile_black": BlackSmile
+    "arrow_left": {"icon": ArrowLeft},
+    "arrow_right": {"icon": ArrowRight},
+    "three_lines": {"icon": ThreeLines},
+    "twitter": {"icon": TwitterIcon},
+    "linkedin": {"icon": LinkedInIcon},
+    "chrome": {"icon": ChromeIcon},
+    "google": {"icon": GoogleIcon},
+    "open_eye": {"icon": OpenEye},
+    "close_eye": {"icon": CloseEye},
+    "spry_logo": {"icon": SpryLogo},
+    "grey_right_arrow": {"icon": GreyRightArrow},
+    "grey_left_arrow": {"icon": GreyLeftArrow},
+    "settings": {"icon": Settings},
+    "two_persons": {"icon": TwoPersons, "hover": TwoPersonsBlack},
+    "one_person": {"icon": PersonInBox, "hover": PersonBlack},
+    "agenda": {"icon": Agenda, "hover": BlackAgenda},
+    "smile": {"icon": Smile, "hover": BlackSmile},
 };
 
-const Icon = ({type, size = 16, fill = 'currentColor'}) => {
-    const IconComponent = dictWithIcons[type];
-
-    if (!IconComponent) return null;
-
-    return <IconComponent width={size} height={size} fill={fill}/>;
+const Icon = ({type, size = 16, fill = 'currentColor', isHovered = false}) => {
+    const iconData = dictWithIcons[type];
+    if (!iconData) return null;
+    const IconComponent = isHovered && iconData.hover ? iconData.hover : iconData.icon;
+    return (
+        <IconComponent width={size} height={size} fill={fill}/>
+    );
 };
 
 export default Icon;
