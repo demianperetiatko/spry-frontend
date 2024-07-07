@@ -29,7 +29,8 @@ export default NavMenuSection;
 const SidebarItem = styled.div`
     display: flex;
     align-items: center;
-    padding: 1rem;
+    padding: 10px;
+    margin: 10px;
     cursor: pointer;
     position: relative;
 
