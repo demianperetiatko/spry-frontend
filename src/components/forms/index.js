@@ -1,7 +1,6 @@
-import Button from './Button/Button'
+import Button from './Button'
 import Input from './Input/Input';
-import InputPassword from "./Input/InputPassword";
-import Icon from "./Icon/Icon";
+import Icon from "./Icon";
 
 
-export {Button, Input, InputPassword, Icon}
+export {Button, Input, Icon}
