@@ -1,10 +1,9 @@
-// utils/api.js
 import {authProvider} from "./auth";
 
 const BACKEND_URL = (() => {
     switch (process.env.REACT_APP_ENV) {
         case 'production':
-            return '';
+            return 'https://spry-backend-dot-spry-398908.appspot.com';
         default:
             return 'http://localhost:8000';
     }
