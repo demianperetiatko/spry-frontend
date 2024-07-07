@@ -72,9 +72,10 @@ export const deleteRequest = async (endpoint, skipAuth = false) => {
     return handleResponse(response);
 };
 
-export default {
-    getRequest,
+const api = {getRequest,
     postRequest,
     putRequest,
     deleteRequest,
-};
+}
+
+export default api;
