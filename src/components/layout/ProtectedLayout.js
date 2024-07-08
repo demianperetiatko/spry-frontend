@@ -1,13 +1,15 @@
-import React from "react";
+import React, {useState} from "react";
 import NavMenu from "components/navigation/NavMenu";
 import { Outlet } from "react-router-dom";
 import styled from "styled-components";
 
 const ProtectedLayout = () => {
+    const [sidebarWidth, setSidebarWidth] = useState(54);
+
     return (
         <Container>
-            <NavMenu />
-            <Content>
+            <NavMenu setSidebarWidth={setSidebarWidth} />
+            <Content sidebarWidth={sidebarWidth}>
                 <Outlet />
             </Content>
         </Container>
@@ -21,7 +23,7 @@ const Container = styled.div`
 `;
 
 const Content = styled.div`
-    margin-left: 224px;
+    margin-left: ${props => props.sidebarWidth}px;
     padding: 16px;
     flex: 1;
 `;
