@@ -3,12 +3,13 @@ import styled from "styled-components";
 import NavMenuSection from "components/navigation/NavMenuSection";
 import {Icon} from "components/forms";
 
-const NavMenu = () => {
+const NavMenu = ({ setSidebarWidth }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [isHoveredLogo, setIsHoveredLogo] = useState(false);
 
     const toggleSidebar = () => {
         setIsExpanded(!isExpanded);
+        setSidebarWidth(isExpanded ? 54 : 224);
     }
 
     const menuItems = [
@@ -48,7 +49,7 @@ const NavMenu = () => {
                                     expanded={isExpanded}
                                 />
                             ))}
-                            <Separator/>
+                            {index === 0 && <Separator/>}
                         </React.Fragment>
                     ))}
                 </SidebarMenu>
