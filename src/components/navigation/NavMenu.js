@@ -3,7 +3,7 @@ import styled from "styled-components";
 import NavMenuSection from "components/navigation/NavMenuSection";
 import {Icon} from "components/forms";
 
-const NavMenu = ({ setSidebarWidth }) => {
+const NavMenu = ({setSidebarWidth}) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [isHoveredLogo, setIsHoveredLogo] = useState(false);
 
@@ -23,8 +23,8 @@ const NavMenu = ({ setSidebarWidth }) => {
     ];
 
     return (
-        <SidebarContainer>
-            <SidebarWrapper expanded={isExpanded}>
+        <SidebarContainer expanded={isExpanded}>
+            <SidebarWrapper>
                 <SidebarHeader>
                     <LogoImage
                         onClick={toggleSidebar}
@@ -40,15 +40,17 @@ const NavMenu = ({ setSidebarWidth }) => {
                 <SidebarMenu>
                     {menuItems.map((block, index) => (
                         <React.Fragment key={index}>
-                            {block.map((item) => (
-                                <NavMenuSection
-                                    key={item.linkTo} // Додано ключ для унікальності кожного елемента
-                                    icon={item.icon}
-                                    linkTo={item.linkTo}
-                                    label={item.label}
-                                    expanded={isExpanded}
-                                />
-                            ))}
+                            <SidebarBlock>
+                                {block.map((item) => (
+                                    <NavMenuSection
+                                        key={item.linkTo}
+                                        icon={item.icon}
+                                        linkTo={item.linkTo}
+                                        label={item.label}
+                                        expanded={isExpanded}
+                                    />
+                                ))}
+                            </SidebarBlock>
                             {index === 0 && <Separator/>}
                         </React.Fragment>
                     ))}
@@ -56,12 +58,10 @@ const NavMenu = ({ setSidebarWidth }) => {
 
                 <SidebarFooter>
                     <NavMenuSection
-                        key={11}
                         icon="settings"
                         label="Settings"
                         linkTo="/settings"
                         expanded={isExpanded}
-                        style={{width: "100%", marginBottom: "16px"}}
                     />
                 </SidebarFooter>
             </SidebarWrapper>
@@ -72,26 +72,27 @@ const NavMenu = ({ setSidebarWidth }) => {
 export default NavMenu;
 
 const SidebarContainer = styled.div`
+    width: ${(props) => (props.expanded ? '224px' : '70px')};
     position: fixed;
     height: 100%;
     z-index: 100;
+    background-color: #F8F8F9;
 `;
 
 const SidebarWrapper = styled.div`
-    width: ${(props) => (props.expanded ? '224px' : '54px')};
     height: 100vh;
-    background-color: #F8F8F9;
     display: flex;
     flex-direction: column;
+    margin: 16px;
 `;
 
 const SidebarHeader = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 1rem;
-    padding-left: 0.5rem;
-    margin-bottom: 26px;
+    margin-bottom: 20px;
+`;
+const SidebarBlock = styled.div`
 `;
 
 const SidebarHeaderIcon = styled.div`
@@ -110,12 +111,13 @@ const LogoImage = styled.div`
 const SidebarFooter = styled.div`
     display: flex;
     flex-direction: row;
+    margin-bottom: 20px;
 `;
 
 const Separator = styled.div`
     border-bottom: 1px solid #E3E3E5;
     display: flex;
     align-items: center;
-    width: 85%;
-    margin-left: 7.5%;
+    width: 100%;
+    margin: 16px 0;
 `;
