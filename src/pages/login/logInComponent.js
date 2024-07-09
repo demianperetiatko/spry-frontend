@@ -2,14 +2,12 @@ import React from 'react';
 import {authProvider} from "utils/auth";
 import styled from 'styled-components';
 
-import Logo from 'images/logo_image.svg';
-import LoginButton from 'images/button.svg';
+import Logo from 'assets/images/logo_image.svg';
 
-import HoveredGoogle from "images/hovered_google.svg";
+import {Button} from "components/forms";
 
 
 const LogInComponent = () => {
-
 
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
@@ -35,7 +33,10 @@ const LogInComponent = () => {
         <LoginContainer>
             <LogoImage src={Logo}/>
             <TextHeading>Sign up to get all the features</TextHeading>
-            <ChromeLogin src={LoginButton} onClick={handleGoogleSignIn}/>
+            <Button
+				icon="google"
+				text="Continue with Google"
+				onClick={handleGoogleSignIn}/>
             <UserInfo>
                 <Terms>
                     By using Spry Plan you agree to the{' '}
@@ -73,18 +74,7 @@ const TextHeading = styled.div`
     font-size: 3vh;
     display: flex;
     color: #000000;
-`;
-
-const ChromeLogin = styled.img`
-    cursor: pointer;
-    margin-top: 64px;
-
-    width: 100%;
-
-    &:hover {
-        content: url(${HoveredGoogle});
-    }
-
+    margin-bottom: 10px;
 `;
 
 const UserInfo = styled.div`
