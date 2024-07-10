@@ -33,10 +33,13 @@ const LogInComponent = () => {
         <LoginContainer>
             <LogoImage src={Logo}/>
             <TextHeading>Sign up to get all the features</TextHeading>
-            <Button
-				icon="google"
-				text="Continue with Google"
-				onClick={handleGoogleSignIn}/>
+            <ChromeLogin>
+                <Button
+                    icon="google"
+                    size="large"
+                    text="Continue with Google"
+                    onClick={handleGoogleSignIn}/>
+            </ChromeLogin>
             <UserInfo>
                 <Terms>
                     By using Spry Plan you agree to the{' '}
@@ -74,12 +77,17 @@ const TextHeading = styled.div`
     font-size: 3vh;
     display: flex;
     color: #000000;
-    margin-bottom: 10px;
 `;
 
 const UserInfo = styled.div`
     display: flex;
     flex-direction: column;
+`;
+
+const ChromeLogin = styled.div`
+    margin-top: 64px;
+    margin-bottom: 10px;
+    width: 130%;
 `;
 
 const Terms = styled.div`
