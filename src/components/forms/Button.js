@@ -9,12 +9,14 @@ const Button = ({
                     iconPosition = "left",
                     disabled = false,
                     type = 'primary',
+                    size = 'medium',
                 }) => {
     return (
         <StyledButton
             onClick={onClick}
             disabled={disabled}
             buttonType={type}
+            buttonSize={size}
         >
             {icon && iconPosition === 'left' && <Icon type={icon}/>}
             <span className="button-text">{text}</span>
@@ -80,25 +82,32 @@ const buttonStyles = {
     },
 };
 
+const sizeStyles = {
+    large: css`
+        padding: 16px 12px;
+    `,
+    medium: css`
+        padding: 8px 12px;
+    `,
+};
+
+
+
 const StyledButton = styled.button`
     width: 100%;
-    padding: 7px 12px;
-
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
     border-radius: 6px;
-
-
     font-size: 14px;
     font-weight: 500;
     line-height: 16px;
     letter-spacing: 0.0085em;
     text-align: right;
-
-
+    
+    ${({ buttonSize }) => sizeStyles[buttonSize]}
     ${({buttonType}) => buttonStyles[buttonType].default}
     &:hover {
         ${({buttonType}) => buttonStyles[buttonType].hover}
