@@ -4,7 +4,7 @@ import styled from 'styled-components';
 
 import Logo from 'assets/images/logo_image.svg';
 
-import {Button} from "components/forms";
+import {ButtonLogIn} from "components/forms";
 
 
 const LogInComponent = () => {
@@ -34,11 +34,9 @@ const LogInComponent = () => {
             <LogoImage src={Logo}/>
             <TextHeading>Sign up to get all the features</TextHeading>
             <ChromeLogin>
-                <Button
-                    icon="google"
-                    size="large"
-                    text="Continue with Google"
-                    onClick={handleGoogleSignIn}/>
+                <ButtonLogIn
+                    onClick={handleGoogleSignIn}
+                />
             </ChromeLogin>
             <UserInfo>
                 <Terms>
@@ -87,7 +85,6 @@ const UserInfo = styled.div`
 const ChromeLogin = styled.div`
     margin-top: 64px;
     margin-bottom: 10px;
-    width: 130%;
 `;
 
 const Terms = styled.div`
