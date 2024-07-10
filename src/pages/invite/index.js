@@ -35,8 +35,8 @@ const InvitePage = () => {
 				placeholder="Enter email..."
 				onChange={handleChange}
 			/>
-			<Button icon="google" onClick={handleClick}>click</Button>
-			<Button onClick={handleSignout}>Sign Out</Button>
+			<Button icon="google" onClick={handleClick} text="invite"/>
+			<Button onClick={handleSignout} text="Sign Out" />
 		</>
 	);
 };

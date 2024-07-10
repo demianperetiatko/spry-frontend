@@ -1,14 +1,11 @@
 import {authProvider} from "./auth";
 
 const BACKEND_URL = (() => {
-    switch (process.env.REACT_APP_ENV) {
-        case 'production':
-            return 'https://spry-backend-dot-spry-398908.appspot.com';
-        default:
-            return 'http://localhost:8000';
+    if (process.env.REACT_APP_ENV === 'production') {
+        return 'https://spry-backend-dot-spry-398908.appspot.com';
     }
+    return 'http://localhost:8000';
 })();
-
 
 
 const getHeaders = (skipAuth = false) => {
@@ -71,7 +68,8 @@ export const deleteRequest = async (endpoint, skipAuth = false) => {
     return handleResponse(response);
 };
 
-const api = {getRequest,
+const api = {
+    getRequest,
     postRequest,
     putRequest,
     deleteRequest,
