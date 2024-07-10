@@ -14,11 +14,12 @@ import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
-import Agenda from "./pages/Agenda";
-import FeedbackLoop from "./pages/FeedbackLoop";
-import PersonalView from "./pages/PersonalView";
-import Settings from "./pages/Settings";
-import TeamView from "./pages/TeamView";
+import Agenda from "pages/Agenda";
+import FeedbackLoop from "pages/FeedbackLoop";
+import PersonalView from "pages/PersonalView";
+import Settings from "pages/Settings";
+import TeamView from "pages/TeamView";
+import NotFound from "pages/NotFound";
 
 
 const router = [
@@ -27,6 +28,7 @@ const router = [
         path: "/",
         loader: protectedLoader,
         Component: ProtectedLayout,
+        errorElement: <NotFound/>,
         children: [
             {
                 index: true,
