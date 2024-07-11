@@ -28,8 +28,10 @@ const NavMenu = () => {
             onMouseLeave={() => setIsHoveredSideBar(false)}
         >
             <SidebarHeader>
-                {(isExpanded || !isHoveredSideBar) && <Icon size={36} type="spry_logo"/>}
-                {isHoveredSideBar && <Button icon="left_arrow" onClick={toggleSideBar} type="tertiary"/>}
+                {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="spry_logo"/>}
+                {isHoveredSideBar &&
+                    <Button icon={isExpanded ? "left_arrow" : "right_arrow"} onClick={toggleSideBar} type="tertiary"/>
+                }
             </SidebarHeader>
             <SidebarMenu>
                 {menuItems.map((block, index) => (
