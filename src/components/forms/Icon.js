@@ -9,8 +9,8 @@ import {ReactComponent as GoogleIcon} from "assets/images/icons/google_icon.svg"
 import {ReactComponent as OpenEye} from "assets/images/icons/oppened_eye.svg";
 import {ReactComponent as CloseEye} from "assets/images/icons/closed_eye.svg";
 import {ReactComponent as SpryLogo} from "assets/images/default_logo.svg";
-import {ReactComponent as GreyRightArrow} from "assets/images/icons/grey_arrow_right.svg";
-import {ReactComponent as GreyLeftArrow} from "assets/images/icons/grey_arrow_left.svg";
+import {ReactComponent as RightArrow} from "assets/images/icons/grey_arrow_right.svg";
+import {ReactComponent as LeftArrow} from "assets/images/icons/grey_arrow_left.svg";
 import {ReactComponent as Settings} from "assets/images/icons/settings.svg";
 import {ReactComponent as TwoPersons} from "assets/images/icons/two_people.svg";
 import {ReactComponent as TwoPersonsBlack} from "assets/images/icons/two_people_black.svg";
@@ -33,8 +33,8 @@ const dictWithIcons = {
     "open_eye": OpenEye,
     "close_eye": CloseEye,
     "spry_logo": SpryLogo,
-    "grey_right_arrow": GreyRightArrow,
-    "grey_left_arrow": GreyLeftArrow,
+    "right_arrow": RightArrow,
+    "left_arrow": LeftArrow,
     "settings": Settings,
     "two_persons": TwoPersons,
     "two_persons_black": TwoPersonsBlack,
