@@ -21,6 +21,10 @@ import Settings from "pages/Settings";
 import TeamView from "pages/TeamView";
 import NotFound from "pages/NotFound";
 
+import { ThemeProvider } from 'styled-components';
+import { theme } from 'styles/theme';
+
+
 
 const router = [
     {
@@ -84,7 +88,9 @@ function App() {
         return <p>Loading...</p>;
     }
     return (
-        <RouterProvider router={createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
+          <ThemeProvider theme={theme}>
+            <RouterProvider router={createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
+          </ThemeProvider>
     );
 }
 

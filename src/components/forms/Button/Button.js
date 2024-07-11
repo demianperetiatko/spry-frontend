@@ -28,56 +28,56 @@ const Button = ({
 const buttonStyles = {
     primary: {
         default: css`
-            background-color: #FFCF40;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Yellow["50"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         hover: css`
-            background-color: #F3C332;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Yellow["55"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({ theme }) => theme.colors.Neutral["20"]};
+            color: ${({ theme }) => theme.colors.Neutral["50"]};
         `,
     },
     secondary: {
         default: css`
-            background-color: #EBEBED;
-            color: #1A1A1A;
+            background-color:  ${({ theme }) => theme.colors.Neutral["25"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         hover: css`
-            background-color: #E3E3E5;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Neutral["30"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({theme}) => theme.colors.Neutral["20"]};
+            color: ${({theme}) => theme.colors.Neutral["50"]};
         `,
     },
     tertiary: {
         default: css`
-            color: #474747;
+            color:  ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         hover: css`
-            background-color: #EBEBED;
-            color: #474747;
+            background-color: ${({ theme }) => theme.colors.Neutral["25"]};;
+            color: ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         disabled: css`
-            color: #919191;
+            color: ${({ theme }) => theme.colors.Neutral["50"]};;
         `,
     },
     black: {
         default: css`
-            background-color: #1A1A1A;
-            color: #FFFFFF;
+            background-color: ${({ theme }) => theme.colors.Neutral["80"]};
+            color: #${({ theme }) => theme.colors.Neutral["15"]};;
         `,
         hover: css`
-            background-color: #474747;
-            color: #FFFFFF;
+            background-color: ${({ theme }) => theme.colors.Neutral["70"]};
+            color: ${({ theme }) => theme.colors.Neutral["15"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({ theme }) => theme.colors.Neutral["20"]};
+            color:  ${({ theme }) => theme.colors.Neutral["50"]};
         `,
     },
 };
