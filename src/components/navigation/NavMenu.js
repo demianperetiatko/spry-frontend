@@ -1,15 +1,14 @@
 import React, {useState} from "react";
 import styled from "styled-components";
 import NavMenuSection from "components/navigation/NavMenuSection";
-import {Icon} from "components/forms";
+import {Icon, Button} from "components/forms";
 
-const NavMenu = ({setSidebarWidth}) => {
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [isHoveredLogo, setIsHoveredLogo] = useState(false);
+const NavMenu = () => {
+    const [isExpanded, setIsExpanded] = useState(true);
+    const [isHoveredSideBar, setIsHoveredSideBar] = useState(false);
 
-    const toggleSidebar = () => {
+    const toggleSideBar = () => {
         setIsExpanded(!isExpanded);
-        setSidebarWidth(isExpanded ? 54 : 224);
     }
 
     const menuItems = [
@@ -23,48 +22,41 @@ const NavMenu = ({setSidebarWidth}) => {
     ];
 
     return (
-        <SidebarContainer expanded={isExpanded}>
-            <SidebarWrapper>
-                <SidebarHeader>
-                    <LogoImage
-                        onClick={toggleSidebar}
-                        onMouseEnter={() => setIsHoveredLogo(true)}
-                        onMouseLeave={() => setIsHoveredLogo(false)}
-                    >
-                        <Icon size={36} type={isHoveredLogo && !isExpanded ? "grey_right_arrow" : "spry_logo"}/>
-                    </LogoImage>
-                    <SidebarHeaderIcon onClick={toggleSidebar}>
-                        {isExpanded && <Icon size={24} type="grey_left_arrow"/>}
-                    </SidebarHeaderIcon>
-                </SidebarHeader>
-                <SidebarMenu>
-                    {menuItems.map((block, index) => (
-                        <React.Fragment key={index}>
-                            <SidebarBlock>
-                                {block.map((item) => (
-                                    <NavMenuSection
-                                        key={item.linkTo}
-                                        icon={item.icon}
-                                        linkTo={item.linkTo}
-                                        label={item.label}
-                                        expanded={isExpanded}
-                                    />
-                                ))}
-                            </SidebarBlock>
-                            {index === 0 && <Separator/>}
-                        </React.Fragment>
-                    ))}
-                </SidebarMenu>
-
-                <SidebarFooter>
-                    <NavMenuSection
-                        icon="settings"
-                        label="Settings"
-                        linkTo="/settings"
-                        expanded={isExpanded}
-                    />
-                </SidebarFooter>
-            </SidebarWrapper>
+        <SidebarContainer
+            isExpanded={isExpanded}
+            onMouseEnter={() => setIsHoveredSideBar(true)}
+            onMouseLeave={() => setIsHoveredSideBar(false)}
+        >
+            <SidebarHeader>
+                {(isExpanded || !isHoveredSideBar) && <Icon size={36} type="spry_logo"/>}
+                {isHoveredSideBar && <Button icon="left_arrow" onClick={toggleSideBar} type="tertiary"/>}
+            </SidebarHeader>
+            <SidebarMenu>
+                {menuItems.map((block, index) => (
+                    <React.Fragment key={index}>
+                        <SidebarBlock>
+                            {block.map((item) => (
+                                <NavMenuSection
+                                    key={item.linkTo}
+                                    icon={item.icon}
+                                    linkTo={item.linkTo}
+                                    label={item.label}
+                                    expanded={isExpanded}
+                                />
+                            ))}
+                        </SidebarBlock>
+                        {index === 0 && <Separator/>}
+                    </React.Fragment>
+                ))}
+            </SidebarMenu>
+            <SidebarFooter>
+                <NavMenuSection
+                    icon="settings"
+                    label="Settings"
+                    linkTo="/settings"
+                    expanded={isExpanded}
+                />
+            </SidebarFooter>
         </SidebarContainer>
     );
 };
@@ -72,46 +64,33 @@ const NavMenu = ({setSidebarWidth}) => {
 export default NavMenu;
 
 const SidebarContainer = styled.div`
-    width: ${(props) => (props.expanded ? '224px' : '70px')};
-    position: fixed;
-    height: 100%;
-    z-index: 100;
-    background-color: #F8F8F9;
-`;
-
-const SidebarWrapper = styled.div`
-    height: 100vh;
     display: flex;
     flex-direction: column;
-    margin: 16px;
+    height: 100vh;
+    width: ${(props) => (props.isExpanded ? '224px' : '70px')};
+    background-color: ${({theme}) => theme.colors.Neutral["15"]};
 `;
 
 const SidebarHeader = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
-`;
-const SidebarBlock = styled.div`
-`;
-
-const SidebarHeaderIcon = styled.div`
-    cursor: pointer;
-    padding-right: 1rem;
+    margin: 16px 16px 0 16px;
+    padding-bottom: 20px;
 `;
 
 const SidebarMenu = styled.div`
     flex: 1;
-`;
-
-const LogoImage = styled.div`
-    cursor: pointer;
+    margin: 0 16px;
 `;
 
 const SidebarFooter = styled.div`
-    display: flex;
     flex-direction: row;
-    margin-bottom: 20px;
+    margin: 0 16px 16px 16px;
+`;
+
+
+const SidebarBlock = styled.div`
 `;
 
 const Separator = styled.div`
