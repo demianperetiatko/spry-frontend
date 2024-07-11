@@ -30,7 +30,7 @@ const NavMenu = () => {
             <SidebarHeader>
                 {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="spry_logo"/>}
                 {isHoveredSideBar &&
-                    <Button icon={isExpanded ? "left_arrow" : "right_arrow"} onClick={toggleSideBar} type="tertiary"/>
+                    <Button icon={isExpanded ? "expand_left_line" : "expand_right_line"} onClick={toggleSideBar} type="tertiary"/>
                 }
             </SidebarHeader>
             <SidebarMenu>
