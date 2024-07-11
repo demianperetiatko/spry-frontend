@@ -9,8 +9,8 @@ import {ReactComponent as GoogleIcon} from "assets/images/icons/google_icon.svg"
 import {ReactComponent as OpenEye} from "assets/images/icons/oppened_eye.svg";
 import {ReactComponent as CloseEye} from "assets/images/icons/closed_eye.svg";
 import {ReactComponent as SpryLogo} from "assets/images/default_logo.svg";
-import {ReactComponent as GreyRightArrow} from "assets/images/icons/grey_arrow_right.svg";
-import {ReactComponent as GreyLeftArrow} from "assets/images/icons/grey_arrow_left.svg";
+import {ReactComponent as ExpandRightLine} from "assets/images/icons/expand_right_line.svg";
+import {ReactComponent as LeftArrow} from "assets/images/icons/expand_left_line.svg";
 import {ReactComponent as Settings} from "assets/images/icons/settings.svg";
 import {ReactComponent as TwoPersons} from "assets/images/icons/two_people.svg";
 import {ReactComponent as TwoPersonsBlack} from "assets/images/icons/two_people_black.svg";
@@ -23,29 +23,32 @@ import {ReactComponent as BlackSmile} from "assets/images/icons/black_smile.svg"
 
 
 const dictWithIcons = {
-    "arrow_left": {"icon": ArrowLeft},
-    "arrow_right": {"icon": ArrowRight},
-    "three_lines": {"icon": ThreeLines},
-    "twitter": {"icon": TwitterIcon},
-    "linkedin": {"icon": LinkedInIcon},
-    "chrome": {"icon": ChromeIcon},
-    "google": {"icon": GoogleIcon},
-    "open_eye": {"icon": OpenEye},
-    "close_eye": {"icon": CloseEye},
-    "spry_logo": {"icon": SpryLogo},
-    "grey_right_arrow": {"icon": GreyRightArrow},
-    "grey_left_arrow": {"icon": GreyLeftArrow},
-    "settings": {"icon": Settings},
-    "two_persons": {"icon": TwoPersons, "hover": TwoPersonsBlack},
-    "one_person": {"icon": PersonInBox, "hover": PersonBlack},
-    "agenda": {"icon": Agenda, "hover": BlackAgenda},
-    "smile": {"icon": Smile, "hover": BlackSmile},
+    "arrow_left": ArrowLeft,
+    "arrow_right": ArrowRight,
+    "three_lines": ThreeLines,
+    "twitter": TwitterIcon,
+    "linkedin": LinkedInIcon,
+    "chrome": ChromeIcon,
+    "google": GoogleIcon,
+    "open_eye": OpenEye,
+    "close_eye": CloseEye,
+    "spry_logo": SpryLogo,
+    "expand_right_line": ExpandRightLine,
+    "expand_left_line": LeftArrow,
+    "settings": Settings,
+    "two_persons": TwoPersons,
+    "two_persons_black": TwoPersonsBlack,
+    "one_person": PersonInBox,
+    "one_person_black": PersonBlack,
+    "agenda": Agenda,
+    "agenda_black": BlackAgenda,
+    "smile": Smile,
+    "smile_black": BlackSmile
 };
 
-const Icon = ({type, size = 16, fill = 'currentColor', isHovered = false}) => {
-    const iconData = dictWithIcons[type];
-    if (!iconData) return null;
-    const IconComponent = isHovered && iconData.hover ? iconData.hover : iconData.icon;
+const Icon = ({type, size = 16, fill = 'currentColor'}) => {
+    const IconComponent = dictWithIcons[type];
+    if (!IconComponent) return null;
     return (
         <IconComponent width={size} height={size} fill={fill}/>
     );

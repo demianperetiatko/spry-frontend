@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import {Icon} from 'components/forms/index';
+import {Subheader1} from "styles/Typography"
 
 const Button = ({
                     onClick,
@@ -18,9 +19,9 @@ const Button = ({
             buttonType={type}
             buttonSize={size}
         >
-            {icon && iconPosition === 'left' && <Icon type={icon}/>}
-            <span className="button-text">{text}</span>
-            {icon && iconPosition === 'right' && <Icon type={icon}/>}
+            {icon && iconPosition === 'left' && <Icon type={icon} size={18}/>}
+            {text && <Subheader1>{text}</Subheader1>}
+            {icon && iconPosition === 'right' && <Icon type={icon} size={18}/>}
         </StyledButton>
     );
 };
@@ -28,73 +29,73 @@ const Button = ({
 const buttonStyles = {
     primary: {
         default: css`
-            background-color: #FFCF40;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Yellow["50"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         hover: css`
-            background-color: #F3C332;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Yellow["55"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({ theme }) => theme.colors.Neutral["20"]};
+            color: ${({ theme }) => theme.colors.Neutral["50"]};
         `,
     },
     secondary: {
         default: css`
-            background-color: #EBEBED;
-            color: #1A1A1A;
+            background-color:  ${({ theme }) => theme.colors.Neutral["25"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         hover: css`
-            background-color: #E3E3E5;
-            color: #1A1A1A;
+            background-color: ${({ theme }) => theme.colors.Neutral["30"]};
+            color: ${({ theme }) => theme.colors.Neutral["80"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({theme}) => theme.colors.Neutral["20"]};
+            color: ${({theme}) => theme.colors.Neutral["50"]};
         `,
     },
     tertiary: {
         default: css`
-            color: #474747;
+            background-color: transparent;
+            color:  ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         hover: css`
-            background-color: #EBEBED;
-            color: #474747;
+            background-color: ${({ theme }) => theme.colors.Neutral["25"]};;
+            color: ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         disabled: css`
-            color: #919191;
+            color: ${({ theme }) => theme.colors.Neutral["50"]};;
         `,
     },
     black: {
         default: css`
-            background-color: #1A1A1A;
-            color: #FFFFFF;
+            background-color: ${({ theme }) => theme.colors.Neutral["80"]};
+            color: #${({ theme }) => theme.colors.Neutral["15"]};;
         `,
         hover: css`
-            background-color: #474747;
-            color: #FFFFFF;
+            background-color: ${({ theme }) => theme.colors.Neutral["70"]};
+            color: ${({ theme }) => theme.colors.Neutral["15"]};
         `,
         disabled: css`
-            background-color: #F0F0F2;
-            color: #919191;
+            background-color: ${({ theme }) => theme.colors.Neutral["20"]};
+            color:  ${({ theme }) => theme.colors.Neutral["50"]};
         `,
     },
 };
 
 const sizeStyles = {
     large: css`
-        padding: 16px 12px;
+        padding: 14px;
     `,
     medium: css`
-        padding: 8px 12px;
+        padding: 7px;
     `,
 };
 
 
 
 const StyledButton = styled.button`
-    width: 100%;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -112,22 +113,9 @@ const StyledButton = styled.button`
     &:hover {
         ${({buttonType}) => buttonStyles[buttonType].hover}
     }
-
     &:disabled {
         cursor: not-allowed;
         ${({buttonType}) => buttonStyles[buttonType].disabled}
-    }
-
-    .button-text {
-        margin: 0 10px;
-    }
-
-    & > svg:first-child {
-        margin-right: 10px;
-    }
-
-    & > svg:last-child {
-        margin-left: 10px;
     }
 `;
 

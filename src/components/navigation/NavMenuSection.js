@@ -1,25 +1,21 @@
-import React, {useState} from "react";
-import styled from "styled-components";
+import React from "react";
+import styled, {css} from "styled-components";
 import {Icon} from "components/forms";
 import {useNavigate, useLocation} from "react-router-dom";
-
+import {Subheader1} from "styles/Typography"
 const NavMenuSection = ({icon, label, expanded, linkTo}) => {
-    const [isHovered, setIsHovered] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-
     const isActive = location.pathname === linkTo;
 
     return (
         <SidebarItem
             isActive={isActive}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
             onClick={() => {
                 navigate(linkTo)
             }}
         >
-            <Icon type={icon} isHovered={isHovered} size={18}/>
+            <Icon type={isActive ? `${icon}_black` : icon} size={18}/>
             {expanded && <SidebarText>{label}</SidebarText>}
         </SidebarItem>
     );
@@ -27,25 +23,31 @@ const NavMenuSection = ({icon, label, expanded, linkTo}) => {
 
 export default NavMenuSection;
 
+const menuItemStyles = {
+    false: css`
+        color: ${({theme}) => theme.colors.Neutral["70"]};
+
+        &:hover {
+            color: ${({theme}) => theme.colors.Neutral["80"]};
+            background-color: ${({theme}) => theme.colors.Neutral["25"]};
+        }
+    `,
+    true: css`
+        color: ${({theme}) => theme.colors.Neutral["80"]};
+        background-color: ${({theme}) => theme.colors.Neutral["30"]};
+    `,
+}
 const SidebarItem = styled.div`
     display: flex;
     align-items: center;
     cursor: pointer;
     height: 38px;
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 0 10px;
     margin-bottom: 4px;
-    background-color: ${({ isActive }) => (isActive ? '#E3E3E5' : 'transparent')};
-    color: ${({ isActive }) => (isActive ? '#1A1A1A' : '#474747')};
-    &:hover {
-        background-color: ${({ isActive }) => (isActive ? '#E3E3E5' : '#EBEBED')};
-    }
+    ${({isActive}) => menuItemStyles[isActive]}
 `;
 
-const SidebarText = styled.span`
-    font-family: "Roboto", sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 16px;
+const SidebarText = styled(Subheader1)`
     margin-left: 8px;
 `;
