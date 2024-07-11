@@ -1,6 +1,7 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
 import {Icon} from 'components/forms/index';
+import {Subheader1} from "styles/Typography"
 
 const Button = ({
                     onClick,
@@ -19,7 +20,7 @@ const Button = ({
             buttonSize={size}
         >
             {icon && iconPosition === 'left' && <Icon type={icon}/>}
-            <span className="button-text">{text}</span>
+            {text && <Subheader1>{text}</Subheader1>}
             {icon && iconPosition === 'right' && <Icon type={icon}/>}
         </StyledButton>
     );
