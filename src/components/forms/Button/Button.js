@@ -19,9 +19,9 @@ const Button = ({
             buttonType={type}
             buttonSize={size}
         >
-            {icon && iconPosition === 'left' && <Icon type={icon}/>}
+            {icon && iconPosition === 'left' && <Icon type={icon} size={18}/>}
             {text && <Subheader1>{text}</Subheader1>}
-            {icon && iconPosition === 'right' && <Icon type={icon}/>}
+            {icon && iconPosition === 'right' && <Icon type={icon} size={18}/>}
         </StyledButton>
     );
 };
@@ -57,6 +57,7 @@ const buttonStyles = {
     },
     tertiary: {
         default: css`
+            background-color: transparent;
             color:  ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         hover: css`
@@ -85,17 +86,16 @@ const buttonStyles = {
 
 const sizeStyles = {
     large: css`
-        padding: 16px 12px;
+        padding: 14px;
     `,
     medium: css`
-        padding: 8px 12px;
+        padding: 7px;
     `,
 };
 
 
 
 const StyledButton = styled.button`
-    width: 100%;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -113,22 +113,9 @@ const StyledButton = styled.button`
     &:hover {
         ${({buttonType}) => buttonStyles[buttonType].hover}
     }
-
     &:disabled {
         cursor: not-allowed;
         ${({buttonType}) => buttonStyles[buttonType].disabled}
-    }
-
-    .button-text {
-        margin: 0 10px;
-    }
-
-    & > svg:first-child {
-        margin-right: 10px;
-    }
-
-    & > svg:last-child {
-        margin-left: 10px;
     }
 `;
 
