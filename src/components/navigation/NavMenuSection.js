@@ -8,6 +8,14 @@ const NavMenuSection = ({icon, label, expanded, linkTo}) => {
     const location = useLocation();
     const isActive = location.pathname === linkTo;
 
+    const getIconType = () => {
+        if (isActive) {
+            return icon.replace('-line', '-fill');
+        } else {
+            return icon;
+        }
+    };
+
     return (
         <SidebarItem
             isActive={isActive}
@@ -15,7 +23,7 @@ const NavMenuSection = ({icon, label, expanded, linkTo}) => {
                 navigate(linkTo)
             }}
         >
-            <Icon type={isActive ? `${icon}_black` : icon} size={18}/>
+            <Icon type={getIconType()} size={18}/>
             {expanded && <SidebarText>{label}</SidebarText>}
         </SidebarItem>
     );

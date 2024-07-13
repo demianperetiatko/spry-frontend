@@ -2,7 +2,7 @@ import {authProvider} from "./auth";
 
 const BACKEND_URL = (() => {
     if (process.env.REACT_APP_ENV === 'production') {
-        return 'https://spry-backend-dot-spry-398908.appspot.com';
+        return 'http://api.spryplan.com/';
     }
     return 'http://localhost:8000';
 })();
