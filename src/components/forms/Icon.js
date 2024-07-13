@@ -55,6 +55,8 @@ import { ReactComponent as SettingsLine } from 'assets/images/icons/settings-lin
 import { ReactComponent as Sparkling2Fill } from 'assets/images/icons/sparkling-2-fill.svg';
 import { ReactComponent as Sparkling2Line } from 'assets/images/icons/sparkling-2-line.svg';
 import { ReactComponent as UploadLine } from 'assets/images/icons/upload-line.svg';
+import { ReactComponent as SmallSearch } from 'assets/images/icons/small_search.svg';
+import { ReactComponent as Border } from 'assets/images/icons/border.svg';
 
 
 const dictWithIcons = {
@@ -114,6 +116,8 @@ const dictWithIcons = {
     "upload-line": UploadLine,
     "logo": DefaultLogo,
     "check-line": CheckLine,
+    "small_search": SmallSearch,
+    "border": Border
 };
 
 
