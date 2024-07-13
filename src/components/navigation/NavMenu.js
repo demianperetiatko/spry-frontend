@@ -9,15 +9,16 @@ const NavMenu = () => {
 
     const toggleSideBar = () => {
         setIsExpanded(!isExpanded);
+        setIsHoveredSideBar(false);
     }
 
     const menuItems = [
         [
-            {icon: "two_persons", label: "Team view", linkTo: "/team_view"},
-            {icon: "one_person", label: "Personal view", linkTo: "/personal_view"},
+            {icon: "group-3-line", label: "Team view", linkTo: "/team_view"},
+            {icon: "account-circle-line", label: "Personal view", linkTo: "/personal_view"},
         ], [
-            {icon: "agenda", label: "Agenda", linkTo: "/agenda"},
-            {icon: "smile", label: "Feedback loop", linkTo: "/feedback_loop"},
+            {icon: "file-list-2-line", label: "Agenda", linkTo: "/agenda"},
+            {icon: "emotion-happy-line", label: "Feedback loop", linkTo: "/feedback_loop"},
         ]
     ];
 
@@ -28,9 +29,9 @@ const NavMenu = () => {
             onMouseLeave={() => setIsHoveredSideBar(false)}
         >
             <SidebarHeader>
-                {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="spry_logo"/>}
+                {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="logo"/>}
                 {isHoveredSideBar &&
-                    <Button icon={isExpanded ? "expand_left_line" : "expand_right_line"} onClick={toggleSideBar} type="tertiary"/>
+                    <Button icon={isExpanded ? "arrow-left-line" : "arrow-right-line"} onClick={toggleSideBar} type="tertiary"/>
                 }
             </SidebarHeader>
             <SidebarMenu>
@@ -53,7 +54,7 @@ const NavMenu = () => {
             </SidebarMenu>
             <SidebarFooter>
                 <NavMenuSection
-                    icon="settings"
+                    icon="settings-line"
                     label="Settings"
                     linkTo="/settings"
                     expanded={isExpanded}
@@ -77,7 +78,7 @@ const SidebarHeader = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 16px 16px 0 16px;
+    margin: 16px 16px 0 18px;
     padding-bottom: 20px;
 `;
 
