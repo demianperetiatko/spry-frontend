@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Body2Medium, Helper } from "../../../styles/Typography";
-import Icon from "../Icon";
+import { Body2Medium, Helper } from "styles/Typography";
+import { Icon } from "components/forms/index";
 
 const Input = ({label, value, onChange, placeholder = "", disabled = false, size }) => {
     return (

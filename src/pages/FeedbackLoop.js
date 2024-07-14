@@ -1,14 +1,18 @@
-import Tab from "../components/forms/Tabs/Tab";
+import { Tabs } from "components/forms/index";
 
 const FeedbackLoop = () => {
     return (
     <>
         <p>Feedback loop</p>
-        <div style={{display: "flex", flexDirection: "row"}}>
-        <Tab hovered={true} label="Hello"/>
-        <Tab hovered={false} label="Another"/>
+        <div style={{display: "flex", flexDirection: "row", gap: "20px"}}>
+            <p>Non hovered tabs</p>
+            <Tabs labels={["Hello", "You", "Me"]} hovered={false}/>
+            <p></p>
+            <p>Hovered tabs</p>
+            <Tabs labels={["How", "Are", "You"]} hovered={true}/>
         </div>
     </>
-)};
+    )
+};
 
 export default FeedbackLoop;

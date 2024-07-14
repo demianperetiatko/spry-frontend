@@ -1,21 +1,15 @@
-import React, {useState} from "react";
+import React from "react";
 import styled from "styled-components";
-import {Body2} from "../../../styles/Typography";
-import Icon from "../Icon";
+import {Body2} from "styles/Typography";
+import { Icon } from "components/forms/index";
 
-const Tab = ({label, hovered}) => {
-    const [selected, setSelected] = useState(false);
-
-    const handleSelectClick = () => {
-        setSelected(!selected);
-    }
-
+const Tab = ({label, hovered, selected, onClick }) => {
 
     return (
         <>
             <StyledTab
                 selected={selected}
-                onClick={handleSelectClick}
+                onClick={onClick}
             >
                 <TabText
                     hovered={hovered}
@@ -34,9 +28,7 @@ const StyledTab = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    
     box-sizing: border-box;
-    border-bottom-right-radius: 2px;
     color: ${({ theme, selected }) => (selected ? theme.colors.Neutral["80"] : theme.colors.Neutral["70"])};
     cursor: pointer;
 `;

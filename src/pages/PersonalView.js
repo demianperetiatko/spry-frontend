@@ -1,5 +1,5 @@
 import React from "react";
-import Input from "../components/forms/Input/Input";
+import { Input } from "components/forms/index";
 
 const PersonalView = () => {
     return (
