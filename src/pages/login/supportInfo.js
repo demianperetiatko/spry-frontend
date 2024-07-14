@@ -42,7 +42,7 @@ const LoginPage = () => {
     return (
         <StyledDiv>
             <LeftB onClick={handleLeftClick}>
-                <Icon type="arrow_left"/>
+                <Icon type="arrow-left-line"/>
             </LeftB>
             <CommentsContainer>
                 <BigText>{commentsData[currentIndex].bigText}</BigText>
@@ -52,11 +52,11 @@ const LoginPage = () => {
                     target='_blank'
                 >
                     {commentsData[currentIndex].name}
-                    <Icon type="arrow_right"/>
+                    <Icon type="arrow-right-line"/>
                 </Link>
             </CommentsContainer>
             <RightB onClick={handleRightClick}>
-                <Icon type="arrow_right"/>
+                <Icon type="arrow-right-line"/>
             </RightB>
         </StyledDiv>
     );
