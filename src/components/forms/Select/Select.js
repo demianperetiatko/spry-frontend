@@ -77,6 +77,7 @@ const DropdownMenu = styled.div`
     justify-content: center;
     box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
     overflow-y: auto;
+    z-index: 1000;
     padding-bottom: 8px;
     max-height: 258px;
 `;
