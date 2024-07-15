@@ -10,7 +10,7 @@ const Button = ({
                     iconPosition = "left",
                     disabled = false,
                     type = 'primary',
-                    size = 'medium',
+                    size = 'small',
                 }) => {
     return (
         <StyledButton
@@ -85,11 +85,15 @@ const buttonStyles = {
 };
 
 const sizeStyles = {
-    large: css`
-        padding: 14px;
-    `,
     medium: css`
-        padding: 7px;
+        height: 40px;
+        padding: 10px 16px 10px 16px;
+        border-radius: 8px;
+    `,
+    small: css`
+        height: 32px;
+        padding: 7px 12px 7px 12px;
+        border-radius: 6px;
     `,
 };
 
@@ -101,13 +105,7 @@ const StyledButton = styled.button`
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0.0085em;
-    text-align: right;
-    
+    gap: 6px;
     ${({ buttonSize }) => sizeStyles[buttonSize]}
     ${({buttonType}) => buttonStyles[buttonType].default}
     &:hover {
