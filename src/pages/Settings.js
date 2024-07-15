@@ -24,6 +24,7 @@ const Settings = () => {
                 marginLeft: "20px"
             }}>
                 <Button icon="google-color" onClick={handleSignout} text="Sign Out"/>
+                <Button icon="google-color" onClick={handleSignout} text="Sign Out" size='small'/>
             </div>
 
         </>

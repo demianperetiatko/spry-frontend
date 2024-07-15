@@ -1,11 +1,8 @@
 import React, {useState} from 'react';
 import {Button, Input} from "components/forms";
 import {postRequest} from "utils/api"
-import {authProvider} from "../../utils/auth";
-import {useNavigate} from "react-router-dom";
 
 const InvitePage = () => {
-	const navigate = useNavigate();
 	const [value, setValue] = useState('');
 
 	const handleChange = (e) => {
@@ -19,14 +16,6 @@ const InvitePage = () => {
 		console.log(response)
 
 	};
-	const handleSignout= async () => {
-		try {
-			await authProvider.signout();
-			navigate(`/login`);
-		} catch (error) {
-			console.log(error.message);
-		}
-	};
 
 	return (
 		<>
@@ -36,7 +25,6 @@ const InvitePage = () => {
 				onChange={handleChange}
 			/>
 			<Button icon="google" onClick={handleClick} text="invite"/>
-			<Button onClick={handleSignout} text="Sign Out" />
 		</>
 	);
 };
