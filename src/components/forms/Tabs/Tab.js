@@ -3,7 +3,7 @@ import styled from "styled-components";
 import {Body2} from "styles/Typography";
 import { Icon } from "components/forms/index";
 
-const Tab = ({label, hovered, selected, onClick }) => {
+const Tab = ({label, selected, onClick }) => {
 
     return (
         <>
@@ -11,9 +11,7 @@ const Tab = ({label, hovered, selected, onClick }) => {
                 selected={selected}
                 onClick={onClick}
             >
-                <TabText
-                    hovered={hovered}
-                >
+                <TabText>
                     {label}
                 </TabText>
                 {selected && <Icon type="border"/> }
@@ -38,7 +36,9 @@ const TabText = styled(Body2)`
     width: 74px;
     display: flex;
     justify-content: center;
-    background-color: ${(props) => (props.hovered ? props.theme.colors.Neutral["25"] : null)};
-    border-radius: ${(props) => (props.hovered ? "6px" : null)};
-    margin: 0;
+
+    &:hover {
+        background-color: ${({theme}) => theme.colors.Neutral["25"]};
+        border-radius: 6px;
+    }
 `;
