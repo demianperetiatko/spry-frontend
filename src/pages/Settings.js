@@ -1,4 +1,4 @@
-import {Button, Input} from "components/forms";
+import {Button} from "components/forms";
 import React from "react";
 import {authProvider} from "../utils/auth";
 import {useNavigate} from "react-router-dom";
@@ -13,6 +13,10 @@ const Settings = () => {
             console.log(error.message);
         }
     };
+    const handle =  () =>{
+        console.log(1123)
+    }
+    const types = ["primary", "secondary", "tertiary", "black"]
 
     return (
         <>
@@ -21,11 +25,28 @@ const Settings = () => {
                 display: "flex",
                 flexDirection: "row",
                 gap: "20px",
-                marginLeft: "20px"
+                margin: "20px"
             }}>
                 <Button icon="google-color" onClick={handleSignout} text="Sign Out"/>
-                <Button icon="google-color" onClick={handleSignout} text="Sign Out" size='small'/>
             </div>
+            {
+                types.map(type => (
+                    <div style={{
+                        display: "flex",
+                        flexDirection: "row",
+                        gap: "20px",
+                        margin: "20px"
+                    }}>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type}/>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} disabled={true}/>
+                        <Button icon="search-line" onClick={handle} text="" type={type}/>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='small'/>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='small' disabled={true}/>
+                        <Button icon="search-line" onClick={handle} text="" type={type} size='small'/>
+                    </div>
+                ))
+            }
+
 
         </>
     );

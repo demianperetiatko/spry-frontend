@@ -71,7 +71,7 @@ const buttonStyles = {
     black: {
         default: css`
             background-color: ${({ theme }) => theme.colors.Neutral["80"]};
-            color: #${({ theme }) => theme.colors.Neutral["15"]};;
+            color: ${({ theme }) => theme.colors.Neutral["15"]};;
         `,
         hover: css`
             background-color: ${({ theme }) => theme.colors.Neutral["70"]};
