@@ -11,8 +11,8 @@ const PersonalView = () => {
                 gap: "20px",
                 marginLeft: "20px"
             }}>
-            <Input label="Medium" size="medium" placeholder="Type here"/>
-            <Input label="Small" size="small" placeholder="Type here"/>
+            <Input label="Medium" placeholder="Type here" icon="small_search"/>
+            <Input label="Small" size="small" placeholder="Type here" icon="small_search"/>
             </div>
         </>
     );
