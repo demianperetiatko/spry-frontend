@@ -1,7 +1,7 @@
 import React, {useState} from "react"
 import { Tab } from "components/forms/index"
 
-const Tabs = ({labels, hovered}) => {
+const Tabs = ({labels}) => {
     const [selected, setSelected] = useState(-1);
 
     const handleClick = (label) => {
@@ -11,7 +11,7 @@ const Tabs = ({labels, hovered}) => {
     return (
         <>
             {labels.map((label) =>
-            <Tab label={label} hovered={hovered} selected={labels.indexOf(label) === selected} onClick={handleClick}/>)}
+            <Tab label={label} selected={labels.indexOf(label) === selected} onClick={handleClick}/>)}
         </>
     )
 }

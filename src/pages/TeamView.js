@@ -1,6 +1,6 @@
-import Select from "../components/forms/Select/Select";
+import {Select} from "components/forms";
 import {useState} from "react";
-import {Body1} from "../styles/Typography";
+import {Body1} from "styles/Typography";
 
 const TeamView = () => {
     const [value, setValue] = useState("");

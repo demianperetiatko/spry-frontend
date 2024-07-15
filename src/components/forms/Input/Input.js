@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Body2Medium, Helper } from "styles/Typography";
-import { Icon } from "components/forms/index";
+import {Body2Medium, Helper} from "styles/Typography";
+import {Icon} from "components/forms/index";
 
-const Input = ({label, value, onChange, placeholder = "", disabled = false, size }) => {
+const Input = ({label, value, onChange, placeholder = "", disabled = false, icon = "", size="medium"}) => {
     return (
         <InputContainer>
             <InputLabel>
@@ -17,9 +17,7 @@ const Input = ({label, value, onChange, placeholder = "", disabled = false, size
                     onChange={onChange}
                     disabled={disabled}
                 />
-                <IconWrapper>
-                    <Icon type="small_search" size={18}/>
-                </IconWrapper>
+                {icon && <IconWrapper><Icon type={icon} size={18}/></IconWrapper>}
             </InputWrapper>
             <DescriptionText>
                 Description
@@ -59,7 +57,7 @@ export const StyledInput = styled.input`
     padding: 10px 10px 10px 36px;
     box-sizing: border-box;
     width: 278px;
-    height: ${props => props.size === "small"? "32px" : "40px" };
+    height: ${props => props.size === "small" ? "32px" : "40px"};
     border: 1px solid ${({theme}) => theme.colors.Neutral["40"]};
     border-radius: 4px;
 
@@ -68,16 +66,16 @@ export const StyledInput = styled.input`
     font-weight: 400;
     line-height: 24px;
     letter-spacing: 0.01em;
-    
-    
+
+
     &:hover {
         background-color: ${({theme}) => theme.colors.Neutral["15"]};
     }
-    
+
     &:active {
         border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
     }
-    
+
     &::placeholder {
         font-family: "Roboto";
         font-size: 16px;
@@ -87,8 +85,8 @@ export const StyledInput = styled.input`
     }
 `;
 
-const DescriptionText = styled(Helper) `
-    color: ${({theme}) => theme.colors.Neutral["70"]}; 
+const DescriptionText = styled(Helper)`
+    color: ${({theme}) => theme.colors.Neutral["70"]};
 `;
 
 export default Input;
