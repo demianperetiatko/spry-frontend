@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const Heading0 = styled.h1`
+export const Heading0 = styled.span`
     //styleName: Heading/Heading 0;
     font-family: "Roboto";
     font-size: 32px;
@@ -9,7 +9,7 @@ export const Heading0 = styled.h1`
     letter-spacing: 0.02em;
 `;
 
-export const Heading1 = styled.h1`
+export const Heading1 = styled.span`
     //styleName: Heading/Heading 1;
     font-family: "Roboto";
     font-size: 24px;
@@ -18,7 +18,7 @@ export const Heading1 = styled.h1`
     letter-spacing: 0.015em;
 `;
 
-export const Heading2 = styled.h2`
+export const Heading2 = styled.span`
     //styleName: Heading/Heading 2;
     font-family: "Roboto";
     font-size: 20px;
@@ -27,7 +27,7 @@ export const Heading2 = styled.h2`
     letter-spacing: 0.0125em;
 `;
 
-export const Heading3 = styled.h3`
+export const Heading3 = styled.span`
     //styleName: Heading/Heading 3;
     font-family: "Roboto";
     font-size: 16px;
@@ -36,7 +36,7 @@ export const Heading3 = styled.h3`
     letter-spacing: 0.01em;
 `;
 
-export const Subheader1 = styled.h4`
+export const Subheader1 = styled.span`
     //styleName: Subheader/Subheader 1 (button);
     font-family: "Roboto";
     font-size: 14px;
@@ -45,7 +45,7 @@ export const Subheader1 = styled.h4`
     letter-spacing: 0.0085em;
 `;
 
-export const Subheader2 = styled.h5`
+export const Subheader2 = styled.span`
     //styleName: Subheader/Subheader 2;
     font-family: "Roboto";
     font-size: 12px;
@@ -54,7 +54,7 @@ export const Subheader2 = styled.h5`
     letter-spacing: 0.0075em;
 `;
 
-export const Body1Bold = styled.p`
+export const Body1Bold = styled.span`
     //styleName: Body/Body 1 (bold);
     font-family: "Roboto";
     font-size: 16px;
@@ -63,7 +63,7 @@ export const Body1Bold = styled.p`
     letter-spacing: 0.01em;
 `;
 
-export const Body1Medium = styled.p`
+export const Body1Medium = styled.span`
     //styleName: Body/Body 1 (medium);
     font-family: "Roboto";
     font-size: 16px;
@@ -72,7 +72,7 @@ export const Body1Medium = styled.p`
     letter-spacing: 0.01em;
 `;
 
-export const Body1 = styled.p`
+export const Body1 = styled.span`
     //styleName: Body/Body 1;
     font-family: "Roboto";
     font-size: 16px;
@@ -81,7 +81,7 @@ export const Body1 = styled.p`
     letter-spacing: 0.01em;
 `;
 
-export const Body2Bold = styled.p`
+export const Body2Bold = styled.span`
     //styleName: Body/Body 2 (bold);
     font-family: "Roboto";
     font-size: 14px;
@@ -90,7 +90,7 @@ export const Body2Bold = styled.p`
     letter-spacing: 0.0085em;
 `;
 
-export const Body2Medium = styled.p`
+export const Body2Medium = styled.span`
     //styleName: Body/Body 2 (medium);
     font-family: "Roboto";
     font-size: 14px;
@@ -99,7 +99,7 @@ export const Body2Medium = styled.p`
     letter-spacing: 0.0085em;
 `;
 
-export const Body2 = styled.p`
+export const Body2 = styled.span`
     //styleName: Body/Body 2;
     font-family: "Roboto";
     font-size: 14px;
