@@ -1,7 +1,7 @@
 import {useState} from "react";
 
 
-const Overview = () => {
+const OverviewPage = () => {
 
     return (
         <>
@@ -10,4 +10,4 @@ const Overview = () => {
     )
 };
 
-export default Overview;
+export default OverviewPage;

@@ -10,15 +10,14 @@ import {
 } from "react-router-dom";
 
 import LoginPage from "pages/login";
-import MainPage from "pages/main";
 import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
 import TeamLayout from "components/layout/TeamLayout";
 
-import Overview from "pages/team/Overview"
-import Insights from "pages/team/Insights";
+import OverviewPage from "pages/team_view/overview"
+import Insights from "pages/team_view/Insights";
 
 import Agenda from "pages/Agenda";
 import FeedbackLoop from "pages/FeedbackLoop";
@@ -38,7 +37,10 @@ const router = [
         Component: ProtectedLayout,
         errorElement: <NotFound/>,
         children: [
-            {
+           {
+               index: true,
+               element: <Navigate to="team_view" replace/>,
+           }, {
                 path: "/team_view",
                 Component: TeamLayout,
                 children: [
@@ -47,7 +49,7 @@ const router = [
                         element: <Navigate to="overview" replace/>,
                     }, {
                         path: "overview",
-                        Component: Overview,
+                        Component: OverviewPage,
                     }, {
                         path: "insights",
                         Component: Insights,
