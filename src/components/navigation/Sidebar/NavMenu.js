@@ -31,7 +31,7 @@ const NavMenu = () => {
             <SidebarHeader>
                 {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="logo"/>}
                 {isHoveredSideBar &&
-                    <Button icon={isExpanded ? "expand-right-line" : "expand-left-line"} onClick={toggleSideBar} type="tertiary"/>
+                    <Button icon={isExpanded ? "expand-left-line" : "expand-right-line"} onClick={toggleSideBar} type="tertiary"/>
                 }
             </SidebarHeader>
             <SidebarMenu>
