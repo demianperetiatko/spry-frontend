@@ -6,8 +6,7 @@ import {Subheader1} from "styles/Typography"
 const NavMenuSection = ({icon, label, expanded, linkTo}) => {
     const navigate = useNavigate();
     const location = useLocation();
-    const isActive = location.pathname.split("/")[1] === linkTo;
-
+    const isActive = location.pathname.split("/")[1] === linkTo.split("/")[1];
     const getIconType = () => {
         if (isActive) {
             return icon.replace('-line', '-fill');
