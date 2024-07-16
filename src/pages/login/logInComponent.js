@@ -22,7 +22,7 @@ const LogInComponent = () => {
     const handleGoogleSignIn = async () => {
         try {
             await authProvider.signInGoogle();
-            await authProvider.signInExtension();
+            // await authProvider.signInExtension();
             window.open('/')
         } catch (error) {
             console.log(error.message);
