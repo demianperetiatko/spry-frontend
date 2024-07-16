@@ -5,62 +5,73 @@ import {auth} from "utils/firebaseConfig";
 import {
     RouterProvider,
     createBrowserRouter,
-    redirect
+    redirect,
+    Navigate,
 } from "react-router-dom";
 
 import LoginPage from "pages/login";
-import MainPage from "pages/main";
 import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
+import TeamLayout from "components/layout/TeamLayout";
+
+import OverviewPage from "pages/team_view/overview"
+import Insights from "pages/team_view/Insights";
+
 import Agenda from "pages/Agenda";
 import FeedbackLoop from "pages/FeedbackLoop";
 import PersonalView from "pages/PersonalView";
 import Settings from "pages/Settings";
-import TeamView from "pages/TeamView";
 import NotFound from "pages/NotFound";
 
-import { ThemeProvider } from 'styled-components';
-import { theme } from 'styles/theme';
 
+import {ThemeProvider} from 'styled-components';
+import {theme} from 'styles/theme';
 
 
 const router = [
     {
-        id: "root",
         path: "/",
         loader: protectedLoader,
         Component: ProtectedLayout,
         errorElement: <NotFound/>,
         children: [
-            {
-                index: true,
-                Component: MainPage,
+           {
+               index: true,
+               element: <Navigate to="team_view" replace/>,
+           }, {
+                path: "/team_view",
+                Component: TeamLayout,
+                children: [
+                    {
+                        index: true,
+                        element: <Navigate to="overview" replace/>,
+                    }, {
+                        path: "overview",
+                        Component: OverviewPage,
+                    }, {
+                        path: "insights",
+                        Component: Insights,
+                    }
+
+                ]
             },
             {
                 path: "invite",
                 Component: InvitePage,
-            },
-            {
+            }, {
                 path: "/agenda",
                 Component: Agenda,
-            },
-            {
+            }, {
                 path: "/feedback_loop",
                 Component: FeedbackLoop,
-            },
-            {
+            }, {
                 path: "/personal_view",
                 Component: PersonalView,
-            },
-            {
+            }, {
                 path: "/settings",
                 Component: Settings,
-            },
-            {
-                path: "/team_view",
-                Component: TeamView,
             },
         ]
     },
@@ -88,9 +99,9 @@ function App() {
         return <p>Loading...</p>;
     }
     return (
-          <ThemeProvider theme={theme}>
+        <ThemeProvider theme={theme}>
             <RouterProvider router={createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
-          </ThemeProvider>
+        </ThemeProvider>
     );
 }
 

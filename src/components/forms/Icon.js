@@ -56,7 +56,6 @@ import { ReactComponent as Sparkling2Fill } from 'assets/images/icons/sparkling-
 import { ReactComponent as Sparkling2Line } from 'assets/images/icons/sparkling-2-line.svg';
 import { ReactComponent as UploadLine } from 'assets/images/icons/upload-line.svg';
 import { ReactComponent as SmallSearch } from 'assets/images/icons/small_search.svg';
-import { ReactComponent as Border } from 'assets/images/icons/border.svg';
 import { ReactComponent as ChromeColor } from 'assets/images/icons/chrome-color.svg';
 import { ReactComponent as ChromeLine } from 'assets/images/icons/chrome-line.svg';
 import { ReactComponent as Facebook } from 'assets/images/icons/facebook.svg';
@@ -134,7 +133,6 @@ const dictWithIcons = {
     "logo": DefaultLogo,
     "check-line": CheckLine,
     "small_search": SmallSearch,
-    "border": Border
 };
 
 

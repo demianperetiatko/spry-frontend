@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import styled from "styled-components";
-import NavMenuSection from "components/navigation/NavMenuSection";
+import NavMenuSection from "components/navigation/Sidebar/NavMenuSection";
 import {Icon, Button} from "components/forms";
 
 const NavMenu = () => {
@@ -31,7 +31,7 @@ const NavMenu = () => {
             <SidebarHeader>
                 {(isExpanded || !isHoveredSideBar) && <Icon size={32} type="logo"/>}
                 {isHoveredSideBar &&
-                    <Button icon={isExpanded ? "arrow-left-line" : "arrow-right-line"} onClick={toggleSideBar} type="tertiary"/>
+                    <Button icon={isExpanded ? "expand-left-line" : "expand-right-line"} onClick={toggleSideBar} type="tertiary"/>
                 }
             </SidebarHeader>
             <SidebarMenu>
@@ -67,18 +67,14 @@ const NavMenu = () => {
 export default NavMenu;
 
 const SidebarContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
     width: ${(props) => (props.isExpanded ? '224px' : '70px')};
-    background-color: ${({theme}) => theme.colors.Neutral["15"]};
 `;
 
 const SidebarHeader = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 16px 16px 0 18px;
+    margin: 16px 16px 0 16px;
     padding-bottom: 20px;
 `;
 
@@ -88,10 +84,10 @@ const SidebarMenu = styled.div`
 `;
 
 const SidebarFooter = styled.div`
-    flex-direction: row;
     margin: 0 16px 16px 16px;
+    position:absolute;
+    bottom:0;
 `;
-
 
 const SidebarBlock = styled.div`
 `;
