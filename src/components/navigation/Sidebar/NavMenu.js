@@ -84,10 +84,10 @@ const SidebarMenu = styled.div`
 `;
 
 const SidebarFooter = styled.div`
-    flex-direction: row;
     margin: 0 16px 16px 16px;
+    position:absolute;
+    bottom:0;
 `;
-
 
 const SidebarBlock = styled.div`
 `;
