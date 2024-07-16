@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import styled from "styled-components";
-import NavMenuSection from "components/navigation/NavMenuSection";
+import NavMenuSection from "components/navigation/Sidebar/NavMenuSection";
 import {Icon, Button} from "components/forms";
 
 const NavMenu = () => {
@@ -67,18 +67,14 @@ const NavMenu = () => {
 export default NavMenu;
 
 const SidebarContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
     width: ${(props) => (props.isExpanded ? '224px' : '70px')};
-    background-color: ${({theme}) => theme.colors.Neutral["15"]};
 `;
 
 const SidebarHeader = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 16px 16px 0 18px;
+    margin: 16px 16px 0 16px;
     padding-bottom: 20px;
 `;
 

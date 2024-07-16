@@ -1,0 +1,43 @@
+import React from "react";
+import styled from "styled-components";
+import {Body1} from "styles/Typography";
+import {useLocation, useNavigate} from "react-router-dom";
+
+const Tab = ({label, linkTo}) => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const isActive = location.pathname === linkTo;
+
+    return (
+        <>
+            <TabContainer
+                selected={isActive}
+                onClick={() => {
+                    navigate(linkTo)
+                }}
+            >
+                <TextContainer>
+                    <Body1>{label}</Body1>
+                </TextContainer>
+            </TabContainer>
+        </>
+    );
+}
+
+export default Tab;
+
+const TabContainer = styled.div`
+    margin: 0 8px;
+    color: ${({theme, selected}) => (selected ? theme.colors.Neutral["80"] : theme.colors.Neutral["70"])};
+    cursor: pointer;
+`;
+
+
+const TextContainer = styled.div`
+    padding: 4px 8px;
+    margin-bottom: 6px;
+    &:hover {
+        background-color: ${({theme}) => theme.colors.Neutral["25"]};
+        border-radius: 6px;
+    }
+`;
