@@ -18,6 +18,7 @@ const Button = ({
             disabled={disabled}
             buttonType={type}
             buttonSize={size}
+            hasText={!!text}
         >
             {icon && iconPosition === 'left' && <Icon type={icon} size={18}/>}
             {text && <Subheader1>{text}</Subheader1>}
@@ -84,17 +85,20 @@ const buttonStyles = {
     },
 };
 
-const sizeStyles = {
-    medium: css`
-        height: 40px;
-        padding: 10px 16px 10px 16px;
-        border-radius: 8px;
-    `,
-    small: css`
-        height: 32px;
-        padding: 7px 12px 7px 12px;
-        border-radius: 6px;
-    `,
+const getSizeStyles = (size, hasText) => {
+    const sizeStyles = {
+        medium: {
+            height: '40px',
+            padding: hasText ? '10px 16px' : '10px',
+            borderRadius: '8px',
+        },
+        small: {
+            height: '32px',
+            padding: hasText ? '7px 12px' : '7px',
+            borderRadius: '6px',
+        },
+    };
+    return sizeStyles[size]
 };
 
 
@@ -106,7 +110,8 @@ const StyledButton = styled.button`
     justify-content: center;
     border: none;
     gap: 6px;
-    ${({ buttonSize }) => sizeStyles[buttonSize]}
+    ${({buttonSize, hasText}) => getSizeStyles(buttonSize, hasText)}
+    
     ${({buttonType}) => buttonStyles[buttonType].default}
     &:hover {
         ${({buttonType}) => buttonStyles[buttonType].hover}

@@ -37,12 +37,12 @@ const Settings = () => {
                         gap: "20px",
                         margin: "20px"
                     }}>
-                        <Button icon="search-line" onClick={handle} text="Button" type={type}/>
-                        <Button icon="search-line" onClick={handle} text="Button" type={type} disabled={true}/>
-                        <Button icon="search-line" onClick={handle} text="" type={type}/>
-                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='small'/>
-                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='small' disabled={true}/>
-                        <Button icon="search-line" onClick={handle} text="" type={type} size='small'/>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='medium'/>
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} size='medium' disabled={true}/>
+                        <Button icon="search-line" onClick={handle} text="" type={type} size='medium' />
+                        <Button icon="search-line" onClick={handle} text="Button" type={type} />
+                        <Button icon="search-line" onClick={handle} text="Button" type={type}  disabled={true}/>
+                        <Button icon="search-line" onClick={handle} text="" type={type} />
                     </div>
                 ))
             }
