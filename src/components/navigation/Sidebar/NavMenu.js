@@ -24,7 +24,6 @@ const NavMenu = () => {
 
     return (
         <SidebarContainer
-            isExpanded={isExpanded}
             onMouseEnter={() => setIsHoveredSideBar(true)}
             onMouseLeave={() => setIsHoveredSideBar(false)}
         >
@@ -66,9 +65,7 @@ const NavMenu = () => {
 
 export default NavMenu;
 
-const SidebarContainer = styled.div`
-    width: ${(props) => (props.isExpanded ? '224px' : '70px')};
-`;
+const SidebarContainer = styled.div``;
 
 const SidebarHeader = styled.div`
     display: flex;
