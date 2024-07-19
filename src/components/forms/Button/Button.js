@@ -62,11 +62,12 @@ const buttonStyles = {
             color:  ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         hover: css`
-            background-color: ${({ theme }) => theme.colors.Neutral["25"]};;
+            background-color: ${({ theme }) => theme.colors.Neutral["25"]};
             color: ${({ theme }) => theme.colors.Neutral["70"]};
         `,
         disabled: css`
-            color: ${({ theme }) => theme.colors.Neutral["50"]};;
+            background-color: transparent;
+            color: ${({ theme }) => theme.colors.Neutral["50"]};
         `,
     },
     black: {
