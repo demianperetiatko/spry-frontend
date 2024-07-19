@@ -90,7 +90,7 @@ const getSizeStyles = (size, hasText) => {
     const sizeStyles = {
         medium: {
             height: '40px',
-            padding: hasText ? '10px 16px' : '10px',
+            padding: hasText ? '11px 16px' : '11px',
             borderRadius: '8px',
         },
         small: {
