@@ -1,14 +1,14 @@
 import React from "react";
-import {NavMenu} from "components/navigation";
+import {Sidebar} from "components/navigation";
 import {Outlet} from "react-router-dom";
 import styled from "styled-components";
 
 const ProtectedLayout = () => {
     return (
         <Container>
-            <Sidebar>
-                <NavMenu/>
-            </Sidebar>
+            <SidebarContent>
+                <Sidebar/>
+            </SidebarContent>
             <Content>
                 <Outlet/>
             </Content>
@@ -22,7 +22,7 @@ const Container = styled.div`
     display: flex;
 `;
 
-const Sidebar = styled.div`
+const SidebarContent = styled.div`
     display: flex;
     flex-direction: column;
     background-color: ${({theme}) => theme.colors.Neutral["15"]};

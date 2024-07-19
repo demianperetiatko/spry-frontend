@@ -3,7 +3,7 @@ import styled, {css} from "styled-components";
 import {Icon} from "components/forms";
 import {useNavigate, useLocation} from "react-router-dom";
 import {Subheader1} from "styles/Typography"
-const NavMenuSection = ({icon, label, expanded, linkTo}) => {
+const SidebarItem = ({icon, label, expanded, linkTo}) => {
     const navigate = useNavigate();
     const location = useLocation();
     const isActive = location.pathname.split("/")[1] === linkTo.split("/")[1];
@@ -16,7 +16,7 @@ const NavMenuSection = ({icon, label, expanded, linkTo}) => {
     };
 
     return (
-        <SidebarItem
+        <ItemContainer
             isActive={isActive}
             onClick={() => {
                 navigate(linkTo)
@@ -24,11 +24,11 @@ const NavMenuSection = ({icon, label, expanded, linkTo}) => {
         >
             <Icon type={getIconType()} size={18}/>
             {expanded && <SidebarText>{label}</SidebarText>}
-        </SidebarItem>
+        </ItemContainer>
     );
 };
 
-export default NavMenuSection;
+export default SidebarItem;
 
 const menuItemStyles = {
     false: css`
@@ -44,7 +44,7 @@ const menuItemStyles = {
         background-color: ${({theme}) => theme.colors.Neutral["30"]};
     `,
 }
-const SidebarItem = styled.div`
+const ItemContainer = styled.div`
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -57,4 +57,5 @@ const SidebarItem = styled.div`
 
 const SidebarText = styled(Subheader1)`
     margin-left: 8px;
+    width: 145px;
 `;

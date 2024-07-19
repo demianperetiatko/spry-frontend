@@ -1,5 +1,5 @@
 import Tabs from "components/navigation/Tabs/Tabs"
-import NavMenu from "components/navigation/Sidebar/NavMenu";
+import Sidebar from "components/navigation/Sidebar/Sidebar";
 
 
-export {Tabs, NavMenu}
+export {Tabs, Sidebar}

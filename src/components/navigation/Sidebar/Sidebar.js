@@ -1,9 +1,9 @@
 import React, {useState} from "react";
 import styled from "styled-components";
-import NavMenuSection from "components/navigation/Sidebar/NavMenuSection";
+import SidebarItem from "./SidebarItem";
 import {Icon, Button} from "components/forms";
 
-const NavMenu = () => {
+const Sidebar = () => {
     const [isExpanded, setIsExpanded] = useState(true);
     const [isHoveredSideBar, setIsHoveredSideBar] = useState(false);
 
@@ -38,7 +38,7 @@ const NavMenu = () => {
                     <React.Fragment key={index}>
                         <SidebarBlock>
                             {block.map((item) => (
-                                <NavMenuSection
+                                <SidebarItem
                                     key={item.linkTo}
                                     icon={item.icon}
                                     linkTo={item.linkTo}
@@ -52,7 +52,7 @@ const NavMenu = () => {
                 ))}
             </SidebarMenu>
             <SidebarFooter>
-                <NavMenuSection
+                <SidebarItem
                     icon="settings-line"
                     label="Settings"
                     linkTo="/settings"
@@ -63,7 +63,7 @@ const NavMenu = () => {
     );
 };
 
-export default NavMenu;
+export default Sidebar;
 
 const SidebarContainer = styled.div``;
 
