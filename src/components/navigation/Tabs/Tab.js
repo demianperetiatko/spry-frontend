@@ -6,7 +6,8 @@ import {useLocation, useNavigate} from "react-router-dom";
 const Tab = ({label, linkTo}) => {
     const navigate = useNavigate();
     const location = useLocation();
-    const isActive = location.pathname === linkTo;
+    const normalizePath = (path) => path.replace(/\/+$/, '');
+    const isActive = normalizePath(location.pathname) === normalizePath(linkTo);
 
     return (
         <>
