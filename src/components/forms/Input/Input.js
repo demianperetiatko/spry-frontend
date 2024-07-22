@@ -34,7 +34,7 @@ const Input = ({
             setShowDropDown(false);
             setSelectedFromDropDown(false);
         }
-    }, [inputValue, options]);
+    }, [inputValue, options, selectedFromDropDown]);
 
     const handleInputChange = (event) => {
         const {value} = event.target;
