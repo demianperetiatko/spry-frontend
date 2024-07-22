@@ -21,9 +21,9 @@ const PlotsContainer = ({user, start_date, end_date, type_view}) => {
     return (
         <Container>
             <ChartBar name={"Meetings Cost"} plotData={plotData}/>
-            <div></div>
-
-
+            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
+            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
+            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
         </Container>
     );
 };
@@ -33,7 +33,6 @@ const Container = styled.div`
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(564px, 1fr));
     gap: 24px;
-    margin-left: 32px;
 `;
 
 

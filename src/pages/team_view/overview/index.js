@@ -75,14 +75,8 @@ const OverviewPage = () => {
     }, [periodValue])
 
     return (
-        <div style={{
-            width: "95%",
-            justifyContent: "center",
-            paddingTop: "32px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "32px"
-        }}>
+
+        <MainContainer>
             <DropdDownsMenu>
                 <Input value={val} onChange={handleChange} placeholder="Type here" searchIcon="small_search"
                        options={optionsInput} useDropDown={true}
@@ -96,12 +90,17 @@ const OverviewPage = () => {
             </DropdDownsMenu>
             <InfosContainer user={user} start_date={startDate} end_date={endDate} type_view={typeView}/>
             <PlotsContainer user={user} start_date={startDate} end_date={endDate} type_view={typeView}/>
-        </div>
+        </MainContainer>
     )
 };
 
 export default OverviewPage;
 
+const MainContainer = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+`
 
 const DropdDownsMenu = styled.div`
     display: flex;
