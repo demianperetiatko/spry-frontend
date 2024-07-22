@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import {Body2Medium, Helper} from "styles/Typography";
 import {Icon} from "components/forms/index";
 
-const Input = ({label, value, onChange, placeholder = "", disabled = false, icon = "", size="medium"}) => {
+const Input = ({label, value, onChange, placeholder = "", disabled = false, icon = "", size = 'small'}) => {
     return (
         <InputContainer>
             <InputLabel>
