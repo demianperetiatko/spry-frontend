@@ -27,6 +27,6 @@ const ContentHeader = styled.div`
     border-bottom: 1px solid ${({ theme }) => theme.colors.Neutral["30"]};
 `
 const ContentMain = styled.div`
-     flex: 1;
-     padding: 0 16px;
+    flex: 1;
+    padding: 32px;
 `
