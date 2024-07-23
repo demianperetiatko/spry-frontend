@@ -8,7 +8,7 @@ const PlotsContainer = ({user, start_date, end_date, type_view}) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const result = await getRequest("/team/");
+                const result = await getRequest("/team/chart/");
                 setPlotData(result.data);
             } catch (error) {
                 console.error("Error fetching data:", error);
