@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import styled from "styled-components";
 
-import {Input, Select} from "components/forms";
+import {SelectWithDropDown, Select} from "components/forms/index";
 
 import {formatDate} from "utils/date";
 
@@ -11,11 +11,8 @@ import PlotsContainer from "./PlotsContainer";
 
 const OverviewPage = () => {
     const [val, setVal] = useState("Whole team");
-
     const [periodValue, setPeriodValue] = useState("current_month");
-
     const [typeView, setTypeView] = useState("week")
-
     const user = "";
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
@@ -78,10 +75,7 @@ const OverviewPage = () => {
 
         <MainContainer>
             <DropdDownsMenu>
-                <Input value={val} onChange={handleChange} placeholder="Type here" searchIcon="small_search"
-                       options={optionsInput} useDropDown={true}
-                       dropDownShowIcon="arrow-down-s-line" dropwDownHideIcon="arrow-up-s-line"
-                       clearInputIcon="close-line"/>
+                <SelectWithDropDown value={val} onChange={handleChange} placeholder="Type here" options={optionsInput}/>
                 <div style={{display: "flex", flexDirection: "row", gap: "16px"}}>
                     <Select value={periodValue} options={selectOptions} optional={false}
                             onChange={handleChangeSelectPeriod}/>

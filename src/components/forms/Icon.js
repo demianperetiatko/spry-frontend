@@ -64,6 +64,7 @@ import { ReactComponent as GoogleLine } from 'assets/images/icons/google line.sv
 import { ReactComponent as Instagram } from 'assets/images/icons/instagram.svg';
 import { ReactComponent as Linkedin } from 'assets/images/icons/linkedin.svg';
 import { ReactComponent as X } from 'assets/images/icons/x.svg';
+import { ReactComponent as ArrowDownSLine } from 'assets/images/icons/arrow-down-s-line.svg';
 
 
 
@@ -82,6 +83,7 @@ const dictWithIcons = {
     "account-circle-line": AccountCircleLine,
     "add-large-line": AddLargeLine,
     "add-line": AddLine,
+    "arrow-down-s-line": ArrowDownSLine,
     "arrow-down-fill": ArrowDownFill,
     "arrow-down-line": ArrowDownLine,
     "arrow-drop-left-fill": ArrowDropLeftFill,
