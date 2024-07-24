@@ -17,13 +17,12 @@ function transformData(inputArray) {
 }
 
 const OverviewPage = () => {
-  const [val, setVal] = useState("");
+  const [selMember, setSelMember] = useState("");
 
   const [periodValue, setPeriodValue] = useState("current_month");
 
   const [typeView, setTypeView] = useState("week")
 
-  const user = "";
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
 
@@ -44,7 +43,7 @@ const OverviewPage = () => {
   ])
 
   const handleChange = (value) => {
-    setVal(value);
+    setSelMember(value);
   }
 
   const handleTeamChange = (value) => {
@@ -105,8 +104,8 @@ const OverviewPage = () => {
           <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />
         </div>
       </DropdDownsMenu>
-      <InfosContainer user={user} startDate={startDate} endDate={endDate} typeView={typeView} />
-      <PlotsContainer user={user} startDate={startDate} endDate={endDate} typeView={typeView} />
+      <InfosContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
+      <PlotsContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
     </MainContainer>
   )
 };
