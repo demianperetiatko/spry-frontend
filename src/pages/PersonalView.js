@@ -12,7 +12,7 @@ const PersonalView = () => {
                 marginLeft: "20px"
             }}>
             <Input label="Medium" size="medium" placeholder="Type here" icon="small_search" description="Description" />
-            <Input label="Small"  placeholder="Type here" icon="small_search"/>
+            <Input label="Small"  placeholder="Type here"/>
             </div>
         </>
     );

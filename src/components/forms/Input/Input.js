@@ -20,6 +20,7 @@ const Input = ({
             </InputLabel>
             <InputWrapper>
                 <StyledInput
+                    style={{padding: icon ? "10px 10px 10px 36px" : "10px"}}
                     size={size}
                     value={value}
                     placeholder={placeholder}
