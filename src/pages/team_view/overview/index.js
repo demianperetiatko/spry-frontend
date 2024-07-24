@@ -7,31 +7,32 @@ import {formatDate} from "utils/date";
 
 import InfosContainer from "./InfosContainer";
 import PlotsContainer from "./PlotsContainer";
+import {getRequest} from "utils/api";
 
 
 const OverviewPage = () => {
     const [val, setVal] = useState("Whole team");
+
     const [periodValue, setPeriodValue] = useState("current_month");
+
     const [typeView, setTypeView] = useState("week")
+
     const user = "";
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
 
 
-    const selectOptions = [
+    const periodOptions = [
         {value: "current_month", label: "Current month"},
         {value: "next_30_days", label: "Next 30 days"},
         {value: "last_30_days", label: "Last 30 days"},
     ]
-
-    const options = [
+    const viewOptions = [
         {value: "week", label: "Weekly view"},
         {value: "day", label: "Daily view"},
     ]
 
-    const optionsInput = [
-        {value: 1, label: "Whole team"},
-    ]
+    const [optionsInput, setOptionsInput] = useState([])
 
     const handleChange = (value) => {
         setVal(value);
@@ -71,15 +72,30 @@ const OverviewPage = () => {
         setEndDate(formatDate(end));
     }, [periodValue])
 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const result = await getRequest("/team/");
+                if (result.status === 200) {
+
+                    setOptionsInput(result.data);
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        };
+        fetchData();
+
+    }, [])
     return (
 
         <MainContainer>
             <DropdDownsMenu>
                 <SelectWithDropDown value={val} onChange={handleChange} placeholder="Type here" options={optionsInput}/>
                 <div style={{display: "flex", flexDirection: "row", gap: "16px"}}>
-                    <Select value={periodValue} options={selectOptions} optional={false}
+                    <Select value={periodValue} options={periodOptions} optional={false}
                             onChange={handleChangeSelectPeriod}/>
-                    <Select value={typeView} options={options} optional={false} onChange={handleTeamChange}/>
+                    <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange}/>
                 </div>
             </DropdDownsMenu>
             <InfosContainer user={user} start_date={startDate} end_date={endDate} type_view={typeView}/>
