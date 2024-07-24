@@ -3,7 +3,16 @@ import styled from 'styled-components';
 import {Body2Medium, Helper} from "styles/Typography";
 import {Icon} from "components/forms/index";
 
-const Input = ({label, value, onChange, placeholder = "", disabled = false, icon = "", size="medium"}) => {
+const Input = ({
+                   label,
+                   value,
+                   onChange,
+                   placeholder = "",
+                   description = "",
+                   disabled = false,
+                   icon = "",
+                   size = "small"
+               }) => {
     return (
         <InputContainer>
             <InputLabel>
@@ -19,9 +28,7 @@ const Input = ({label, value, onChange, placeholder = "", disabled = false, icon
                 />
                 {icon && <IconWrapper><Icon type={icon} size={18}/></IconWrapper>}
             </InputWrapper>
-            <DescriptionText>
-                Description
-            </DescriptionText>
+            {description && (<DescriptionText>{description}</DescriptionText>)}
         </InputContainer>
     );
 };
@@ -36,7 +43,6 @@ export const InputContainer = styled.div`
 
 const InputLabel = styled(Body2Medium)`
     color: ${({theme}) => theme.colors.Neutral["60"]};
-    margin-bottom: 2px;
 `;
 
 const InputWrapper = styled.div`
@@ -53,7 +59,6 @@ const IconWrapper = styled.div`
 `;
 
 export const StyledInput = styled.input`
-    margin-bottom: 2px;
     padding: 10px 10px 10px 36px;
     box-sizing: border-box;
     width: 278px;
@@ -86,6 +91,7 @@ export const StyledInput = styled.input`
 `;
 
 const DescriptionText = styled(Helper)`
+    margin-top: 2px;
     color: ${({theme}) => theme.colors.Neutral["70"]};
 `;
 
