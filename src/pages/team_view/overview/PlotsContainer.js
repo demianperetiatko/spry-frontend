@@ -3,7 +3,7 @@ import {useEffect, useState} from "react";
 import {ChartBar} from "components/forms";
 import {getRequest} from "utils/api";
 
-const PlotsContainer = ({user, start_date, end_date, type_view}) => {
+const PlotsContainer = ({user, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
     useEffect(() => {
         const fetchData = async () => {
@@ -16,7 +16,7 @@ const PlotsContainer = ({user, start_date, end_date, type_view}) => {
         };
         fetchData();
 
-    }, [user, start_date, end_date, type_view])
+    }, [user, startDate, endDate, typeView])
 
     return (
         <Container>

@@ -104,8 +104,8 @@ const OverviewPage = () => {
                     <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange}/>
                 </div>
             </DropdDownsMenu>
-            <InfosContainer user={user} start_date={startDate} end_date={endDate} type_view={typeView}/>
-            <PlotsContainer user={user} start_date={startDate} end_date={endDate} type_view={typeView}/>
+            <InfosContainer user={user} startDate={startDate} endDate={endDate} typeView={typeView}/>
+            <PlotsContainer user={user} startDate={startDate} endDate={endDate} typeView={typeView}/>
         </MainContainer>
     )
 };
