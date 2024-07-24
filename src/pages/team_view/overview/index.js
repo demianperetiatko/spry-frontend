@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import styled from "styled-components";
 
-import {SelectWithDropDown, Select} from "components/forms/index";
+import {SelectWithSearch, Select} from "components/forms";
 
 import {formatDate} from "utils/date";
 
@@ -9,9 +9,15 @@ import InfosContainer from "./InfosContainer";
 import PlotsContainer from "./PlotsContainer";
 import {getRequest} from "utils/api";
 
+function transformData(inputArray) {
+    return inputArray.map(item => ({
+        value: item.id,
+        label: item.email
+    }));
+}
 
 const OverviewPage = () => {
-    const [val, setVal] = useState("Whole team");
+    const [val, setVal] = useState("");
 
     const [periodValue, setPeriodValue] = useState("current_month");
 
@@ -45,6 +51,9 @@ const OverviewPage = () => {
     const handleChangeSelectPeriod = (value) => {
         setPeriodValue(value);
     }
+    useEffect(()=>{
+        console.log(val)
+    },[val])
 
     useEffect(() => {
         let start, end;
@@ -76,22 +85,19 @@ const OverviewPage = () => {
         const fetchData = async () => {
             try {
                 const result = await getRequest("/team/");
-                if (result.status === 200) {
-
-                    setOptionsInput(result.data);
+                if (result) {
+                    setOptionsInput(transformData(result));
                 }
             } catch (error) {
                 console.error("Error fetching data:", error);
             }
         };
         fetchData();
-
     }, [])
     return (
-
         <MainContainer>
             <DropdDownsMenu>
-                <SelectWithDropDown value={val} onChange={handleChange} placeholder="Type here" options={optionsInput}/>
+                <SelectWithSearch value={val} onChange={handleChange} placeholder="Whole team" options={optionsInput}/>
                 <div style={{display: "flex", flexDirection: "row", gap: "16px"}}>
                     <Select value={periodValue} options={periodOptions} optional={false}
                             onChange={handleChangeSelectPeriod}/>

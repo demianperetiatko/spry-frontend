@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { Body2Medium, Helper } from "styles/Typography";
+import { Body2Medium } from "styles/Typography";
 import { DropDownMenu, Icon } from "components/forms";
 
 const SelectWithSearch = ({
