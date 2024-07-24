@@ -65,7 +65,8 @@ const Sidebar = () => {
 
 export default Sidebar;
 
-const SidebarContainer = styled.div``;
+const SidebarContainer = styled.div`
+`;
 
 const SidebarHeader = styled.div`
     display: flex;
