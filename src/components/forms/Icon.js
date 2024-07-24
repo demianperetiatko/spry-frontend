@@ -4,6 +4,7 @@ import { ReactComponent as AccountBoxLine } from 'assets/images/icons/account-bo
 import { ReactComponent as AccountCircleFill } from 'assets/images/icons/account-circle-fill.svg';
 import { ReactComponent as AccountCircleLine } from 'assets/images/icons/account-circle-line.svg';
 import { ReactComponent as AddLargeLine } from 'assets/images/icons/add-large-line.svg';
+import { ReactComponent as DollarSign } from 'assets/images/icons/dollar.svg';
 import { ReactComponent as AddLine } from 'assets/images/icons/add-line.svg';
 import { ReactComponent as ArrowDownFill } from 'assets/images/icons/arrow-down-s-fill.svg';
 import { ReactComponent as ArrowDownLine } from 'assets/images/icons/arrow-down-line.svg';
@@ -135,6 +136,7 @@ const dictWithIcons = {
     "logo": DefaultLogo,
     "check-line": CheckLine,
     "small_search": SmallSearch,
+    "dollar-icon": DollarSign,
 };
 
 
