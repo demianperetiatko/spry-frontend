@@ -3,14 +3,14 @@ import styled from 'styled-components';
 import { Body2Medium, Helper } from "styles/Typography";
 import { DropDownMenu, Icon } from "components/forms";
 
-const SelectWithDropDown = ({
-    label,
-    value,
-    onChange,
-    placeholder = "",
-    size = "small",
-    options
-}) => {
+const SelectWithSearch = ({
+                              label,
+                              value,
+                              onChange,
+                              placeholder = "",
+                              size = "small",
+                              options
+                          }) => {
     const [showDropDown, setShowDropDown] = useState(false);
     const [filteredOptions, setFilteredOptions] = useState(options);
     const [selectedFromDropDown, setSelectedFromDropDown] = useState(false);
@@ -65,7 +65,7 @@ const SelectWithDropDown = ({
                 </DropDownIconWrapper>
             </InputWrapper>
             {showDropDown && (
-                <DropDownMenu options={filteredOptions} onSelect={handleSelect} inputValue={value} width="278px" />
+                <DropDownMenu options={filteredOptions} onSelect={handleSelect} inputValue={value} width="278px"/>
             )}
         </InputContainer>
     );
@@ -79,7 +79,7 @@ export const InputContainer = styled.div`
 `;
 
 const InputLabel = styled(Body2Medium)`
-    color: ${({ theme }) => theme.colors.Neutral["60"]};
+    color: ${({theme}) => theme.colors.Neutral["60"]};
     margin-bottom: 2px;
 `;
 
@@ -103,7 +103,7 @@ export const StyledInput = styled.input`
     box-sizing: border-box;
     width: 278px;
     height: ${props => props.size === "small" ? "32px" : "40px"};
-    border: 1px solid ${({ theme }) => theme.colors.Neutral["40"]};
+    border: 1px solid ${({theme}) => theme.colors.Neutral["40"]};
     border-radius: 4px;
 
     font-family: "Roboto";
@@ -113,11 +113,11 @@ export const StyledInput = styled.input`
     letter-spacing: 0.01em;
 
     &:hover {
-        background-color: ${({ theme }) => theme.colors.Neutral["15"]};
+        background-color: ${({theme}) => theme.colors.Neutral["15"]};
     }
 
     &:active {
-        border: 1px solid ${({ theme }) => theme.colors.Neutral["60"]};
+        border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
     }
 
     &::placeholder {
@@ -129,8 +129,4 @@ export const StyledInput = styled.input`
     }
 `;
 
-const DescriptionText = styled(Helper)`
-    color: ${({ theme }) => theme.colors.Neutral["70"]};
-`;
-
-export default SelectWithDropDown;
+export default SelectWithSearch;
