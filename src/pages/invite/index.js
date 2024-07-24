@@ -19,11 +19,11 @@ const InvitePage = () => {
 
 	return (
 		<>
-			{/* <Input
+			<Input
 				label="Email"
 				placeholder="Enter email..."
 				onChange={handleChange}
-			/> */}
+			/>
 			<Button icon="google" onClick={handleClick} text="invite"/>
 		</>
 	);
