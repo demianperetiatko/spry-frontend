@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import {Icon} from "components/forms";
-import {Body1Medium, Helper} from "styles/Typography";
+import {Body1Medium} from "styles/Typography";
 import {Chart} from "react-google-charts";
 
 
@@ -24,7 +24,8 @@ const ChartBar = ({name, plotData, colors}) => {
             fontSize: 12,
             fontName: 'Roboto'
         },
-    }
+    },
+      legend: {position: "top", alignment:"end"},
 };
 
     return (
