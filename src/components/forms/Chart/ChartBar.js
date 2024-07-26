@@ -2,25 +2,26 @@ import React from 'react';
 import styled from 'styled-components';
 import {Icon} from "components/forms";
 import {Body1Medium} from "styles/Typography";
+import {colors} from "styles/colors";
 import {Chart} from "react-google-charts";
 
 
-const ChartBar = ({name, plotData, colors}) => {
+const ChartBar = ({name, plotData, colorBars}) => {
   const options = {
     isStacked: true,
-    colors: colors,
+    colors: colorBars,
     bar: { groupWidth: '20%' },
     chartArea: { width: '70%', height: "80%" },
     hAxis: {
         textStyle: {
-            color: '#919191',
+            color: colors['Neutral'][50],
             fontSize: 12,
             fontName: 'Roboto'
         },
     },
     vAxis: {
         textStyle: {
-            color: '#919191',
+            color: colors['Neutral'][50],
             fontSize: 12,
             fontName: 'Roboto'
         },

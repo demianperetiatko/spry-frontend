@@ -20,10 +20,10 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     return (
         <Container>
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colors={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colors={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colors={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colors={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
         </Container>
     );
 };
