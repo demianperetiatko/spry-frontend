@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import styled from 'styled-components';
-import {Body2, Body2Medium} from "styles/Typography";
-import {DropDownMenu, Icon, Input} from "components/forms";
+import {Body2Medium} from "styles/Typography";
+import {DropDownMenu, Input} from "components/forms";
 
 const SelectWithSearch = ({
                               label,
@@ -51,6 +51,8 @@ const SelectWithSearch = ({
                 placeholder={placeholderInput}
                 onChange={handleInputChange}
                 onClick={handleToggle}
+                icon={!showDropDown ? "arrow-up-s-line" : ""}
+                iconPosition="right"
             />
             {showDropDown && (
                 <DropDownMenu
