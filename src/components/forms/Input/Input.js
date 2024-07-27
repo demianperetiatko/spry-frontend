@@ -37,7 +37,6 @@ const Input = ({
 
 
 export const InputContainer = styled.div`
-    margin-left: 30px;
     display: flex;
     flex-direction: column;
     width: 100%;
