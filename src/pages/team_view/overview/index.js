@@ -97,7 +97,7 @@ const OverviewPage = () => {
   return (
     <MainContainer>
       <MenuContainer>
-        <SelectWithSearch value="" onChange={handleChange} placeholder="Whole team" options={optionsInput} />
+        <SelectWithSearch onChange={handleChange} options={optionsInput} />
         <div></div>
         <Select value={periodValue} options={periodOptions} optional={false} onChange={handleChangeSelectPeriod} />
         <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />
