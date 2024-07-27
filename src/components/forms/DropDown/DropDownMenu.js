@@ -3,9 +3,18 @@ import styled from "styled-components";
 import { Body2 } from "styles/Typography";
 import { Icon } from "components/forms/index";
 
-const DropDownMenu = ({ options, onSelect, width, inputValue }) => {
+const DropDownMenu = ({ options, onSelect, width, inputValue, lastSelected }) => {
     return (
         <DropdownMenu width={width}>
+            {lastSelected && (
+                <>
+                    <LastSelectedItem>
+                        <Body2>{lastSelected.label? lastSelected.label : lastSelected}</Body2>
+                        <Icon size={18} type="check-line" />
+                    </LastSelectedItem>
+                    <Separator/>
+                </>
+            )}
             {options.length > 0 ? (
                 options.map((option, index) => (
                     <DropdownItem
@@ -28,7 +37,6 @@ const DropDownMenu = ({ options, onSelect, width, inputValue }) => {
 
 export default DropDownMenu;
 
-
 const DropdownMenu = styled.div`
     width: ${props => props.width};
     position: absolute;
@@ -45,6 +53,32 @@ const DropdownMenu = styled.div`
     z-index: 1000;
     padding-bottom: 8px;
     max-height: 258px;
+`;
+
+const Separator = styled.div`
+    width: 90%;
+    height: 1px;
+    background: ${(props) => props.theme.colors.Neutral["30"]};
+    margin-top: 8px;
+    margin-left: 16px;
+`;
+
+const LastSelectedItem = styled.div`
+    padding: 6px 8px;
+    box-sizing: border-box;
+    width: 95%;  
+    margin-top: 4px;
+    margin-left: 8px;
+    background: ${(props) => props.theme.colors.Neutral["20"]};
+    color: ${({theme}) => theme.colors.Neutral["70"]};
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    &:hover {
+        background: ${(props) => (props.isSelected ? 'white' :
+                props.theme.colors.Neutral["20"])};
+    }
 `;
 
 const ModifiedBody = styled(Body2)`
@@ -72,7 +106,7 @@ const DropdownItem = styled.div`
     border-radius: 8px;
 
     &:hover {
-        background: ${(props) => (props.isSelected ? '#white' :
+        background: ${(props) => (props.isSelected ? 'white' :
                 props.theme.colors.Neutral["20"])};
     }
 `;
