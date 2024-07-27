@@ -5,25 +5,31 @@ import { DropDownMenu, Icon } from "components/forms";
 
 const SelectWithSearch = ({
   label,
-  value,
+  value = "Whole team",
   onChange,
   placeholder = "",
   size = "small",
   options
 }) => {
-  const [displayedOutput, setDisplayedOutput] = useState("");
+  const [displayedOutput, setDisplayedOutput] = useState(value);
   const [showDropDown, setShowDropDown] = useState(false);
   const [filteredOptions, setFilteredOptions] = useState(options);
-  const [selectedFromDropDown, setSelectedFromDropDown] = useState(false);
+  const [lastSelected, setLastSelected] = useState(value);
 
   useEffect(() => {
-    const filtered = options.filter(option =>
-      option.label.toLowerCase().includes(displayedOutput.toLowerCase())
-    );
-    setFilteredOptions(filtered);
-    const isInitialValueInOptions = options.some(option => option.label === displayedOutput);
-    setShowDropDown(displayedOutput !== '' && !selectedFromDropDown && (filtered.length > 0 || displayedOutput !== '') && !isInitialValueInOptions);
-  }, [displayedOutput, selectedFromDropDown, options]);
+    const filterOptions = () => {
+      if (displayedOutput !== "") {
+        const filtered = options.filter(option =>
+            option.label.toLowerCase().includes(displayedOutput.toLowerCase())
+        );
+        setFilteredOptions(filtered);
+      } else {
+        setFilteredOptions(options);
+      }
+    };
+
+    filterOptions();
+  }, [displayedOutput, options]);
 
   useEffect(() => {
     setDisplayedOutput(value);
@@ -31,25 +37,24 @@ const SelectWithSearch = ({
 
   const handleInputChange = (event) => {
     setDisplayedOutput(event.target.value);
-    setSelectedFromDropDown(false);
   };
 
   const handleSelect = (option) => {
-    setSelectedFromDropDown(true);
     setDisplayedOutput(option.label);
     onChange(option.value);
     setShowDropDown(false);
+    setLastSelected(option);
   };
 
   const handleClick = () => {
-    setShowDropDown(!showDropDown);
+    setDisplayedOutput("");
+    setShowDropDown((prev) => !prev);
   };
 
   const handleClearInput = () => {
     onChange("");
     setDisplayedOutput("");
     setShowDropDown(false);
-    setSelectedFromDropDown(false);
   };
 
   return (
@@ -59,25 +64,31 @@ const SelectWithSearch = ({
         <StyledInput
           size={size}
           value={displayedOutput}
-          placeholder={placeholder}
+          placeholder="Search by name or email"
           onChange={handleInputChange}
-          onClick={handleClick}
         />
-        <DropDownIconWrapper onClick={displayedOutput ? handleClearInput : handleClick}>
+        <DropDownIconWrapper onClick={showDropDown && filteredOptions.length === 0 ? handleClearInput : handleClick}>
           <Icon
-            type={showDropDown && filteredOptions.length === 0 ? "close-line" : showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
+            type={showDropDown && filteredOptions.length === 0 ? "close-line" : showDropDown ?
+                "arrow-up-s-line" : "arrow-down-s-line"}
             size={18}
           />
         </DropDownIconWrapper>
       </InputWrapper>
       {showDropDown && (
-        <DropDownMenu options={filteredOptions} onSelect={handleSelect} inputValue={displayedOutput} width="278px"/>
+        <DropDownMenu
+          options={filteredOptions}
+          onSelect={handleSelect}
+          inputValue={displayedOutput}
+          width="278px"
+          lastSelected={lastSelected}
+        />
       )}
     </InputContainer>
   );
 };
 
-export const InputContainer = styled.div`
+const InputContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -102,7 +113,7 @@ const DropDownIconWrapper = styled.div`
   transform: translateY(-50%);
 `;
 
-export const StyledInput = styled.input`
+const StyledInput = styled.input`
   cursor: pointer;
   margin-bottom: 2px;
   padding: 10px 10px 10px 10px;
@@ -127,7 +138,7 @@ export const StyledInput = styled.input`
   }
 
   &::placeholder {
-    font-family: "Roboto";
+    font-family: "Roboto", 'sans-serif';
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;

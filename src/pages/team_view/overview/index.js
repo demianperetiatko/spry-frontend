@@ -37,11 +37,11 @@ const OverviewPage = () => {
     { value: "day", label: "Daily view" },
   ]
 
-  const [optionsInput, setOptionsInput] = useState([
+  const optionsInput = [
     { value: "team", label: "Whole team" },
     { value: "one_person", label: "One person" },
     { value: "second_person", label: "Second person" },
-  ])
+  ]
 
   const handleChange = (value) => {
     setVal(value);
@@ -85,10 +85,9 @@ const OverviewPage = () => {
     const fetchData = async () => {
       try {
         const result = await getRequest("/team/");
-        if (result) {
-          setOptionsInput(transformData(result));
-        }
+        console.log(result.data);
       } catch (error) {
+
         console.error("Error fetching data:", error);
       }
     };
@@ -98,7 +97,7 @@ const OverviewPage = () => {
   return (
     <MainContainer>
       <DropdDownsMenu>
-        <SelectWithSearch value="" onChange={handleChange} placeholder="Whole team" options={optionsInput} />
+        <SelectWithSearch onChange={handleChange} options={optionsInput} />
         <div style={{ display: "flex", flexDirection: "row", gap: "16px" }}>
           <Select value={periodValue} options={periodOptions} optional={false}
             onChange={handleChangeSelectPeriod} />
