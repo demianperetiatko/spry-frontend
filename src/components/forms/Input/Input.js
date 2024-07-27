@@ -11,10 +11,11 @@ const Input = ({
                    description = "",
                    disabled = false,
                    icon = "",
-                   size = "small"
+                   size = "small",
+                   onClick
                }) => {
     return (
-        <InputContainer>
+        <InputContainer onClick={onClick}>
             <InputLabel>
                 {label}
             </InputLabel>
