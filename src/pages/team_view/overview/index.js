@@ -85,7 +85,7 @@ const OverviewPage = () => {
       try {
         const result = await getRequest("/team/");
         if (result) {
-          // setOptionsInput(transformData(result));
+          setOptionsInput(transformData(result));
         }
       } catch (error) {
         console.error("Error fetching data:", error);
