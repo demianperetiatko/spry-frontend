@@ -3,7 +3,7 @@ import {useEffect, useState} from "react";
 import {ChartBar} from "components/forms";
 import {getRequest} from "utils/api";
 
-const PlotsContainer = ({user, start_date, end_date, type_view}) => {
+const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
     useEffect(() => {
         const fetchData = async () => {
@@ -16,14 +16,14 @@ const PlotsContainer = ({user, start_date, end_date, type_view}) => {
         };
         fetchData();
 
-    }, [user, start_date, end_date, type_view])
+    }, [selMember, startDate, endDate, typeView])
 
     return (
         <Container>
-            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
-            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
-            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
-            <ChartBar name={"Meetings Cost"} plotData={plotData}/>
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
         </Container>
     );
 };

@@ -2,12 +2,12 @@ import React, {useEffect} from "react";
 import styled from "styled-components"
 
 
-const InfosContainer = ({user, start_date, end_date, type_view}) => {
+const InfosContainer = ({selMember, startDate, endDate, typeView}) => {
     useEffect(() => {
-        if (user && start_date && end_date && type_view) {
+        if (selMember && startDate && endDate && typeView) {
             console.log(1)
         }
-    }, [user, start_date, end_date, type_view])
+    }, [selMember, startDate, endDate, typeView])
 
     return (
         <>

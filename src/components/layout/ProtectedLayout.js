@@ -19,6 +19,7 @@ const ProtectedLayout = () => {
 export default ProtectedLayout;
 
 const Container = styled.div`
+    max-height: 100vh;
     display: flex;
 `;
 

@@ -4,6 +4,7 @@ import { ReactComponent as AccountBoxLine } from 'assets/images/icons/account-bo
 import { ReactComponent as AccountCircleFill } from 'assets/images/icons/account-circle-fill.svg';
 import { ReactComponent as AccountCircleLine } from 'assets/images/icons/account-circle-line.svg';
 import { ReactComponent as AddLargeLine } from 'assets/images/icons/add-large-line.svg';
+import { ReactComponent as DollarSign } from 'assets/images/icons/dollar.svg';
 import { ReactComponent as AddLine } from 'assets/images/icons/add-line.svg';
 import { ReactComponent as ArrowDownFill } from 'assets/images/icons/arrow-down-s-fill.svg';
 import { ReactComponent as ArrowDownLine } from 'assets/images/icons/arrow-down-line.svg';
@@ -64,6 +65,7 @@ import { ReactComponent as GoogleLine } from 'assets/images/icons/google line.sv
 import { ReactComponent as Instagram } from 'assets/images/icons/instagram.svg';
 import { ReactComponent as Linkedin } from 'assets/images/icons/linkedin.svg';
 import { ReactComponent as X } from 'assets/images/icons/x.svg';
+import { ReactComponent as ArrowDownSLine } from 'assets/images/icons/arrow-down-s-line.svg';
 
 
 
@@ -82,6 +84,7 @@ const dictWithIcons = {
     "account-circle-line": AccountCircleLine,
     "add-large-line": AddLargeLine,
     "add-line": AddLine,
+    "arrow-down-s-line": ArrowDownSLine,
     "arrow-down-fill": ArrowDownFill,
     "arrow-down-line": ArrowDownLine,
     "arrow-drop-left-fill": ArrowDropLeftFill,
@@ -133,6 +136,7 @@ const dictWithIcons = {
     "logo": DefaultLogo,
     "check-line": CheckLine,
     "small_search": SmallSearch,
+    "dollar-icon": DollarSign,
 };
 
 
