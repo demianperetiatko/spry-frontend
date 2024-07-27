@@ -22,7 +22,7 @@ const SelectWithSearch = ({
         setShowDropDown(false);
     };
     const handleToggle = () => {
-        setShowDropDown(true);
+        setShowDropDown(!showDropDown);
     }
     useEffect(() => {
         const filterOptions = () => {
@@ -51,7 +51,7 @@ const SelectWithSearch = ({
                 placeholder={placeholderInput}
                 onChange={handleInputChange}
                 onClick={handleToggle}
-                icon={!showDropDown ? "arrow-up-s-line" : ""}
+                icon={!showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
                 iconPosition="right"
             />
             {showDropDown && (
