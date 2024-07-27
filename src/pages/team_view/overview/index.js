@@ -17,7 +17,7 @@ function transformData(inputArray) {
 }
 
 const OverviewPage = () => {
-  const [selMember, setSelMember] = useState("");
+  const [selMember, setSelMember] = useState("team");
 
   const [periodValue, setPeriodValue] = useState("current_month");
 
@@ -85,7 +85,7 @@ const OverviewPage = () => {
       try {
         const result = await getRequest("/team/");
         if (result) {
-          setOptionsInput(transformData(result));
+          // setOptionsInput(transformData(result));
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -97,7 +97,7 @@ const OverviewPage = () => {
   return (
     <MainContainer>
       <MenuContainer>
-        <SelectWithSearch onChange={handleChange} options={optionsInput} />
+        <SelectWithSearch value={selMember} onChange={handleChange} options={optionsInput} placeholderInput="Search by name or email" />
         <div></div>
         <Select value={periodValue} options={periodOptions} optional={false} onChange={handleChangeSelectPeriod} />
         <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />

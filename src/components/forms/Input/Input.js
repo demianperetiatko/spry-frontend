@@ -11,23 +11,26 @@ const Input = ({
                    description = "",
                    disabled = false,
                    icon = "",
-                   size = "small"
+                   iconPosition = "left",
+                   size = "small",
+                   onClick
                }) => {
     return (
-        <InputContainer>
+        <InputContainer onClick={onClick}>
             <InputLabel>
                 {label}
             </InputLabel>
             <InputWrapper>
                 <StyledInput
-                    style={{padding: icon ? "10px 10px 10px 36px" : "10px"}}
+                    icon={icon}
+                    iconPosition={iconPosition}
                     size={size}
                     value={value}
                     placeholder={placeholder}
                     onChange={onChange}
                     disabled={disabled}
                 />
-                {icon && <IconWrapper><Icon type={icon} size={18}/></IconWrapper>}
+                {icon && <IconWrapper iconPosition={iconPosition}><Icon type={icon} size={18}/></IconWrapper>}
             </InputWrapper>
             {description && (<DescriptionText>{description}</DescriptionText>)}
         </InputContainer>
@@ -36,7 +39,6 @@ const Input = ({
 
 
 export const InputContainer = styled.div`
-    margin-left: 30px;
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -53,14 +55,13 @@ const InputWrapper = styled.div`
 
 const IconWrapper = styled.div`
     position: absolute;
-    left: 10px;
+    ${({iconPosition}) => iconPosition === 'left' ? 'left: 10px;' : 'right: 10px;'}
     top: 55%;
     transform: translateY(-50%);
     pointer-events: none;
 `;
-
 export const StyledInput = styled.input`
-    padding: 10px 10px 10px 36px;
+    padding: ${({ icon, iconPosition }) => icon ? (iconPosition === "left" ? "10px 10px 10px 36px" : "10px 36px 10px 10px") : "10px"};
     box-sizing: border-box;
     width: 278px;
     height: ${props => props.size === "small" ? "32px" : "40px"};
