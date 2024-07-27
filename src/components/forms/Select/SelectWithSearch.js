@@ -51,7 +51,7 @@ const SelectWithSearch = ({
                 placeholder={placeholderInput}
                 onChange={handleInputChange}
                 onClick={handleToggle}
-                icon={!showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
+                icon={showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
                 iconPosition="right"
             />
             {showDropDown && (
@@ -60,7 +60,6 @@ const SelectWithSearch = ({
                     options={filteredOptions}
                     onSelect={handleSelect}
                     inputValue={valueInput}
-                    width="278px"
                 />
             )}
         </SelectWithSearchContainer>

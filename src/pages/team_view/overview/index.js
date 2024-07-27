@@ -118,6 +118,6 @@ const MainContainer = styled.div`
 
 const MenuContainer = styled.div`
     display: grid;
-    grid-template-columns: 256px 1fr 200px 132px;
+    grid-template-columns: 278px 1fr 200px 132px;
     grid-column-gap: 16px;
 `;
