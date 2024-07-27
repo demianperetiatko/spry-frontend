@@ -96,14 +96,12 @@ const OverviewPage = () => {
 
   return (
     <MainContainer>
-      <DropdDownsMenu>
+      <MenuContainer>
         <SelectWithSearch value="" onChange={handleChange} placeholder="Whole team" options={optionsInput} />
-        <div style={{ display: "flex", flexDirection: "row", gap: "16px" }}>
-          <Select value={periodValue} options={periodOptions} optional={false}
-            onChange={handleChangeSelectPeriod} />
-          <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />
-        </div>
-      </DropdDownsMenu>
+        <div></div>
+        <Select value={periodValue} options={periodOptions} optional={false} onChange={handleChangeSelectPeriod} />
+        <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />
+      </MenuContainer>
       <InfosContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
       <PlotsContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
     </MainContainer>
@@ -118,8 +116,8 @@ const MainContainer = styled.div`
   gap: 32px;
 `
 
-const DropdDownsMenu = styled.div`
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+const MenuContainer = styled.div`
+    display: grid;
+    grid-template-columns: 256px 1fr 200px 132px;
+    grid-column-gap: 16px;
 `;
