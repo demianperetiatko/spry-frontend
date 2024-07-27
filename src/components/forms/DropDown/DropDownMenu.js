@@ -3,7 +3,7 @@ import styled from "styled-components";
 import {Body2} from "styles/Typography";
 import {Icon} from "components/forms/index";
 
-const DropDownMenu = ({value = "", options, onSelect, width, inputValue}) => {
+const DropDownMenu = ({value = "", options, onSelect, width="100%", inputValue}) => {
     const selectedOption = options.filter(option => option.value === value);
     const otherOptions = options.filter(option => option.value !== value);
     return (
