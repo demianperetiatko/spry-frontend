@@ -1,10 +1,19 @@
 import Button from './Button/Button'
 import ButtonLogIn from './Button/ButtonLogIn'
-import SelectWithSearch from './Select/SelectWithSearch';
-import Select from './Select/Select';
 import Icon from "./Icon";
 import ChartBar from "./Chart/ChartBar";
-import DropDownMenu from "./DropDown/DropDownMenu";
 import Input from './Input/Input';
 
-export {Button, ButtonLogIn, SelectWithSearch, Icon, Select, DropDownMenu, ChartBar, Input}
+import DropDownContainer from "./DropDown/DropDownContainer";
+import DropDownBlock from './DropDown/DropDownBlock';
+import DropDownItem from "./DropDown/DropDownItem";
+
+import SelectWithSearch from './Select/SelectWithSearch';
+import Select from './Select/Select';
+
+
+export {DropDownContainer, DropDownBlock, DropDownItem}
+
+export {Select, SelectWithSearch}
+
+export {Button, ButtonLogIn, Icon,  ChartBar, Input}

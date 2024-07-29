@@ -1,123 +1,131 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useState} from "react";
 import styled from "styled-components";
 
-import { SelectWithSearch, Select } from "components/forms";
+import {SelectWithSearch, Select} from "components/forms";
 
-import { formatDate } from "utils/date";
+import {formatDate} from "utils/date";
 
 import InfosContainer from "./InfosContainer";
 import PlotsContainer from "./PlotsContainer";
-import { getRequest } from "utils/api";
+import {getRequest} from "utils/api";
 
 function transformData(inputArray) {
-  return inputArray.map(item => ({
-    value: item.id,
-    label: item.email
-  }));
+    return inputArray.map(item => ({
+        value: item.id,
+        label: item.email
+    }));
 }
 
 const OverviewPage = () => {
-  const [selMember, setSelMember] = useState("team");
+    const [selMember, setSelMember] = useState("all");
 
-  const [periodValue, setPeriodValue] = useState("current_month");
+    const [periodValue, setPeriodValue] = useState("current_month");
 
-  const [typeView, setTypeView] = useState("week")
+    const [typeView, setTypeView] = useState("week")
 
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
+    const [member, setMember] = useState([])
 
-  const periodOptions = [
-    { value: "current_month", label: "Current month" },
-    { value: "next_30_days", label: "Next 30 days" },
-    { value: "last_30_days", label: "Last 30 days" },
-  ]
-  const viewOptions = [
-    { value: "week", label: "Weekly view" },
-    { value: "day", label: "Daily view" },
-  ]
-
-  const [optionsInput, setOptionsInput] = useState([
-    { value: "team", label: "Whole team" },
-    { value: "one_person", label: "One person" },
-    { value: "second_person", label: "Second person" },
-  ])
-
-  const handleChange = (value) => {
-    setSelMember(value);
-  }
-
-  const handleTeamChange = (value) => {
-    setTypeView(value)
-  }
-
-  const handleChangeSelectPeriod = (value) => {
-    setPeriodValue(value);
-  }
-
-  useEffect(() => {
-    let start, end;
-    switch (periodValue) {
-      case 'current_month':
-        start = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-        end = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
-        break;
-      case 'next_30_days':
-        start = new Date();
-        end = new Date();
-        end.setDate(start.getDate() + 30);
-        break;
-      case 'last_30_days':
-        end = new Date();
-        start = new Date();
-        start.setDate(end.getDate() - 30);
-        break;
-      default:
-        start = '';
-        end = '';
-        break;
-    }
-    setStartDate(formatDate(start));
-    setEndDate(formatDate(end));
-  }, [periodValue])
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await getRequest("/team/");
-        if (result) {
-            setOptionsInput(transformData(result));
-        }
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
+    const getCurrentMonthAbbreviation = () => {
+        const now = new Date();
+        return formatDate(now, 'MMM');
     };
-    fetchData();
-  }, [])
 
-  return (
-    <MainContainer>
-      <MenuContainer>
-        <SelectWithSearch value={selMember} onChange={handleChange} options={optionsInput} placeholderInput="Search by name or email" />
-        <div></div>
-        <Select value={periodValue} options={periodOptions} optional={false} onChange={handleChangeSelectPeriod} />
-        <Select value={typeView} options={viewOptions} optional={false} onChange={handleTeamChange} />
-      </MenuContainer>
-      <InfosContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
-      <PlotsContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView} />
-    </MainContainer>
-  )
+    const periodOptions = [
+        [
+            {value: "next_30_days", label: "Next 30 days"},
+            {value: "last_30_days", label: "Last 30 days"},
+            {value: "current_month", label: `Current month (${getCurrentMonthAbbreviation()})`},
+        ], [
+            {value: "custom", label: "Custom", icon: "calendar-event-line"},
+        ]
+    ]
+    const viewOptions = [
+        {value: "week", label: "Weekly view"},
+        {value: "day", label: "Daily view"},
+    ]
+    const memberOptions = [
+        [{value: "all", label: "Whole team"}],
+        member
+    ]
+    const handleChange = (value) => {
+        setSelMember(value);
+    }
+
+    const handleTeamChange = (value) => {
+        setTypeView(value)
+    }
+
+    const handleChangeSelectPeriod = (value) => {
+        setPeriodValue(value);
+    }
+
+    useEffect(() => {
+        let start, end;
+        switch (periodValue) {
+            case 'current_month':
+                start = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+                end = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
+                break;
+            case 'next_30_days':
+                start = new Date();
+                end = new Date();
+                end.setDate(start.getDate() + 30);
+                break;
+            case 'last_30_days':
+                end = new Date();
+                start = new Date();
+                start.setDate(end.getDate() - 30);
+                break;
+            default:
+                start = '';
+                end = '';
+                break;
+        }
+        setStartDate(formatDate(start));
+        setEndDate(formatDate(end));
+    }, [periodValue])
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const result = await getRequest("/team/");
+                if (result) {
+                    setMember(transformData(result));
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        };
+        fetchData();
+    }, [])
+
+    return (
+        <MainContainer>
+            <MenuContainer>
+                <SelectWithSearch value={selMember} onChange={handleChange} options={memberOptions}
+                                  placeholderInput="Search by name or email"/>
+                <div></div>
+                <Select value={periodValue} options={periodOptions} onChange={handleChangeSelectPeriod}/>
+                <Select value={typeView} options={viewOptions} onChange={handleTeamChange}/>
+            </MenuContainer>
+            <InfosContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView}/>
+            <PlotsContainer selMember={selMember} startDate={startDate} endDate={endDate} typeView={typeView}/>
+        </MainContainer>
+    )
 };
 
 export default OverviewPage;
 
 const MainContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
 `
 
 const MenuContainer = styled.div`
     display: grid;
-    grid-template-columns: 256px 1fr 200px 132px;
+    grid-template-columns: 278px 1fr 200px 132px;
     grid-column-gap: 16px;
 `;

@@ -66,7 +66,7 @@ import { ReactComponent as Instagram } from 'assets/images/icons/instagram.svg';
 import { ReactComponent as Linkedin } from 'assets/images/icons/linkedin.svg';
 import { ReactComponent as X } from 'assets/images/icons/x.svg';
 import { ReactComponent as ArrowDownSLine } from 'assets/images/icons/arrow-down-s-line.svg';
-
+import { ReactComponent as CalendarEventLine } from 'assets/images/icons/calendar-event-line.svg';
 
 
 const dictWithIcons = {
@@ -137,6 +137,7 @@ const dictWithIcons = {
     "check-line": CheckLine,
     "small_search": SmallSearch,
     "dollar-icon": DollarSign,
+    "calendar-event-line":CalendarEventLine
 };
 
 
