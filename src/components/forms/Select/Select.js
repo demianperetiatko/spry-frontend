@@ -77,5 +77,5 @@ const Separator = styled.div`
     border-bottom: 1px solid #E3E3E5;
     display: flex;
     align-items: center;
-    margin: 8px 4px 8px 2px
+    margin: 0 8px 4px 8px;
 `;

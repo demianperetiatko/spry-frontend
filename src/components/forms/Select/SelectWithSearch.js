@@ -107,7 +107,7 @@ const SpanBody = styled(Body2)`
 const Separator = styled.div`
     height: 1px;
     background-color: ${({theme}) => theme.colors.Neutral["30"]};
-    margin: 8px 4px 8px 2px;
+    margin: 0 8px 4px 8px;
 `;
 
 export default SelectWithSearch;
