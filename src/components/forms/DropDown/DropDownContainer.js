@@ -16,7 +16,6 @@ const DropdownContainer = styled.div`
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     overflow-y: auto;
     z-index: 1000;
-    max-height: 258px;
 `;
 
 export default DropdownContainer;

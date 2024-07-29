@@ -1,10 +1,15 @@
 import React from 'react';
 import styled from "styled-components";
+import {Icon} from "../index";
 
 
-const DropDownItem = ({ children, onClick, isSelected, disabled, size="small"}) => (
+const DropDownItem = ({icon = "", children, onClick, isSelected, disabled, size = "small"}) => (
     <StyledDropdownItem onClick={onClick} isSelected={isSelected} disabled={disabled} size={size}>
-        {children}
+        <div>
+            {icon && <Icon size={18} type={icon}/>}
+            {children}
+        </div>
+        {isSelected && <Icon size={18} type="check-line"/>}
     </StyledDropdownItem>
 );
 
@@ -24,6 +29,7 @@ const StyledDropdownItem = styled.div`
     align-items: center;
     border-radius: 8px;
     margin-bottom: 4px;
+
     &:hover {
         background: ${(props) => (props.isSelected ? 'white' :
                 props.theme.colors.Neutral["20"])};
