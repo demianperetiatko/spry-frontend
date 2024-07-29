@@ -23,7 +23,7 @@ const TeamLayout = () => {
 export default TeamLayout;
 
 const ContentHeader = styled.div`
-    padding: 16px 16px 0 16px;
+    padding: 16px 32px 0 32px;
     border-bottom: 1px solid ${({ theme }) => theme.colors.Neutral["30"]};
 `
 const ContentMain = styled.div`

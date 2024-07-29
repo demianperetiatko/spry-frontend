@@ -26,6 +26,7 @@ const SelectWithSearch = ({
 
     const handleToggle = () => {
         setShowDropDown(!showDropDown);
+        setValueInput("")
     };
 
     useEffect(() => {
