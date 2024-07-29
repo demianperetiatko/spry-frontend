@@ -1,12 +1,13 @@
 import React, {useState, useEffect} from 'react';
 import styled from 'styled-components';
-import {Body2Medium} from "styles/Typography";
-import {DropDownMenu, Input} from "components/forms";
+import {Body2, Body2Medium} from "styles/Typography";
+import {DropDownBlock, DropDownContainer, DropDownItem, Input} from "components/forms";
 
 const SelectWithSearch = ({
                               label,
                               value,
-                              onChange, options,
+                              onChange,
+                              options,
                               placeholderInput = "",
                               size = "small",
                           }) => {
@@ -17,18 +18,23 @@ const SelectWithSearch = ({
     const handleInputChange = (event) => {
         setValueInput(event.target.value);
     };
-    const handleSelect = (option) => {
-        onChange(option.value);
+
+    const handleSelect = (value) => {
+        onChange(value);
         setShowDropDown(false);
     };
+
     const handleToggle = () => {
         setShowDropDown(!showDropDown);
-    }
+    };
+
     useEffect(() => {
         const filterOptions = () => {
             if (valueInput !== "") {
-                const filtered = options.filter(option =>
-                    option.label.toLowerCase().includes(valueInput.toLowerCase())
+                const filtered = options.map(group =>
+                    group.filter(option =>
+                        option.label.toLowerCase().includes(valueInput.toLowerCase())
+                    )
                 );
                 setFilteredOptions(filtered);
             } else {
@@ -39,8 +45,7 @@ const SelectWithSearch = ({
         filterOptions();
     }, [valueInput, options]);
 
-
-    const selectedOption = options.find(option => option.value === value);
+    const selectedOption = options.flat().find(option => option.value === value);
 
     return (
         <SelectWithSearchContainer>
@@ -55,12 +60,25 @@ const SelectWithSearch = ({
                 iconPosition="right"
             />
             {showDropDown && (
-                <DropDownMenu
-                    value={value}
-                    options={filteredOptions}
-                    onSelect={handleSelect}
-                    inputValue={valueInput}
-                />
+                <DropDownContainer>
+                    {filteredOptions.length > 0 ? (
+                        filteredOptions.map((group, index) => (
+                            <React.Fragment key={index}>
+                                <DropDownBlock
+                                    value={value}
+                                    options={group}
+                                    onSelect={handleSelect}
+                                    highlightSelected={true}
+                                />
+                                {index < options.length - 1 && <Separator/>}
+                            </React.Fragment>
+                        ))
+                    ) : (
+                        <DropDownItem>
+                            <ModifiedBody>No results for <SpanBody>"{valueInput}"</SpanBody></ModifiedBody>
+                        </DropDownItem>
+                    )}
+                </DropDownContainer>
             )}
         </SelectWithSearchContainer>
     );
@@ -76,6 +94,20 @@ const SelectWithSearchContainer = styled.div`
 const InputLabel = styled(Body2Medium)`
     color: ${({theme}) => theme.colors.Neutral["60"]};
     margin-bottom: 2px;
+`;
+
+const ModifiedBody = styled(Body2)`
+    color: ${(props) => props.theme.colors.Neutral["50"]};
+`;
+
+const SpanBody = styled(Body2)`
+    color: ${(props) => props.theme.colors.Neutral["70"]};
+`;
+
+const Separator = styled.div`
+    height: 1px;
+    background-color: ${({theme}) => theme.colors.Neutral["30"]};
+    margin: 4px 0;
 `;
 
 export default SelectWithSearch;

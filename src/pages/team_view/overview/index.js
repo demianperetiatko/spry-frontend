@@ -27,9 +27,12 @@ const OverviewPage = () => {
   const [endDate, setEndDate] = useState('');
 
   const periodOptions = [
-    { value: "current_month", label: "Current month" },
-    { value: "next_30_days", label: "Next 30 days" },
-    { value: "last_30_days", label: "Last 30 days" },
+      [{ value: "current_month", label: "Current month" },
+        { value: "next_30_days", label: "Next 30 days" },
+        { value: "last_30_days", label: "Last 30 days" },
+      ],[
+           { value: "custom", label: "Custom" },
+    ]
   ]
   const viewOptions = [
     { value: "week", label: "Weekly view" },
@@ -37,9 +40,9 @@ const OverviewPage = () => {
   ]
 
   const [optionsInput, setOptionsInput] = useState([
-    { value: "team", label: "Whole team" },
-    { value: "one_person", label: "One person" },
-    { value: "second_person", label: "Second person" },
+    [{ value: "team", label: "Whole team" }],
+    [{ value: "one_person", label: "One person" },
+    { value: "second_person", label: "Second person" },]
   ])
 
   const handleChange = (value) => {
@@ -47,6 +50,7 @@ const OverviewPage = () => {
   }
 
   const handleTeamChange = (value) => {
+    console.log("123",value)
     setTypeView(value)
   }
 

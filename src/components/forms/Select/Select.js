@@ -1,35 +1,52 @@
 import React, {useState} from 'react';
 import styled from "styled-components";
 import {Body2} from "styles/Typography"
-import {Icon, DropDownMenu} from "components/forms/index";
+import {Icon, DropDownContainer, DropDownBlock} from "components/forms/index";
 
-const Select = ({value, options, onChange, optional, size}) => {
+
+const Select = ({value, options, onChange, size = "small"}) => {
     const [isOpen, setIsOpen] = useState(false);
 
     const handleToggle = () => setIsOpen(!isOpen);
 
-    const handleSelect = (option) => {
-        onChange(option.value);
+    const handleSelect = (value) => {
+        console.log(value)
+        onChange(value);
         setIsOpen(false);
     };
-
-    const selectedOption = options.find(option => option.value === value);
+    const isNestedArray = Array.isArray(options[0]);
+    const flattenedOptions = options.flat();
+    const selectedOption = flattenedOptions.find(option => option.value === value);
 
     return (
         <DropdownContainer>
-            <DropdownButton onClick={handleToggle}>
+            <DropdownButton onClick={handleToggle} size={size}>
                 <Body2>
                     {value ? selectedOption ? selectedOption.label : value : "Select value"}
                 </Body2>
                 <Icon size={24} type={isOpen ? "arrow-up-s-line" : "arrow-down-s-line"}/>
             </DropdownButton>
             {isOpen && (
-                <DropDownMenu
-                    width={"100%"}
-                    options={options}
-                    value={value}
-                    onSelect={handleSelect}
-                />
+                <DropDownContainer>
+                    {isNestedArray ? (
+                        options.map((group, index) => (
+                            <React.Fragment key={index}>
+                                <DropDownBlock
+                                    value={value}
+                                    options={group}
+                                    onSelect={handleSelect}
+                                />
+                                {index < options.length - 1 && <Separator/>}
+                            </React.Fragment>
+                        ))
+                    ) : (
+                        <DropDownBlock
+                            value={value}
+                            options={options}
+                            onSelect={handleSelect}
+                        />
+                    )}
+                </DropDownContainer>
             )}
         </DropdownContainer>
     );
@@ -46,12 +63,20 @@ const DropdownContainer = styled.div`
 const DropdownButton = styled.div`
     background: white;
     padding: 10px;
-    border-radius: 6px;
+    border-radius: 4px;
     border: 1px solid ${({theme}) => theme.colors.Neutral["40"]};
     box-sizing: border-box;
-    height: 32px;
+    height: ${props => props.size === "small" ? "32px" : "40px"};
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
+`;
+
+const Separator = styled.div`
+    border-bottom: 1px solid #E3E3E5;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 8px 0;
 `;
