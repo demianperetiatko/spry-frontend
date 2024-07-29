@@ -2,6 +2,8 @@ import styled from "styled-components";
 
 const DropdownContainer = styled.div`
     width: ${props => props.width ? props.width : "100%"};
+    padding: 8px;
+    
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -14,7 +16,6 @@ const DropdownContainer = styled.div`
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     overflow-y: auto;
     z-index: 1000;
-    padding-bottom: 8px;
     max-height: 258px;
 `;
 
