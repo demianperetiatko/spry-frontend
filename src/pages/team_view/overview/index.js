@@ -27,14 +27,18 @@ const OverviewPage = () => {
     const [endDate, setEndDate] = useState('');
     const [member, setMember] = useState([])
 
+    const getCurrentMonthAbbreviation = () => {
+        const now = new Date();
+        return formatDate(now, 'MMM');
+    };
+
     const periodOptions = [
         [
             {value: "next_30_days", label: "Next 30 days"},
             {value: "last_30_days", label: "Last 30 days"},
-            {value: "current_month", label: "Current month"},
-
+            {value: "current_month", label: `Current month (${getCurrentMonthAbbreviation()})`},
         ], [
-            {value: "custom", label: "Custom"},
+            {value: "custom", label: "Custom", icon: "calendar-event-line"},
         ]
     ]
     const viewOptions = [
@@ -42,7 +46,7 @@ const OverviewPage = () => {
         {value: "day", label: "Daily view"},
     ]
     const memberOptions = [
-        [{ value: "all", label: "Whole team" }],
+        [{value: "all", label: "Whole team"}],
         member
     ]
     const handleChange = (value) => {
