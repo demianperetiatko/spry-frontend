@@ -1,8 +1,8 @@
 import React from 'react';
-import {Body2} from "styles/Typography";
 import DropDownItem from './DropDownItem';
+import DropDownLabel from './DropDownLabel';
 
-const DropdownBlock = ({ value = "", options=[], onSelect,  highlightSelected = false}) => {
+const DropdownBlock = ({value = "", options = [], onSelect, highlightSelected = false, size = "small"}) => {
     const selectedOption = options.filter(option => option.value === value);
     const otherOptions = options.filter(option => option.value !== value);
 
@@ -18,7 +18,7 @@ const DropdownBlock = ({ value = "", options=[], onSelect,  highlightSelected = 
                         onClick={() => onSelect(option.value)}
                         isSelected={option.value === value}
                     >
-                        <Body2>{option.label}</Body2>
+                        <DropDownLabel option={option} isSelected={option.value === value}/>
                     </DropDownItem>
                 ))
             )}
