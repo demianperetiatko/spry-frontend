@@ -5,10 +5,7 @@ import {Icon} from "../index";
 
 const DropDownItem = ({icon = "", children, onClick, isSelected, disabled, size = "small"}) => (
     <StyledDropdownItem onClick={onClick} isSelected={isSelected} disabled={disabled} size={size}>
-        <div>
-            {icon && <Icon size={18} type={icon}/>}
-            {children}
-        </div>
+        {children}
         {isSelected && <Icon size={18} type="check-line"/>}
     </StyledDropdownItem>
 );

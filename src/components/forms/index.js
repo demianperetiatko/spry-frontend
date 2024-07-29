@@ -7,12 +7,13 @@ import Input from './Input/Input';
 import DropDownContainer from "./DropDown/DropDownContainer";
 import DropDownBlock from './DropDown/DropDownBlock';
 import DropDownItem from "./DropDown/DropDownItem";
+import DropDownLabel from "./DropDown/DropDownLabel";
 
 import SelectWithSearch from './Select/SelectWithSearch';
 import Select from './Select/Select';
 
 
-export {DropDownContainer, DropDownBlock, DropDownItem}
+export {DropDownContainer, DropDownBlock, DropDownItem,DropDownLabel}
 
 export {Select, SelectWithSearch}
 
