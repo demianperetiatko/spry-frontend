@@ -30,7 +30,7 @@ const SelectWithSearch = ({
 
     useEffect(() => {
         const filterOptions = () => {
-            if (valueInput !== "") {
+            if (valueInput.trim() !== "") {
                 const filtered = options.map(group =>
                     group.filter(option =>
                         option.label.toLowerCase().includes(valueInput.toLowerCase())
@@ -61,7 +61,7 @@ const SelectWithSearch = ({
             />
             {showDropDown && (
                 <DropDownContainer>
-                    {filteredOptions.length > 0 ? (
+                    {filteredOptions.flat().length > 0 ? (
                         filteredOptions.map((group, index) => (
                             <React.Fragment key={index}>
                                 <DropDownBlock
@@ -70,12 +70,14 @@ const SelectWithSearch = ({
                                     onSelect={handleSelect}
                                     highlightSelected={true}
                                 />
-                                {index < options.length - 1 && <Separator/>}
+                                {index < filteredOptions.length - 1 && <Separator/>}
                             </React.Fragment>
                         ))
                     ) : (
                         <DropDownItem>
-                            <ModifiedBody>No results for <SpanBody>"{valueInput}"</SpanBody></ModifiedBody>
+                            <ModifiedBody>
+                                No results for <SpanBody>"{valueInput}"</SpanBody>
+                            </ModifiedBody>
                         </DropDownItem>
                     )}
                 </DropDownContainer>

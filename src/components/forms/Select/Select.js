@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import styled from "styled-components";
-import {Body2} from "styles/Typography"
-import {Icon, DropDownContainer, DropDownBlock} from "components/forms/index";
+import {Icon, DropDownContainer, DropDownBlock, DropDownLabel} from "components/forms/index";
 
 
 const Select = ({value, options, onChange, size = "small"}) => {
@@ -21,9 +20,7 @@ const Select = ({value, options, onChange, size = "small"}) => {
     return (
         <DropdownContainer>
             <DropdownButton onClick={handleToggle} size={size}>
-                <Body2>
-                    {value ? selectedOption ? selectedOption.label : value : "Select value"}
-                </Body2>
+                <DropDownLabel option={selectedOption} />
                 <Icon size={24} type={isOpen ? "arrow-up-s-line" : "arrow-down-s-line"}/>
             </DropdownButton>
             {isOpen && (
@@ -35,6 +32,7 @@ const Select = ({value, options, onChange, size = "small"}) => {
                                     value={value}
                                     options={group}
                                     onSelect={handleSelect}
+                                    size={size}
                                 />
                                 {index < options.length - 1 && <Separator/>}
                             </React.Fragment>
