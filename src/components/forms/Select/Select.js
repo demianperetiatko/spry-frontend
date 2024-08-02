@@ -72,7 +72,7 @@ const DropdownWrapper = styled.div`
 `;
 
 const DropdownTrigger = styled.div`
-    background: white;
+    background: ${({theme}) => theme.colors.Neutral["0"]};;
     padding: 10px;
     border-radius: 4px;
     border: 1px solid ${({theme}) => theme.colors.Neutral['40']};
@@ -85,7 +85,7 @@ const DropdownTrigger = styled.div`
 `;
 
 const Separator = styled.div`
-    border-bottom: 1px solid #E3E3E5;
+    border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
     display: flex;
     align-items: center;
     margin: 0 8px 4px 8px;
