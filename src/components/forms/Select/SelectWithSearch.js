@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, {useState, useEffect} from 'react';
 import styled from 'styled-components';
 import {Body2, Body2Medium} from "styles/Typography";
 import {DropDownBlock, DropDownContainer, DropDownItem, Input} from "components/forms";
@@ -14,7 +14,6 @@ const SelectWithSearch = ({
     const [showDropDown, setShowDropDown] = useState(false);
     const [valueInput, setValueInput] = useState("");
     const [filteredOptions, setFilteredOptions] = useState(options);
-    const dropdownRef = useRef(null);
 
     const handleInputChange = (event) => {
         setValueInput(event.target.value);
@@ -47,23 +46,10 @@ const SelectWithSearch = ({
         filterOptions();
     }, [valueInput, options]);
 
-    const handleClickOutside = (event) => {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-            setShowDropDown(false);
-        }
-    };
-
-    useEffect(() => {
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
-
     const selectedOption = options.flat().find(option => option.value === value);
 
     return (
-        <SelectWithSearchContainer ref={dropdownRef}>
+        <SelectWithSearchContainer>
             {label && <InputLabel>{label}</InputLabel>}
             <Input
                 size={size}
@@ -74,29 +60,27 @@ const SelectWithSearch = ({
                 icon={showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
                 iconPosition="right"
             />
-            {showDropDown && (
-                <DropDownContainer>
-                    {filteredOptions.flat().length > 0 ? (
-                        filteredOptions.map((group, index) => (
-                            <React.Fragment key={index}>
-                                <DropDownBlock
-                                    value={value}
-                                    options={group}
-                                    onSelect={handleSelect}
-                                    highlightSelected={true}
-                                />
-                                {index < filteredOptions.length - 1 && <Separator/>}
-                            </React.Fragment>
-                        ))
-                    ) : (
-                        <DropDownItem>
-                            <ModifiedBody>
-                                No results for <SpanBody>"{valueInput}"</SpanBody>
-                            </ModifiedBody>
-                        </DropDownItem>
-                    )}
-                </DropDownContainer>
-            )}
+            <DropDownContainer isOpen={showDropDown} toggleDropdown={setShowDropDown}>
+                {filteredOptions.flat().length > 0 ? (
+                    filteredOptions.map((group, index) => (
+                        <React.Fragment key={index}>
+                            <DropDownBlock
+                                value={value}
+                                options={group}
+                                onSelect={handleSelect}
+                                highlightSelected={true}
+                            />
+                            {index < filteredOptions.length - 1 && <Separator/>}
+                        </React.Fragment>
+                    ))
+                ) : (
+                    <DropDownItem>
+                        <ModifiedBody>
+                            No results for <SpanBody>"{valueInput}"</SpanBody>
+                        </ModifiedBody>
+                    </DropDownItem>
+                )}
+            </DropDownContainer>
         </SelectWithSearchContainer>
     );
 };

@@ -1,12 +1,46 @@
-import styled from "styled-components";
+import React, { useRef, useEffect } from 'react';
+import styled from 'styled-components';
 
-const DropdownContainer = styled.div`
-    width: ${props => props.width ? props.width : "100%"};
-    padding: 8px;
+const DropdownContainer = ({ children, isOpen, toggleDropdown, width }) => {
+    const dropdownRef = useRef(null);
+
+    const handleClickOutside = (event) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            toggleDropdown(false);
+        }
+    };
+
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
+    return (
+        <Container ref={dropdownRef} width={width}>
+            {isOpen && (
+                <DropDownContent>
+                    {children}
+                </DropDownContent>
+            )}
+        </Container>
+    );
+};
+
+export default DropdownContainer;
+
+const Container = styled.div`
+    position: relative;
+    width: ${({ width }) => width ? width : "100%"};
     
+`;
+
+const DropDownContent = styled.div`
+    margin: 6px 0;
+    width: 100%;
+    padding: 8px;
     position: absolute;
-    display: flex;
-    flex-direction: column;
     top: 110%;
     left: 0;
     box-sizing: border-box;
@@ -17,5 +51,3 @@ const DropdownContainer = styled.div`
     overflow-y: auto;
     z-index: 1000;
 `;
-
-export default DropdownContainer;
