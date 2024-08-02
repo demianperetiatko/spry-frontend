@@ -74,7 +74,7 @@ const LegendContainer = styled.div`
 
 const LegendEntry = styled.div`
     display: flex;
-    margin: 0 20px;
+    margin: 0 0 0 16px;
     align-items: center;
 `;
 
