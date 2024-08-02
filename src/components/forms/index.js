@@ -1,7 +1,7 @@
 import Button from './Button/Button'
 import ButtonLogIn from './Button/ButtonLogIn'
 import Icon from "./Icon";
-import ChartBar from "./Chart/ChartBar";
+import StackedBarChart from "./Chart/StackedBarChart";
 import Input from './Input/Input';
 
 import DropDownContainer from "./DropDown/DropDownContainer";
@@ -17,4 +17,4 @@ export {DropDownContainer, DropDownBlock, DropDownItem,DropDownLabel}
 
 export {Select, SelectWithSearch}
 
-export {Button, ButtonLogIn, Icon,  ChartBar, Input}
+export {Button, ButtonLogIn, Icon, StackedBarChart, Input}
