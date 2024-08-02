@@ -1,9 +1,11 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import styled from 'styled-components';
-import {Icon, DropDownContainer, DropDownBlock, DropDownLabel} from 'components/forms/index';
+import {Icon, DropDownContainer, DropDownBlock, DropDownLabel} from 'components/forms';
+
 
 const Select = ({selectedValue, onValueChange, options, size = 'small'}) => {
     const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useRef(null);
 
     const toggleDropdownVisibility = () => setIsOpen(!isOpen);
 
@@ -12,37 +14,52 @@ const Select = ({selectedValue, onValueChange, options, size = 'small'}) => {
         setIsOpen(false);
     };
 
+    const handleClickOutside = (event) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            setIsOpen(false);
+        }
+    };
+
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
     const hasNestedOptions = Array.isArray(options[0]);
     const allOptions = options.flat();
     const currentOption = allOptions.find(option => option.value === selectedValue);
 
     return (
-        <DropdownWrapper>
+        <DropdownWrapper ref={dropdownRef}>
             <DropdownTrigger onClick={toggleDropdownVisibility} size={size}>
                 <DropDownLabel option={currentOption}/>
                 <Icon size={18} type={isOpen ? 'arrow-up-s-line' : 'arrow-down-s-line'}/>
             </DropdownTrigger>
-            <DropDownContainer isOpen={isOpen} toggleDropdown={setIsOpen}>
-                {hasNestedOptions ? (
-                    options.map((group, index) => (
-                        <React.Fragment key={index}>
-                            <DropDownBlock
-                                value={selectedValue}
-                                options={group}
-                                onSelect={selectOption}
-                                size={size}
-                            />
-                            {index < options.length - 1 && <Separator/>}
-                        </React.Fragment>
-                    ))
-                ) : (
-                    <DropDownBlock
-                        value={selectedValue}
-                        options={options}
-                        onSelect={selectOption}
-                    />
-                )}
-            </DropDownContainer>
+            {isOpen && (
+                <DropDownContainer>
+                    {hasNestedOptions ? (
+                        options.map((group, index) => (
+                            <React.Fragment key={index}>
+                                <DropDownBlock
+                                    value={selectedValue}
+                                    options={group}
+                                    onSelect={selectOption}
+                                    size={size}
+                                />
+                                {index < options.length - 1 && <Separator/>}
+                            </React.Fragment>
+                        ))
+                    ) : (
+                        <DropDownBlock
+                            value={selectedValue}
+                            options={options}
+                            onSelect={selectOption}
+                        />
+                    )}
+                </DropDownContainer>
+            )}
         </DropdownWrapper>
     );
 };
@@ -65,14 +82,6 @@ const DropdownTrigger = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    &:active {
-        border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
-    }
-
-    &:hover {
-        background-color: ${({theme}) => theme.colors.Neutral["15"]};
-    }
 `;
 
 const Separator = styled.div`

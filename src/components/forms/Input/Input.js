@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
-import { Body1, Body2, Body2Medium, Helper } from "styles/Typography";
-import { Icon } from "components/forms/index";
+import { Body1, Body2, Helper } from "styles/Typography";
+import { Icon, Label} from "components/forms";
 
 const Input = ({
     label,
@@ -17,7 +17,7 @@ const Input = ({
 }) => {
     return (
         <InputGroup onClick={onClick} size={size}>
-            {label && <Label>{label}</Label>}
+            <Label text={label} size={size}/>
             <InputFieldContainer>
                 <StyledTextInput
                     icon={icon}
@@ -46,9 +46,6 @@ export const InputGroup = styled.div`
     `}
 `;
 
-const Label = styled(Body2Medium)`
-    color: ${({ theme }) => theme.colors.Neutral["60"]};
-`;
 
 const InputFieldContainer = styled.div`
     position: relative;

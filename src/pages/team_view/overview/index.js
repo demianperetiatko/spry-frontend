@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import styled from "styled-components";
 
-import {SelectWithSearch, Select} from "components/forms";
+import {SearchableSelect, Select} from "components/forms";
 
 import {formatDate} from "utils/date";
 
@@ -104,7 +104,7 @@ const OverviewPage = () => {
     return (
         <MainContainer>
             <MenuContainer>
-                <SelectWithSearch selectedValue={selMember} onValueChange={handleChange} options={memberOptions}
+                <SearchableSelect selectedValue={selMember} onValueChange={handleChange} options={memberOptions}
                                   placeholderInput="Search by name or email"/>
                 <div></div>
                 <Select selectedValue={periodValue} onValueChange={handleChangeSelectPeriod} options={periodOptions}/>
