@@ -20,7 +20,7 @@ const Select = ({value, options, onChange, size = 'small'}) => {
         <DropdownContainer>
             <DropdownButton onClick={handleToggle} size={size}>
                 <DropDownLabel option={selectedOption}/>
-                <Icon size={24} type={isOpen ? 'arrow-up-s-line' : 'arrow-down-s-line'}/>
+                <Icon size={18} type={isOpen ? 'arrow-up-s-line' : 'arrow-down-s-line'}/>
             </DropdownButton>
             <DropDownContainer isOpen={isOpen} toggleDropdown={setIsOpen}>
                 {isNestedArray ? (
@@ -65,6 +65,14 @@ const DropdownButton = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
+    &:active {
+        border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
+    }
+    
+    &:hover {
+        background-color: ${({theme}) => theme.colors.Neutral["15"]};
+    }
 `;
 
 const Separator = styled.div`

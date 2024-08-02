@@ -1,21 +1,21 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
 
 const DropdownContainer = ({ children, isOpen, toggleDropdown, width }) => {
     const dropdownRef = useRef(null);
 
-    const handleClickOutside = (event) => {
+    const handleClickOutside = useCallback((event) => {
         if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
             toggleDropdown(false);
         }
-    };
+    }, [toggleDropdown]);
 
     useEffect(() => {
         document.addEventListener('mousedown', handleClickOutside);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
         };
-    }, []);
+    }, [handleClickOutside]);
 
     return (
         <Container ref={dropdownRef} width={width}>
@@ -33,7 +33,6 @@ export default DropdownContainer;
 const Container = styled.div`
     position: relative;
     width: ${({ width }) => width ? width : "100%"};
-    
 `;
 
 const DropDownContent = styled.div`

@@ -1,6 +1,6 @@
 import React from 'react';
-import styled from 'styled-components';
-import {Body2Medium, Helper} from "styles/Typography";
+import styled, {css} from 'styled-components';
+import {Body1,Body2,Body2Medium, Helper} from "styles/Typography";
 import {Icon} from "components/forms/index";
 
 const Input = ({
@@ -16,7 +16,7 @@ const Input = ({
                    onClick
                }) => {
     return (
-        <InputContainer onClick={onClick}>
+        <InputContainer onClick={onClick} size={size}>
             <InputLabel>
                 {label}
             </InputLabel>
@@ -42,6 +42,11 @@ export const InputContainer = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
+     ${({ size }) => size === 'small' ? css`
+        ${Body2}
+    ` : css`
+        ${Body1}
+    `}
 `;
 
 const InputLabel = styled(Body2Medium)`
@@ -67,13 +72,7 @@ export const StyledInput = styled.input`
     height: ${props => props.size === "small" ? "32px" : "40px"};
     border: 1px solid ${({theme}) => theme.colors.Neutral["40"]};
     border-radius: 4px;
-
-    font-family: "Roboto";
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    letter-spacing: 0.01em;
-
+    
 
     &:hover {
         background-color: ${({theme}) => theme.colors.Neutral["15"]};
@@ -81,14 +80,6 @@ export const StyledInput = styled.input`
 
     &:active {
         border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
-    }
-
-    &::placeholder {
-        font-family: "Roboto";
-        font-size: 16px;
-        font-weight: 400;
-        line-height: 24px;
-        letter-spacing: 0.01em;
     }
 `;
 
