@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import "assets/fonts.css";
 import {authProvider} from "utils/auth";
 import {auth} from "utils/firebaseConfig";
 import {

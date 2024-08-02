@@ -18,7 +18,7 @@ const StyledDropdownItem = styled.div`
     box-sizing: border-box;
     width: 100%;
     height: ${props => props.size === "small" ? "32px" : "40px"};
-    background: ${(props) => (props.isSelected ? props.theme.colors.Neutral["20"] : 'white')};
+    background: ${(props) => (props.isSelected ? props.theme.colors.Neutral["20"] : props.theme.colors.Neutral["0"])};
     color: ${(props) => (props.isSelected ? props.theme.colors.Neutral["80"] :
             props.theme.colors.Neutral["70"])};
     display: flex;
@@ -28,7 +28,7 @@ const StyledDropdownItem = styled.div`
     margin-bottom: 4px;
 
     &:hover {
-        background: ${(props) => (props.isSelected ? 'white' :
+        background: ${(props) => (props.isSelected ?  props.theme.colors.Neutral["0"] :
                 props.theme.colors.Neutral["20"])};
     }
 `;

@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import {useEffect, useState} from "react";
-import {ChartBar} from "components/forms";
+import {StackedBarChart, Icon} from "components/forms";
 import {getRequest} from "utils/api";
+import {Body1} from "styles/Typography";
 
 const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
@@ -18,16 +19,27 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     }, [selMember, startDate, endDate, typeView])
 
+    const barConfig = [
+        {dataKey: 'Recurring', fill: '#0088FE'},
+        {dataKey: 'One-time', fill: '#00C49F'},
+    ];
+
+    const plotName = (
+        <>
+            <Body1>Meetings Cost</Body1>
+            <LabelIcon><Icon type="dollar-icon" size={20}/></LabelIcon>
+        </>
+    )
+
     return (
         <Container>
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
-            <ChartBar name={"Meetings Cost"} plotData={plotData} colorBars={['#165DFF', '#14C9C9']} />
+            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
         </Container>
     );
 };
-
 
 const Container = styled.div`
     display: grid;
@@ -35,7 +47,9 @@ const Container = styled.div`
     gap: 24px;
 `;
 
-
+const LabelIcon = styled.div`
+    margin-left: 8px;
+`
 export default PlotsContainer;
 
 

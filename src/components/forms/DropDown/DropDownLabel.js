@@ -6,7 +6,7 @@ import {Icon} from "../index";
 
 const DropDownLabel = ({option}) => (
     <StyledDropDownLabel>
-        {option?.icon && <Icon size={18} type={option.icon}/>}
+        {option?.icon && <LabelIcon><Icon size={18} type={option.icon}/></LabelIcon>}
         <Body2>{option.label}</Body2>
     </StyledDropDownLabel>
 );
@@ -18,4 +18,7 @@ const StyledDropDownLabel = styled.div`
     justify-content: space-between;
 `
 
+const LabelIcon = styled.div`
+    margin-right: 6px;
+`
 
