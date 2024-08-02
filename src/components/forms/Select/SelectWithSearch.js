@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import {Body2, Body2Medium} from "styles/Typography";
 import {DropDownBlock, DropDownContainer, DropDownItem, Input} from "components/forms";
@@ -14,6 +14,7 @@ const SelectWithSearch = ({
     const [showDropDown, setShowDropDown] = useState(false);
     const [valueInput, setValueInput] = useState("");
     const [filteredOptions, setFilteredOptions] = useState(options);
+    const dropdownRef = useRef(null);
 
     const handleInputChange = (event) => {
         setValueInput(event.target.value);
@@ -46,10 +47,23 @@ const SelectWithSearch = ({
         filterOptions();
     }, [valueInput, options]);
 
+    const handleClickOutside = (event) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            setShowDropDown(false);
+        }
+    };
+
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
     const selectedOption = options.flat().find(option => option.value === value);
 
     return (
-        <SelectWithSearchContainer>
+        <SelectWithSearchContainer ref={dropdownRef}>
             {label && <InputLabel>{label}</InputLabel>}
             <Input
                 size={size}
