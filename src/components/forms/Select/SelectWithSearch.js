@@ -1,40 +1,40 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import {Body2, Body2Medium} from "styles/Typography";
-import {DropDownBlock, DropDownContainer, DropDownItem, Input} from "components/forms";
+import { Body2, Body2Medium } from "styles/Typography";
+import { DropDownBlock, DropDownContainer, DropDownItem, Input } from "components/forms";
 
-const SelectWithSearch = ({
-                              label,
-                              value,
-                              onChange,
-                              options,
-                              placeholderInput = "",
-                              size = "small",
-                          }) => {
-    const [showDropDown, setShowDropDown] = useState(false);
-    const [valueInput, setValueInput] = useState("");
+const SearchableSelect = ({
+    label,
+    selectedValue,
+    onValueChange,
+    options,
+    placeholder = "",
+    size = "small",
+}) => {
+    const [isDropDownVisible, setIsDropDownVisible] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
     const [filteredOptions, setFilteredOptions] = useState(options);
 
     const handleInputChange = (event) => {
-        setValueInput(event.target.value);
+        setSearchTerm(event.target.value);
     };
 
-    const handleSelect = (value) => {
-        onChange(value);
-        setShowDropDown(false);
+    const handleOptionSelect = (value) => {
+        onValueChange(value);
+        setIsDropDownVisible(false);
     };
 
-    const handleToggle = () => {
-        setShowDropDown(!showDropDown);
-        setValueInput("")
+    const toggleDropDownVisibility = () => {
+        setIsDropDownVisible(!isDropDownVisible);
+        setSearchTerm("");
     };
 
     useEffect(() => {
-        const filterOptions = () => {
-            if (valueInput.trim() !== "") {
+        const updateFilteredOptions = () => {
+            if (searchTerm.trim() !== "") {
                 const filtered = options.map(group =>
                     group.filter(option =>
-                        option.label.toLowerCase().includes(valueInput.toLowerCase())
+                        option.label.toLowerCase().includes(searchTerm.toLowerCase())
                     )
                 );
                 setFilteredOptions(filtered);
@@ -43,72 +43,72 @@ const SelectWithSearch = ({
             }
         };
 
-        filterOptions();
-    }, [valueInput, options]);
+        updateFilteredOptions();
+    }, [searchTerm, options]);
 
-    const selectedOption = options.flat().find(option => option.value === value);
+    const selectedOption = options.flat().find(option => option.value === selectedValue);
 
     return (
-        <SelectWithSearchContainer>
-            {label && <InputLabel>{label}</InputLabel>}
+        <Container>
+            {label && <Label>{label}</Label>}
             <Input
                 size={size}
-                value={!showDropDown && selectedOption ? selectedOption.label : valueInput}
-                placeholder={placeholderInput}
+                value={!isDropDownVisible && selectedOption ? selectedOption.label : searchTerm}
+                placeholder={placeholder}
                 onChange={handleInputChange}
-                onClick={handleToggle}
-                icon={showDropDown ? "arrow-up-s-line" : "arrow-down-s-line"}
+                onClick={toggleDropDownVisibility}
+                icon={isDropDownVisible ? "arrow-up-s-line" : "arrow-down-s-line"}
                 iconPosition="right"
             />
-            <DropDownContainer isOpen={showDropDown} toggleDropdown={setShowDropDown}>
+            <DropDownContainer isOpen={isDropDownVisible} toggleDropdown={setIsDropDownVisible}>
                 {filteredOptions.flat().length > 0 ? (
                     filteredOptions.map((group, index) => (
                         <React.Fragment key={index}>
                             <DropDownBlock
-                                value={value}
+                                value={selectedValue}
                                 options={group}
-                                onSelect={handleSelect}
+                                onSelect={handleOptionSelect}
                                 highlightSelected={true}
                             />
-                            {index < filteredOptions.length - 1 && <Separator/>}
+                            {index < filteredOptions.length - 1 && <Divider />}
                         </React.Fragment>
                     ))
                 ) : (
                     <DropDownItem>
-                        <ModifiedBody>
-                            No results for <SpanBody>"{valueInput}"</SpanBody>
-                        </ModifiedBody>
+                        <NoResultsMessage>
+                            No results for <HighlightedText>"{searchTerm}"</HighlightedText>
+                        </NoResultsMessage>
                     </DropDownItem>
                 )}
             </DropDownContainer>
-        </SelectWithSearchContainer>
+        </Container>
     );
 };
 
-const SelectWithSearchContainer = styled.div`
+const Container = styled.div`
     position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
 `;
 
-const InputLabel = styled(Body2Medium)`
-    color: ${({theme}) => theme.colors.Neutral["60"]};
+const Label = styled(Body2Medium)`
+    color: ${({ theme }) => theme.colors.Neutral["60"]};
     margin-bottom: 2px;
 `;
 
-const ModifiedBody = styled(Body2)`
+const NoResultsMessage = styled(Body2)`
     color: ${(props) => props.theme.colors.Neutral["50"]};
 `;
 
-const SpanBody = styled(Body2)`
+const HighlightedText = styled(Body2)`
     color: ${(props) => props.theme.colors.Neutral["70"]};
 `;
 
-const Separator = styled.div`
+const Divider = styled.div`
     height: 1px;
-    background-color: ${({theme}) => theme.colors.Neutral["30"]};
+    background-color: ${({ theme }) => theme.colors.Neutral["30"]};
     margin: 0 8px 4px 8px;
 `;
 
-export default SelectWithSearch;
+export default SearchableSelect;

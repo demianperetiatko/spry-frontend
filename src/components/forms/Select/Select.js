@@ -2,34 +2,34 @@ import React, {useState} from 'react';
 import styled from 'styled-components';
 import {Icon, DropDownContainer, DropDownBlock, DropDownLabel} from 'components/forms/index';
 
-const Select = ({value, options, onChange, size = 'small'}) => {
+const Select = ({selectedValue, onValueChange, options, size = 'small'}) => {
     const [isOpen, setIsOpen] = useState(false);
 
-    const handleToggle = () => setIsOpen(!isOpen);
+    const toggleDropdownVisibility = () => setIsOpen(!isOpen);
 
-    const handleSelect = (value) => {
-        onChange(value);
+    const selectOption = (value) => {
+        onValueChange(value);
         setIsOpen(false);
     };
 
-    const isNestedArray = Array.isArray(options[0]);
-    const flattenedOptions = options.flat();
-    const selectedOption = flattenedOptions.find(option => option.value === value);
+    const hasNestedOptions = Array.isArray(options[0]);
+    const allOptions = options.flat();
+    const currentOption = allOptions.find(option => option.value === selectedValue);
 
     return (
-        <DropdownContainer>
-            <DropdownButton onClick={handleToggle} size={size}>
-                <DropDownLabel option={selectedOption}/>
+        <DropdownWrapper>
+            <DropdownTrigger onClick={toggleDropdownVisibility} size={size}>
+                <DropDownLabel option={currentOption}/>
                 <Icon size={18} type={isOpen ? 'arrow-up-s-line' : 'arrow-down-s-line'}/>
-            </DropdownButton>
+            </DropdownTrigger>
             <DropDownContainer isOpen={isOpen} toggleDropdown={setIsOpen}>
-                {isNestedArray ? (
+                {hasNestedOptions ? (
                     options.map((group, index) => (
                         <React.Fragment key={index}>
                             <DropDownBlock
-                                value={value}
+                                value={selectedValue}
                                 options={group}
-                                onSelect={handleSelect}
+                                onSelect={selectOption}
                                 size={size}
                             />
                             {index < options.length - 1 && <Separator/>}
@@ -37,24 +37,24 @@ const Select = ({value, options, onChange, size = 'small'}) => {
                     ))
                 ) : (
                     <DropDownBlock
-                        value={value}
+                        value={selectedValue}
                         options={options}
-                        onSelect={handleSelect}
+                        onSelect={selectOption}
                     />
                 )}
             </DropDownContainer>
-        </DropdownContainer>
+        </DropdownWrapper>
     );
 };
 
 export default Select;
 
-const DropdownContainer = styled.div`
+const DropdownWrapper = styled.div`
     position: relative;
     width: 100%;
 `;
 
-const DropdownButton = styled.div`
+const DropdownTrigger = styled.div`
     background: white;
     padding: 10px;
     border-radius: 4px;
@@ -65,11 +65,11 @@ const DropdownButton = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    
+
     &:active {
         border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
     }
-    
+
     &:hover {
         background-color: ${({theme}) => theme.colors.Neutral["15"]};
     }
