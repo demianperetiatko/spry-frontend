@@ -33,10 +33,10 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     return (
         <Container>
-            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
-            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
-            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
-            <StackedBarChart name={plotName} plotData={plotData} barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} xAxisKey="Date" barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} xAxisKey="Date" barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} xAxisKey="Date" barConfigs={barConfig}/>
+            <StackedBarChart name={plotName} plotData={plotData} xAxisKey="Date" barConfigs={barConfig}/>
         </Container>
     );
 };
