@@ -2,9 +2,37 @@ import React from 'react';
 import styled from 'styled-components';
 import {colors} from "styles/colors";
 import {Helper} from "styles/Typography";
-import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer} from 'recharts';
+import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip} from 'recharts';
 
-const StackedBarChart = ({name, plotData, barConfigs}) => {
+function CustomTooltip({payload, label, active}) {
+    if (active && payload && payload.length) {
+        return (
+            <TooltipContainer>
+            </TooltipContainer>
+        );
+    }
+
+    return null;
+}
+
+const CustomCursor = ({x, y, width, height}) => {
+    const midX = x + width / 2;
+    return (
+        <g>
+            <line
+                x1={midX}
+                y1={y}
+                x2={midX}
+                y2={y + height}
+                stroke={colors.Neutral[30]}
+                strokeWidth={1}
+            />
+        </g>
+    );
+};
+
+
+const StackedBarChart = ({name, plotData, xAxisKey, barConfigs}) => {
     return (
         <ChartContainer>
             <ChartHeader>
@@ -22,7 +50,7 @@ const StackedBarChart = ({name, plotData, barConfigs}) => {
                 <BarChart data={plotData} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false}/>
                     <XAxis
-                        dataKey="Date"
+                        dataKey={xAxisKey}
                         tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors['Neutral'][50]}}
                     />
                     <YAxis
@@ -32,6 +60,7 @@ const StackedBarChart = ({name, plotData, barConfigs}) => {
                         tickLine={false}
                         axisLine={false}
                     />
+                    <Tooltip content={<CustomTooltip />} cursor={<CustomCursor />} />
                     {barConfigs.map((config, index) => (
                         <Bar
                             key={index}
@@ -46,6 +75,8 @@ const StackedBarChart = ({name, plotData, barConfigs}) => {
         </ChartContainer>
     );
 }
+
+const TooltipContainer = styled.div``;
 
 const ChartContainer = styled.div`
     width: 100%;
@@ -67,9 +98,9 @@ const ChartTitle = styled.div`
 `;
 
 const LegendContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 `;
 
 const LegendEntry = styled.div`
@@ -79,11 +110,11 @@ const LegendEntry = styled.div`
 `;
 
 const LegendColorBox = styled.div`
-  width: 12px;
-  height: 12px;
-  border-radius: 10px;
-  background-color: ${props => props.color};
-  margin-right: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 10px;
+    background-color: ${props => props.color};
+    margin-right: 5px;
 `;
 
 export default StackedBarChart;
