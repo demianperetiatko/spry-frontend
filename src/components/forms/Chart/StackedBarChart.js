@@ -91,7 +91,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                 </LegendContainer>
             </ChartHeader>
             <ResponsiveContainer width="100%" height={240}>
-                <BarChart data={data} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
+                <BarChart data={data} margin={{top: 8, right: 28, left: -10, bottom: 24}}>
                     <CartesianGrid
                         strokeDasharray="3 3"
                         stroke={colors.Neutral[40]}
@@ -118,7 +118,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                             dataKey={bar.dataKey}
                             stackId="a"
                             fill={bar.fill}
-                            maxBarSize={18}
+                            maxBarSize={data.length > 28 ? 9: 18}
                         />
                     ))}
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
