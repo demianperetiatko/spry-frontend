@@ -32,7 +32,6 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
         const findActiveLabel = () => {
             const today = new Date();
             const start = new Date(startDate);
-            const end = new Date(endDate);
             let activeEntry;
             if (typeView === "week") {
                 const weekStart = start;
