@@ -3,6 +3,7 @@ import {useEffect, useState} from "react";
 import {StackedBarChart, Icon} from "components/forms";
 import {getRequest} from "utils/api";
 import {Body1} from "styles/Typography";
+import {colors} from "styles/colors";
 
 const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
@@ -20,8 +21,8 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     }, [selMember, startDate, endDate, typeView])
 
     const barConfig = [
-        {dataKey: 'Recurring', fill: '#0088FE'},
-        {dataKey: 'One-time', fill: '#00C49F'},
+        {dataKey: 'Recurring', fill: colors.Chart[1]},
+        {dataKey: 'One-time', fill: colors.Chart[2]},
     ];
 
     const plotName = (
