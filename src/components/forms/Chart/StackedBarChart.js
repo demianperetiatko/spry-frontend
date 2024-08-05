@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import {colors} from "styles/colors";
 import {Body1, Helper} from "styles/Typography";
-import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip} from 'recharts';
+import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip, ReferenceLine} from 'recharts';
 
 const CustomCursor = ({x, y, width, height}) => {
     const midX = x + width / 2;
@@ -13,7 +13,7 @@ const CustomCursor = ({x, y, width, height}) => {
                 y1={y}
                 x2={midX}
                 y2={y + height}
-                stroke={colors.Neutral[30]}
+                stroke={colors.Neutral[40]}
                 strokeWidth={1}
             />
         </g>
@@ -40,7 +40,38 @@ const CustomTooltip = ({payload, label, active}) => {
     return null;
 };
 
-const StackedBarChart = ({title, data, xAxisKey, bars}) => {
+const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) => {
+
+    const CustomXAxisLabel = ({x, y, payload}) => {
+        const isSpecialLabel = payload.value === activeXAxisLabel;
+        return (
+            <g>
+                <text
+                    x={x}
+                    y={y}
+                    dy={15}
+                    textAnchor="middle"
+                    fill={isSpecialLabel ? colors.Neutral[80] : colors.Neutral[50]}
+                    fontSize={12}
+                    fontFamily="Roboto"
+                >
+                    {payload.value}
+                </text>
+                {isSpecialLabel && (
+                    <line
+                        x1={x}
+                        y1={0}
+                        x2={x}
+                        y2={y}
+                        stroke={colors.Neutral[40]}
+                        strokeWidth={1}
+                    />
+                )}
+            </g>
+        );
+    };
+
+
     return (
         <ChartContainer>
             <ChartHeader>
@@ -54,12 +85,19 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                     ))}
                 </LegendContainer>
             </ChartHeader>
-            <ResponsiveContainer width="100%" height={234}>
+            <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={data} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                    <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke={colors.Neutral[40]}
+                        height={1}
+                        vertical={false}
+                    />
                     <XAxis
                         dataKey={xAxisKey}
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
+                        tick={CustomXAxisLabel}
+                        axisLine={{stroke: colors.Neutral[40]}}
+                        tickLine={{stroke: colors.Neutral[40]}}
                     />
                     <YAxis
                         tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
@@ -68,7 +106,6 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                         tickLine={false}
                         axisLine={false}
                     />
-                    <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     {bars.map((bar, index) => (
                         <Bar
                             key={index}
@@ -78,6 +115,8 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                             barSize={17}
                         />
                     ))}
+                    <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
+                    <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
             </ResponsiveContainer>
         </ChartContainer>
@@ -92,7 +131,7 @@ const TooltipContainer = styled.div`
     justify-content: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     padding: 8px;
-    width: 125px;
+    width: 135px;
 `;
 
 const TooltipInfo = styled.div`

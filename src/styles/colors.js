@@ -29,5 +29,10 @@ export const colors = {
     },
     Blue: {
         20: '#D7E6FE',
+    },
+    Chart: {
+        1: '#165DFF',
+        2: '#14C9C9',
+        3: '#F7BA1E',
     }
 };
