@@ -57,20 +57,25 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                 >
                     {payload.value}
                 </text>
-                {isSpecialLabel && (
-                    <line
-                        x1={x}
-                        y1={0}
-                        x2={x}
-                        y2={y}
-                        stroke={colors.Neutral[40]}
-                        strokeWidth={1}
-                    />
-                )}
             </g>
         );
     };
 
+    const getReferenceLineProps = (data, xAxisKey, activeXAxisLabel) => {
+        if (Array.isArray(data)) {
+            const index = data.findIndex(item => item[xAxisKey] === activeXAxisLabel);
+            if (index !== -1) {
+                return {
+                    x: activeXAxisLabel,
+                    stroke: colors.Neutral[40],
+                    strokeWidth: 1
+                };
+            }
+        }
+        return null;
+    };
+
+    const referenceLineProps = getReferenceLineProps(data, xAxisKey, activeXAxisLabel);
 
     return (
         <ChartContainer>
@@ -115,6 +120,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                             maxBarSize={18}
                         />
                     ))}
+                    {referenceLineProps && <ReferenceLine {...referenceLineProps} />}
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
@@ -169,6 +175,7 @@ const LegendContainer = styled.div`
 const LegendEntry = styled.div`
     display: flex;
     align-items: center;
+    color: ${({theme}) => theme.colors.Neutral["70"]};
 `;
 
 const LegendColorBox = styled.div`
