@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import {colors} from "styles/colors";
 import {Body1, Helper} from "styles/Typography";
-import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip} from 'recharts';
+import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip, ReferenceLine} from 'recharts';
 
 const CustomCursor = ({x, y, width, height}) => {
     const midX = x + width / 2;
@@ -13,7 +13,7 @@ const CustomCursor = ({x, y, width, height}) => {
                 y1={y}
                 x2={midX}
                 y2={y + height}
-                stroke={colors.Neutral[30]}
+                stroke={colors.Neutral[40]}
                 strokeWidth={1}
             />
         </g>
@@ -56,19 +56,12 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
             </ChartHeader>
             <ResponsiveContainer width="100%" height={234}>
                 <BarChart data={data} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-                    <XAxis
-                        dataKey={xAxisKey}
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
+                    <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke={colors.Neutral[40]}
+                        height={1}
+                        vertical={false}
                     />
-                    <YAxis
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
-                        interval={0}
-                        tickCount={6}
-                        tickLine={false}
-                        axisLine={false}
-                    />
-                    <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     {bars.map((bar, index) => (
                         <Bar
                             key={index}
@@ -78,6 +71,21 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                             barSize={17}
                         />
                     ))}
+                     <YAxis
+                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
+                        interval={0}
+                        tickCount={6}
+                        tickLine={false}
+                        axisLine={false}
+                    />
+                     <XAxis
+                        dataKey={xAxisKey}
+                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
+                        axisLine={{stroke: colors.Neutral[40]}}
+                        tickLine={{stroke: colors.Neutral[40]}}
+                    />
+                    <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
+                    <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
             </ResponsiveContainer>
         </ChartContainer>
