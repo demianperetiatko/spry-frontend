@@ -6,7 +6,7 @@ import {formatDate} from "utils/date";
 import {Body1} from "styles/Typography";
 import {colors} from "styles/colors";
 
-import {isWithinInterval, parse} from 'date-fns';
+import {isWithinInterval, parse, endOfDay} from 'date-fns';
 
 const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
@@ -14,16 +14,18 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     useEffect(() => {
         const fetchData = async () => {
-            const params = {
-                start_date: startDate,
-                end_date: endDate,
-                type: typeView,
-            }
-            try {
-                const result = await getRequest("/team/chart/", params);
-                setPlotData(result.data);
-            } catch (error) {
-                console.error("Error fetching data:", error);
+            if (startDate && endDate && endDate) {
+                const params = {
+                    start_date: startDate,
+                    end_date: endDate,
+                    type: typeView,
+                }
+                try {
+                    const result = await getRequest("/team/chart/", params);
+                    setPlotData(result.data);
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                }
             }
         };
         fetchData();
@@ -41,9 +43,13 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
                 if (Array.isArray(plotData)) {
                     const active = plotData.find(item => {
                         const [start, end] = item['Date'].split(' - ');
-                        const weekStart = parse(start, 'MMM dd', new Date());
-                        const weekEnd = parse(end, 'MMM dd', new Date());
-                        return isWithinInterval(today, {start: weekStart, end: weekEnd});
+                        if (start && end) {
+                            const weekStart = parse(start, 'MMM dd', new Date());
+                            const weekEndDate = parse(end, 'MMM dd', new Date());
+                            const weekEnd = endOfDay(weekEndDate);
+                            return isWithinInterval(today, {start: weekStart, end: weekEnd});
+                        }
+                        return false;
                     })
                     activeEntry = active ? active['Date'] : ""
                 }
