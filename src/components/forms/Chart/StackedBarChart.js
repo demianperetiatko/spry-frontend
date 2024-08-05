@@ -1,19 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 import {colors} from "styles/colors";
-import {Helper} from "styles/Typography";
+import {Body1, Helper} from "styles/Typography";
 import {BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip} from 'recharts';
-
-function CustomTooltip({payload, label, active}) {
-    if (active && payload && payload.length) {
-        return (
-            <TooltipContainer>
-            </TooltipContainer>
-        );
-    }
-
-    return null;
-}
 
 const CustomCursor = ({x, y, width, height}) => {
     const midX = x + width / 2;
@@ -31,42 +20,61 @@ const CustomCursor = ({x, y, width, height}) => {
     );
 };
 
+const CustomTooltip = ({payload, label, active}) => {
+    if (active && payload && payload.length) {
+        return (
+            <TooltipContainer>
+                <Body1>{label}</Body1>
+                {payload.map((info, index) => (
+                    <TooltipInfo key={index}>
+                        <LegendEntry>
+                            <LegendColorBox color={info.fill}/>
+                            <Helper>{info.dataKey}</Helper>
+                        </LegendEntry>
+                        <Helper>{info.value}</Helper>
+                    </TooltipInfo>
+                ))}
+            </TooltipContainer>
+        );
+    }
+    return null;
+};
 
-const StackedBarChart = ({name, plotData, xAxisKey, barConfigs}) => {
+const StackedBarChart = ({title, data, xAxisKey, bars}) => {
     return (
         <ChartContainer>
             <ChartHeader>
-                <ChartTitle>{name}</ChartTitle>
+                <ChartTitle>{title}</ChartTitle>
                 <LegendContainer>
-                    {barConfigs.map((config, index) => (
+                    {bars.map((bar, index) => (
                         <LegendEntry key={index}>
-                            <LegendColorBox color={config.fill}/>
-                            <Helper>{config.dataKey}</Helper>
+                            <LegendColorBox color={bar.fill}/>
+                            <Helper>{bar.dataKey}</Helper>
                         </LegendEntry>
                     ))}
                 </LegendContainer>
             </ChartHeader>
             <ResponsiveContainer width="100%" height={234}>
-                <BarChart data={plotData} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
+                <BarChart data={data} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false}/>
                     <XAxis
                         dataKey={xAxisKey}
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors['Neutral'][50]}}
+                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
                     />
                     <YAxis
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors['Neutral'][50]}}
+                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
                         interval={0}
                         tickCount={6}
                         tickLine={false}
                         axisLine={false}
                     />
-                    <Tooltip content={<CustomTooltip />} cursor={<CustomCursor />} />
-                    {barConfigs.map((config, index) => (
+                    <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
+                    {bars.map((bar, index) => (
                         <Bar
                             key={index}
-                            dataKey={config.dataKey}
+                            dataKey={bar.dataKey}
                             stackId="a"
-                            fill={config.fill}
+                            fill={bar.fill}
                             barSize={17}
                         />
                     ))}
@@ -74,9 +82,24 @@ const StackedBarChart = ({name, plotData, xAxisKey, barConfigs}) => {
             </ResponsiveContainer>
         </ChartContainer>
     );
-}
+};
 
-const TooltipContainer = styled.div``;
+// Styled components
+const TooltipContainer = styled.div`
+    box-sizing: border-box;
+    background: ${({theme}) => theme.colors.Neutral["0"]};
+    border-radius: 8px;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    width: 125px;
+`;
+
+const TooltipInfo = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+`;
 
 const ChartContainer = styled.div`
     width: 100%;
@@ -101,11 +124,11 @@ const LegendContainer = styled.div`
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 16px;
 `;
 
 const LegendEntry = styled.div`
     display: flex;
-    margin: 0 0 0 16px;
     align-items: center;
 `;
 
