@@ -40,7 +40,38 @@ const CustomTooltip = ({payload, label, active}) => {
     return null;
 };
 
-const StackedBarChart = ({title, data, xAxisKey, bars}) => {
+const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) => {
+
+    const CustomXAxisLabel = ({x, y, payload}) => {
+        const isSpecialLabel = payload.value === activeXAxisLabel;
+        return (
+            <g>
+                <text
+                    x={x}
+                    y={y}
+                    dy={9}
+                    textAnchor="middle"
+                    fill={isSpecialLabel ? colors.Neutral[80] : colors.Neutral[50]}
+                    fontSize={12}
+                    fontFamily="Roboto"
+                >
+                    {payload.value}
+                </text>
+                {isSpecialLabel && (
+                    <line
+                        x1={x}
+                        y1={0}
+                        x2={x}
+                        y2={y}
+                        stroke={colors.Neutral[40]}
+                        strokeWidth={1}
+                    />
+                )}
+            </g>
+        );
+    };
+
+
     return (
         <ChartContainer>
             <ChartHeader>
@@ -62,6 +93,12 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                         height={1}
                         vertical={false}
                     />
+                    <XAxis
+                        dataKey={xAxisKey}
+                        tick={CustomXAxisLabel}
+                        axisLine={{stroke: colors.Neutral[40]}}
+                        tickLine={{stroke: colors.Neutral[40]}}
+                    />
                     {bars.map((bar, index) => (
                         <Bar
                             key={index}
@@ -71,19 +108,14 @@ const StackedBarChart = ({title, data, xAxisKey, bars}) => {
                             barSize={17}
                         />
                     ))}
-                     <YAxis
+                    <YAxis
                         tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
                         interval={0}
                         tickCount={6}
                         tickLine={false}
                         axisLine={false}
                     />
-                     <XAxis
-                        dataKey={xAxisKey}
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
-                        axisLine={{stroke: colors.Neutral[40]}}
-                        tickLine={{stroke: colors.Neutral[40]}}
-                    />
+
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
