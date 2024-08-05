@@ -2,11 +2,13 @@ import styled from "styled-components";
 import {useEffect, useState} from "react";
 import {StackedBarChart, Icon} from "components/forms";
 import {getRequest} from "utils/api";
+import {formatDate} from "utils/date";
 import {Body1} from "styles/Typography";
 import {colors} from "styles/colors";
 
 const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
+    const today = formatDate(new Date(), "MMM dd")
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -34,10 +36,14 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     return (
         <Container>
-            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}/>
-            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}/>
-            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}/>
-            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}/>
+            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}
+                             activeXAxisLabel={today}/>
+            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}
+                             activeXAxisLabel={today}/>
+            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}
+                             activeXAxisLabel={today}/>
+            <StackedBarChart title={plotName} data={plotData} xAxisKey="Date" bars={barConfig}
+                             activeXAxisLabel={today}/>
         </Container>
     );
 };
