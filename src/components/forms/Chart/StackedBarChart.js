@@ -49,7 +49,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                 <text
                     x={x}
                     y={y}
-                    dy={9}
+                    dy={15}
                     textAnchor="middle"
                     fill={isSpecialLabel ? colors.Neutral[80] : colors.Neutral[50]}
                     fontSize={12}
@@ -85,7 +85,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                     ))}
                 </LegendContainer>
             </ChartHeader>
-            <ResponsiveContainer width="100%" height={234}>
+            <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={data} margin={{top: 8, right: 20, left: -10, bottom: 24}}>
                     <CartesianGrid
                         strokeDasharray="3 3"
@@ -99,6 +99,13 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                         axisLine={{stroke: colors.Neutral[40]}}
                         tickLine={{stroke: colors.Neutral[40]}}
                     />
+                    <YAxis
+                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
+                        interval={0}
+                        tickCount={6}
+                        tickLine={false}
+                        axisLine={false}
+                    />
                     {bars.map((bar, index) => (
                         <Bar
                             key={index}
@@ -108,14 +115,6 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                             barSize={17}
                         />
                     ))}
-                    <YAxis
-                        tick={{fontSize: 12, fontFamily: 'Roboto', fill: colors.Neutral[50]}}
-                        interval={0}
-                        tickCount={6}
-                        tickLine={false}
-                        axisLine={false}
-                    />
-
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
@@ -132,7 +131,7 @@ const TooltipContainer = styled.div`
     justify-content: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     padding: 8px;
-    width: 125px;
+    width: 135px;
 `;
 
 const TooltipInfo = styled.div`
