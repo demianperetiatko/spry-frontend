@@ -42,12 +42,9 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
                     activeEntry = `${formatDate(weekStart, "MMM dd")} - ${formatDate(weekEnd, "MMM dd")}`;
                 }
             } else if (typeView === "day") {
-                // Check if today is within the daily range
-                if (today >= start && today <= end) {
-                    activeEntry = formatDate(today, "MMM dd");
-                }
+                activeEntry = formatDate(today, "MMM dd");
             }
-            setActiveLabel(activeEntry || "");
+            setActiveLabel(activeEntry);
         };
         findActiveLabel();
     }, [startDate, endDate, typeView]);

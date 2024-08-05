@@ -111,6 +111,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                         tickLine={false}
                         axisLine={false}
                     />
+                    {referenceLineProps && <ReferenceLine {...referenceLineProps} />}
                     {bars.map((bar, index) => (
                         <Bar
                             key={index}
@@ -120,7 +121,6 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                             maxBarSize={18}
                         />
                     ))}
-                    {referenceLineProps && <ReferenceLine {...referenceLineProps} />}
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
                     <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1}/>
                 </BarChart>
