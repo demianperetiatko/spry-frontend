@@ -112,7 +112,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                             dataKey={bar.dataKey}
                             stackId="a"
                             fill={bar.fill}
-                            barSize={17}
+                            maxBarSize={18}
                         />
                     ))}
                     <Tooltip content={<CustomTooltip/>} cursor={<CustomCursor/>}/>
