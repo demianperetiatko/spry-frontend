@@ -14,16 +14,18 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     useEffect(() => {
         const fetchData = async () => {
-            const params = {
-                start_date: startDate,
-                end_date: endDate,
-                type: typeView,
-            }
-            try {
-                const result = await getRequest("/team/chart/", params);
-                setPlotData(result.data);
-            } catch (error) {
-                console.error("Error fetching data:", error);
+            if (startDate && endDate && endDate) {
+                const params = {
+                    start_date: startDate,
+                    end_date: endDate,
+                    type: typeView,
+                }
+                try {
+                    const result = await getRequest("/team/chart/", params);
+                    setPlotData(result.data);
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                }
             }
         };
         fetchData();
