@@ -6,6 +6,8 @@ import {formatDate} from "utils/date";
 import {Body1} from "styles/Typography";
 import {colors} from "styles/colors";
 
+import {isWithinInterval, parse} from 'date-fns';
+
 const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
     const [plotData, setPlotData] = useState("");
     const [activeLabel, setActiveLabel] = useState("");
@@ -28,25 +30,28 @@ const PlotsContainer = ({selMember, startDate, endDate, typeView}) => {
 
     }, [selMember, startDate, endDate, typeView])
 
+
     useEffect(() => {
         const findActiveLabel = () => {
+            let activeEntry = "";
             const today = new Date();
-            const start = new Date(startDate);
-            let activeEntry;
-            if (typeView === "week") {
-                const weekStart = start;
-                const weekEnd = new Date(start);
-                weekEnd.setDate(weekEnd.getDate() + 6);
-                if (today >= weekStart && today <= weekEnd) {
-                    activeEntry = `${formatDate(weekStart, "MMM dd")} - ${formatDate(weekEnd, "MMM dd")}`;
+            if (typeView === "day") {
+                activeEntry = formatDate(today, "MMM d");
+            } else if (typeView === "week") {
+                if (Array.isArray(plotData)) {
+                    const active = plotData.find(item => {
+                        const [start, end] = item['Date'].split(' - ');
+                        const weekStart = parse(start, 'MMM dd', new Date());
+                        const weekEnd = parse(end, 'MMM dd', new Date());
+                        return isWithinInterval(today, {start: weekStart, end: weekEnd});
+                    })
+                    activeEntry = active ? active['Date'] : ""
                 }
-            } else if (typeView === "day") {
-                activeEntry = formatDate(today, "MMM dd");
             }
             setActiveLabel(activeEntry);
         };
         findActiveLabel();
-    }, [startDate, endDate, typeView]);
+    }, [plotData, typeView, setActiveLabel]);
 
     const barConfig = [
         {dataKey: 'Recurring', fill: colors.Chart[1]},
