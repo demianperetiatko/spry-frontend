@@ -33,51 +33,50 @@ const router = [
     {
         path: "/",
         loader: protectedLoader,
-        Component: ProtectedLayout,
-        errorElement: <NotFound/>,
+        element: <ProtectedLayout />,
+        errorElement: <NotFound />,
         children: [
-           {
-               index: true,
-               element: <Navigate to="team_view" replace/>,
-           }, {
-                path: "/team_view",
-                Component: TeamLayout,
+            {
+                index: true,
+                element: <Navigate to="team_view" replace />,
+            }, {
+                path: "team_view",
+                element: <TeamLayout />,
                 children: [
                     {
                         index: true,
-                        element: <Navigate to="overview" replace/>,
+                        element: <Navigate to="overview" replace />,
                     }, {
                         path: "overview",
-                        Component: OverviewPage,
+                        element: <OverviewPage />,
                     }, {
                         path: "insights",
-                        Component: Insights,
+                        element: <Insights />,
                     }
-
                 ]
             },
             {
                 path: "invite",
-                Component: InvitePage,
+                element: <InvitePage />,
             }, {
-                path: "/agenda",
-                Component: Agenda,
+                path: "agenda",
+                element: <Agenda />,
             }, {
-                path: "/feedback_loop",
-                Component: FeedbackLoop,
+                path: "feedback_loop",
+                element: <FeedbackLoop />,
             }, {
-                path: "/personal_view",
-                Component: PersonalView,
+                path: "personal_view",
+                element: <PersonalView />,
             }, {
-                path: "/settings",
-                Component: Settings,
+                path: "settings",
+                element: <Settings />,
             },
         ]
     },
     {
         path: "/login",
         loader: loginLoader,
-        Component: LoginPage,
+        element: <LoginPage />,
     },
 ];
 

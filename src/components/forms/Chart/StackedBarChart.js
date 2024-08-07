@@ -90,7 +90,7 @@ const StackedBarChart = ({title, data, xAxisKey, bars, activeXAxisLabel = ""}) =
                     ))}
                 </LegendContainer>
             </ChartHeader>
-            <ResponsiveContainer width="100%" height={240}>
+            <ResponsiveContainer width="100%" height={264}>
                 <BarChart data={data} margin={{top: 8, right: 28, left: -10, bottom: 24}}>
                     <CartesianGrid
                         strokeDasharray="3 3"
@@ -153,7 +153,7 @@ const ChartContainer = styled.div`
 `;
 
 const ChartHeader = styled.div`
-    padding: 16px 20px;
+    padding: 16px 28px 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
