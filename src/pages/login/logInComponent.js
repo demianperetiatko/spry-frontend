@@ -23,7 +23,7 @@ const LogInComponent = () => {
         try {
             await authProvider.signInGoogle();
             // await authProvider.signInExtension();
-            window.open('/')
+            window.open('/team_view/overview/');
         } catch (error) {
             console.log(error.message);
         }
