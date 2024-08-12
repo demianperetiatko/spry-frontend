@@ -47,7 +47,7 @@ const TooltipBox = styled.div`
     left: 50%;
     transform: translateX(-50%);
     margin-bottom: 8px;
-    padding: 8px 12px;
+    padding: 6px 10px;
     border-radius: 6px;
     background-color: ${({theme}) => theme.colors.Neutral["80"]};
     color: ${({theme}) => theme.colors.Neutral["15"]};
