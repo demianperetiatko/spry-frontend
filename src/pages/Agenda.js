@@ -3,7 +3,7 @@ const Agenda = () => {
     return (
         <>
             <div style={{ 'margin': '100px' }}>
-                  <InfoTooltip  tooltip="Tooltip"/>
+                  <InfoTooltip  text="Tooltip"/>
             </div>
 
         </>

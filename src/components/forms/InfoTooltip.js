@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import {Icon} from 'components/forms';
 import {Helper} from 'styles/Typography';
 
-const InfoTooltip = ({tooltip}) => {
+const InfoTooltip = ({text}) => {
     const [isVisible, setIsVisible] = useState(false);
     const showTooltip = () => setIsVisible(true);
     const hideTooltip = () => setIsVisible(false);
@@ -18,7 +18,7 @@ const InfoTooltip = ({tooltip}) => {
             </TooltipIcon>
             {isVisible && (
                 <TooltipBox>
-                    <Helper>{tooltip}</Helper>
+                    <Helper>{text}</Helper>
                 </TooltipBox>
             )}
         </TooltipContainer>
