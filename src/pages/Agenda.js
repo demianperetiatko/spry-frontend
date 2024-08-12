@@ -1,8 +1,13 @@
+import {InfoTooltip} from 'components/forms';
 const Agenda = () => {
     return (
-    <>
-        <p>Agenda</p>
-    </>
-)};
+        <>
+            <div style={{ 'margin': '100px' }}>
+                  <InfoTooltip  text="Tooltip"/>
+            </div>
+
+        </>
+    )
+};
 
 export default Agenda;

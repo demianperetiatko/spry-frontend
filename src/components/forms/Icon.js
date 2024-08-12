@@ -141,7 +141,7 @@ const dictWithIcons = {
 };
 
 
-const Icon = ({type, size = 16, fill = 'currentColor'}) => {
+const Icon = ({type, size = 18, fill = 'currentColor'}) => {
     const IconComponent = dictWithIcons[type];
     if (!IconComponent) return null;
     return (
