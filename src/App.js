@@ -9,7 +9,6 @@ import {
 } from "react-router-dom";
 
 import LoginPage from "pages/login";
-import InvitePage from "pages/invite";
 import {onAuthStateChanged} from "firebase/auth";
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
@@ -54,10 +53,6 @@ const router = [
                         element: <Insights />,
                     }
                 ]
-            },
-            {
-                path: "invite",
-                element: <InvitePage />,
             }, {
                 path: "agenda",
                 element: <Agenda />,
