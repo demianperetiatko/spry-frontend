@@ -1,12 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
-import {Label} from "components/forms";
+import SwitchLabel from "./SwitchLabel";
 
 
 const Checkbox = ({ label, value, onChange }) => (
   <CheckboxContainer>
     <StyledCheckbox checked={value} onChange={onChange} />
-    <Label text={label}/>
+    <SwitchLabel text={label}/>
   </CheckboxContainer>
 );
 
