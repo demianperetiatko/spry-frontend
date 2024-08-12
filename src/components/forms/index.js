@@ -13,9 +13,17 @@ import DropDownLabel from "./DropDown/DropDownLabel";
 import SearchableSelect from './Select/SearchableSelect';
 import Select from './Select/Select';
 
+import Toggle from "./Switch/Toggle";
+import Checkbox from "./Switch/Checkbox"
+
+import InfoTooltip from "./InfoTooltip";
 
 export {DropDownContainer, DropDownBlock, DropDownItem,DropDownLabel}
 
 export {Select, SearchableSelect}
+
+export {Toggle, Checkbox}
+
+export {InfoTooltip}
 
 export {Button, ButtonLogIn, Icon, StackedBarChart, Input,Label}
