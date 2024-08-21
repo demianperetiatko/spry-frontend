@@ -17,7 +17,7 @@ import TeamLayout from "components/layout/TeamLayout";
 import OverviewPage from "pages/team_view/overview"
 import Insights from "pages/team_view/Insights";
 
-import Agenda from "pages/Agenda";
+import AgendaPage from "pages/agenda";
 import FeedbackLoop from "pages/FeedbackLoop";
 import PersonalView from "pages/PersonalView";
 import Settings from "pages/Settings";
@@ -55,7 +55,7 @@ const router = [
                 ]
             }, {
                 path: "agenda",
-                element: <Agenda />,
+                element: <AgendaPage/>,
             }, {
                 path: "feedback_loop",
                 element: <FeedbackLoop />,
