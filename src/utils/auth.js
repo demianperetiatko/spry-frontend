@@ -36,7 +36,7 @@ export const authProvider = {
             photoURL,
         }
         chrome.runtime.sendMessage(
-            process.env.REACT_APP_EXTENSION_ID,
+            "neeejkmamhpfacjdnbeoblbkplgdgihf",
             {user: userInfo, action: 'login'},
             function (response) {
                 if (!response.success) console.log(response);
