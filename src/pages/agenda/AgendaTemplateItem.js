@@ -39,6 +39,7 @@ const ItemName = styled.div`
     align-items: center;
     color: ${({ theme }) => theme.colors.Neutral["80"]};
     margin-bottom: 12px;
+    height: 24px;
 `;
 
 const ItemDescription = styled.div`
