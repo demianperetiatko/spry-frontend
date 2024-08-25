@@ -10,7 +10,7 @@ const Button = ({
                     iconPosition = "left",
                     disabled = false,
                     type = 'primary',
-                    size = 'small',
+                    size = 'medium',
                 }) => {
     return (
         <StyledButton
@@ -20,9 +20,9 @@ const Button = ({
             buttonSize={size}
             hasText={!!text}
         >
-            {icon && iconPosition === 'left' && <Icon type={icon} size={18}/>}
+            {icon && iconPosition === 'left' && <Icon type={icon} size={getIconSize(size)}/>}
             {text && <Subheader1>{text}</Subheader1>}
-            {icon && iconPosition === 'right' && <Icon type={icon} size={18}/>}
+            {icon && iconPosition === 'right' && <Icon type={icon} size={getIconSize(size)}/>}
         </StyledButton>
     );
 };
@@ -88,21 +88,28 @@ const buttonStyles = {
 
 const getSizeStyles = (size, hasText) => {
     const sizeStyles = {
-        medium: {
+        large: {
             height: '40px',
             padding: hasText ? '11px 16px' : '11px',
             borderRadius: '8px',
         },
-        small: {
+        medium: {
             height: '32px',
             padding: hasText ? '7px 12px' : '7px',
             borderRadius: '6px',
         },
+        small: {
+            height: '24px',
+            padding: hasText ? '4px 8px' : '4px',
+            borderRadius: '4px',
+        },
     };
-    return sizeStyles[size]
+    return sizeStyles[size];
 };
 
-
+const getIconSize = (buttonSize) => {
+    return buttonSize === 'small' ? 16 : 18;
+};
 
 const StyledButton = styled.button`
     cursor: pointer;
