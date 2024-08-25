@@ -1,16 +1,21 @@
 import {Subheader1, Helper} from "styles/Typography";
 import styled from "styled-components";
-
+import {useState} from "react";
+import {Button} from "components/forms";
 const AgendaTemplateItem = ({name, description}) => {
+     const [isHover, setIsHover] = useState(false);
     return (
-        <ItemContainer>
+        <ItemContainer
+            onMouseEnter={() => setIsHover(true)}
+            onMouseLeave={() => setIsHover(false)}
+        >
             <ItemName>
                 <Subheader1>{name}</Subheader1>
+                {isHover && <Button icon="more-2-fill" type="secondary" size="small"/>}
             </ItemName>
             <ItemDescription>
                 <Helper>{description}</Helper>
             </ItemDescription>
-
         </ItemContainer>
     )
 };
@@ -21,6 +26,7 @@ const ItemContainer = styled.div`
     width: 247px;
     padding: 16px;
     border-radius: 8px;
+    overflow-y: auto;
     &:hover{
         border: 1px solid ${({ theme }) => theme.colors.Neutral["50"]}
     }  
@@ -28,9 +34,13 @@ const ItemContainer = styled.div`
 `
 
 const ItemName = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     color: ${({ theme }) => theme.colors.Neutral["80"]};
     margin-bottom: 12px;
-`
+`;
+
 const ItemDescription = styled.div`
     color: ${({ theme }) => theme.colors.Neutral["60"]};
 `
