@@ -1,6 +1,7 @@
-import { Heading2 } from "styles/Typography";
+import {Heading2, Heading3} from "styles/Typography";
 import styled from "styled-components";
 import ItemList from "./Template/ItemList";
+import MeetingList from "./Meeting/List";
 
 const AgendaPage = () => {
     return (
@@ -14,7 +15,12 @@ const AgendaPage = () => {
                 </MainContent>
             </AgendaContent>
             <MeetingContent>
-                <p>1234</p>
+                 <HeaderContent>
+                    <Heading3>Meetings without agenda</Heading3>
+                </HeaderContent>
+                <MainContent>
+                    <MeetingList/>
+                </MainContent>
             </MeetingContent>
         </PageContainer>
     )
@@ -22,7 +28,8 @@ const AgendaPage = () => {
 
 const PageContainer = styled.div`
     display: flex;
-    height: 100%;
+    height: 100vh;
+    overflow: hidden;
 `;
 
 const AgendaContent = styled.div`
@@ -30,20 +37,21 @@ const AgendaContent = styled.div`
 `;
 
 const MeetingContent = styled.div`
-    width: 334px;
-    overflow-y: auto;
+    width: auto;
     background-color: ${({theme}) => theme.colors.Neutral["15"]};
-    
+
 `;
 
 const HeaderContent = styled.div`
+    height: 24px;
     padding: 16px 32px;
-    border-bottom: 1px solid ${({ theme }) => theme.colors.Neutral["30"]};
+    border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
 `;
 
 const MainContent = styled.div`
     flex: 1;
     overflow-y: auto;
+    height: calc(100% - 121px);
     padding: 32px;
 `;
 
