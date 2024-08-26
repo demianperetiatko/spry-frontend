@@ -3,7 +3,7 @@ import styled from "styled-components";
 import {Icon} from "components/forms";
 import {useState} from "react";
 
-const CreateTemplateItem = () => {
+const ItemCreate = () => {
     const [isHover, setIsHover] = useState(false);
 
     return (
@@ -50,4 +50,4 @@ const PlusContainer = styled.div`
     margin: 0 auto;
 `;
 
-export default CreateTemplateItem;
+export default ItemCreate;

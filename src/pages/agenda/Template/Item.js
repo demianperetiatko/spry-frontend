@@ -2,7 +2,7 @@ import {Subheader1, Helper} from "styles/Typography";
 import styled from "styled-components";
 import {useState} from "react";
 import {Button} from "components/forms";
-const AgendaTemplateItem = ({name, description}) => {
+const Item = ({name, description}) => {
      const [isHover, setIsHover] = useState(false);
     return (
         <ItemContainer
@@ -45,4 +45,4 @@ const ItemName = styled.div`
 const ItemDescription = styled.div`
     color: ${({ theme }) => theme.colors.Neutral["60"]};
 `
-export default AgendaTemplateItem;
+export default Item;
