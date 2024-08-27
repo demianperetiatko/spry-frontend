@@ -79,6 +79,7 @@ const MainContent = styled.div`
     overflow-y: auto;
     height: calc(100% - 121px);
     padding: 20px;
+    text-align: center;
 `;
 
 export default AgendaPage;
