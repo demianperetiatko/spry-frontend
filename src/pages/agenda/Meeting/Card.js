@@ -29,7 +29,7 @@ const MeetingCard = ({title, description}) => {
 const CardContainer = styled.div`
     position: relative;
     height: 50px;
-    width: 279px;
+    width: 262px;
     padding: 16px;
     border-radius: 8px;
     background-color: ${({ theme }) => theme.colors.Neutral["0"]};

@@ -22,7 +22,8 @@ const ContainerAgendas = styled.div`
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    justify-content: center;
+    max-width: 880px;
+    margin: auto;
 `;
 
 
