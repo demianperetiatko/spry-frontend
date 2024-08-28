@@ -23,7 +23,7 @@ const Item = ({name, description}) => {
 
 const ItemContainer = styled.div`
     height: 136px;
-    width: 279px;
+    width: 280px;
     padding: 16px;
     border-radius: 8px;
     box-sizing: border-box;
