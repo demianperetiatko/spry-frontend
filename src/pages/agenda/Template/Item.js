@@ -43,6 +43,7 @@ const ItemName = styled.div`
 `;
 
 const ItemDescription = styled.div`
+    text-align: left;
     color: ${({ theme }) => theme.colors.Neutral["60"]};
 `
 export default Item;

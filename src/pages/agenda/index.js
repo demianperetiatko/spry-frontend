@@ -14,7 +14,7 @@ const AgendaPage = () => {
     return (
         <PageContainer>
             <AgendaContent>
-                <HeaderContent>
+                <AgendaHeader>
                     <Heading2>Agenda</Heading2>
                     <LinksContainer>
                         <Button text="How it works?" type={'tertiary'}/>
@@ -22,22 +22,23 @@ const AgendaPage = () => {
                             <Button text="Meetings w/o agenda" type={'secondary'} onClick={handleShowMeeting}/>}
                         <Button icon="add-line" type={'primary'}/>
                     </LinksContainer>
-                </HeaderContent>
-                <MainContent>
+                </AgendaHeader>
+                <AgendaMain>
                     <ItemList/>
-                </MainContent>
+                </AgendaMain>
             </AgendaContent>
-            {showMeeting && <MeetingContent>
-                <HeaderContent>
-                    <Heading3>Meetings without agenda</Heading3>
-                    <LinksContainer>
-                        <Button icon="close-line" type='tertiary' onClick={handleShowMeeting}/>
-                    </LinksContainer>
-                </HeaderContent>
-                <MainContent>
-                    <MeetingList/>
-                </MainContent>
-            </MeetingContent>
+            {showMeeting &&
+                <MeetingContent>
+                    <MeetingHeader>
+                        <Heading3>Meetings without agenda</Heading3>
+                        <LinksContainer>
+                            <Button icon="close-line" type='tertiary' onClick={handleShowMeeting}/>
+                        </LinksContainer>
+                    </MeetingHeader>
+                    <MeetingMain>
+                        <MeetingList/>
+                    </MeetingMain>
+                </MeetingContent>
             }
         </PageContainer>
     )
@@ -53,33 +54,43 @@ const AgendaContent = styled.div`
     flex: 1;
 `;
 
-const MeetingContent = styled.div`
-    width: auto;
-    background-color: ${({theme}) => theme.colors.Neutral["15"]};
-
-`;
-
-const HeaderContent = styled.div`
+const AgendaHeader = styled.div`
     display: flex;
     align-items: center;
-    height: 24px;
     padding: 16px 32px;
     border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
     justify-content: space-between;
 `;
-
 
 const LinksContainer = styled.div`
     display: flex;
     align-items: center;
     gap: 16px;
 `;
-const MainContent = styled.div`
-    flex: 1;
+
+const AgendaMain = styled.div`
     overflow-y: auto;
     height: calc(100% - 121px);
     padding: 20px;
     text-align: center;
 `;
+
+const MeetingContent = styled.div`
+    width: auto;
+    background-color: ${({theme}) => theme.colors.Neutral["15"]};
+`;
+
+const MeetingHeader = styled.div`
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
+    justify-content: space-between;
+`
+const MeetingMain = styled.div`
+    padding: 20px;
+    height: calc(100% - 121px);
+    overflow-y: auto;
+`
 
 export default AgendaPage;

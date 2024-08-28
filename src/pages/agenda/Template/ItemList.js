@@ -21,10 +21,9 @@ const ItemList = () => {
 const ContainerAgendas = styled.div`
     display: inline-flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
     max-width: 880px;
-    flex-direction: row;
-    justify-content: center;
 `;
 
 
