@@ -2,26 +2,49 @@ import {Heading2, Heading3} from "styles/Typography";
 import styled from "styled-components";
 import ItemList from "./Template/ItemList";
 import MeetingList from "./Meeting/List";
+import {Button} from "components/forms"
+import {useState} from "react";
+import Banner from "./Banner";
 
 const AgendaPage = () => {
+    const [showMeeting, setShowMeeting] = useState(false);
+    const handleShowMeeting = () => {
+        setShowMeeting(!showMeeting);
+    }
+
     return (
         <PageContainer>
             <AgendaContent>
-                <HeaderContent>
+                <AgendaHeader>
                     <Heading2>Agenda</Heading2>
-                </HeaderContent>
-                <MainContent>
-                    <ItemList/>
-                </MainContent>
+                    <LinksContainer>
+                        <Button text="How it works?" type={'tertiary'}/>
+                        {!showMeeting &&
+                            <Button text="Meetings w/o agenda" type={'secondary'} onClick={handleShowMeeting}/>}
+                        <Button icon="add-line" type={'primary'}/>
+                    </LinksContainer>
+                </AgendaHeader>
+                <div>
+                    <Banner/>
+                    <AgendaMain>
+
+                        <ItemList/>
+                    </AgendaMain>
+                </div>
             </AgendaContent>
-            <MeetingContent>
-                 <HeaderContent>
-                    <Heading3>Meetings without agenda</Heading3>
-                </HeaderContent>
-                <MainContent>
-                    <MeetingList/>
-                </MainContent>
-            </MeetingContent>
+            {showMeeting &&
+                <MeetingContent>
+                    <MeetingHeader>
+                        <Heading3>Meetings without agenda</Heading3>
+                        <LinksContainer>
+                            <Button icon="close-line" type='tertiary' onClick={handleShowMeeting}/>
+                        </LinksContainer>
+                    </MeetingHeader>
+                    <MeetingMain>
+                        <MeetingList/>
+                    </MeetingMain>
+                </MeetingContent>
+            }
         </PageContainer>
     )
 };
@@ -36,23 +59,43 @@ const AgendaContent = styled.div`
     flex: 1;
 `;
 
+const AgendaHeader = styled.div`
+    display: flex;
+    align-items: center;
+    padding: 16px 32px;
+    border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
+    justify-content: space-between;
+`;
+
+const LinksContainer = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 16px;
+`;
+
+const AgendaMain = styled.div`
+    overflow-y: auto;
+    height: calc(100% - 121px);
+    padding: 20px;
+    text-align: center;
+`;
+
 const MeetingContent = styled.div`
     width: auto;
     background-color: ${({theme}) => theme.colors.Neutral["15"]};
-
 `;
 
-const HeaderContent = styled.div`
-    height: 24px;
-    padding: 16px 32px;
+const MeetingHeader = styled.div`
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
     border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
-`;
-
-const MainContent = styled.div`
-    flex: 1;
-    overflow-y: auto;
+    justify-content: space-between;
+`
+const MeetingMain = styled.div`
+    padding: 20px;
     height: calc(100% - 121px);
-    padding: 32px;
-`;
+    overflow-y: auto;
+`
 
 export default AgendaPage;

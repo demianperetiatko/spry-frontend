@@ -1,9 +1,9 @@
-import {Subheader1, Helper} from "styles/Typography";
+import { Subheader1, Helper } from "styles/Typography";
 import styled from "styled-components";
-import {useState} from "react";
-import {Button} from "components/forms";
+import { useState } from "react";
+import { Button } from "components/forms";
 
-const MeetingCard = ({title, description}) => {
+const MeetingCard = ({ title, dateStart, timeStart, period }) => {
     const [isHover, setIsHover] = useState(false);
 
     return (
@@ -15,12 +15,12 @@ const MeetingCard = ({title, description}) => {
                 <Subheader1>{title}</Subheader1>
                 {isHover && (
                     <ButtonOverlay>
-                        <Button text="Add agenda" size="small"/>
+                        <Button text="Add agenda" size="small" />
                     </ButtonOverlay>
                 )}
             </CardTitle>
             <CardDetails>
-                <Helper>{description}</Helper>
+                <Helper>{dateStart} &bull; {timeStart} &bull; ({period}) &bull; 2 guests</Helper>
             </CardDetails>
         </CardContainer>
     );
@@ -28,13 +28,15 @@ const MeetingCard = ({title, description}) => {
 
 const CardContainer = styled.div`
     position: relative;
-    height: 50px;
-    width: 279px;
+    height: 82px;
+    width: 294px;
     padding: 16px;
     border-radius: 8px;
     background-color: ${({ theme }) => theme.colors.Neutral["0"]};
+    box-sizing: border-box;
+
     &:hover {
-        border: 1px solid ${({ theme }) => theme.colors.Neutral["50"]};
+        box-shadow: 0 0 0 1px ${({ theme }) => theme.colors.Neutral["50"]};
     }
 `;
 
@@ -45,7 +47,6 @@ const CardTitle = styled.div`
     align-items: center;
     color: ${({ theme }) => theme.colors.Neutral["80"]};
     margin-bottom: 12px;
-    height: 24px;
 `;
 
 const ButtonOverlay = styled.div`
