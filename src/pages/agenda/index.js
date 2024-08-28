@@ -4,6 +4,7 @@ import ItemList from "./Template/ItemList";
 import MeetingList from "./Meeting/List";
 import {Button} from "components/forms"
 import {useState} from "react";
+import Banner from "./Banner";
 
 const AgendaPage = () => {
     const [showMeeting, setShowMeeting] = useState(false);
@@ -23,9 +24,13 @@ const AgendaPage = () => {
                         <Button icon="add-line" type={'primary'}/>
                     </LinksContainer>
                 </AgendaHeader>
-                <AgendaMain>
-                    <ItemList/>
-                </AgendaMain>
+                <div>
+                    <Banner/>
+                    <AgendaMain>
+
+                        <ItemList/>
+                    </AgendaMain>
+                </div>
             </AgendaContent>
             {showMeeting &&
                 <MeetingContent>
