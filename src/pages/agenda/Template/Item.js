@@ -22,15 +22,15 @@ const Item = ({name, description}) => {
 
 
 const ItemContainer = styled.div`
-    height: 104px;
-    width: 247px;
+    height: 136px;
+    width: 280px;
     padding: 16px;
     border-radius: 8px;
-    overflow-y: auto;
-    &:hover{
-        border: 1px solid ${({ theme }) => theme.colors.Neutral["50"]}
-    }  
-    background-color: ${({ theme }) => theme.colors.Neutral["15"]};
+    box-sizing: border-box;
+    background-color: ${({theme}) => theme.colors.Neutral["15"]};
+    &:hover {
+        box-shadow: 0 0 0 1px ${({theme}) => theme.colors.Neutral["50"]};
+    }
 `
 
 const ItemName = styled.div`
@@ -43,6 +43,7 @@ const ItemName = styled.div`
 `;
 
 const ItemDescription = styled.div`
+    text-align: left;
     color: ${({ theme }) => theme.colors.Neutral["60"]};
 `
 export default Item;

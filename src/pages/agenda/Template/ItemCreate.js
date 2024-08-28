@@ -22,13 +22,14 @@ const ItemCreate = () => {
 };
 
 const ItemContainer = styled.div`
-    height: 56px;
-    width: 197px;
+    height: 136px;
+    width: 279px;
     padding: 40px 41px;
     border-radius: 8px;
-    border: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
+    box-sizing: border-box;
+    background-color: ${({theme}) => theme.colors.Neutral["15"]};
     &:hover {
-        border: 1px solid ${({theme}) => theme.colors.Neutral["50"]};
+        box-shadow: 0 0 0 1px ${({theme}) => theme.colors.Neutral["50"]};
     }
 `
 
