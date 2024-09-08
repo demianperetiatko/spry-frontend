@@ -1,8 +1,8 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
-import {Body1Bold, Body2} from "styles/Typography"
-import {Button} from "components/forms";
-
+import { Body1Bold, Body2 } from "styles/Typography";
+import { Button } from "components/forms";
+import gradientImage from 'assets/images/gradient/gradient_1.png'; // Імпортуємо зображення
 
 const Banner = () => {
     const [showBanner, setShowBanner] = useState(true);
@@ -32,9 +32,11 @@ const BannerContainer = styled.div`
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    background: linear-gradient(90deg, rgb(255, 241, 247) 0%, rgba(210, 241, 247) 100%);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     gap: 10px;
+    
+    background-image: url(${gradientImage}); /* Додаємо фонове зображення */
+    background-size: cover;
+    background-position: center;
 `;
 
 const BannerText = styled.div`
@@ -44,12 +46,12 @@ const BannerText = styled.div`
 
 const BannerTitle = styled.h2`
     margin: 0;
-    color: ${({theme}) => theme.colors.Neutral["80"]};
+    color: ${({ theme }) => theme.colors.Neutral["80"]};
 `;
 
 const BannerDescription = styled.p`
     margin: 8px 0 0;
-    color: ${({theme}) => theme.colors.Neutral["70"]};
+    color: ${({ theme }) => theme.colors.Neutral["70"]};
 `;
 
 export default Banner;

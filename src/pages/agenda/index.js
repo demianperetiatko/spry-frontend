@@ -1,16 +1,22 @@
-import {Heading2, Heading3} from "styles/Typography";
+import {Heading2, Heading3, Helper} from "styles/Typography";
 import styled from "styled-components";
 import ItemList from "./Template/ItemList";
 import MeetingList from "./Meeting/List";
 import {Button} from "components/forms"
-import {useState} from "react";
+import React, {useState} from "react";
 import Banner from "./Banner";
 
 const AgendaPage = () => {
     const [showMeeting, setShowMeeting] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
     const handleShowMeeting = () => {
         setShowMeeting(!showMeeting);
     }
+     const handleScroll = (e) => {
+        const scrollTop = e.target.scrollTop;
+        setIsScrolled(scrollTop > 10);  // якщо прокрутили більше ніж на 10 пікселів, ховаємо Helper
+    };
+
 
     return (
         <PageContainer>
@@ -27,18 +33,26 @@ const AgendaPage = () => {
                 <div>
                     <Banner/>
                     <AgendaMain>
-
                         <ItemList/>
                     </AgendaMain>
                 </div>
             </AgendaContent>
             {showMeeting &&
-                <MeetingContent>
+                <MeetingContent onScroll={handleScroll}>
                     <MeetingHeader>
-                        <Heading3>Meetings without agenda</Heading3>
+                        <div>
+                             <Heading3>Meetings without agenda</Heading3>
+                            {!isScrolled && (
+                                <div>
+                                    <Helper>Additional description with info that we show meetings where you are
+                                        organizer</Helper>
+                                </div>
+                            )}
+                        </div>
                         <LinksContainer>
                             <Button icon="close-line" type='tertiary' onClick={handleShowMeeting}/>
                         </LinksContainer>
+
                     </MeetingHeader>
                     <MeetingMain>
                         <MeetingList/>
@@ -77,11 +91,11 @@ const AgendaMain = styled.div`
     overflow-y: auto;
     height: calc(100% - 121px);
     padding: 20px;
-    text-align: center;
 `;
 
 const MeetingContent = styled.div`
-    width: auto;
+    width: 333px;
+    overflow-y: auto;
     background-color: ${({theme}) => theme.colors.Neutral["15"]};
 `;
 
@@ -91,11 +105,14 @@ const MeetingHeader = styled.div`
     padding: 16px 20px;
     border-bottom: 1px solid ${({theme}) => theme.colors.Neutral["30"]};
     justify-content: space-between;
-`
+    position: sticky;
+    top: 0;
+    background-color: ${({theme}) => theme.colors.Neutral["15"]};
+    z-index: 100;
+    transition: background-color 0.3s;
+`;
 const MeetingMain = styled.div`
     padding: 20px;
-    height: calc(100% - 121px);
-    overflow-y: auto;
 `
 
 export default AgendaPage;
