@@ -1,29 +1,26 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import Item from "./Item";
 import ItemCreate from "./ItemCreate";
 import styled from "styled-components";
-import {Body2} from "../../../styles/Typography";
+import {Body2} from "styles/Typography";
+import {getRequest} from "../../../utils/api";
 
-const itemsData = [
-    {
-        name: "[Template name]",
-        description: "Display text from the template in the same way how it works in message preview in Gmail"
-    },
-    {
-        name: "[Template name]",
-        description: "Display text from the template in the same way how it works in message preview in Gmail"
-    },
-    {
-        name: "[Template name]",
-        description: "Display text from the template in the same way how it works in message preview in Gmail"
-    },
-    {
-        name: "[Template name]",
-        description: "Display text from the template in the same way how it works in message preview in Gmail"
-    }
-];
 
 const ItemList = () => {
+    const [itemsData, setItemsData] = useState([]);
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const result = await getRequest("/agenda/");
+                if (result) {
+                    setItemsData(result);
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        };
+        fetchData();
+    }, [])
     return (
         <Container>
             <Name>
@@ -33,7 +30,7 @@ const ItemList = () => {
                 {itemsData.map((item, index) => (
                     <Item
                         key={index}
-                        name={item.name}
+                        name={item.title}
                         description={item.description}
                     />
                 ))}
