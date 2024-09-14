@@ -1,9 +1,14 @@
 import {Subheader1, Helper} from "styles/Typography";
 import styled from "styled-components";
 import {useState} from "react";
-import {Button} from "components/forms";
+import {ButtonWithDropDown} from "components/forms";
+
 const Item = ({name, description}) => {
-     const [isHover, setIsHover] = useState(false);
+    const [isHover, setIsHover] = useState(false);
+    const options = [
+        {value: "edit", label: "Edit"},
+        {value: "delete", label: "Delete"},
+    ]
     return (
         <ItemContainer
             onMouseEnter={() => setIsHover(true)}
@@ -11,7 +16,8 @@ const Item = ({name, description}) => {
         >
             <ItemName>
                 <Subheader1>{name}</Subheader1>
-                {isHover && <Button icon="more-2-fill" type="secondary" size="small"/>}
+                {isHover && <ButtonWithDropDown icon="more-2-fill" type="secondary" size="small" options={options}
+                                                optionWidth={'100px'}/>}
             </ItemName>
             <ItemDescription>
                 <Helper>{description}</Helper>
@@ -28,6 +34,7 @@ const ItemContainer = styled.div`
     border-radius: 8px;
     box-sizing: border-box;
     background-color: ${({theme}) => theme.colors.Neutral["15"]};
+
     &:hover {
         box-shadow: 0 0 0 1px ${({theme}) => theme.colors.Neutral["50"]};
     }
@@ -37,13 +44,13 @@ const ItemName = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: ${({ theme }) => theme.colors.Neutral["80"]};
+    color: ${({theme}) => theme.colors.Neutral["80"]};
     margin-bottom: 12px;
     height: 24px;
 `;
 
 const ItemDescription = styled.div`
     text-align: left;
-    color: ${({ theme }) => theme.colors.Neutral["60"]};
+    color: ${({theme}) => theme.colors.Neutral["60"]};
 `
 export default Item;
