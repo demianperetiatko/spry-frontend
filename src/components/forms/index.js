@@ -19,6 +19,8 @@ import Checkbox from "./Switch/Checkbox"
 
 import InfoTooltip from "./InfoTooltip";
 
+import Dialog from "./PopUp/Dialog";
+
 export {DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel}
 
 export {Select, SearchableSelect}
@@ -30,3 +32,5 @@ export {InfoTooltip}
 export {Button, ButtonLogIn, ButtonWithDropDown}
 
 export {Icon, StackedBarChart, Input, Label}
+
+export {Dialog}
