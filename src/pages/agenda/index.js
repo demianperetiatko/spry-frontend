@@ -5,8 +5,11 @@ import MeetingList from "./Meeting/List";
 import {Button} from "components/forms"
 import React, {useState} from "react";
 import Banner from "./Banner";
+import CreateEditAgendaPage from "./CreateEditAgendaPage";
 
 const AgendaPage = () => {
+    const [isOpen, setIsOpen] = useState(false);
+
     const [showMeeting, setShowMeeting] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const handleShowMeeting = () => {
@@ -16,10 +19,13 @@ const AgendaPage = () => {
         const scrollTop = e.target.scrollTop;
         setIsScrolled(scrollTop > 10);  // якщо прокрутили більше ніж на 10 пікселів, ховаємо Helper
     };
-
+    const handleAdd = () => {
+        setIsOpen(!isOpen);
+    };
 
     return (
         <PageContainer>
+            <CreateEditAgendaPage isOpen={isOpen} onClose={() => setIsOpen(false)}/>
             <AgendaContent>
                 <AgendaHeader>
                     <Heading2>Agenda</Heading2>
@@ -27,7 +33,7 @@ const AgendaPage = () => {
                         <Button text="How it works?" type={'tertiary'}/>
                         {!showMeeting &&
                             <Button text="Meetings w/o agenda" type={'secondary'} onClick={handleShowMeeting}/>}
-                        <Button icon="add-line" type={'primary'}/>
+                        <Button icon="add-line" type={'primary'} onClick={handleAdd}/>
                     </LinksContainer>
                 </AgendaHeader>
                 <div>

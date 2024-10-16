@@ -20,6 +20,7 @@ import Checkbox from "./Switch/Checkbox"
 import InfoTooltip from "./InfoTooltip";
 
 import Dialog from "./PopUp/Dialog";
+import Editor from "./Input/Editor";
 
 export {DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel}
 
@@ -31,6 +32,7 @@ export {InfoTooltip}
 
 export {Button, ButtonLogIn, ButtonWithDropDown}
 
-export {Icon, StackedBarChart, Input, Label}
+export {Icon, StackedBarChart, Label}
 
+export {Input,Editor}
 export {Dialog}
