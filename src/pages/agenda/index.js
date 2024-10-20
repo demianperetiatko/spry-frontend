@@ -2,38 +2,36 @@ import {Heading2, Heading3, Helper} from "styles/Typography";
 import styled from "styled-components";
 import ItemList from "./Template/ItemList";
 import MeetingList from "./Meeting/List";
-import {Button} from "components/forms"
+import {Button} from "components/forms";
 import React, {useState} from "react";
 import Banner from "./Banner";
-import CreateEditAgendaPage from "./CreateEditAgendaPage";
+import AddEditTemplatePopUp from "./AddEditTemplatePopUp";
+import DeleteTemplatePopUp from "./DeleteTemplatePopUp";
+import {useAgendaStore} from 'store/useAgendaStore';
 
 const AgendaPage = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    const {showMeeting, toggleOpen, toggleShowMeeting} = useAgendaStore();
 
-    const [showMeeting, setShowMeeting] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
-    const handleShowMeeting = () => {
-        setShowMeeting(!showMeeting);
-    }
-     const handleScroll = (e) => {
+
+
+    const handleScroll = (e) => {
         const scrollTop = e.target.scrollTop;
         setIsScrolled(scrollTop > 10);  // якщо прокрутили більше ніж на 10 пікселів, ховаємо Helper
-    };
-    const handleAdd = () => {
-        setIsOpen(!isOpen);
     };
 
     return (
         <PageContainer>
-            <CreateEditAgendaPage isOpen={isOpen} onClose={() => setIsOpen(false)}/>
+            <AddEditTemplatePopUp/>
+            <DeleteTemplatePopUp/>
             <AgendaContent>
                 <AgendaHeader>
                     <Heading2>Agenda</Heading2>
                     <LinksContainer>
                         <Button text="How it works?" type={'tertiary'}/>
                         {!showMeeting &&
-                            <Button text="Meetings w/o agenda" type={'secondary'} onClick={handleShowMeeting}/>}
-                        <Button icon="add-line" type={'primary'} onClick={handleAdd}/>
+                            <Button text="Meetings w/o agenda" type={'secondary'} onClick={() => toggleShowMeeting()}/>}
+                        <Button icon="add-line" type={'primary'} onClick={() => toggleOpen()}/>
                     </LinksContainer>
                 </AgendaHeader>
                 <div>
@@ -47,7 +45,7 @@ const AgendaPage = () => {
                 <MeetingContent onScroll={handleScroll}>
                     <MeetingHeader>
                         <div>
-                             <Heading3>Meetings without agenda</Heading3>
+                            <Heading3>Meetings without agenda</Heading3>
                             {!isScrolled && (
                                 <div>
                                     <Helper>Additional description with info that we show meetings where you are
@@ -56,7 +54,7 @@ const AgendaPage = () => {
                             )}
                         </div>
                         <LinksContainer>
-                            <Button icon="close-line" type='tertiary' onClick={handleShowMeeting}/>
+                            <Button icon="close-line" type='tertiary' onClick={() => toggleShowMeeting()}/>
                         </LinksContainer>
 
                     </MeetingHeader>
@@ -66,7 +64,7 @@ const AgendaPage = () => {
                 </MeetingContent>
             }
         </PageContainer>
-    )
+    );
 };
 
 const PageContainer = styled.div`
@@ -117,8 +115,9 @@ const MeetingHeader = styled.div`
     z-index: 100;
     transition: background-color 0.3s;
 `;
+
 const MeetingMain = styled.div`
     padding: 20px;
-`
+`;
 
 export default AgendaPage;

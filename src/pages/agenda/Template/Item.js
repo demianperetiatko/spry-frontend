@@ -2,13 +2,26 @@ import {Subheader1, Helper} from "styles/Typography";
 import styled from "styled-components";
 import {useState} from "react";
 import {ButtonWithDropDown} from "components/forms";
+import {useAgendaStore} from "store/useAgendaStore";
 
-const Item = ({name, description}) => {
+const Item = ({template_id, name, description}) => {
     const [isHover, setIsHover] = useState(false);
+    const { toggleOpen, toggleOpenDelete, setAgendaTemplateId} = useAgendaStore();
     const options = [
         {value: "edit", label: "Edit"},
         {value: "delete", label: "Delete"},
     ]
+
+    const handleChange = (value) => {
+        setAgendaTemplateId(template_id);
+        if (value === "edit") {
+            toggleOpen();
+        }
+        if (value === "delete") {
+            toggleOpenDelete();
+        }
+    }
+
     return (
         <ItemContainer
             onMouseEnter={() => setIsHover(true)}
@@ -17,7 +30,7 @@ const Item = ({name, description}) => {
             <ItemName>
                 <Subheader1>{name}</Subheader1>
                 {isHover && <ButtonWithDropDown icon="more-2-fill" type="secondary" size="small" options={options}
-                                                optionWidth={'100px'}/>}
+                                                optionWidth={'100px'} onClick={handleChange}/>}
             </ItemName>
             <ItemDescription>
                 <Helper>{description}</Helper>

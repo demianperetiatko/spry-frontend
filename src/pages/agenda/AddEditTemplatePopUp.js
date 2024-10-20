@@ -2,17 +2,20 @@ import React, {useEffect, useState} from 'react';
 
 import {Input, Editor, Dialog, Button} from "components/forms";
 import {getRequest, postRequest} from "utils/api";
+import {useAgendaStore} from "store/useAgendaStore";
 
 
-const CreateEditAgendaPage = ({isOpen, onClose, agendaID = 2}) => {
+const AddEditTemplatePopUp = () => {
+    const {isOpen,agendaTemplateId, toggleOpen, setAgendaTemplateId} = useAgendaStore();
+
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
 
     useEffect(() => {
         const fetchData = async () => {
-            if (isOpen && agendaID) {
+            if (isOpen && agendaTemplateId) {
                 try {
-                    const result = await getRequest("/agenda/", {template_id: agendaID});
+                    const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
                     if (result.length === 1) {
                         setTitle(result[0].title);
                         setDescription(result[0].description);
@@ -24,10 +27,11 @@ const CreateEditAgendaPage = ({isOpen, onClose, agendaID = 2}) => {
             }
         };
         fetchData();
-    }, [isOpen, agendaID])
+    }, [isOpen, agendaTemplateId])
 
-    const handleCancel = () => {
-        onClose();
+    const handleClose = () => {
+        toggleOpen();
+        setAgendaTemplateId(null);
     };
     const handleSave = async () => {
         const data = {
@@ -36,16 +40,16 @@ const CreateEditAgendaPage = ({isOpen, onClose, agendaID = 2}) => {
         }
         try {
             await postRequest("/agenda/", data);
-            onClose();
+            toggleOpen();
         } catch (error) {
             console.error("Error fetching data:", error);
         }
     };
 
     return (
-        <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={() => onClose()}
+        <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={() => handleClose()}
                 dialogControlButtons={[
-                    <Button text="Cansel" type="secondary" onClick={handleCancel}/>,
+                    <Button text="Cansel" type="secondary" onClick={handleClose}/>,
                     <Button text="Save" onClick={handleSave}/>
                 ]}
         >
@@ -55,4 +59,4 @@ const CreateEditAgendaPage = ({isOpen, onClose, agendaID = 2}) => {
     );
 };
 
-export default CreateEditAgendaPage;
+export default AddEditTemplatePopUp;

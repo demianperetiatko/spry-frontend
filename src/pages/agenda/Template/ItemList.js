@@ -30,6 +30,7 @@ const ItemList = () => {
                 {itemsData.map((item, index) => (
                     <Item
                         key={index}
+                        template_id={item.id}
                         name={item.title}
                         description={item.description}
                     />
