@@ -44,16 +44,20 @@ const DeleteTemplatePopUp = () => {
     }
     if (!title) return null;
 
-    return (<Dialog
-        title={"Delete agenda template"}
-        isOpen={isOpenDelete} onClose={() => handleClose()}
-        dialogControlButtons={[<Button text="Cansel" type="secondary" onClick={handleClose}/>,
-            <Button text="Delete" type="black" onClick={handleDelete}/>]}
-        width={"400px"}
-    >
-        <Body2>Are you sure you want to delete template <Body2Medium>{title}</Body2Medium>? This action cannot be
-            undone.</Body2>
-    </Dialog>);
+    return (
+        <Dialog
+            title={"Delete agenda template"}
+            isOpen={isOpenDelete} onClose={() => handleClose()}
+            dialogControlButtons={[
+                <Button text="Cansel" type="secondary" onClick={handleClose}/>,
+                <Button text="Delete" type="black" onClick={handleDelete}/>
+            ]}
+            width={"400px"}
+        >
+            <Body2>Are you sure you want to delete template <Body2Medium>{title}</Body2Medium>? This action cannot be
+                undone.</Body2>
+        </Dialog>
+    );
 };
 
 export default DeleteTemplatePopUp;

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 
 import {Input, Editor, Dialog, Button} from "components/forms";
-import {getRequest, postRequest} from "utils/api";
+import {getRequest, postRequest, putRequest} from "utils/api";
 import {useAgendaStore} from "store/useAgendaStore";
 
 
@@ -36,7 +36,11 @@ const AddEditTemplatePopUp = () => {
     const handleSave = async () => {
         setError({});
         try {
-            await postRequest("/agenda/", data);
+            if (agendaTemplateId) {
+                await putRequest(`/agenda/${agendaTemplateId}`, data);
+            } else {
+                await postRequest("/agenda/", data);
+            }
             handleClose();
         } catch (error) {
             const parsedError = JSON.parse(error.message);
@@ -55,13 +59,15 @@ const AddEditTemplatePopUp = () => {
     return (
         <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={handleClose}
                 dialogControlButtons={[
-                    <Button text="Cancel" type="secondary" onClick={handleClose} />,
-                    <Button text="Save" onClick={handleSave} />
+                    <Button text="Cancel" type="secondary" onClick={handleClose}/>,
+                    <Button text="Save" onClick={handleSave}/>
                 ]}
                 width={"560px"}
         >
-            <Input label="Name" value={data.title} onChange={(value) => handleInputChange('title', value)} errorMessage={error?.title} />
-            <Editor label="Content" value={data.description} onChange={(value) => handleInputChange('description', value)} errorMessage={error?.description} />
+            <Input label="Name" value={data.title} onChange={(value) => handleInputChange('title', value)}
+                   errorMessage={error?.title}/>
+            <Editor label="Content" value={data.description}
+                    onChange={(value) => handleInputChange('description', value)} errorMessage={error?.description}/>
         </Dialog>
     );
 };
