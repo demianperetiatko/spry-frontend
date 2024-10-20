@@ -24,7 +24,7 @@ const handleResponse = async (response) => {
         if (response.status === 422) {
             const errors = errorData.detail.reduce((acc, curr) => {
                 const key = curr.loc.slice(1).join('.');
-                acc[key] = curr.msg;
+                acc[key] = curr.msg.split(", ")[1];
                 return acc;
             }, {});
 
