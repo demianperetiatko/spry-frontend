@@ -3,24 +3,27 @@ import Item from "./Item";
 import ItemCreate from "./ItemCreate";
 import styled from "styled-components";
 import {Body2} from "styles/Typography";
-import {getRequest} from "../../../utils/api";
+import {getRequest} from "utils/api";
+import {useAgendaStore} from "store/useAgendaStore";
 
 
 const ItemList = () => {
     const [itemsData, setItemsData] = useState([]);
+    const {needsUpdate, setNeedsUpdate} = useAgendaStore();
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const result = await getRequest("/agenda/");
-                if (result) {
+                if (needsUpdate) {
+                    const result = await getRequest("/agenda/");
                     setItemsData(result);
+                    setNeedsUpdate(false);
                 }
             } catch (error) {
                 console.error("Error fetching data:", error);
             }
         };
         fetchData();
-    }, [])
+    }, [needsUpdate, setNeedsUpdate]);
     return (
         <Container>
             <Name>

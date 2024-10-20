@@ -6,7 +6,7 @@ import {useAgendaStore} from "store/useAgendaStore";
 
 
 const AddEditTemplatePopUp = () => {
-    const {isOpen, agendaTemplateId, toggleOpen, setAgendaTemplateId} = useAgendaStore();
+    const {isOpen, agendaTemplateId, toggleOpen, setAgendaTemplateId, setNeedsUpdate} = useAgendaStore();
 
     const [data, setData] = useState({title: "", description: ""});
     const [error, setError] = useState({title: "", description: ""});
@@ -30,6 +30,7 @@ const AddEditTemplatePopUp = () => {
 
     const handleClose = () => {
         toggleOpen();
+        setNeedsUpdate(true);
         setAgendaTemplateId(null);
     };
 

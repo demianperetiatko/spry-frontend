@@ -6,7 +6,7 @@ import {useAgendaStore} from "store/useAgendaStore";
 import {getRequest, deleteRequest} from "utils/api";
 
 const DeleteTemplatePopUp = () => {
-    const {isOpenDelete, agendaTemplateId, toggleOpenDelete, setAgendaTemplateId} = useAgendaStore();
+    const {isOpenDelete, agendaTemplateId, toggleOpenDelete, setAgendaTemplateId, setNeedsUpdate} = useAgendaStore();
 
     const [title, setTitle] = useState('');
 
@@ -30,6 +30,7 @@ const DeleteTemplatePopUp = () => {
 
     const handleClose = () => {
         toggleOpenDelete();
+        setNeedsUpdate(true);
         setAgendaTemplateId(null);
     };
 

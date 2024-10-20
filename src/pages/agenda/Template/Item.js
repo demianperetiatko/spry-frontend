@@ -33,7 +33,7 @@ const Item = ({template_id, name, description}) => {
                                                 optionWidth={'100px'} onClick={handleChange}/>}
             </ItemName>
             <ItemDescription>
-                <Helper>{description}</Helper>
+                <Helper dangerouslySetInnerHTML={{ __html: description}}/>
             </ItemDescription>
         </ItemContainer>
     )
