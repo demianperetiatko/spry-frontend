@@ -1,5 +1,5 @@
 import React from 'react';
-import styled, {css} from 'styled-components';
+import styled from 'styled-components';
 import {Body1, Body2, Helper} from "styles/Typography";
 import {Icon, Label} from "components/forms";
 
@@ -13,6 +13,7 @@ const Input = ({
                    icon = "",
                    iconPosition = "left",
                    size = "small",
+                   errorMessage = "",
                    onClick
                }) => {
 
@@ -32,25 +33,34 @@ const Input = ({
                     placeholder={placeholder}
                     onChange={onChangeValue}
                     disabled={disabled}
+                    errorMessage={errorMessage}
                 />
-                {icon && <IconContainer iconPosition={iconPosition}><Icon type={icon} size={18}/></IconContainer>}
+                {icon && <IconContainer iconPosition={iconPosition}><Icon type={icon} size={getIconSize(size)}/></IconContainer>}
             </InputFieldContainer>
             {description && (<HelperText>{description}</HelperText>)}
+            {errorMessage && (<ErrorMessageText>{errorMessage}</ErrorMessageText>)}
         </InputGroup>
     );
+};
+
+const getIconSize = (size) => {
+    return size === 'small' ? 16 : 18;
+};
+
+const getInputHeight = (size) => {
+    return size === "small" ? "32px" : "40px";
+};
+
+const getInputGroupStyles = (size) => {
+    return size === 'small' ? Body2 : Body1;
 };
 
 export const InputGroup = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
-    ${({size}) => size === 'small' ? css`
-        ${Body2}
-    ` : css`
-        ${Body1}
-    `}
+    ${({size}) => getInputGroupStyles(size)}
 `;
-
 
 const InputFieldContainer = styled.div`
     position: relative;
@@ -72,8 +82,9 @@ export const StyledTextInput = styled.input`
                 }) => icon ? (iconPosition === "left" ? "10px 10px 10px 36px" : "10px 36px 10px 10px") : "10px"};
     box-sizing: border-box;
     width: 278px;
-    height: ${props => props.size === "small" ? "32px" : "40px"};
-    border: 1px solid ${({theme}) => theme.colors.Neutral["40"]};
+    height: ${({size}) => getInputHeight(size)};
+    border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
+    
     border-radius: 4px;
 
     &:hover {
@@ -95,4 +106,8 @@ const HelperText = styled(Helper)`
     color: ${({theme}) => theme.colors.Neutral["70"]};
 `;
 
+const ErrorMessageText = styled(Helper)`
+    margin-top: 2px;
+    color: ${({theme}) => theme.colors.Red["60"]};
+`;
 export default Input;
