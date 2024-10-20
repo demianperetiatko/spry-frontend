@@ -12,8 +12,9 @@ const ItemCreate = () => {
         <ItemContainer
             onMouseEnter={() => setIsHover(true)}
             onMouseLeave={() => setIsHover(false)}
+            onClick={() => toggleOpen()}
         >
-            <PlusContainer isHover={isHover} onMouseEnter={() => toggleOpen()}>
+            <PlusContainer isHover={isHover}>
                 <Icon type="add-line"/>
             </PlusContainer>
             <TextContainer>
