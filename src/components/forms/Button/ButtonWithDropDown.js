@@ -20,7 +20,8 @@ const ButtonWithDropDown = ({
         setIsOpen(!isOpen)};
 
     const selectOption = (value) => {
-
+        onClick(value);
+        setIsOpen(!isOpen);
     }
 
     return (
