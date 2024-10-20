@@ -6,10 +6,10 @@ import {useAgendaStore} from "store/useAgendaStore";
 
 
 const AddEditTemplatePopUp = () => {
-    const {isOpen,agendaTemplateId, toggleOpen, setAgendaTemplateId} = useAgendaStore();
+    const {isOpen, agendaTemplateId, toggleOpen, setAgendaTemplateId} = useAgendaStore();
 
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
+    const [data, setData] = useState({title: "", description: ""});
+    const [error, setError] = useState({title: "", description: ""});
 
     useEffect(() => {
         const fetchData = async () => {
@@ -17,44 +17,51 @@ const AddEditTemplatePopUp = () => {
                 try {
                     const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
                     if (result.length === 1) {
-                        setTitle(result[0].title);
-                        setDescription(result[0].description);
+                        setData({title: result[0].title, description: result[0].description});
                     }
-
                 } catch (error) {
-                    console.error("Error fetching data:", error);
+                    const parsedError = JSON.parse(error.message);
+                    console.error("Error fetching data:", parsedError.message);
                 }
             }
         };
         fetchData();
-    }, [isOpen, agendaTemplateId])
+    }, [isOpen, agendaTemplateId]);
 
     const handleClose = () => {
         toggleOpen();
         setAgendaTemplateId(null);
     };
+
     const handleSave = async () => {
-        const data = {
-            title: title,
-            description: description,
-        }
+        setError({});
         try {
             await postRequest("/agenda/", data);
-            toggleOpen();
+            handleClose();
         } catch (error) {
-            console.error("Error fetching data:", error);
+            const parsedError = JSON.parse(error.message);
+            if (parsedError.status === 422) {
+                setError(parsedError.errors);
+            } else {
+                console.error("Error fetching data:", parsedError.message);
+            }
         }
     };
 
+    const handleInputChange = (field, value) => {
+        setData(prev => ({...prev, [field]: value}));
+    };
+
     return (
-        <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={() => handleClose()}
+        <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={handleClose}
                 dialogControlButtons={[
-                    <Button text="Cansel" type="secondary" onClick={handleClose}/>,
-                    <Button text="Save" onClick={handleSave}/>
+                    <Button text="Cancel" type="secondary" onClick={handleClose} />,
+                    <Button text="Save" onClick={handleSave} />
                 ]}
+                width={"560px"}
         >
-            <Input label="Name" value={title} onChange={setTitle}/>
-            <Editor label="Contest" value={description} onChange={setDescription}/>
+            <Input label="Name" value={data.title} onChange={(value) => handleInputChange('title', value)} errorMessage={error?.title} />
+            <Editor label="Content" value={data.description} onChange={(value) => handleInputChange('description', value)} errorMessage={error?.description} />
         </Dialog>
     );
 };
