@@ -3,9 +3,17 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {Label} from "components/forms";
 import styled, {css} from "styled-components";
-import {Body1, Body2} from "styles/Typography";
+import {Body1, Body2, Helper} from "styles/Typography";
 
-const Editor = ({value, onChange, label, size = "small", placeholder = "Enter"}) => {
+const Editor = ({
+                    value,
+                    onChange,
+                    label,
+                    size = "small",
+                    placeholder = "",
+                    description = "",
+                    errorMessage = ""
+                }) => {
     const quillRef = useRef(null);
 
     useEffect(() => {
@@ -20,32 +28,36 @@ const Editor = ({value, onChange, label, size = "small", placeholder = "Enter"})
     };
 
     return (
-        <InputGroup size={size}>
+        <EditorGroup size={size}>
             <Label text={label} size={size}/>
-            <ReactQuill
-                ref={quillRef}
-                value={value}
-                onChange={handleChange}
-                modules={{
-                    toolbar: {
-                        container: [
-                            ['bold', 'italic', 'underline'],
-                            [{'list': 'ordered'}, {'list': 'bullet'}],
-                        ],
-                        handlers: {}
-                    },
-                }}
-                formats={[
-                    'header', 'bold', 'italic', 'underline',
-                    'list', 'bullet', 'link', 'image',
-                ]}
-                placeholder={placeholder}
-            />
-        </InputGroup>
+            <EditorContainer>
+                <ReactQuill
+                    ref={quillRef}
+                    value={value}
+                    onChange={handleChange}
+                    modules={{
+                        toolbar: {
+                            container: [
+                                ['bold', 'italic', 'underline'],
+                                [{'list': 'ordered'}, {'list': 'bullet'}],
+                            ],
+                            handlers: {}
+                        },
+                    }}
+                    formats={[
+                        'header', 'bold', 'italic', 'underline',
+                        'list', 'bullet', 'link', 'image',
+                    ]}
+                    placeholder={placeholder}
+                />
+            </EditorContainer>
+            {description && (<HelperText>{description}</HelperText>)}
+            {errorMessage && (<ErrorMessageText>{errorMessage}</ErrorMessageText>)}
+        </EditorGroup>
     );
 };
 
-export const InputGroup = styled.div`
+export const EditorGroup = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -54,6 +66,18 @@ export const InputGroup = styled.div`
     ` : css`
         ${Body1}
     `}
+`;
+
+export const EditorContainer = styled.div``
+
+const HelperText = styled(Helper)`
+    margin-top: 2px;
+    color: ${({theme}) => theme.colors.Neutral["70"]};
+`;
+
+const ErrorMessageText = styled(Helper)`
+    margin-top: 2px;
+    color: ${({theme}) => theme.colors.Red["60"]};
 `;
 
 export default Editor;
