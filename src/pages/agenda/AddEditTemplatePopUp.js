@@ -13,12 +13,12 @@ const AddEditTemplatePopUp = () => {
 
     useEffect(() => {
         const fetchData = async () => {
+            setData({title: "", description: ""})
+            setError({});
             if (isOpen && agendaTemplateId) {
                 try {
                     const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
-                    if (result.length === 1) {
-                        setData({title: result[0].title, description: result[0].description});
-                    }
+                    setData(result);
                 } catch (error) {
                     const parsedError = JSON.parse(error.message);
                     console.error("Error fetching data:", parsedError.message);
