@@ -22,6 +22,7 @@ export const colors = {
         20: '#FDEFC8',
     },
     Red: {
+        60: '#F5222D',
         20: '#FFCFD9',
     },
     Green: {
