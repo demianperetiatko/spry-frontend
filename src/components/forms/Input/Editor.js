@@ -30,7 +30,7 @@ const Editor = ({
     return (
         <EditorGroup size={size}>
             <Label text={label} size={size}/>
-            <EditorContainer>
+            <EditorContainer errorMessage={errorMessage}>
                 <ReactQuill
                     ref={quillRef}
                     value={value}
@@ -72,8 +72,26 @@ export const EditorContainer = styled.div`
     .ql-container{
         min-height: 140px; 
         max-height: 350px; 
-        overflow-y: auto; 
+        overflow-y: auto;   
+        border: 0;
     }
+      border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
+    
+        border-radius: 4px;
+    
+        &:hover {
+            background-color: ${({theme}) => theme.colors.Neutral["15"]};
+        }
+    
+        &:active {
+            border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
+        }
+    
+        &:focus {
+            border-color: ${({theme}) => theme.colors.Neutral["60"]};
+            outline: none;
+        }
+    
 `;
 
 
