@@ -5,6 +5,17 @@ import {Label} from "components/forms";
 import styled, {css} from "styled-components";
 import {Body1, Body2, Helper} from "styles/Typography";
 
+const CustomToolbar = () => (
+    <div id="toolbar">
+        <button className="ql-bold" style={{ color: 'red'}}></button>
+        <button className="ql-italic"></button>
+        <button className="ql-underline"></button>
+        <button className="ql-list" value="ordered"></button>
+        <button className="ql-list" value="bullet"></button>
+    </div>
+);
+
+
 const Editor = ({
                     value,
                     onChange,
@@ -37,12 +48,8 @@ const Editor = ({
                     onChange={handleChange}
                     modules={{
                         toolbar: {
-                            container: [
-                                ['bold', 'italic', 'underline'],
-                                [{'list': 'ordered'}, {'list': 'bullet'}],
-                            ],
-                            handlers: {}
-                        },
+                            container: '#toolbar'
+                        }
                     }}
                     formats={[
                         'header', 'bold', 'italic', 'underline',
@@ -50,6 +57,7 @@ const Editor = ({
                     ]}
                     placeholder={placeholder}
                 />
+                <CustomToolbar/>
             </EditorContainer>
             {description && (<HelperText>{description}</HelperText>)}
             {errorMessage && (<ErrorMessageText>{errorMessage}</ErrorMessageText>)}
@@ -69,22 +77,34 @@ export const EditorGroup = styled.div`
 `;
 
 export const EditorContainer = styled.div`
-    .ql-container{
-        min-height: 140px; 
-        max-height: 350px; 
-        overflow-y: auto;   
+    .ql-container {
+        min-height: 140px;
+        max-height: 350px;
+        overflow-y: auto;
         border: 0;
     }
-    
+
+    .ql-toolbar {
+        border-top: 1 solid ${({theme}) => theme.colors.Neutral["60"]};
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+    }
+
     border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
     border-radius: 4px;
-    
+
     &:hover {
         background-color: ${({theme}) => theme.colors.Neutral["15"]};
     }
+
     &:active {
-        border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
+        border: 1px solid ${({
+                                 theme,
+                                 errorMessage
+                             }) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
     }
+
     &:focus {
         border-color: ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
         outline: none;
