@@ -37,7 +37,6 @@ const DeleteTemplatePopUp = () => {
             handleClose();
         } catch (error) {
             console.error("Error fetching data:", error);
-            handleClose();
         }
 
     }
