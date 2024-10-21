@@ -83,20 +83,17 @@ export const StyledTextInput = styled.input`
     box-sizing: border-box;
     width: 278px;
     height: ${({size}) => getInputHeight(size)};
-    border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
     
+    border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
     border-radius: 4px;
-
     &:hover {
         background-color: ${({theme}) => theme.colors.Neutral["15"]};
     }
-
     &:active {
-        border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
+        border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
     }
-
     &:focus {
-        border-color: ${({theme}) => theme.colors.Neutral["60"]};
+        border-color: ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
         outline: none;
     }
 `;

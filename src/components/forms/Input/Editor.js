@@ -75,23 +75,20 @@ export const EditorContainer = styled.div`
         overflow-y: auto;   
         border: 0;
     }
-      border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
     
-        border-radius: 4px;
+    border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};
+    border-radius: 4px;
     
-        &:hover {
-            background-color: ${({theme}) => theme.colors.Neutral["15"]};
-        }
-    
-        &:active {
-            border: 1px solid ${({theme}) => theme.colors.Neutral["60"]};
-        }
-    
-        &:focus {
-            border-color: ${({theme}) => theme.colors.Neutral["60"]};
-            outline: none;
-        }
-    
+    &:hover {
+        background-color: ${({theme}) => theme.colors.Neutral["15"]};
+    }
+    &:active {
+        border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
+    }
+    &:focus {
+        border-color: ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
+        outline: none;
+    }
 `;
 
 
