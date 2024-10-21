@@ -1,5 +1,6 @@
 import Button from './Button/Button'
 import ButtonLogIn from './Button/ButtonLogIn'
+import ButtonWithDropDown from "./Button/ButtonWithDropDown";
 import Icon from "./Icon";
 import StackedBarChart from "./Chart/StackedBarChart";
 import Input from './Input/Input';
@@ -18,7 +19,10 @@ import Checkbox from "./Switch/Checkbox"
 
 import InfoTooltip from "./InfoTooltip";
 
-export {DropDownContainer, DropDownBlock, DropDownItem,DropDownLabel}
+import Dialog from "./PopUp/Dialog";
+import Editor from "./Input/Editor";
+
+export {DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel}
 
 export {Select, SearchableSelect}
 
@@ -26,4 +30,9 @@ export {Toggle, Checkbox}
 
 export {InfoTooltip}
 
-export {Button, ButtonLogIn, Icon, StackedBarChart, Input,Label}
+export {Button, ButtonLogIn, ButtonWithDropDown}
+
+export {Icon, StackedBarChart, Label}
+
+export {Input,Editor}
+export {Dialog}

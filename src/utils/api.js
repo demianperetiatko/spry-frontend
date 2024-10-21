@@ -17,14 +17,28 @@ const getHeaders = (skipAuth = false) => {
     }
     return headers;
 };
-
 const handleResponse = async (response) => {
     if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Something went wrong');
+
+        if (response.status === 422) {
+            const errors = errorData.detail.reduce((acc, curr) => {
+                const key = curr.loc.slice(1).join('.');
+                acc[key] = curr.msg.split(", ")[1];
+                return acc;
+            }, {});
+
+            throw new Error(JSON.stringify({status: response.status, errors}));
+        }
+
+        throw new Error(JSON.stringify({
+            status: response.status,
+            message: errorData.message || 'Something went wrong'
+        }));
     }
     return response.json();
 };
+
 
 export const getRequest = async (endpoint, params = {}, skipAuth = false) => {
     const url = new URL(`${BACKEND_URL}${endpoint}`);
