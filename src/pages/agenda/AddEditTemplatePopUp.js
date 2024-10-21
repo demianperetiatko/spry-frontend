@@ -38,7 +38,7 @@ const AddEditTemplatePopUp = () => {
         setError({});
         try {
             if (agendaTemplateId) {
-                await putRequest(`/agenda/${agendaTemplateId}`, data);
+                await putRequest(`/agenda/${agendaTemplateId}/`, data);
             } else {
                 await postRequest("/agenda/", data);
             }
