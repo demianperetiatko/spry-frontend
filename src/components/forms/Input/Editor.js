@@ -68,7 +68,14 @@ export const EditorGroup = styled.div`
     `}
 `;
 
-export const EditorContainer = styled.div``
+export const EditorContainer = styled.div`
+    .ql-container{
+        min-height: 140px; 
+        max-height: 350px; 
+        overflow-y: auto; 
+    }
+`;
+
 
 const HelperText = styled(Helper)`
     margin-top: 2px;
