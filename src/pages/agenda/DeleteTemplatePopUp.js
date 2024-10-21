@@ -16,10 +16,7 @@ const DeleteTemplatePopUp = () => {
             if (isOpenDelete && agendaTemplateId) {
                 try {
                     const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
-                    if (result.length === 1) {
-                        setTitle(result[0].title);
-                    }
-
+                    setTitle(result.title);
                 } catch (error) {
                     console.error("Error fetching data:", error);
                 }
