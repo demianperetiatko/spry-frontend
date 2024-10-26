@@ -18,6 +18,8 @@ import OverviewPage from "pages/team_view/overview"
 import Insights from "pages/team_view/Insights";
 
 import AgendaPage from "pages/agenda";
+import AddEditTemplatePopUp from "pages/agenda/AddEditTemplatePopUp";
+import DeleteTemplatePopUp from "pages/agenda/DeleteTemplatePopUp";
 import FeedbackLoop from "pages/FeedbackLoop";
 import PersonalView from "pages/PersonalView";
 import Settings from "pages/Settings";
@@ -56,6 +58,18 @@ const router = [
             }, {
                 path: "agenda",
                 element: <AgendaPage/>,
+                children: [
+                    {
+                        path: "add",
+                        element: <AddEditTemplatePopUp />,
+                    }, {
+                        path: ":agenda_template_id/edit",
+                        element: <AddEditTemplatePopUp />,
+                   },{
+                        path: ":agenda_template_id/delete",
+                        element: <DeleteTemplatePopUp />,
+                    }
+                ]
             }, {
                 path: "feedback_loop",
                 element: <FeedbackLoop />,

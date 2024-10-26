@@ -2,18 +2,17 @@ import {Heading2, Heading3, Helper} from "styles/Typography";
 import styled from "styled-components";
 import ItemList from "./Template/ItemList";
 import MeetingList from "./Meeting/List";
-import {Button} from "components/forms";
+import {Button,Loading} from "components/forms";
 import React, {useState} from "react";
 import Banner from "./Banner";
-import AddEditTemplatePopUp from "./AddEditTemplatePopUp";
-import DeleteTemplatePopUp from "./DeleteTemplatePopUp";
 import {useAgendaStore} from 'store/useAgendaStore';
+import {Outlet, useNavigate} from "react-router-dom";
 
 const AgendaPage = () => {
-    const {showMeeting, toggleOpen, toggleShowMeeting} = useAgendaStore();
+    const navigate = useNavigate();
+    const {isLoading, showMeeting, toggleShowMeeting} = useAgendaStore();
 
     const [isScrolled, setIsScrolled] = useState(false);
-
 
     const handleScroll = (e) => {
         const scrollTop = e.target.scrollTop;
@@ -22,8 +21,7 @@ const AgendaPage = () => {
 
     return (
         <PageContainer>
-            <AddEditTemplatePopUp/>
-            <DeleteTemplatePopUp/>
+            <Loading isLoading={isLoading}/>
             <AgendaContent>
                 <AgendaHeader>
                     <Heading2>Agenda</Heading2>
@@ -31,7 +29,7 @@ const AgendaPage = () => {
                         <Button text="How it works?" type={'tertiary'}/>
                         {!showMeeting &&
                             <Button text="Meetings w/o agenda" type={'secondary'} onClick={() => toggleShowMeeting()}/>}
-                        <Button icon="add-line" type={'primary'} onClick={() => toggleOpen()}/>
+                        <Button icon="add-line" type={'primary'} onClick={() =>  navigate(`/agenda/add`)}/>
                     </LinksContainer>
                 </AgendaHeader>
                 <div>
@@ -63,6 +61,7 @@ const AgendaPage = () => {
                     </MeetingMain>
                 </MeetingContent>
             }
+            <Outlet/>
         </PageContainer>
     );
 };

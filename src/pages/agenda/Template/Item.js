@@ -2,23 +2,24 @@ import {Subheader1, Helper} from "styles/Typography";
 import styled from "styled-components";
 import {useState} from "react";
 import {ButtonWithDropDown} from "components/forms";
-import {useAgendaStore} from "store/useAgendaStore";
+
+import {useNavigate} from 'react-router-dom';
 
 const Item = ({template_id, name, description}) => {
+    const navigate = useNavigate();
     const [isHover, setIsHover] = useState(false);
-    const { toggleOpen, toggleOpenDelete, setAgendaTemplateId} = useAgendaStore();
+
     const options = [
         {value: "edit", label: "Edit"},
         {value: "delete", label: "Delete"},
     ]
 
     const handleChange = (value) => {
-        setAgendaTemplateId(template_id);
         if (value === "edit") {
-            toggleOpen();
+            navigate(`/agenda/${template_id}/edit`);
         }
         if (value === "delete") {
-            toggleOpenDelete();
+            navigate(`/agenda/${template_id}/delete`);
         }
     }
 
@@ -33,7 +34,7 @@ const Item = ({template_id, name, description}) => {
                                                 optionWidth={'100px'} onClick={handleChange}/>}
             </ItemName>
             <ItemDescription>
-                <Helper dangerouslySetInnerHTML={{ __html: description}}/>
+                <Helper dangerouslySetInnerHTML={{__html: description}}/>
             </ItemDescription>
         </ItemContainer>
     )

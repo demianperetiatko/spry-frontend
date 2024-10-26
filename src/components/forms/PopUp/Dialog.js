@@ -23,7 +23,7 @@ const DialogBox = styled.div`
     box-shadow: 0 4px 8px ${({ theme }) => `${theme.colors.Neutral["70"]}4D`};
 `;
 
-const Dialog = ({ isOpen, title, onClose, children, width, dialogControlButtons }) => {
+const Dialog = ({ isOpen=true, title, onClose, children, width, dialogControlButtons }) => {
     if (!isOpen) return null;
 
     return (

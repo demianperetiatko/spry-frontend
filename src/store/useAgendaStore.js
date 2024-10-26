@@ -1,14 +1,23 @@
 import { create } from 'zustand';
+import {getRequest} from "utils/api";
 
 export const useAgendaStore = create((set) => ({
-    isOpen: false,
-    isOpenDelete: false,
-    agendaTemplateId: null,
+    isLoading: false,
+    setLoading: (status) => set({ isLoading: status }),
+
+    agendaTemplates: [],
+    fetchAgendaTemplates: async () => {
+        set({ isLoading: true });
+        try {
+            const result = await getRequest("/agenda/");
+            set({ agendaTemplates: result });
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        } finally {
+            set({ isLoading: false });
+        }
+    },
+
     showMeeting: false,
-    needsUpdate: true,
-    toggleOpen: () => set((state) => ({ isOpen: !state.isOpen })),
-    toggleOpenDelete: () => set((state) => ({ isOpenDelete: !state.isOpenDelete })),
-    setAgendaTemplateId: (id) => set({ agendaTemplateId: id }),
     toggleShowMeeting: () => set((state) => ({ showMeeting: !state.showMeeting })),
-    setNeedsUpdate: (status) => set({ needsUpdate: status }),
 }));
