@@ -9,9 +9,10 @@ import {useAgendaStore} from "store/useAgendaStore";
 
 const ItemList = () => {
     const [itemsData, setItemsData] = useState([]);
-    const {needsUpdate, setNeedsUpdate} = useAgendaStore();
+    const {needsUpdate, setNeedsUpdate, setLoading} = useAgendaStore();
     useEffect(() => {
         const fetchData = async () => {
+            setLoading(true);
             try {
                 if (needsUpdate) {
                     const result = await getRequest("/agenda/");
@@ -20,6 +21,8 @@ const ItemList = () => {
                 }
             } catch (error) {
                 console.error("Error fetching data:", error);
+            } finally {
+                setLoading(false);
             }
         };
         fetchData();

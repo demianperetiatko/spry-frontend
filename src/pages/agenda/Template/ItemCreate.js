@@ -2,17 +2,17 @@ import {Body2} from "styles/Typography";
 import styled from "styled-components";
 import {Icon} from "components/forms";
 import {useState} from "react";
-import {useAgendaStore} from 'store/useAgendaStore';
+import {useNavigate} from "react-router-dom";
 
 const ItemCreate = () => {
+    const navigate = useNavigate();
     const [isHover, setIsHover] = useState(false);
-    const {toggleOpen} = useAgendaStore();
 
     return (
         <ItemContainer
             onMouseEnter={() => setIsHover(true)}
             onMouseLeave={() => setIsHover(false)}
-            onClick={() => toggleOpen()}
+            onClick={() => navigate(`/agenda/add`)}
         >
             <PlusContainer isHover={isHover}>
                 <Icon type="add-line"/>

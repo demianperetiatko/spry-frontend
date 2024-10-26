@@ -2,38 +2,45 @@ import React, {useEffect, useState} from 'react';
 
 import {Button, Dialog} from "components/forms";
 import {Body2Medium, Body2} from "styles/Typography";
-import {useAgendaStore} from "store/useAgendaStore";
 import {getRequest, deleteRequest} from "utils/api";
+import {useNavigate, useParams} from "react-router-dom";
+import {useAgendaStore} from "../../store/useAgendaStore";
 
 const DeleteTemplatePopUp = () => {
-    const {isOpenDelete, agendaTemplateId, toggleOpenDelete, setAgendaTemplateId, setNeedsUpdate} = useAgendaStore();
+    const navigate = useNavigate();
+    const {setLoading, setNeedsUpdate} = useAgendaStore();
+    const {agenda_template_id} = useParams();
 
     const [title, setTitle] = useState('');
 
 
     useEffect(() => {
         const fetchData = async () => {
-            if (isOpenDelete && agendaTemplateId) {
+            if (agenda_template_id) {
+                setLoading(true);
                 try {
-                    const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
+                    const result = await getRequest(`/agenda/${agenda_template_id}`);
                     setTitle(result.title);
                 } catch (error) {
                     console.error("Error fetching data:", error);
+                } finally {
+                    setLoading(false);
                 }
             }
         };
         fetchData();
-    }, [isOpenDelete, agendaTemplateId])
+    }, [agenda_template_id])
 
     const handleClose = () => {
-        toggleOpenDelete();
         setNeedsUpdate(true);
-        setAgendaTemplateId(null);
+        navigate('/agenda')
     };
 
     const handleDelete = async () => {
         try {
-            await deleteRequest(`/agenda/${agendaTemplateId}/`);
+            setLoading(true);
+            await deleteRequest(`/agenda/${agenda_template_id}/`);
+            setLoading(false);
             handleClose();
         } catch (error) {
             console.error("Error fetching data:", error);
@@ -45,7 +52,7 @@ const DeleteTemplatePopUp = () => {
     return (
         <Dialog
             title={"Delete agenda template"}
-            isOpen={isOpenDelete} onClose={() => handleClose()}
+            onClose={() => handleClose()}
             dialogControlButtons={[
                 <Button text="Cansel" type="secondary" onClick={handleClose}/>,
                 <Button text="Delete" type="black" onClick={handleDelete}/>

@@ -3,10 +3,13 @@ import React, {useEffect, useState} from 'react';
 import {Input, Editor, Dialog, Button} from "components/forms";
 import {getRequest, postRequest, putRequest} from "utils/api";
 import {useAgendaStore} from "store/useAgendaStore";
+import {useNavigate, useParams} from 'react-router-dom';
 
 
 const AddEditTemplatePopUp = () => {
-    const {isOpen, agendaTemplateId, toggleOpen, setAgendaTemplateId, setNeedsUpdate} = useAgendaStore();
+    const {setLoading, setNeedsUpdate} = useAgendaStore();
+    const navigate = useNavigate();
+    const { agenda_template_id } = useParams();
 
     const [data, setData] = useState({title: "", description: ""});
     const [error, setError] = useState({title: "", description: ""});
@@ -15,30 +18,33 @@ const AddEditTemplatePopUp = () => {
         const fetchData = async () => {
             setData({title: "", description: ""})
             setError({});
-            if (isOpen && agendaTemplateId) {
+            if (agenda_template_id) {
+                setLoading(true);
                 try {
-                    const result = await getRequest("/agenda/", {template_id: agendaTemplateId});
+                    const result = await getRequest(`/agenda/${agenda_template_id}`);
                     setData(result);
                 } catch (error) {
                     const parsedError = JSON.parse(error.message);
                     console.error("Error fetching data:", parsedError.message);
                 }
+                finally {
+                    setLoading(false);
+                }
             }
         };
         fetchData();
-    }, [isOpen, agendaTemplateId]);
+    }, [agenda_template_id]);
 
     const handleClose = () => {
-        toggleOpen();
         setNeedsUpdate(true);
-        setAgendaTemplateId(null);
+        navigate('/agenda');
     };
 
     const handleSave = async () => {
         setError({});
         try {
-            if (agendaTemplateId) {
-                await putRequest(`/agenda/${agendaTemplateId}/`, data);
+            if (agenda_template_id) {
+                await putRequest(`/agenda/${agenda_template_id}/`, data);
             } else {
                 await postRequest("/agenda/", data);
             }
@@ -58,7 +64,7 @@ const AddEditTemplatePopUp = () => {
     };
 
     return (
-        <Dialog title={"Create agenda template"} isOpen={isOpen} onClose={handleClose}
+        <Dialog title={"Create agenda template"} onClose={handleClose}
                 dialogControlButtons={[
                     <Button text="Cancel" type="secondary" onClick={handleClose}/>,
                     <Button text="Save" onClick={handleSave}/>
