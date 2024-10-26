@@ -7,14 +7,11 @@ export const useAgendaStore = create((set) => ({
 
     agendaTemplates: [],
     fetchAgendaTemplates: async () => {
-        set({ isLoading: true });
         try {
             const result = await getRequest("/agenda/");
             set({ agendaTemplates: result });
         } catch (error) {
             console.error("Error fetching data:", error);
-        } finally {
-            set({ isLoading: false });
         }
     },
 
