@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useRef} from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {Label} from "components/forms";
@@ -15,24 +15,16 @@ const CustomToolbar = () => (
     </div>
 );
 
-
 const Editor = ({
-                    value,
-                    onChange,
-                    label,
-                    size = "small",
-                    placeholder = "",
-                    description = "",
-                    errorMessage = ""
-                }) => {
+    value,
+    onChange,
+    label,
+    size = "small",
+    placeholder = "",
+    description = "",
+    errorMessage = ""
+}) => {
     const quillRef = useRef(null);
-
-    useEffect(() => {
-        if (quillRef.current) {
-            const editor = quillRef.current.getEditor();
-            editor.setContents(editor.clipboard.convert(value));
-        }
-    }, []);
 
     const handleChange = (content) => {
         onChange(content);
@@ -99,10 +91,7 @@ export const EditorContainer = styled.div`
     }
 
     &:active {
-        border: 1px solid ${({
-                                 theme,
-                                 errorMessage
-                             }) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
+        border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
     }
 
     &:focus {
@@ -110,7 +99,6 @@ export const EditorContainer = styled.div`
         outline: none;
     }
 `;
-
 
 const HelperText = styled(Helper)`
     margin-top: 2px;
