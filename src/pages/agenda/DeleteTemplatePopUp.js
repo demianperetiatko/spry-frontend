@@ -39,8 +39,8 @@ const DeleteTemplatePopUp = () => {
         try {
             setLoading(true);
             await deleteRequest(`/agenda/${agenda_template_id}/`);
-            await fetchAgendaTemplates();
             handleClose();
+            await fetchAgendaTemplates();
         } catch (error) {
             console.error("Error fetching data:", error);
         }

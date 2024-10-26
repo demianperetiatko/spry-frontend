@@ -48,8 +48,8 @@ const AddEditTemplatePopUp = () => {
             } else {
                 await postRequest("/agenda/", data);
             }
-            await fetchAgendaTemplates();
             handleClose();
+            await fetchAgendaTemplates();
         } catch (error) {
             const parsedError = JSON.parse(error.message);
             if (parsedError.status === 422) {
