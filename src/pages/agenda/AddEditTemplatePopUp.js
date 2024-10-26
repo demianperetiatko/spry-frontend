@@ -33,7 +33,7 @@ const AddEditTemplatePopUp = () => {
             }
         };
         fetchData();
-    }, [agenda_template_id]);
+    }, [setLoading ,agenda_template_id]);
 
     const handleClose = () => {
         setNeedsUpdate(true);
@@ -42,6 +42,7 @@ const AddEditTemplatePopUp = () => {
 
     const handleSave = async () => {
         setError({});
+        setLoading(true);
         try {
             if (agenda_template_id) {
                 await putRequest(`/agenda/${agenda_template_id}/`, data);
@@ -56,6 +57,8 @@ const AddEditTemplatePopUp = () => {
             } else {
                 console.error("Error fetching data:", parsedError.message);
             }
+        } finally {
+            setLoading(false);
         }
     };
 

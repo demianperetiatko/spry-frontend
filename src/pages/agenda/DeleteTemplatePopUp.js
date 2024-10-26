@@ -29,7 +29,7 @@ const DeleteTemplatePopUp = () => {
             }
         };
         fetchData();
-    }, [agenda_template_id])
+    }, [agenda_template_id, setLoading])
 
     const handleClose = () => {
         setNeedsUpdate(true);
@@ -40,10 +40,12 @@ const DeleteTemplatePopUp = () => {
         try {
             setLoading(true);
             await deleteRequest(`/agenda/${agenda_template_id}/`);
-            setLoading(false);
             handleClose();
         } catch (error) {
             console.error("Error fetching data:", error);
+        }
+        finally {
+            setLoading(false);
         }
 
     }
