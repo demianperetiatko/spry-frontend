@@ -8,7 +8,7 @@ import {useAgendaStore} from "../../store/useAgendaStore";
 
 const DeleteTemplatePopUp = () => {
     const navigate = useNavigate();
-    const {setLoading, setNeedsUpdate} = useAgendaStore();
+    const {setLoading, fetchAgendaTemplates} = useAgendaStore();
     const {agenda_template_id} = useParams();
 
     const [title, setTitle] = useState('');
@@ -32,7 +32,6 @@ const DeleteTemplatePopUp = () => {
     }, [agenda_template_id, setLoading])
 
     const handleClose = () => {
-        setNeedsUpdate(true);
         navigate('/agenda')
     };
 
@@ -40,6 +39,7 @@ const DeleteTemplatePopUp = () => {
         try {
             setLoading(true);
             await deleteRequest(`/agenda/${agenda_template_id}/`);
+            await fetchAgendaTemplates();
             handleClose();
         } catch (error) {
             console.error("Error fetching data:", error);

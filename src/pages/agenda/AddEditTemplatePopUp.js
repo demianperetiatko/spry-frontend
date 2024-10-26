@@ -7,7 +7,7 @@ import {useNavigate, useParams} from 'react-router-dom';
 
 
 const AddEditTemplatePopUp = () => {
-    const {setLoading, setNeedsUpdate} = useAgendaStore();
+    const {setLoading, fetchAgendaTemplates} = useAgendaStore();
     const navigate = useNavigate();
     const { agenda_template_id } = useParams();
 
@@ -36,7 +36,6 @@ const AddEditTemplatePopUp = () => {
     }, [setLoading ,agenda_template_id]);
 
     const handleClose = () => {
-        setNeedsUpdate(true);
         navigate('/agenda');
     };
 
@@ -49,6 +48,7 @@ const AddEditTemplatePopUp = () => {
             } else {
                 await postRequest("/agenda/", data);
             }
+            await fetchAgendaTemplates();
             handleClose();
         } catch (error) {
             const parsedError = JSON.parse(error.message);
