@@ -1,13 +1,13 @@
-import React, {useRef} from 'react';
+import React, { useRef } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import {Label} from "components/forms";
-import styled, {css} from "styled-components";
-import {Body1, Body2, Helper} from "styles/Typography";
+import { Label } from "components/forms";
+import styled, { css } from "styled-components";
+import { Body1, Body2, Helper } from "styles/Typography";
 
 const CustomToolbar = () => (
     <div id="toolbar">
-        <button className="ql-bold" style={{ color: 'red'}}></button>
+        <button className="ql-bold" style={{ color: 'red' }}></button>
         <button className="ql-italic"></button>
         <button className="ql-underline"></button>
         <button className="ql-list" value="ordered"></button>
@@ -27,13 +27,19 @@ const Editor = ({
     const quillRef = useRef(null);
 
     const handleChange = (content) => {
-        onChange(content);
+        if (onChange) onChange(content);
+    };
+
+    const handleContainerClick = () => {
+        if (quillRef.current) {
+            quillRef.current.getEditor().focus();
+        }
     };
 
     return (
         <EditorGroup size={size}>
-            <Label text={label} size={size}/>
-            <EditorContainer errorMessage={errorMessage}>
+            <Label text={label} size={size} />
+            <EditorContainer errorMessage={errorMessage} onClick={handleContainerClick}>
                 <ReactQuill
                     ref={quillRef}
                     value={value}
@@ -49,7 +55,7 @@ const Editor = ({
                     ]}
                     placeholder={placeholder}
                 />
-                <CustomToolbar/>
+                <CustomToolbar />
             </EditorContainer>
             {description && (<HelperText>{description}</HelperText>)}
             {errorMessage && (<ErrorMessageText>{errorMessage}</ErrorMessageText>)}
@@ -61,7 +67,7 @@ export const EditorGroup = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
-    ${({size}) => size === 'small' ? css`
+    ${({ size }) => size === 'small' ? css`
         ${Body2}
     ` : css`
         ${Body1}
@@ -91,7 +97,10 @@ export const EditorContainer = styled.div`
     }
 
     &:active {
-        border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
+        border: 1px solid ${({
+                                 theme,
+                                 errorMessage
+                             }) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["60"]};
     }
 
     &:focus {
@@ -102,12 +111,12 @@ export const EditorContainer = styled.div`
 
 const HelperText = styled(Helper)`
     margin-top: 2px;
-    color: ${({theme}) => theme.colors.Neutral["70"]};
+    color: ${({ theme }) => theme.colors.Neutral["70"]};
 `;
 
 const ErrorMessageText = styled(Helper)`
     margin-top: 2px;
-    color: ${({theme}) => theme.colors.Red["60"]};
+    color: ${({ theme }) => theme.colors.Red["60"]};
 `;
 
 export default Editor;
