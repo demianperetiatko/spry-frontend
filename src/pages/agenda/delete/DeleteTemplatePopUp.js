@@ -4,7 +4,7 @@ import {Button, Dialog} from "components/forms";
 import {Body2Medium, Body2} from "styles/Typography";
 import {getRequest, deleteRequest} from "utils/api";
 import {useNavigate, useParams} from "react-router-dom";
-import {useAgendaStore} from "../../store/useAgendaStore";
+import {useAgendaStore} from "../../../store/useAgendaStore";
 
 const DeleteTemplatePopUp = () => {
     const navigate = useNavigate();

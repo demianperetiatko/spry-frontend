@@ -7,11 +7,12 @@ import { Body1, Body2, Helper } from "styles/Typography";
 
 const CustomToolbar = () => (
     <div id="toolbar">
-        <button className="ql-bold" style={{ color: 'red' }}></button>
+        <button className="ql-bold"></button>
         <button className="ql-italic"></button>
         <button className="ql-underline"></button>
         <button className="ql-list" value="ordered"></button>
         <button className="ql-list" value="bullet"></button>
+        <button className="ql-link"></button>
     </div>
 );
 
@@ -30,16 +31,10 @@ const Editor = ({
         if (onChange) onChange(content);
     };
 
-    const handleContainerClick = () => {
-        if (quillRef.current) {
-            quillRef.current.getEditor().focus();
-        }
-    };
-
     return (
         <EditorGroup size={size}>
             <Label text={label} size={size} />
-            <EditorContainer errorMessage={errorMessage} onClick={handleContainerClick}>
+            <EditorContainer errorMessage={errorMessage}>
                 <ReactQuill
                     ref={quillRef}
                     value={value}
@@ -75,6 +70,10 @@ export const EditorGroup = styled.div`
 `;
 
 export const EditorContainer = styled.div`
+    .ql-tooltip {
+        left: 0 !important;
+    }
+
     .ql-container {
         min-height: 140px;
         max-height: 350px;
