@@ -10,10 +10,15 @@ import {useNavigate} from "react-router-dom";
 
 const ItemList = () => {
     const navigate = useNavigate();
-    const {agendaTemplates, fetchAgendaTemplates} = useAgendaStore();
+    const {agendaTemplates,setLoading, fetchAgendaTemplates} = useAgendaStore();
     useEffect(() => {
-        fetchAgendaTemplates();
-    }, [fetchAgendaTemplates]);
+        const loadData = async () => {
+            setLoading(true);
+            await fetchAgendaTemplates();
+            setLoading(false);
+        };
+        loadData();
+    }, [fetchAgendaTemplates, setLoading]);
 
     return (
         <Container>
