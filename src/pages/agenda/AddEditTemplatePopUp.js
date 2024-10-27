@@ -14,6 +14,10 @@ const AddEditTemplatePopUp = () => {
     const [data, setData] = useState({title: "", description: ""});
     const [error, setError] = useState({title: "", description: ""});
 
+     const handleClose = () => {
+        navigate('/agenda');
+    };
+
     useEffect(() => {
         const fetchData = async () => {
             setData({title: "", description: ""})
@@ -26,6 +30,7 @@ const AddEditTemplatePopUp = () => {
                 } catch (error) {
                     const parsedError = JSON.parse(error.message);
                     console.error("Error fetching data:", parsedError.message);
+                    navigate('/agenda');
                 }
                 finally {
                     setLoading(false);
@@ -33,11 +38,7 @@ const AddEditTemplatePopUp = () => {
             }
         };
         fetchData();
-    }, [setLoading ,agenda_template_id]);
-
-    const handleClose = () => {
-        navigate('/agenda');
-    };
+    }, [ agenda_template_id, setLoading, navigate]);
 
     const handleSave = async () => {
         setError({});

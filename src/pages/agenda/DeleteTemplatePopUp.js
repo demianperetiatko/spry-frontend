@@ -23,13 +23,14 @@ const DeleteTemplatePopUp = () => {
                     setTitle(result.title);
                 } catch (error) {
                     console.error("Error fetching data:", error);
+                    navigate('/agenda')
                 } finally {
                     setLoading(false);
                 }
             }
         };
         fetchData();
-    }, [agenda_template_id, setLoading])
+    }, [agenda_template_id, navigate,  setLoading])
 
     const handleClose = () => {
         navigate('/agenda')
