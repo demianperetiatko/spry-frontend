@@ -1,13 +1,14 @@
 import React from 'react';
 import {authProvider} from "utils/auth";
 import styled from 'styled-components';
-
+import "index.css"
 import Logo from 'assets/images/logo_image.svg';
-
+import { useNavigate } from 'react-router-dom';
 import {ButtonLogIn} from "components/forms";
 
 
-const LogInComponent = () => {
+const LogInComponent = ({isLogin}) => {
+    const navigate = useNavigate();
 
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
@@ -23,7 +24,7 @@ const LogInComponent = () => {
         try {
             await authProvider.signInGoogle();
             await authProvider.signInExtension();
-            window.open('/team_view/overview/');
+            isLogin? window.open(('/team_view/overview')) : navigate("/invite_members");
         } catch (error) {
             console.log(error.message);
         }
@@ -32,7 +33,7 @@ const LogInComponent = () => {
     return (
         <LoginContainer>
             <LogoImage src={Logo}/>
-            <TextHeading>Sign up to get all the features</TextHeading>
+            <TextHeading>{isLogin? "Log in" : "Sign up"} to get all the features</TextHeading>
             <ChromeLogin>
                 <ButtonLogIn
                     onClick={handleGoogleSignIn}
@@ -49,6 +50,14 @@ const LogInComponent = () => {
                         Privacy Policy
                     </CustomLink>
                 </Terms>
+                {!isLogin ? (
+                    <Text>Already have an account?&nbsp;
+                        <Link href="/login">Login -></Link>
+                    </Text>
+                ) : <Text>Don't have an account?&nbsp;
+                    <Link href="/signup">Sign up -></Link>
+                </Text>
+                }
             </UserInfo>
         </LoginContainer>
     );
@@ -63,6 +72,21 @@ const LoginContainer = styled.div`
     position: relative;
 `;
 
+const Link = styled.a`
+    text-decoration: none;
+    color: #096DD9;
+    
+`;
+
+const Text = styled.div`
+    font-family: 'Inter';
+    color: #474747;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    font-size: 14px;
+`;
+
 const LogoImage = styled.img`
     width: 132px;
     height: 24px;
@@ -71,7 +95,7 @@ const LogoImage = styled.img`
 `;
 
 const TextHeading = styled.div`
-    font-family: 'SharpGrotesk-Medium20';
+    font-family: 'SharpGrotesk-Medium20', "Inter", sans-serif;
     font-size: 3vh;
     display: flex;
     color: #000000;
@@ -80,11 +104,14 @@ const TextHeading = styled.div`
 const UserInfo = styled.div`
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
 `;
 
 const ChromeLogin = styled.div`
     margin-top: 64px;
     margin-bottom: 10px;
+    
 `;
 
 const Terms = styled.div`
@@ -92,7 +119,7 @@ const Terms = styled.div`
     font-family: 'Inter';
     font-weight: 400;
     font-size: 1.5vh;
-    margin-top: 342px;
+    margin-top: 224px;
     margin-bottom: 24px;
 `;
 

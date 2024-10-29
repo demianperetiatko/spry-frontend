@@ -6,6 +6,7 @@ import {Icon, Label} from "components/forms";
 const Input = ({
                    label,
                    value,
+                   width,
                    onChange,
                    placeholder = "",
                    description = "",
@@ -28,7 +29,7 @@ const Input = ({
                 <StyledTextInput
                     icon={icon}
                     iconPosition={iconPosition}
-                    size={size}
+                    width={width}
                     value={value}
                     placeholder={placeholder}
                     onChange={onChangeValue}
@@ -81,7 +82,7 @@ export const StyledTextInput = styled.input`
                     iconPosition
                 }) => icon ? (iconPosition === "left" ? "10px 10px 10px 36px" : "10px 36px 10px 10px") : "10px"};
     box-sizing: border-box;
-    width: 278px;
+    width: ${({width}) => width?  width : '100%'};
     height: ${({size}) => getInputHeight(size)};
     
     border: 1px solid ${({theme, errorMessage}) => errorMessage ? theme.colors.Red["60"] : theme.colors.Neutral["40"]};

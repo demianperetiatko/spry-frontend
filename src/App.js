@@ -26,6 +26,7 @@ import NotFound from "pages/NotFound";
 
 import {ThemeProvider} from 'styled-components';
 import {theme} from 'styles/theme';
+import InviteMembers from "./pages/InviteMembers";
 
 
 const router = [
@@ -69,9 +70,18 @@ const router = [
         ]
     },
     {
+        path: "/invite_members",
+        element: <InviteMembers />,
+    },
+    {
+        path: "/signup",
+        loader: loginLoader,
+        element: React.createElement(LoginPage, { isLogin: false }),
+    },
+    {
         path: "/login",
         loader: loginLoader,
-        element: <LoginPage />,
+        element: React.createElement(LoginPage, { isLogin: true }),
     },
 ];
 
@@ -108,7 +118,7 @@ async function loginLoader() {
 
 async function protectedLoader() {
     if (!authProvider.accessToken) {
-        return redirect("/login");
+        return redirect("/signup");
     }
     return null;
 }
