@@ -4,14 +4,14 @@ import SupportingInfo from "pages/login/supportInfo";
 import LogInComponent from "pages/login/logInComponent";
 
 
-const LoginPage = () => {
+const LoginPage = ({isLogin}) => {
     return (
         <MainContainer>
             <LeftBox>
                 <SupportingInfo/>
             </LeftBox>
             <RightBox>
-                <LogInComponent/>
+                <LogInComponent isLogin={isLogin}/>
             </RightBox>
         </MainContainer>
     );

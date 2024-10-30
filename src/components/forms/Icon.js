@@ -137,7 +137,7 @@ const dictWithIcons = {
     "check-line": CheckLine,
     "small_search": SmallSearch,
     "dollar-icon": DollarSign,
-    "calendar-event-line":CalendarEventLine
+    "calendar-event-line":CalendarEventLine,
 };
 
 
