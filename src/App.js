@@ -29,6 +29,7 @@ import NotFound from "pages/NotFound";
 import {ThemeProvider} from 'styled-components';
 import {theme} from 'styles/theme';
 import InviteMembers from "./pages/InviteMembers";
+import SignUpExtension from "./pages/SignUpExtension";
 
 
 const router = [
@@ -95,7 +96,12 @@ const router = [
     {
         path: "/login",
         loader: loginLoader,
-        element: React.createElement(LoginPage, { isLogin: true }),
+        element: React.createElement(LoginPage, { isLogin: false }),
+    },
+    {
+        path: "/signup_extension",
+        loader: loginLoader,
+        element: <SignUpExtension />,
     },
 ];
 
