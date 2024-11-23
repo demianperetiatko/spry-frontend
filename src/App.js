@@ -100,7 +100,6 @@ const router = [
     },
     {
         path: "/signup_extension",
-        loader: loginLoader,
         element: <SignUpExtension />,
     },
 ];
