@@ -3,11 +3,15 @@ import { Button } from "../components/forms";
 import {useNavigate} from "react-router-dom";
 import React, {useState} from "react";
 import Input from "../components/forms/Input/Input";
+import {postRequest} from "utils/api";
+import {authProvider} from "../utils/auth";
+
 
 const InviteMembers = () => {
     const navigate = useNavigate();
     const [invites, setInvites] =
         useState([{value: "", description: ""}]);
+    console.log("Access token: ", authProvider);
 
     const handleInputChange = (index, newValue) => {
         const updatedInvites = invites.map((invite, i) =>
@@ -19,6 +23,12 @@ const InviteMembers = () => {
     const handleDeleteRow = (index) => {
         const updatedRows = invites.filter((item, i) => i !== index);
         setInvites(updatedRows);
+    }
+
+    const handleSendInvitationsClick = async () => {
+        const emails = {emails: Object.keys(invites).map(key => (invites[key]["value"]))};
+        await postRequest("/team/", emails);
+        setInvites([{value: "", description: ""}]);
     }
 
     return (
@@ -70,7 +80,7 @@ const InviteMembers = () => {
             </EmailsConatiner>
             <Footer>
                 <Button text="Skip this step" type="tertiary" size="medium"/>
-                <Button text="Send invitations" type="primary" size="medium"/>
+                <Button text="Send invitations" type="primary" size="medium" onClick={() => handleSendInvitationsClick()}/>
             </Footer>
         </MainContainer>
         </>
