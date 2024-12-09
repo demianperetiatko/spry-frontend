@@ -30,7 +30,7 @@ import {theme} from 'styles/theme';
 import {getRequest} from "./utils/api";
 
 
-const router =[
+const router = createBrowserRouter([
     {
         path: '/',
         loader: loginLoader,
@@ -98,13 +98,13 @@ const router =[
         ]
     },
 
-];
+]);
 
 
 function App() {
     return (
         <ThemeProvider theme={theme}>
-            <RouterProvider router={ createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
+            <RouterProvider router={router}/>
         </ThemeProvider>
     );
 }
