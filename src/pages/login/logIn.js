@@ -1,15 +1,10 @@
 import React from 'react';
-import {authProvider} from "utils/auth";
 import styled from 'styled-components';
-import "index.css"
 import Logo from 'assets/images/logo_image.svg';
-import { useNavigate } from 'react-router-dom';
 import {ButtonLogIn} from "components/forms";
+import {getRequest} from "utils/api";
 
-
-const LogInComponent = ({isLogin}) => {
-    const navigate = useNavigate();
-
+const LogInPage = () => {
     const handleCLickPrivacyPolicy = (e) => {
         e.preventDefault();
         window.open('https://spryplan.com/privacy_policy', '_blank');
@@ -19,25 +14,22 @@ const LogInComponent = ({isLogin}) => {
         e.preventDefault();
         window.open('https://spryplan.com/terms_of_use', '_blank');
     };
-
-    const handleGoogleSignIn = async () => {
-        try {
-            await authProvider.signInGoogle();
-            await authProvider.signInExtension();
-            isLogin? window.open(('/team_view/overview')) : navigate("/invite_members");
-        } catch (error) {
-            console.log(error.message);
+    const handleLogin = async (e) => {
+         e.preventDefault();
+        const result = await getRequest("/auth/google");
+        console.log(result)
+        if (result?.uri) {
+             window.location.assign(result.uri);
         }
     };
+
 
     return (
         <LoginContainer>
             <LogoImage src={Logo}/>
-            <TextHeading>{isLogin? "Log in" : "Sign up"} to get all the features</TextHeading>
+            <TextHeading>Log in to get all the features</TextHeading>
             <ChromeLogin>
-                <ButtonLogIn
-                    onClick={handleGoogleSignIn}
-                />
+                <ButtonLogIn onClick={handleLogin}/>
             </ChromeLogin>
             <UserInfo>
                 <Terms>
@@ -50,20 +42,15 @@ const LogInComponent = ({isLogin}) => {
                         Privacy Policy
                     </CustomLink>
                 </Terms>
-                {!isLogin ? (
-                    <Text>Already have an account?&nbsp;
-                        <Link href="/login">Login -></Link>
-                    </Text>
-                ) : <Text>Don't have an account?&nbsp;
+                <Text>Don't have an account?&nbsp;
                     <Link href="/signup">Sign up -></Link>
                 </Text>
-                }
             </UserInfo>
         </LoginContainer>
     );
 };
 
-export default LogInComponent;
+export default LogInPage;
 
 const LoginContainer = styled.div`
     display: flex;
@@ -75,7 +62,7 @@ const LoginContainer = styled.div`
 const Link = styled.a`
     text-decoration: none;
     color: #096DD9;
-    
+
 `;
 
 const Text = styled.div`
@@ -111,7 +98,7 @@ const UserInfo = styled.div`
 const ChromeLogin = styled.div`
     margin-top: 64px;
     margin-bottom: 10px;
-    
+
 `;
 
 const Terms = styled.div`
