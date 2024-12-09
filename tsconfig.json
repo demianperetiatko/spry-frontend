@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "jsx": "react",
+    "baseUrl": "src",                // Set the base URL for module resolution
+    "target": "es6",                 // Specify ECMAScript target version
+    "module": "commonjs",            // Specify module code generation
+    "strict": false,                  // Enable strict type checking options
+    // "allowJs": true,              
+    "checkJs": false,                // Disable type checking for JS files
+    "esModuleInterop": true,         // Enable ES module interop
+    "skipLibCheck": true,            // Skip type checking of declaration files
+  },
+  "include": ["src/**/*"],           // Include all .js, .ts, .tsx files in src
+  "exclude": ["node_modules"]        // Exclude node_modules
+}
