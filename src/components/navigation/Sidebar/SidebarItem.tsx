@@ -3,10 +3,11 @@ import styled, {css} from "styled-components";
 import {Icon} from "components/forms";
 import {useNavigate, useLocation} from "react-router-dom";
 import {Subheader1} from "styles/Typography"
-const SidebarItem = ({icon, label, expanded, linkTo}) => {
+
+const SidebarItem = ({icon, label, expanded, linkTo}):JSX.Element => {
     const navigate = useNavigate();
     const location = useLocation();
-    const isActive = location.pathname.split("/")[1] === linkTo.split("/")[1];
+    const isActive = location.pathname.includes(linkTo);
     const getIconType = () => {
         if (isActive) {
             return icon.replace('-line', '-fill');
@@ -17,12 +18,12 @@ const SidebarItem = ({icon, label, expanded, linkTo}) => {
 
     return (
         <ItemContainer
-            isActive={isActive}
+            $isActive={isActive}
             onClick={() => {
                 navigate(linkTo)
             }}
         >
-            <Icon type={getIconType()} size={18}/>
+            {icon && <Icon type={getIconType()} size={18}/>}
             {expanded && <SidebarText>{label}</SidebarText>}
         </ItemContainer>
     );
@@ -44,7 +45,11 @@ const menuItemStyles = {
         background-color: ${({theme}) => theme.colors.Neutral["30"]};
     `,
 }
-const ItemContainer = styled.div`
+interface ItemContainerProps {
+    $isActive: boolean;
+}
+
+const ItemContainer = styled.div<ItemContainerProps>`
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -52,7 +57,7 @@ const ItemContainer = styled.div`
     border-radius: 6px;
     padding: 0 10px;
     margin-bottom: 4px;
-    ${({isActive}) => menuItemStyles[isActive]}
+    ${({$isActive}) => menuItemStyles[$isActive.toString()]}
 `;
 
 const SidebarText = styled(Subheader1)`
