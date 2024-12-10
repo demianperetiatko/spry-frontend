@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
-import {Icon} from "components/forms";
 import styled from 'styled-components';
-
+import {Outlet} from "react-router-dom";
+import {Icon} from "../forms";
 
 
 const commentsData = [
@@ -25,7 +25,7 @@ const commentsData = [
     },
 ];
 
-const LoginPage = () => {
+const LogInLayout = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const handleRightClick = () => {
@@ -38,32 +38,68 @@ const LoginPage = () => {
         );
     };
 
-
     return (
-        <StyledDiv>
-            <LeftB onClick={handleLeftClick}>
-                <Icon type="arrow-left-line"/>
-            </LeftB>
-            <CommentsContainer>
-                <BigText>{commentsData[currentIndex].bigText}</BigText>
-                <Text>{commentsData[currentIndex].text}</Text>
-                <Link
-                    href={commentsData[currentIndex].link}
-                    target='_blank'
-                >
-                    {commentsData[currentIndex].name}
-                    <Icon type="arrow-right-line"/>
-                </Link>
-            </CommentsContainer>
-            <RightB onClick={handleRightClick}>
-                <Icon type="arrow-right-line"/>
-            </RightB>
-        </StyledDiv>
+        <MainContainer>
+            <LeftBox>
+                <StyledDiv>
+                    <LeftB onClick={handleLeftClick}>
+                        <Icon type="arrow-left-line"/>
+                    </LeftB>
+                    <CommentsContainer>
+                        <BigText>{commentsData[currentIndex].bigText}</BigText>
+                        <Text>{commentsData[currentIndex].text}</Text>
+                        <Link
+                            href={commentsData[currentIndex].link}
+                            target='_blank'
+                        >
+                            {commentsData[currentIndex].name}
+                            <Icon type="arrow-right-line"/>
+                        </Link>
+                    </CommentsContainer>
+                    <RightB onClick={handleRightClick}>
+                        <Icon type="arrow-right-line"/>
+                    </RightB>
+                </StyledDiv>
+            </LeftBox>
+            <RightBox>
+                <Outlet/>
+            </RightBox>
+        </MainContainer>
     );
 };
 
-export default LoginPage;
+export default LogInLayout;
 
+const MainContainer = styled.div`
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    top: 0;
+    left: 0;
+`;
+
+const LeftBox = styled.div`
+    height: auto;
+    width: 50%;
+    position: relative;
+    background-color: #140027;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+`;
+
+const RightBox = styled.div`
+    width: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+`;
 
 const Link = styled.a`
     text-decoration: none;
@@ -87,7 +123,7 @@ const Link = styled.a`
 const LeftB = styled.div`
     width: 40px;
     height: 40px;
-    margin-left:38px;
+    margin-left: 38px;
     display: flex;
     justify-content: center;
     max-width: 40px;

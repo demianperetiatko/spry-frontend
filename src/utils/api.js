@@ -1,5 +1,3 @@
-import {authProvider} from "./auth";
-
 const BACKEND_URL = (() => {
     if (process.env.REACT_APP_ENV === 'production') {
         return 'https://api.spryplan.com';
@@ -7,16 +5,12 @@ const BACKEND_URL = (() => {
     return 'http://localhost:8000';
 })();
 
-
-const getHeaders = (skipAuth = false) => {
-    const headers = {
+const getHeaders = () => {
+    return {
         'Content-Type': 'application/json',
     };
-    if (!skipAuth) {
-        headers['token'] = `${authProvider.accessToken}`;
-    }
-    return headers;
 };
+
 const handleResponse = async (response) => {
     if (!response.ok) {
         const errorData = await response.json();
@@ -28,55 +22,60 @@ const handleResponse = async (response) => {
                 return acc;
             }, {});
 
-            throw new Error(JSON.stringify({status: response.status, errors}));
+            throw new Error(JSON.stringify({ status: response.status, errors }));
         }
 
-        throw new Error(JSON.stringify({
-            status: response.status,
-            message: errorData.message || 'Something went wrong'
-        }));
+        throw new Error(
+            JSON.stringify({
+                status: response.status,
+                message: errorData.message || 'Something went wrong',
+            })
+        );
     }
     return response.json();
 };
 
-
-export const getRequest = async (endpoint, params = {}, skipAuth = false) => {
+export const getRequest = async (endpoint, params = {}) => {
     const url = new URL(`${BACKEND_URL}${endpoint}`);
 
-    Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
+    Object.keys(params).forEach((key) => url.searchParams.append(key, params[key]));
 
     const response = await fetch(url, {
         method: 'GET',
-        headers: getHeaders(skipAuth),
+        headers: getHeaders(),
+        credentials: "include",
     });
 
     return handleResponse(response);
 };
 
-export const postRequest = async (endpoint, data, skipAuth = false) => {
+export const postRequest = async (endpoint, data) => {
     const response = await fetch(`${BACKEND_URL}${endpoint}`, {
         method: 'POST',
-        headers: getHeaders(skipAuth),
+        headers: getHeaders(),
+        credentials: "include",
         body: JSON.stringify(data),
     });
 
     return handleResponse(response);
 };
 
-export const putRequest = async (endpoint, data, skipAuth = false) => {
+export const putRequest = async (endpoint, data) => {
     const response = await fetch(`${BACKEND_URL}${endpoint}`, {
         method: 'PUT',
-        headers: getHeaders(skipAuth),
+        headers: getHeaders(),
+        credentials: "include",
         body: JSON.stringify(data),
     });
 
     return handleResponse(response);
 };
 
-export const deleteRequest = async (endpoint, skipAuth = false) => {
+export const deleteRequest = async (endpoint) => {
     const response = await fetch(`${BACKEND_URL}${endpoint}`, {
         method: 'DELETE',
-        headers: getHeaders(skipAuth),
+        headers: getHeaders(),
+        credentials: "include",
     });
 
     return handleResponse(response);
@@ -87,6 +86,6 @@ const api = {
     postRequest,
     putRequest,
     deleteRequest,
-}
+};
 
 export default api;

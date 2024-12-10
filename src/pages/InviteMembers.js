@@ -4,14 +4,12 @@ import {useNavigate} from "react-router-dom";
 import React, {useState} from "react";
 import Input from "../components/forms/Input/Input";
 import {postRequest} from "utils/api";
-import {authProvider} from "../utils/auth";
 
 
 const InviteMembers = () => {
     const navigate = useNavigate();
     const [invites, setInvites] =
         useState([{value: "", description: ""}]);
-    console.log("Access token: ", authProvider);
 
     const handleInputChange = (index, newValue) => {
         const updatedInvites = invites.map((invite, i) =>

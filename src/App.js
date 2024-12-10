@@ -1,6 +1,4 @@
-import React, {useEffect, useState} from 'react';
-import {authProvider} from "utils/auth";
-import {auth} from "utils/firebaseConfig";
+import React from 'react';
 import {
     RouterProvider,
     createBrowserRouter,
@@ -8,8 +6,9 @@ import {
     Navigate,
 } from "react-router-dom";
 
-import LoginPage from "pages/login";
-import {onAuthStateChanged} from "firebase/auth";
+import LogInLayout from "components/layout/LogInLayout";
+import LogInPage from "pages/login/logIn";
+import SingUpPage from "pages/login/signUp"
 
 import ProtectedLayout from "components/layout/ProtectedLayout"
 import TeamLayout from "components/layout/TeamLayout";
@@ -28,33 +27,47 @@ import NotFound from "pages/NotFound";
 
 import {ThemeProvider} from 'styled-components';
 import {theme} from 'styles/theme';
-import InviteMembers from "./pages/InviteMembers";
-import SignUpExtension from "./pages/SignUpExtension";
+import {getRequest} from "./utils/api";
 
 
-const router = [
+const router = createBrowserRouter([
+    {
+        path: '/',
+        loader: loginLoader,
+        element: <LogInLayout/>,
+        children: [
+            {
+                path: "login",
+                element: <LogInPage/>,
+            },
+            {
+                path: "signup",
+                element: <SingUpPage/>,
+            }
+        ]
+    },
     {
         path: "/",
         loader: protectedLoader,
-        element: <ProtectedLayout />,
-        errorElement: <NotFound />,
+        element: <ProtectedLayout/>,
+        errorElement: <NotFound/>,
         children: [
             {
                 index: true,
-                element: <Navigate to="team_view" replace />,
+                element: <Navigate to="team_view" replace/>,
             }, {
                 path: "team_view",
-                element: <TeamLayout />,
+                element: <TeamLayout/>,
                 children: [
                     {
                         index: true,
-                        element: <Navigate to="overview" replace />,
+                        element: <Navigate to="overview" replace/>,
                     }, {
                         path: "overview",
-                        element: <OverviewPage />,
+                        element: <OverviewPage/>,
                     }, {
                         path: "insights",
-                        element: <Insights />,
+                        element: <Insights/>,
                     }
                 ]
             }, {
@@ -63,28 +76,28 @@ const router = [
                 children: [
                     {
                         path: "add",
-                        element: <AddEditTemplatePopUp />,
-                    },{
+                        element: <AddEditTemplatePopUp/>,
+                    }, {
                         path: ":agenda_template_id/edit",
-                        element: <AddEditTemplatePopUp />,
-                    },{
+                        element: <AddEditTemplatePopUp/>,
+                    }, {
                         path: ":agenda_template_id/delete",
-                        element: <DeleteTemplatePopUp />,
+                        element: <DeleteTemplatePopUp/>,
                     }
                 ]
             }, {
                 path: "feedback_loop",
-                element: <FeedbackLoop />,
+                element: <FeedbackLoop/>,
             }, {
                 path: "personal_view",
-                element: <PersonalView />,
+                element: <PersonalView/>,
             }, {
                 path: "settings",
                 children: [
                     {
                         index: true,
                         element: <Navigate to="members" replace />,
-                    }, {
+                    },{
                         path: "members",
                         element: <Settings />,
                     },{
@@ -101,62 +114,36 @@ const router = [
             },
         ]
     },
-    {
-        path: "/invite_members",
-        element: <InviteMembers />,
-    },
-    {
-        path: "/signup",
-        loader: loginLoader,
-        element: React.createElement(LoginPage, { isLogin: false }),
-    },
-    {
-        path: "/login",
-        loader: loginLoader,
-        element: React.createElement(LoginPage, { isLogin: false }),
-    },
-    {
-        path: "/signup_extension",
-        element: <SignUpExtension />,
-    },
-];
+
+]);
 
 
 function App() {
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            authProvider.init(user);
-            setLoading(false);
-        });
-
-        return () => unsubscribe();
-    }, []);
-
-    if (loading) {
-        return <p>Loading...</p>;
-    }
     return (
         <ThemeProvider theme={theme}>
-            <RouterProvider router={createBrowserRouter(router)} fallbackElement={<p>Initial Load...</p>}/>
+            <RouterProvider router={router}/>
         </ThemeProvider>
     );
 }
 
 
 async function loginLoader() {
-    if (authProvider.accessToken) {
+    try {
+        await getRequest("/auth/");
         return redirect("/");
+    } catch (error) {
+        return null;
     }
-    return null;
+
 }
 
 async function protectedLoader() {
-    if (!authProvider.accessToken) {
-        return redirect("/signup");
+    try {
+        await getRequest("/auth/");
+        return null;
+    } catch (error) {
+        return redirect("/login");
     }
-    return null;
 }
 
 export default App;

@@ -1,17 +1,13 @@
 import {Button} from "components/forms";
 import React from "react";
-import {authProvider} from "../utils/auth";
+import {getRequest} from "utils/api";
 import {useNavigate} from "react-router-dom";
 
 const Settings = () => {
     const navigate = useNavigate();
     const handleSignout = async () => {
-        try {
-            await authProvider.signout();
-            navigate(`/login`);
-        } catch (error) {
-            console.log(error.message);
-        }
+        await getRequest("/auth/logout/");
+        navigate("/login");
     };
     const handle =  () =>{
         console.log(1123)
