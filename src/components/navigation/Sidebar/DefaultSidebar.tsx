@@ -1,9 +1,10 @@
-import React, {useState} from "react";
+import React, {Fragment, useState} from "react";
 import styled from "styled-components";
 import SidebarItem from "./SidebarItem";
 import {Icon, Button} from "components/forms";
+import sidebarMenuConfig from "configs/sidebarMenuConfig";
 
-const Sidebar = () => {
+const DefaultSidebar = ():JSX.Element => {
     const [isExpanded, setIsExpanded] = useState(true);
     const [isHoveredSideBar, setIsHoveredSideBar] = useState(false);
 
@@ -12,15 +13,10 @@ const Sidebar = () => {
         setIsHoveredSideBar(false);
     }
 
-    const menuItems = [
-        [
-            {icon: "group-3-line", label: "Team view", linkTo: "/team_view"},
-            {icon: "account-circle-line", label: "Personal view", linkTo: "/personal_view"},
-        ], [
-            {icon: "file-list-2-line", label: "Agenda", linkTo: "/agenda"},
-            {icon: "emotion-happy-line", label: "Feedback loop", linkTo: "/feedback_loop"},
-        ]
-    ];
+    // all except the last item
+    const mainMenu = sidebarMenuConfig.slice(0, -1);
+    // last item
+    const settingsItem = sidebarMenuConfig.at(-1);
 
     return (
         <SidebarContainer
@@ -34,28 +30,23 @@ const Sidebar = () => {
                 }
             </SidebarHeader>
             <SidebarMenu>
-                {menuItems.map((block, index) => (
-                    <React.Fragment key={index}>
-                        <SidebarBlock>
-                            {block.map((item) => (
-                                <SidebarItem
-                                    key={item.linkTo}
-                                    icon={item.icon}
-                                    linkTo={item.linkTo}
-                                    label={item.label}
-                                    expanded={isExpanded}
-                                />
-                            ))}
-                        </SidebarBlock>
-                        {index === 0 && <Separator/>}
-                    </React.Fragment>
+                {mainMenu.map((item) => (
+                    <Fragment key={item.path}>
+                        <SidebarItem
+                            icon={item.icon}
+                            linkTo={item.path}
+                            label={item.label}
+                            expanded={isExpanded}
+                        />
+                        {item.separate && <Separator/>}
+                    </Fragment>
                 ))}
             </SidebarMenu>
             <SidebarFooter>
                 <SidebarItem
-                    icon="settings-line"
-                    label="Settings"
-                    linkTo="/settings"
+                    icon={settingsItem.icon}
+                    label={settingsItem.label}
+                    linkTo={settingsItem.path}
                     expanded={isExpanded}
                 />
             </SidebarFooter>
@@ -63,7 +54,7 @@ const Sidebar = () => {
     );
 };
 
-export default Sidebar;
+export default DefaultSidebar;
 
 const SidebarContainer = styled.div`
 `;
@@ -85,9 +76,6 @@ const SidebarFooter = styled.div`
     margin: 0 16px 16px 16px;
     position:absolute;
     bottom:0;
-`;
-
-const SidebarBlock = styled.div`
 `;
 
 const Separator = styled.div`

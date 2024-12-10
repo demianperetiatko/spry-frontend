@@ -64,10 +64,10 @@ const router = [
                     {
                         path: "add",
                         element: <AddEditTemplatePopUp />,
-                    }, {
+                    },{
                         path: ":agenda_template_id/edit",
                         element: <AddEditTemplatePopUp />,
-                   },{
+                    },{
                         path: ":agenda_template_id/delete",
                         element: <DeleteTemplatePopUp />,
                     }
@@ -80,7 +80,24 @@ const router = [
                 element: <PersonalView />,
             }, {
                 path: "settings",
-                element: <Settings />,
+                children: [
+                    {
+                        index: true,
+                        element: <Navigate to="members" replace />,
+                    }, {
+                        path: "members",
+                        element: <Settings />,
+                    },{
+                        path: "teams",
+                        element: <h3>Teams</h3>,
+                    },{
+                        path: "departments",
+                        element: <h3>Departments</h3>,
+                    },{
+                        path: "wages",
+                        element: <h3>Wages</h3>,
+                    }
+                ]
             },
         ]
     },

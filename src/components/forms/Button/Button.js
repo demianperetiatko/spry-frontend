@@ -11,7 +11,10 @@ const Button = ({
                     disabled = false,
                     type = 'primary',
                     size = 'medium',
+                    children,
                 }) => {
+    const textComponent = text ? <Subheader1>{text}</Subheader1> : null;
+    const content = children ?? textComponent;
     return (
         <StyledButton
             onClick={onClick}
@@ -21,7 +24,7 @@ const Button = ({
             hasText={!!text}
         >
             {icon && iconPosition === 'left' && <Icon type={icon} size={getIconSize(size)}/>}
-            {text && <Subheader1>{text}</Subheader1>}
+            {content}
             {icon && iconPosition === 'right' && <Icon type={icon} size={getIconSize(size)}/>}
         </StyledButton>
     );
