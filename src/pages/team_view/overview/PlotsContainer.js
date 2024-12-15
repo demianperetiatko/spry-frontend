@@ -7,7 +7,6 @@ import { Body1 } from 'styles/Typography';
 import { colors } from 'styles/colors';
 
 import { isWithinInterval, parse, endOfDay } from 'date-fns';
-import { RiMoneyDollarBoxLine } from '@remixicon/react';
 
 const PlotsContainer = ({ selMember, startDate, endDate, typeView }) => {
   const [plotData, setPlotData] = useState('');
