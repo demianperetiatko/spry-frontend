@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
-import styled, { css } from 'styled-components';
-import { Icon } from 'components/forms';
-import { Helper } from 'styles/Typography';
-import { RiInformationLine } from '@remixicon/react';
+import React, {useState} from 'react';
+import styled, {css} from 'styled-components';
+import {Helper} from 'styles/Typography';
+import {RiInformationLine} from '@remixicon/react';
 
-const InfoTooltip = ({ text, position = 'none' }) => {
+const InfoTooltip = ({text, position = 'none'}) => {
   const [isVisible, setIsVisible] = useState(false);
   const showTooltip = () => setIsVisible(true);
   const hideTooltip = () => setIsVisible(false);
@@ -31,12 +30,12 @@ const TooltipContainer = styled.div`
 
 const TooltipIcon = styled.span`
   cursor: pointer;
-  color: ${({ theme }) => theme.colors.Neutral['60']};
+  color: ${({theme}) => theme.colors.Neutral['60']};
   display: flex;
   align-items: center;
 
   &:hover {
-    color: ${({ theme }) => theme.colors.Neutral['80']};
+    color: ${({theme}) => theme.colors.Neutral['80']};
   }
 `;
 
@@ -97,11 +96,11 @@ const TooltipBox = styled.div`
   position: absolute;
   padding: 6px 10px;
   border-radius: 6px;
-  background-color: ${({ theme }) => theme.colors.Neutral['80']};
-  color: ${({ theme }) => theme.colors.Neutral['15']};
+  background-color: ${({theme}) => theme.colors.Neutral['80']};
+  color: ${({theme}) => theme.colors.Neutral['15']};
   white-space: nowrap;
   z-index: 10;
-  ${({ position }) => positionStyles[position]}
+  ${({position}) => positionStyles[position]}
 `;
 
 const TooltipArrow = styled.div`
@@ -110,7 +109,7 @@ const TooltipArrow = styled.div`
   height: 0;
   border-style: solid;
 
-  ${({ position, theme }) =>
+  ${({position, theme}) =>
     position === 'top' &&
     css`
       bottom: -5px;
@@ -121,7 +120,7 @@ const TooltipArrow = styled.div`
         transparent;
     `}
 
-  ${({ position, theme }) =>
+  ${({position, theme}) =>
     position === 'bottom' &&
     css`
       top: -5px;
@@ -132,7 +131,7 @@ const TooltipArrow = styled.div`
         transparent;
     `}
 
-    ${({ position, theme }) =>
+    ${({position, theme}) =>
     position === 'right' &&
     css`
       left: -5px;
@@ -143,7 +142,7 @@ const TooltipArrow = styled.div`
         transparent;
     `}
 
-    ${({ position, theme }) =>
+    ${({position, theme}) =>
     position === 'left' &&
     css`
       right: -5px;
@@ -154,7 +153,7 @@ const TooltipArrow = styled.div`
         ${theme.colors.Neutral['80']};
     `}
 
-    ${({ position, theme }) =>
+    ${({position, theme}) =>
     (position === 'top_left' || position === 'top_right') &&
     css`
       bottom: -5px;
@@ -164,7 +163,7 @@ const TooltipArrow = styled.div`
         transparent;
     `}
 
-    ${({ position, theme }) =>
+    ${({position, theme}) =>
     (position === 'bottom_left' || position === 'bottom_right') &&
     css`
       top: -5px;

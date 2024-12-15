@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Button } from 'components/forms';
-import { Heading3 } from 'styles/Typography';
+import {Button} from 'components/forms';
+import {Heading3} from 'styles/Typography';
 
 const Overlay = styled.div`
   position: fixed;
@@ -9,7 +9,7 @@ const Overlay = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: ${({ theme }) => `${theme.colors.Neutral['70']}4D`};
+  background: ${({theme}) => `${theme.colors.Neutral['70']}4D`};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,10 +17,10 @@ const Overlay = styled.div`
 `;
 
 const DialogBox = styled.div`
-  background-color: ${({ theme }) => theme.colors.Neutral['0']};
+  background-color: ${({theme}) => theme.colors.Neutral['0']};
   border-radius: 12px;
-  width: ${({ width }) => width || 'auto'};
-  box-shadow: 0 4px 8px ${({ theme }) => `${theme.colors.Neutral['70']}4D`};
+  width: ${({width}) => width || 'auto'};
+  box-shadow: 0 4px 8px ${({theme}) => `${theme.colors.Neutral['70']}4D`};
 `;
 
 const Dialog = ({
@@ -60,7 +60,7 @@ const DialogTitle = styled.div`
   position: relative;
   width: 100%;
   border-radius: 8px;
-  background-color: ${({ theme }) => theme.colors.Neutral['0']};
+  background-color: ${({theme}) => theme.colors.Neutral['0']};
   box-sizing: border-box;
   padding: 24px 24px 12px 24px;
   display: flex;
@@ -81,7 +81,7 @@ const DialogControl = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  border-top: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
+  border-top: 1px solid ${({theme}) => theme.colors.Neutral['30']};
   padding: 16px 24px;
 `;
 
