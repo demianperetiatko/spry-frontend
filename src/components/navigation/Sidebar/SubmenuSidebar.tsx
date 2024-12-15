@@ -56,6 +56,7 @@ const SidebarHeader = styled.div`
 const SidebarMenu = styled.div`
   flex: 1;
   margin: 0 16px;
+  min-width: 192px;
 `;
 
 const Separator = styled.div`

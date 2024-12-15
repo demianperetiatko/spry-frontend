@@ -33,7 +33,7 @@ const DefaultSidebar = (): JSX.Element => {
           />
         )}
       </SidebarHeader>
-      <SidebarMenu>
+      <SidebarMenu isExpanded={isExpanded}>
         {mainMenu.map((item) => (
           <Fragment key={item.path}>
             <SidebarItem
@@ -70,9 +70,10 @@ const SidebarHeader = styled.div`
   padding-bottom: 20px;
 `;
 
-const SidebarMenu = styled.div`
+const SidebarMenu = styled.div<{ isExpanded: boolean }>`
   flex: 1;
   margin: 0 16px;
+  min-width: ${(props) => (props.isExpanded ? 192 : 38)}px;
 `;
 
 const SidebarFooter = styled.div`
