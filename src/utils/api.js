@@ -22,7 +22,7 @@ const handleResponse = async (response) => {
         return acc;
       }, {});
 
-      throw new Error(JSON.stringify({status: response.status, errors}));
+      throw new Error(JSON.stringify({ status: response.status, errors }));
     }
 
     throw new Error(

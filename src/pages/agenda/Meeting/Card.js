@@ -1,9 +1,9 @@
-import {Subheader1, Helper} from 'styles/Typography';
+import { Subheader1, Helper } from 'styles/Typography';
 import styled from 'styled-components';
-import {useState} from 'react';
-import {Button} from 'components/forms';
+import { useState } from 'react';
+import { Button } from 'components/forms';
 
-const MeetingCard = ({title, dateStart, timeStart, period}) => {
+const MeetingCard = ({ title, dateStart, timeStart, period }) => {
   const [isHover, setIsHover] = useState(false);
 
   return (
@@ -34,11 +34,11 @@ const CardContainer = styled.div`
   width: 294px;
   padding: 16px;
   border-radius: 8px;
-  background-color: ${({theme}) => theme.colors.Neutral['0']};
+  background-color: ${({ theme }) => theme.colors.Neutral['0']};
   box-sizing: border-box;
 
   &:hover {
-    box-shadow: 0 0 0 1px ${({theme}) => theme.colors.Neutral['50']};
+    box-shadow: 0 0 0 1px ${({ theme }) => theme.colors.Neutral['50']};
   }
 `;
 
@@ -47,7 +47,7 @@ const CardTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: ${({theme}) => theme.colors.Neutral['80']};
+  color: ${({ theme }) => theme.colors.Neutral['80']};
   margin-bottom: 12px;
 `;
 
@@ -59,7 +59,7 @@ const ButtonOverlay = styled.div`
 `;
 
 const CardDetails = styled.div`
-  color: ${({theme}) => theme.colors.Neutral['60']};
+  color: ${({ theme }) => theme.colors.Neutral['60']};
 `;
 
 export default MeetingCard;

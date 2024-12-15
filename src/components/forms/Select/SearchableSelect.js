@@ -1,6 +1,6 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import {Body2} from 'styles/Typography';
+import { Body2 } from 'styles/Typography';
 import {
   DropDownBlock,
   DropDownContainer,
@@ -130,7 +130,7 @@ const HighlightedText = styled(Body2)`
 
 const Divider = styled.div`
   height: 1px;
-  background-color: ${({theme}) => theme.colors.Neutral['30']};
+  background-color: ${({ theme }) => theme.colors.Neutral['30']};
   margin: 0 8px 4px 8px;
 `;
 

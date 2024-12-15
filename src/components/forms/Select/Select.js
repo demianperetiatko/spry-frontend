@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import {
   Icon,
@@ -7,7 +7,7 @@ import {
   DropDownLabel,
 } from 'components/forms';
 
-const Select = ({selectedValue, onValueChange, options, size = 'small'}) => {
+const Select = ({ selectedValue, onValueChange, options, size = 'small' }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -78,10 +78,10 @@ const DropdownWrapper = styled.div`
 `;
 
 const DropdownTrigger = styled.div`
-  background: ${({theme}) => theme.colors.Neutral['0']};
+  background: ${({ theme }) => theme.colors.Neutral['0']};
   padding: 10px;
   border-radius: 4px;
-  border: 1px solid ${({theme}) => theme.colors.Neutral['40']};
+  border: 1px solid ${({ theme }) => theme.colors.Neutral['40']};
   box-sizing: border-box;
   height: ${(props) => (props.size === 'small' ? '32px' : '40px')};
   cursor: pointer;
@@ -91,7 +91,7 @@ const DropdownTrigger = styled.div`
 `;
 
 const Separator = styled.div`
-  border-bottom: 1px solid ${({theme}) => theme.colors.Neutral['30']};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
   display: flex;
   align-items: center;
   margin: 0 8px 4px 8px;

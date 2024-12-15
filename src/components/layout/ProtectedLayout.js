@@ -1,6 +1,6 @@
 import React from 'react';
-import {Sidebar} from 'components/navigation';
-import {Outlet} from 'react-router-dom';
+import { Sidebar } from 'components/navigation';
+import { Outlet } from 'react-router-dom';
 import styled from 'styled-components';
 
 const ProtectedLayout = () => {
@@ -26,9 +26,9 @@ const Container = styled.div`
 const SidebarContent = styled.div`
   display: flex;
   flex-direction: column;
-  background-color: ${({theme}) => theme.colors.Neutral['15']};
+  background-color: ${({ theme }) => theme.colors.Neutral['15']};
   height: 100vh;
-  border-right: 1px solid ${({theme}) => theme.colors.Neutral['30']};
+  border-right: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
 `;
 
 const Content = styled.div`

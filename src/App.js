@@ -24,9 +24,9 @@ import PersonalView from 'pages/PersonalView';
 import Settings from 'pages/Settings';
 import NotFound from 'pages/NotFound';
 
-import {ThemeProvider} from 'styled-components';
-import {theme} from 'styles/theme';
-import {getRequest} from 'utils/api';
+import { ThemeProvider } from 'styled-components';
+import { theme } from 'styles/theme';
+import { getRequest } from 'utils/api';
 
 const router = createBrowserRouter([
   {

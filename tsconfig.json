@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
     "jsx": "react",
-    "baseUrl": "src",                
-    "target": "es6",                 
-    "module": "commonjs",            
-    "strict": false,                 
-    "checkJs": false,                
-    "esModuleInterop": true,         
-    "skipLibCheck": true,            
+    "baseUrl": "src",
+    "target": "es6",
+    "module": "commonjs",
+    "strict": false,
+    "checkJs": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true
   },
-  "include": ["src/**/*", "types.d.ts"],           
+  "include": ["src/**/*", "types.d.ts"],
   "exclude": ["node_modules"]
 }

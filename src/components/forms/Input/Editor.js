@@ -1,9 +1,9 @@
-import React, {useRef} from 'react';
+import React, { useRef } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import {Label} from 'components/forms';
-import styled, {css} from 'styled-components';
-import {Body1, Body2, Helper} from 'styles/Typography';
+import { Label } from 'components/forms';
+import styled, { css } from 'styled-components';
+import { Body1, Body2, Helper } from 'styles/Typography';
 
 const CustomToolbar = () => (
   <div id="toolbar">
@@ -68,7 +68,7 @@ export const EditorGroup = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
-  ${({size}) =>
+  ${({ size }) =>
     size === 'small'
       ? css`
           ${Body2}
@@ -91,29 +91,29 @@ export const EditorContainer = styled.div`
   }
 
   .ql-toolbar {
-    border-top: 1 solid ${({theme}) => theme.colors.Neutral['60']};
+    border-top: 1 solid ${({ theme }) => theme.colors.Neutral['60']};
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
   }
 
   border: 1px solid
-    ${({theme, errorMessage}) =>
+    ${({ theme, errorMessage }) =>
       errorMessage ? theme.colors.Red['60'] : theme.colors.Neutral['40']};
   border-radius: 4px;
 
   &:hover {
-    background-color: ${({theme}) => theme.colors.Neutral['15']};
+    background-color: ${({ theme }) => theme.colors.Neutral['15']};
   }
 
   &:active {
     border: 1px solid
-      ${({theme, errorMessage}) =>
+      ${({ theme, errorMessage }) =>
         errorMessage ? theme.colors.Red['60'] : theme.colors.Neutral['60']};
   }
 
   &:focus {
-    border-color: ${({theme, errorMessage}) =>
+    border-color: ${({ theme, errorMessage }) =>
       errorMessage ? theme.colors.Red['60'] : theme.colors.Neutral['60']};
     outline: none;
   }
@@ -121,12 +121,12 @@ export const EditorContainer = styled.div`
 
 const HelperText = styled(Helper)`
   margin-top: 2px;
-  color: ${({theme}) => theme.colors.Neutral['70']};
+  color: ${({ theme }) => theme.colors.Neutral['70']};
 `;
 
 const ErrorMessageText = styled(Helper)`
   margin-top: 2px;
-  color: ${({theme}) => theme.colors.Red['60']};
+  color: ${({ theme }) => theme.colors.Red['60']};
 `;
 
 export default Editor;

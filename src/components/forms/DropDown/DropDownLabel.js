@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import {Body2} from 'styles/Typography';
-import {Icon} from '../index';
+import { Body2 } from 'styles/Typography';
+import { Icon } from '../index';
 
-const DropDownLabel = ({option}) => (
+const DropDownLabel = ({ option }) => (
   <StyledDropDownLabel>
     {option?.icon && (
       <LabelIcon>

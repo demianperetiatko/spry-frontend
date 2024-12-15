@@ -1,4 +1,4 @@
-import {HelperMedium} from 'styles/Typography';
+import { HelperMedium } from 'styles/Typography';
 import styled from 'styled-components';
 import MeetingCard from './Card';
 
@@ -113,7 +113,7 @@ const ContainerAgendas = styled.div`
 `;
 
 const MeetingDate = styled.div`
-  color: ${({theme}) => theme.colors.Neutral['50']};
+  color: ${({ theme }) => theme.colors.Neutral['50']};
   margin-bottom: 12px;
 `;
 

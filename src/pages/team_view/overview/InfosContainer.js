@@ -1,7 +1,7 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
-const InfosContainer = ({selMember, startDate, endDate, typeView}) => {
+const InfosContainer = ({ selMember, startDate, endDate, typeView }) => {
   useEffect(() => {
     if (selMember && startDate && endDate && typeView) {
       console.log(1);
@@ -35,6 +35,6 @@ const StyledContainer = styled.div`
   border-radius: 8px;
   border: 1px solid;
   box-sizing: border-box;
-  border-color: ${({theme}) => theme.colors.Neutral['30']};
-  background-color: ${({theme}) => theme.colors.Neutral['15']};
+  border-color: ${({ theme }) => theme.colors.Neutral['30']};
+  background-color: ${({ theme }) => theme.colors.Neutral['15']};
 `;

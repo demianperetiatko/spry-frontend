@@ -1,17 +1,17 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 
-import {Input, Editor, Dialog, Button} from 'components/forms';
-import {getRequest, postRequest, putRequest} from 'utils/api';
-import {useAgendaStore} from 'store/useAgendaStore';
-import {useNavigate, useParams} from 'react-router-dom';
+import { Input, Editor, Dialog, Button } from 'components/forms';
+import { getRequest, postRequest, putRequest } from 'utils/api';
+import { useAgendaStore } from 'store/useAgendaStore';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const AddEditTemplatePopUp = () => {
-  const {setLoading, fetchAgendaTemplates} = useAgendaStore();
+  const { setLoading, fetchAgendaTemplates } = useAgendaStore();
   const navigate = useNavigate();
-  const {agenda_template_id} = useParams();
+  const { agenda_template_id } = useParams();
 
-  const [data, setData] = useState({title: '', description: ''});
-  const [error, setError] = useState({title: '', description: ''});
+  const [data, setData] = useState({ title: '', description: '' });
+  const [error, setError] = useState({ title: '', description: '' });
 
   const handleClose = () => {
     navigate('/agenda');
@@ -19,7 +19,7 @@ const AddEditTemplatePopUp = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      setData({title: '', description: ''});
+      setData({ title: '', description: '' });
       setError({});
       if (agenda_template_id) {
         setLoading(true);
@@ -62,7 +62,7 @@ const AddEditTemplatePopUp = () => {
   };
 
   const handleInputChange = (field, value) => {
-    setData((prev) => ({...prev, [field]: value}));
+    setData((prev) => ({ ...prev, [field]: value }));
   };
 
   return (

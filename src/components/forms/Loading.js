@@ -1,5 +1,5 @@
 import React from 'react';
-import styled, {keyframes} from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 const spin = keyframes`
     0% {
@@ -16,7 +16,7 @@ const LoadingContainer = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: ${({theme}) => `${theme.colors.Neutral['70']}4D`};
+  background: ${({ theme }) => `${theme.colors.Neutral['70']}4D`};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -32,7 +32,7 @@ const Spinner = styled.div`
   animation: ${spin} 1s linear infinite;
 `;
 
-const Loading = ({isLoading}) => {
+const Loading = ({ isLoading }) => {
   if (!isLoading) return null;
   return (
     <LoadingContainer>

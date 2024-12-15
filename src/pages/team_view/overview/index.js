@@ -1,13 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-import {SearchableSelect, Select} from 'components/forms';
+import { SearchableSelect, Select } from 'components/forms';
 
-import {formatDate} from 'utils/date';
+import { formatDate } from 'utils/date';
 
 import InfosContainer from './InfosContainer';
 import PlotsContainer from './PlotsContainer';
-import {getRequest} from 'utils/api';
+import { getRequest } from 'utils/api';
 
 function transformData(inputArray) {
   return inputArray.map((item) => ({
@@ -34,20 +34,20 @@ const OverviewPage = () => {
 
   const periodOptions = [
     [
-      {value: 'next_30_days', label: 'Next 30 days'},
-      {value: 'last_30_days', label: 'Last 30 days'},
+      { value: 'next_30_days', label: 'Next 30 days' },
+      { value: 'last_30_days', label: 'Last 30 days' },
       {
         value: 'current_month',
         label: `Current month (${getCurrentMonthAbbreviation()})`,
       },
     ],
-    [{value: 'custom', label: 'Custom', icon: 'RiCalendarEventLine'}],
+    [{ value: 'custom', label: 'Custom', icon: 'RiCalendarEventLine' }],
   ];
   const viewOptions = [
-    {value: 'week', label: 'Weekly view'},
-    {value: 'day', label: 'Daily view'},
+    { value: 'week', label: 'Weekly view' },
+    { value: 'day', label: 'Daily view' },
   ];
-  const memberOptions = [[{value: 'all', label: 'Whole team'}], member];
+  const memberOptions = [[{ value: 'all', label: 'Whole team' }], member];
   const handleChange = (value) => {
     setSelMember(value);
   };

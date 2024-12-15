@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import SwitchLabel from './SwitchLabel';
 
-const Toggle = ({label, value, onChange}) => {
+const Toggle = ({ label, value, onChange }) => {
   return (
     <ToggleContainer>
       <SwitchLabel text={label} />

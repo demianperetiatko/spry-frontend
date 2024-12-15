@@ -6,7 +6,7 @@ const Container = styled.div`
   position: absolute;
   top: 110%;
   box-sizing: border-box;
-  background: ${({theme}) => theme.colors.Neutral['0']};
+  background: ${({ theme }) => theme.colors.Neutral['0']};
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   z-index: 1000;
@@ -26,12 +26,12 @@ const ScrollableContent = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: ${({theme}) => theme.colors.Neutral['50']};
+    background-color: ${({ theme }) => theme.colors.Neutral['50']};
     border-radius: 4px;
   }
 `;
 
-export default function DropdownContainer({width, children}) {
+export default function DropdownContainer({ width, children }) {
   return (
     <Container width={width}>
       <ScrollableContent>{children}</ScrollableContent>

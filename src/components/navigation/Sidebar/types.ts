@@ -4,6 +4,6 @@ export type SideBarMenuItem = {
   path: string;
   separate?: boolean;
   subMenu?: SideBarMenu;
-}
+};
 
 export type SideBarMenu = Array<SideBarMenuItem>;

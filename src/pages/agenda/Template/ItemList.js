@@ -1,15 +1,16 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import Item from './Item';
 import ItemCreate from './ItemCreate';
 import styled from 'styled-components';
-import {Body1, Body2, Helper} from 'styles/Typography';
-import {useAgendaStore} from 'store/useAgendaStore';
-import {Button} from 'components/forms';
-import {useNavigate} from 'react-router-dom';
+import { Body1, Body2, Helper } from 'styles/Typography';
+import { useAgendaStore } from 'store/useAgendaStore';
+import { Button } from 'components/forms';
+import { useNavigate } from 'react-router-dom';
 
 const ItemList = () => {
   const navigate = useNavigate();
-  const {agendaTemplates, setLoading, fetchAgendaTemplates} = useAgendaStore();
+  const { agendaTemplates, setLoading, fetchAgendaTemplates } =
+    useAgendaStore();
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
@@ -67,7 +68,7 @@ const ContainerHelp = styled.div`
   margin: 24px 0;
   text-align: center;
   box-sizing: border-box;
-  border: 1px solid ${({theme}) => theme.colors.Neutral['30']};
+  border: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,7 +80,7 @@ const Container = styled.div`
   margin: 0 auto;
 `;
 const Name = styled.div`
-  color: ${({theme}) => theme.colors.Neutral['60']};
+  color: ${({ theme }) => theme.colors.Neutral['60']};
   margin-bottom: 24px;
 `;
 

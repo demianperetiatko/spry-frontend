@@ -2,7 +2,7 @@ import React from 'react';
 import Tab from './Tab';
 import styled from 'styled-components';
 
-const Tabs = ({tabs}) => {
+const Tabs = ({ tabs }) => {
   return (
     <StyledTabs>
       {tabs.map((tab, index) => (

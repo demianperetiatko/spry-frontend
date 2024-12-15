@@ -24,17 +24,17 @@ import Editor from './Input/Editor';
 
 import Loading from './Loading';
 
-export {DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel};
+export { DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel };
 
-export {Select, SearchableSelect};
+export { Select, SearchableSelect };
 
-export {Toggle, Checkbox};
+export { Toggle, Checkbox };
 
-export {InfoTooltip};
+export { InfoTooltip };
 
-export {Button, ButtonLogIn, ButtonWithDropDown};
+export { Button, ButtonLogIn, ButtonWithDropDown };
 
-export {Icon, StackedBarChart, Label, Loading};
+export { Icon, StackedBarChart, Label, Loading };
 
-export {Input, Editor};
-export {Dialog};
+export { Input, Editor };
+export { Dialog };

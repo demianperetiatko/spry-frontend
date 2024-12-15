@@ -8,7 +8,7 @@ In the project directory, you can run:
 
 ## Environment Variables
 
-Before running the project, make sure to create a `.env` file based on the `.env.example` file provided. 
+Before running the project, make sure to create a `.env` file based on the `.env.example` file provided.
 
 ### `npm start`
 

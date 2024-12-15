@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import LoginButton from 'assets/images/button/button.svg';
 import HoveredGoogle from 'assets/images/button/hovered_google.svg';
 
-const ButtonLogIn = ({onClick}) => {
+const ButtonLogIn = ({ onClick }) => {
   return <ChromeLogin src={LoginButton} onClick={onClick} />;
 };
 

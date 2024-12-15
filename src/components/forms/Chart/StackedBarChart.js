@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import {colors} from 'styles/colors';
-import {Body1, Helper} from 'styles/Typography';
+import { colors } from 'styles/colors';
+import { Body1, Helper } from 'styles/Typography';
 import {
   BarChart,
   Bar,
@@ -13,7 +13,7 @@ import {
   ReferenceLine,
 } from 'recharts';
 
-const CustomCursor = ({x, y, width, height}) => {
+const CustomCursor = ({ x, y, width, height }) => {
   const midX = x + width / 2;
   return (
     <g>
@@ -29,7 +29,7 @@ const CustomCursor = ({x, y, width, height}) => {
   );
 };
 
-const CustomTooltip = ({payload, label, active}) => {
+const CustomTooltip = ({ payload, label, active }) => {
   if (active && payload && payload.length) {
     return (
       <TooltipContainer>
@@ -56,7 +56,7 @@ const StackedBarChart = ({
   bars,
   activeXAxisLabel = '',
 }) => {
-  const CustomXAxisLabel = ({x, y, payload}) => {
+  const CustomXAxisLabel = ({ x, y, payload }) => {
     const isSpecialLabel = payload.value === activeXAxisLabel;
     return (
       <g>
@@ -113,7 +113,7 @@ const StackedBarChart = ({
       <ResponsiveContainer width="100%" height={264}>
         <BarChart
           data={data}
-          margin={{top: 8, right: 28, left: -10, bottom: 24}}
+          margin={{ top: 8, right: 28, left: -10, bottom: 24 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"
@@ -124,8 +124,8 @@ const StackedBarChart = ({
           <XAxis
             dataKey={xAxisKey}
             tick={CustomXAxisLabel}
-            axisLine={{stroke: colors.Neutral[40]}}
-            tickLine={{stroke: colors.Neutral[40]}}
+            axisLine={{ stroke: colors.Neutral[40] }}
+            tickLine={{ stroke: colors.Neutral[40] }}
           />
           <YAxis
             tick={{
@@ -159,7 +159,7 @@ const StackedBarChart = ({
 // Styled components
 const TooltipContainer = styled.div`
   box-sizing: border-box;
-  background: ${({theme}) => theme.colors.Neutral['0']};
+  background: ${({ theme }) => theme.colors.Neutral['0']};
   border-radius: 8px;
   justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -176,7 +176,7 @@ const TooltipInfo = styled.div`
 const ChartContainer = styled.div`
   width: 100%;
   border-radius: 8px;
-  border: 1px solid ${({theme}) => theme.colors.Neutral['30']};
+  border: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
 `;
 
 const ChartHeader = styled.div`
@@ -202,7 +202,7 @@ const LegendContainer = styled.div`
 const LegendEntry = styled.div`
   display: flex;
   align-items: center;
-  color: ${({theme}) => theme.colors.Neutral['70']};
+  color: ${({ theme }) => theme.colors.Neutral['70']};
 `;
 
 const LegendColorBox = styled.div`
