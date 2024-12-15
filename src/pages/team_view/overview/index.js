@@ -38,7 +38,7 @@ const OverviewPage = () => {
             {value: "last_30_days", label: "Last 30 days"},
             {value: "current_month", label: `Current month (${getCurrentMonthAbbreviation()})`},
         ], [
-            {value: "custom", label: "Custom", icon: "calendar-event-line"},
+            {value: "custom", label: "Custom", icon: "RiCalendarEventLine"},
         ]
     ]
     const viewOptions = [
