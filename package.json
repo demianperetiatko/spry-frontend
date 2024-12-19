@@ -10,6 +10,7 @@
     "@testing-library/user-event": "^13.5.0",
     "@uidotdev/usehooks": "^2.4.1",
     "axios": "^1.7.7",
+    "classnames": "^2.5.1",
     "date-fns": "^3.6.0",
     "dotenv": "^16.4.5",
     "firebase": "^10.12.2",
@@ -22,6 +23,7 @@
     "react-router-dom": "^6.23.1",
     "react-scripts": "5.0.1",
     "recharts": "^2.12.7",
+    "sass": "^1.83.0",
     "styled-components": "^6.1.11",
     "web-vitals": "^2.1.4",
     "zustand": "^5.0.0"
