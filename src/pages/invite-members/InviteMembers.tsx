@@ -5,20 +5,16 @@ import Input from '../../components/forms/Input/Input';
 import { ReactComponent as Logo } from 'assets/images/logo_image.svg';
 import styles from './InviteMembers.module.scss';
 import classNames from 'classnames';
-import apiClient from 'globals/apiClient';
+import { useInviteMembers } from './useInviteMembers';
 
 const InviteMembers = () => {
   const navigate = useNavigate();
-  const [invites, setInvites] = useState([{ value: '', description: '' }]);
+  const { mutateAsync, isPending, error } = useInviteMembers();
 
   const handleSendInvitationsClick = () => {
-    // apiClient
-    //   .post('/team/', {
-    //     emails: 'test',
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //   });
+    // mutateAsync({ emails: 'test' }).then(() => {
+    //   console.log('Invitations sent');
+    // });
   };
 
   return (
@@ -41,15 +37,7 @@ const InviteMembers = () => {
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut eni...]
         </p>
         <div className={styles.emailsContainer}>
-          <Button
-            icon="RiAddLine"
-            onClick={() =>
-              setInvites([...invites, { value: '', description: '' }])
-            }
-            text="Add"
-            type="secondary"
-            size="medium"
-          />
+          <Button icon="RiAddLine" text="Add" type="secondary" size="medium" />
           <Input
             // value={item.value}
             size="small"

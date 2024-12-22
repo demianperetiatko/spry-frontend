@@ -28,6 +28,9 @@ import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
 import InviteMembers from './pages/invite-members/InviteMembers';
 import apiClient from 'globals/apiClient';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
   {
@@ -139,7 +142,9 @@ const router = createBrowserRouter([
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <RouterProvider router={router} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
     </ThemeProvider>
   );
 }

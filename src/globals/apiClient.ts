@@ -27,7 +27,6 @@ apiClient.interceptors.response.use(null, (error) => {
   // Do we need this?
   if (error.status === 422) {
     const errData = error.response?.data as CustomErrorType;
-    console.log(errData);
     const errors = errData.detail.reduce((acc, curr) => {
       const key = curr.loc.slice(1).join('.');
       acc[key] = curr.msg;
