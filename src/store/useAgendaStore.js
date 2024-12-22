@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { getRequest } from 'utils/api';
+import { getRequest } from 'globals/utils/api';
 
 export const useAgendaStore = create((set) => ({
   isLoading: false,

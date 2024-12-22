@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { Button, Dialog } from 'components/forms';
 import { Body2Medium, Body2 } from 'styles/Typography';
-import { getRequest, deleteRequest } from 'utils/api';
+import { getRequest, deleteRequest } from 'globals/utils/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAgendaStore } from '../../../store/useAgendaStore';
 

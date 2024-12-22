@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import styled from 'styled-components';
 import SidebarItem from './SidebarItem';
 import { Icon, Button } from 'components/forms';
-import sidebarMenuConfig from 'configs/sidebarMenuConfig';
+import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
 
 const DefaultSidebar = (): JSX.Element => {
   const [isExpanded, setIsExpanded] = useState(true);

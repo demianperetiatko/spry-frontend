@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Input, Editor, Dialog, Button } from 'components/forms';
-import { getRequest, postRequest, putRequest } from 'utils/api';
+import { getRequest, postRequest, putRequest } from 'globals/utils/api';
 import { useAgendaStore } from 'store/useAgendaStore';
 import { useNavigate, useParams } from 'react-router-dom';
 

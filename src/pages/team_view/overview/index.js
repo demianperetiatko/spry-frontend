@@ -3,11 +3,11 @@ import styled from 'styled-components';
 
 import { SearchableSelect, Select } from 'components/forms';
 
-import { formatDate } from 'utils/date';
+import { formatDate } from 'globals/utils/date';
 
 import InfosContainer from './InfosContainer';
 import PlotsContainer from './PlotsContainer';
-import { getRequest } from 'utils/api';
+import { getRequest } from 'globals/utils/api';
 
 function transformData(inputArray) {
   return inputArray.map((item) => ({

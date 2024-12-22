@@ -9,7 +9,7 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "@uidotdev/usehooks": "^2.4.1",
-    "axios": "^1.7.7",
+    "axios": "^1.7.9",
     "classnames": "^2.5.1",
     "date-fns": "^3.6.0",
     "dotenv": "^16.4.5",
@@ -43,7 +43,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "format-staged": "prettier --write $(git diff --name-only --diff-filter d | grep -e '\\.[tj]sx\\?$' | xargs)"
+    "format-staged": "prettier --write $(git diff --cached --name-only | grep -E '\\.[tj]sx?$' | xargs)"
   },
   "eslintConfig": {
     "extends": [

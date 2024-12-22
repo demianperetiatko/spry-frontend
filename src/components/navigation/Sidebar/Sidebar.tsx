@@ -1,5 +1,5 @@
 import React from 'react';
-import sidebarMenuConfig from 'configs/sidebarMenuConfig';
+import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
 import { useLocation } from 'react-router-dom';
 import SubmenuSidebar from './SubmenuSidebar';
 import DefaultSidebar from './DefaultSidebar';

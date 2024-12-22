@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Logo from 'assets/images/logo_image.svg';
 import { ButtonLogIn } from 'components/forms';
-import { getRequest } from 'utils/api';
+import { getRequest } from 'globals/utils/api';
 
 const SingUpPage = () => {
   const handleCLickPrivacyPolicy = (e) => {

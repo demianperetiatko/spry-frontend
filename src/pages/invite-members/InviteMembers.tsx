@@ -2,17 +2,23 @@ import { Button } from '../../components/forms';
 import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import Input from '../../components/forms/Input/Input';
-import { postRequest } from 'utils/api';
 import { ReactComponent as Logo } from 'assets/images/logo_image.svg';
 import styles from './InviteMembers.module.scss';
 import classNames from 'classnames';
+import apiClient from 'globals/apiClient';
 
 const InviteMembers = () => {
   const navigate = useNavigate();
   const [invites, setInvites] = useState([{ value: '', description: '' }]);
 
-  const handleSendInvitationsClick = async () => {
-    // await postRequest('/team/', emails);
+  const handleSendInvitationsClick = () => {
+    // apiClient
+    //   .post('/team/', {
+    //     emails: 'test',
+    //   })
+    //   .catch((error) => {
+    //     console.log(error);
+    //   });
   };
 
   return (

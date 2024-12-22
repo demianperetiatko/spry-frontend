@@ -26,8 +26,8 @@ import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
-import { getRequest } from 'utils/api';
 import InviteMembers from './pages/invite-members/InviteMembers';
+import apiClient from 'globals/apiClient';
 
 const router = createBrowserRouter([
   {
@@ -146,7 +146,8 @@ function App() {
 
 async function loginLoader() {
   try {
-    await getRequest('/auth/');
+    await apiClient.get('/auth/');
+    // await getRequest('/auth/');
     return redirect('/');
   } catch (error) {
     return null;
@@ -155,7 +156,7 @@ async function loginLoader() {
 
 async function protectedLoader() {
   try {
-    await getRequest('/auth/');
+    await apiClient.get('/auth/');
     return null;
   } catch (error) {
     return redirect('/login');

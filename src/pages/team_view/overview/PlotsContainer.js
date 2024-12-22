@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { StackedBarChart, Icon } from 'components/forms';
-import { getRequest } from 'utils/api';
-import { formatDate } from 'utils/date';
+import { getRequest } from 'globals/utils/api';
+import { formatDate } from 'globals/utils/date';
 import { Body1 } from 'styles/Typography';
 import { colors } from 'styles/colors';
 
