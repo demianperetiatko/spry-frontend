@@ -27,7 +27,12 @@ $contentWidth: min(90%, 560px);
 }
 
 .text {
-  color: $color-neutral-70;
+  color: $color-neutral-60;
+}
+
+.helperText {
+  margin-top: 20px;
+  margin-bottom: 0;
 }
 
 .mainContainer {
@@ -43,8 +48,22 @@ $contentWidth: min(90%, 560px);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
   box-sizing: border-box;
+  margin-top: 32px;
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.emailsList {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .footer {

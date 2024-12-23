@@ -6,10 +6,37 @@ import { ReactComponent as Logo } from 'assets/images/logo_image.svg';
 import styles from './InviteMembers.module.scss';
 import classNames from 'classnames';
 import { useInviteMembers } from './useInviteMembers';
+import validateEmail from 'globals/utils/validateEmail';
+import EmailPill from './EmailPill';
+
+type ParsedEmail = {
+  email: string;
+  isValid: boolean;
+};
 
 const InviteMembers = () => {
   const navigate = useNavigate();
   const { mutateAsync, isPending, error } = useInviteMembers();
+  const [emailsInput, setEmailsInput] = useState<string>('');
+  const [parsedEmails, setParsedEmails] = useState<ParsedEmail[]>([]);
+
+  const parseEmails = () => {
+    const emails = new Set(emailsInput.split(',').map((e) => e.trim())); // trim & remove duplicates;
+    const parsedEmails = [];
+
+    for (let email of emails) {
+      parsedEmails.push({
+        email,
+        isValid: validateEmail(email),
+      });
+    }
+    setParsedEmails(parsedEmails);
+    setEmailsInput('');
+  };
+
+  const removeEmail = (email: string) => () => {
+    setParsedEmails((prev) => prev.filter((e) => e.email !== email));
+  };
 
   const handleSendInvitationsClick = () => {
     // mutateAsync({ emails: 'test' }).then(() => {
@@ -37,13 +64,39 @@ const InviteMembers = () => {
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut eni...]
         </p>
         <div className={styles.emailsContainer}>
-          <Button icon="RiAddLine" text="Add" type="secondary" size="medium" />
-          <Input
-            // value={item.value}
-            size="small"
-            label={'Email'}
-            placeholder="Enter emails"
-          />
+          <div className={styles.inputWrapper}>
+            <Input
+              value={emailsInput}
+              onChange={(value) => setEmailsInput(value)}
+              size="small"
+              placeholder="Enter emails"
+            />
+            <Button
+              text="Add"
+              type="secondary"
+              size="medium"
+              disabled={!emailsInput}
+              onClick={parseEmails}
+            />
+          </div>
+          {parsedEmails.length === 0 && (
+            <p
+              className={classNames(styles.text, styles.helperText, 't-body2')}
+            >
+              [Additional hint. describe the way how to add users by bulk or
+              emails with comma]
+            </p>
+          )}
+          <div className={styles.emailsList}>
+            {parsedEmails.map((email, index) => (
+              <EmailPill
+                key={index}
+                email={email.email}
+                isValid={email.isValid}
+                removeEmail={removeEmail(email.email)}
+              />
+            ))}
+          </div>
         </div>
       </div>
       <div className={styles.footer}>

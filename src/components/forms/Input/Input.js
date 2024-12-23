@@ -27,6 +27,7 @@ const Input = ({
       <InputFieldContainer>
         <StyledTextInput
           icon={icon}
+          size={size}
           iconPosition={iconPosition}
           width={width}
           value={value}
@@ -68,7 +69,7 @@ export const InputGroup = styled.div`
 
 const InputFieldContainer = styled.div`
   position: relative;
-  width: fit-content;
+  // width: fit-content;
 `;
 
 const IconContainer = styled.div`
