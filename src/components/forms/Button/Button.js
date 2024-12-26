@@ -11,6 +11,7 @@ const Button = ({
   disabled = false,
   type = 'primary',
   size = 'medium',
+  className,
   children,
 }) => {
   const textComponent = text ? <Subheader1>{text}</Subheader1> : null;
@@ -21,6 +22,7 @@ const Button = ({
       disabled={disabled}
       buttonType={type}
       buttonSize={size}
+      className={className}
       hasText={!!text}
     >
       {icon && iconPosition === 'left' && (

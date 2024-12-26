@@ -16,6 +16,7 @@ const Input = ({
   size = 'small',
   errorMessage = '',
   onClick,
+  ...rest
 }) => {
   const onChangeValue = (e) => {
     onChange(e.target.value);
@@ -27,6 +28,7 @@ const Input = ({
       <InputFieldContainer>
         <StyledTextInput
           icon={icon}
+          size={size}
           iconPosition={iconPosition}
           width={width}
           value={value}
@@ -34,6 +36,7 @@ const Input = ({
           onChange={onChangeValue}
           disabled={disabled}
           errorMessage={errorMessage}
+          {...rest}
         />
         {icon && (
           <IconContainer iconPosition={iconPosition}>
@@ -68,7 +71,7 @@ export const InputGroup = styled.div`
 
 const InputFieldContainer = styled.div`
   position: relative;
-  width: fit-content;
+  // width: fit-content;
 `;
 
 const IconContainer = styled.div`

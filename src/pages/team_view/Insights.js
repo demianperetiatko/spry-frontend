@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button, Input } from 'components/forms';
-import { postRequest } from 'utils/api';
+import { postRequest } from 'globals/utils/api';
 
 const Insights = () => {
   const [value, setValue] = useState('');

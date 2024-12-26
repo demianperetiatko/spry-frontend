@@ -1,0 +1,81 @@
+/* Typography */
+h1 {
+  /* Heading/Heading 0; */
+  font-family: 'Roboto';
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  /*  Heading/Heading 1; */
+  font-family: 'Roboto';
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: 0.015em;
+}
+
+h3 {
+  /* Heading/Heading 2; */
+  font-family: 'Roboto';
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.0125em;
+}
+
+h4 {
+  /* Heading/Heading 3; */
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+.t-subheader1 {
+  /* Subheader/Subheader 1; */
+  font-family: 'Roboto';
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.0085em;
+}
+
+.t-subheader2 {
+  /* Subheader/Subheader 2; */
+  font-family: 'Roboto';
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.0075em;
+}
+
+.t-body1 {
+  /* Body/Body 1; */
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+}
+
+.t-body2 {
+  /* Body/Body 2; */
+  font-family: 'Roboto';
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.0085em;
+}
+
+.t-helper {
+  /* Helper/Helper; */
+  font-family: 'Roboto';
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.0075em;
+}

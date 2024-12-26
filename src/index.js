@@ -1,17 +1,15 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import './index.scss';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <GoogleOAuthProvider clientId="786136769301-40r6jgc8far7sb0v86tpgoag9epmktsc.apps.googleusercontent.com">
-      <App />
-    </GoogleOAuthProvider>
-  </React.StrictMode>,
+  <GoogleOAuthProvider clientId="786136769301-40r6jgc8far7sb0v86tpgoag9epmktsc.apps.googleusercontent.com">
+    <App />
+  </GoogleOAuthProvider>,
 );
 
 // If you want to start measuring performance in your app, pass a function

@@ -26,7 +26,12 @@ import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
-import { getRequest } from 'utils/api';
+import InviteMembers from './pages/invite-members/InviteMembers';
+import apiClient from 'globals/apiClient';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
+
+const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
   {
@@ -47,81 +52,89 @@ const router = createBrowserRouter([
   {
     path: '/',
     loader: protectedLoader,
-    element: <ProtectedLayout />,
     errorElement: <NotFound />,
     children: [
       {
-        index: true,
-        element: <Navigate to="team-view" replace />,
-      },
-      {
-        path: 'team-view',
-        element: <TeamLayout />,
+        element: <ProtectedLayout />,
         children: [
           {
             index: true,
-            element: <Navigate to="overview" replace />,
+            element: <Navigate to="team-view" replace />,
           },
           {
-            path: 'overview',
-            element: <OverviewPage />,
+            path: 'team-view',
+            element: <TeamLayout />,
+            children: [
+              {
+                index: true,
+                element: <Navigate to="overview" replace />,
+              },
+              {
+                path: 'overview',
+                element: <OverviewPage />,
+              },
+              {
+                path: 'insights',
+                element: <Insights />,
+              },
+            ],
           },
           {
-            path: 'insights',
-            element: <Insights />,
+            path: 'agenda',
+            element: <AgendaPage />,
+            children: [
+              {
+                path: 'add',
+                element: <AddEditTemplatePopUp />,
+              },
+              {
+                path: ':agenda-template-id/edit',
+                element: <AddEditTemplatePopUp />,
+              },
+              {
+                path: ':agenda-template-id/delete',
+                element: <DeleteTemplatePopUp />,
+              },
+            ],
+          },
+          {
+            path: 'feedback-loop',
+            element: <FeedbackLoop />,
+          },
+          {
+            path: 'personal-view',
+            element: <PersonalView />,
+          },
+          {
+            path: 'settings',
+            children: [
+              {
+                index: true,
+                element: <Navigate to="members" replace />,
+              },
+              {
+                path: 'members',
+                element: <Settings />,
+              },
+              {
+                path: 'teams',
+                element: <h3>Teams</h3>,
+              },
+              {
+                path: 'departments',
+                element: <h3>Departments</h3>,
+              },
+              {
+                path: 'wages',
+                element: <h3>Wages</h3>,
+              },
+            ],
           },
         ],
       },
       {
-        path: 'agenda',
-        element: <AgendaPage />,
-        children: [
-          {
-            path: 'add',
-            element: <AddEditTemplatePopUp />,
-          },
-          {
-            path: ':agenda_template_id/edit',
-            element: <AddEditTemplatePopUp />,
-          },
-          {
-            path: ':agenda_template_id/delete',
-            element: <DeleteTemplatePopUp />,
-          },
-        ],
-      },
-      {
-        path: 'feedback_loop',
-        element: <FeedbackLoop />,
-      },
-      {
-        path: 'personal_view',
-        element: <PersonalView />,
-      },
-      {
-        path: 'settings',
-        children: [
-          {
-            index: true,
-            element: <Navigate to="members" replace />,
-          },
-          {
-            path: 'members',
-            element: <Settings />,
-          },
-          {
-            path: 'teams',
-            element: <h3>Teams</h3>,
-          },
-          {
-            path: 'departments',
-            element: <h3>Departments</h3>,
-          },
-          {
-            path: 'wages',
-            element: <h3>Wages</h3>,
-          },
-        ],
+        element: <InviteMembers />,
+        path: 'invite-members',
       },
     ],
   },
@@ -130,14 +143,18 @@ const router = createBrowserRouter([
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <RouterProvider router={router} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <ToastNotifications />
+      </QueryClientProvider>
     </ThemeProvider>
   );
 }
 
 async function loginLoader() {
   try {
-    await getRequest('/auth/');
+    await apiClient.get('/auth/');
+    // await getRequest('/auth/');
     return redirect('/');
   } catch (error) {
     return null;
@@ -146,7 +163,7 @@ async function loginLoader() {
 
 async function protectedLoader() {
   try {
-    await getRequest('/auth/');
+    await apiClient.get('/auth/');
     return null;
   } catch (error) {
     return redirect('/login');
