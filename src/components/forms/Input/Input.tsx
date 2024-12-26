@@ -49,7 +49,7 @@ const Input: FC<InputProps> = ({
               [styles['textInput--disabled']]: disabled,
               [styles['textInput--error']]: errorMessage,
               't-body2': size === 'medium',
-              't-body-1': size === 'large',
+              't-body1': size === 'large',
             },
           )}
           value={value}
