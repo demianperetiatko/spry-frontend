@@ -88,21 +88,21 @@ const router = createBrowserRouter([
                 element: <AddEditTemplatePopUp />,
               },
               {
-                path: ':agenda_template_id/edit',
+                path: ':agenda-template-id/edit',
                 element: <AddEditTemplatePopUp />,
               },
               {
-                path: ':agenda_template_id/delete',
+                path: ':agenda-template-id/delete',
                 element: <DeleteTemplatePopUp />,
               },
             ],
           },
           {
-            path: 'feedback_loop',
+            path: 'feedback-loop',
             element: <FeedbackLoop />,
           },
           {
-            path: 'personal_view',
+            path: 'personal-view',
             element: <PersonalView />,
           },
           {

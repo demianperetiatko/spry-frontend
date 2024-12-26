@@ -2,7 +2,7 @@ import apiClient from 'globals/apiClient';
 import { useMutation } from '@tanstack/react-query';
 
 type InviteMembersRequestValues = {
-  emails: string;
+  emails: string[];
 };
 
 const sendInvitationsRequest = (values: InviteMembersRequestValues) => {

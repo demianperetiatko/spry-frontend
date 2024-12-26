@@ -10,31 +10,21 @@ import validateEmail from 'globals/utils/validateEmail';
 import EmailPill from './EmailPill';
 import { toast } from 'react-toastify';
 
-type ParsedEmail = {
-  email: string;
-  isValid: boolean;
-};
-
 const InviteMembers = () => {
   const navigate = useNavigate();
   const { mutateAsync, isPending, error } = useInviteMembers();
   const [emailsInput, setEmailsInput] = useState<string>('');
-  const [parsedEmails, setParsedEmails] = useState<ParsedEmail[]>([]);
+  const [parsedEmails, setParsedEmails] = useState<string[]>([]);
 
   const parseEmails = () => {
-    toast.success('Invitations sent');
-    // toast.info('Invitations sent');
-    // toast.error('Invitations sent');
-    const emails = new Set(emailsInput.split(',').map((e) => e.trim())); // trim & remove duplicates;
-    const parsedEmails = [];
+    const newEmails = emailsInput
+      .split(/[,\s]+/) // split by comma or space
+      .map((e) => e.trim()) // remove leading and trailing spaces;
+      .filter(Boolean); // remove empty strings
 
-    for (let email of emails) {
-      parsedEmails.push({
-        email,
-        isValid: validateEmail(email),
-      });
-    }
-    setParsedEmails(parsedEmails);
+    const uniqueEmails = new Set([...parsedEmails, ...newEmails]); // remove duplicates;
+
+    setParsedEmails(Array.from(uniqueEmails));
     setEmailsInput('');
   };
 
@@ -45,16 +35,22 @@ const InviteMembers = () => {
   };
 
   const isEmailsValid =
-    parsedEmails.every((e) => e.isValid) && parsedEmails.length > 0;
+    parsedEmails.every((e) => validateEmail(e)) && parsedEmails.length > 0;
 
   const removeEmail = (email: string) => () => {
-    setParsedEmails((prev) => prev.filter((e) => e.email !== email));
+    setParsedEmails((prev) => prev.filter((e) => e !== email));
   };
 
   const handleSendInvitationsClick = () => {
-    // mutateAsync({ emails: 'test' }).then(() => {
-    //   console.log('Invitations sent');
-    // });
+    mutateAsync({ emails: parsedEmails })
+      .then(() => {
+        toast.success('Invitations sent successfully');
+        navigate('/team-view');
+      })
+      .catch((e) => {
+        console.log(e);
+        toast.error('Failed to send invitations');
+      });
   };
 
   return (
@@ -105,9 +101,9 @@ const InviteMembers = () => {
               {parsedEmails.map((email, index) => (
                 <EmailPill
                   key={index}
-                  email={email.email}
-                  isValid={email.isValid}
-                  removeEmail={removeEmail(email.email)}
+                  email={email}
+                  isValid={validateEmail(email)}
+                  removeEmail={removeEmail(email)}
                 />
               ))}
             </div>
@@ -116,14 +112,23 @@ const InviteMembers = () => {
       </div>
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
-          <Button text="Skip this step" type="tertiary" size="large" />
           <Button
-            text="Send invitations"
+            text="Skip this step"
+            type="tertiary"
+            size="large"
+            onClick={() => navigate('/team-view')}
+          />
+          <Button
             type="primary"
             disabled={!isEmailsValid}
             size="large"
             onClick={() => handleSendInvitationsClick()}
-          />
+          >
+            {/* TODO: Implement isLoading for a Button */}
+            <span className="t-subheader1">
+              {isPending ? 'Sending...' : 'Send invitations'}
+            </span>
+          </Button>
         </div>
       </div>
     </div>

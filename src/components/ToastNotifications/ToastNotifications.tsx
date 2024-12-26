@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ToastContainer, ToastContainerProps } from 'react-toastify';
+import { Slide, ToastContainer, ToastContainerProps } from 'react-toastify';
 
 import './ToastNotifications.scss';
 import {
@@ -15,7 +15,7 @@ export default function ToastNotifications(
   return (
     <ToastContainer
       position="top-center"
-      autoClose={5000}
+      autoClose={4000}
       limit={4}
       hideProgressBar
       closeButton={false}
@@ -25,8 +25,9 @@ export default function ToastNotifications(
       pauseOnFocusLoss
       draggable={false}
       pauseOnHover
+      transition={Slide}
       theme="light"
-      icon={({ type, theme }) => {
+      icon={({ type }) => {
         switch (type) {
           case 'info':
             return <RiInformationLine />;

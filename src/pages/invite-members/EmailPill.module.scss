@@ -10,6 +10,10 @@
   border: 1px solid transparent;
   cursor: default;
 
+  &:hover {
+    background-color: $color-neutral-30;
+  }
+
   .text {
     font-weight: 500;
     color: $color-neutral-70;
@@ -44,6 +48,10 @@
 
     .closeButton {
       color: $color-red-80;
+    }
+
+    &:hover {
+      background-color: $color-red-10;
     }
   }
 }

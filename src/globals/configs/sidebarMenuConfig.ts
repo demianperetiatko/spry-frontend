@@ -1,15 +1,15 @@
 import { SideBarMenu } from 'components/navigation/Sidebar/types';
 
 const sidebarMenuConfig: SideBarMenu = [
-  { icon: 'RiGroup3Line', label: 'Team view', path: 'team_view' },
+  { icon: 'RiGroup3Line', label: 'Team view', path: 'team-view' },
   {
     icon: 'RiAccountCircleLine',
     label: 'Personal view',
-    path: 'personal_view',
+    path: 'personal-view',
     separate: true,
   },
   { icon: 'RiFileList2Line', label: 'Agenda', path: 'agenda' },
-  { icon: 'RiEmotionHappyLine', label: 'Feedback loop', path: 'feedback_loop' },
+  { icon: 'RiEmotionHappyLine', label: 'Feedback loop', path: 'feedback-loop' },
   {
     icon: 'RiSettingsLine',
     label: 'Settings',
