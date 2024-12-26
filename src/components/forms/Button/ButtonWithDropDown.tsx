@@ -1,22 +1,29 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import { DropDownBlock, DropDownContainer } from 'components/forms';
-import { Button } from 'components/forms';
+import React, { FC, MouseEventHandler, ReactNode, useState } from 'react';
+import { Button, DropDownBlock, DropDownContainer } from 'components/forms';
 
-const ButtonWithDropDown = ({
+interface ButtonWithDropDownProps {
+  onClick: MouseEventHandler<HTMLButtonElement>;
+  icon?: string;
+  disabled?: boolean;
+  type?: 'primary' | 'secondary' | 'tertiary' | 'black';
+  size?: 'small' | 'medium' | 'large';
+  options?: [];
+  optionWidth?: '100%';
+  children?: ReactNode;
+}
+
+const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   onClick,
-  text,
   icon = '',
-  iconPosition = 'left',
   disabled = false,
   type = 'primary',
   size = 'medium',
   options = [],
   optionWidth = '100%',
+  children,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleDropdownVisibility = () => {
-    console.log(1);
     setIsOpen(!isOpen);
   };
 
@@ -26,26 +33,22 @@ const ButtonWithDropDown = ({
   };
 
   return (
-    <ButtonWrapper>
+    <div style={{ position: 'relative' }}>
       <Button
-        text={text}
         icon={icon}
-        iconPosition={iconPosition}
         disabled={disabled}
         type={type}
         size={size}
         onClick={toggleDropdownVisibility}
-      />
+      >
+        {children}
+      </Button>
       {isOpen && (
         <DropDownContainer width={optionWidth}>
           <DropDownBlock options={options} onSelect={selectOption} />
         </DropDownContainer>
       )}
-    </ButtonWrapper>
+    </div>
   );
 };
-
-const ButtonWrapper = styled.div`
-  position: relative;
-`;
 export default ButtonWithDropDown;
