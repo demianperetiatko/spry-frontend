@@ -16,6 +16,7 @@ const Input = ({
   size = 'small',
   errorMessage = '',
   onClick,
+  ...rest
 }) => {
   const onChangeValue = (e) => {
     onChange(e.target.value);
@@ -35,6 +36,7 @@ const Input = ({
           onChange={onChangeValue}
           disabled={disabled}
           errorMessage={errorMessage}
+          {...rest}
         />
         {icon && (
           <IconContainer iconPosition={iconPosition}>

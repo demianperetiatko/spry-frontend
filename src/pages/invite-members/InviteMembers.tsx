@@ -34,6 +34,15 @@ const InviteMembers = () => {
     setEmailsInput('');
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      parseEmails();
+    }
+  };
+
+  const isEmailsValid =
+    parsedEmails.every((e) => e.isValid) && parsedEmails.length > 0;
+
   const removeEmail = (email: string) => () => {
     setParsedEmails((prev) => prev.filter((e) => e.email !== email));
   };
@@ -69,6 +78,7 @@ const InviteMembers = () => {
               value={emailsInput}
               onChange={(value) => setEmailsInput(value)}
               size="small"
+              onKeyDown={handleKeyDown}
               placeholder="Enter emails"
             />
             <Button
@@ -106,6 +116,7 @@ const InviteMembers = () => {
           <Button
             text="Send invitations"
             type="primary"
+            disabled={!isEmailsValid}
             size="large"
             onClick={() => handleSendInvitationsClick()}
           />
