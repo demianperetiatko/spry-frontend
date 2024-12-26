@@ -8,6 +8,7 @@ import classNames from 'classnames';
 import { useInviteMembers } from './useInviteMembers';
 import validateEmail from 'globals/utils/validateEmail';
 import EmailPill from './EmailPill';
+import { toast } from 'react-toastify';
 
 type ParsedEmail = {
   email: string;
@@ -21,6 +22,9 @@ const InviteMembers = () => {
   const [parsedEmails, setParsedEmails] = useState<ParsedEmail[]>([]);
 
   const parseEmails = () => {
+    toast.success('Invitations sent');
+    // toast.info('Invitations sent');
+    // toast.error('Invitations sent');
     const emails = new Set(emailsInput.split(',').map((e) => e.trim())); // trim & remove duplicates;
     const parsedEmails = [];
 
@@ -83,7 +87,7 @@ const InviteMembers = () => {
             />
             <Button
               text="Add"
-              type="secondary"
+              type="primary"
               size="medium"
               disabled={!emailsInput}
               onClick={parseEmails}

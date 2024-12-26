@@ -1,0 +1,58 @@
+@import "src/styles/colors";
+@import "src/styles/typography";
+// override toastify styles
+
+.Toastify {
+  .Toastify__toast-container {
+    width: 100%;
+    font-size: 14px;
+    max-width: 640px;
+  }
+
+  .Toastify__toast {
+    min-height: 40px;
+    background: #fff;
+    color: $color-neutral-70;
+    border: 1px solid $color-neutral-30;
+    box-shadow: 0px 3px 14px 0px #0000001F;
+    @extend .t-body2;
+  }
+
+  .Toastify__toast-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .Toastify__toast-theme--light {
+    &.Toastify__toast--info {
+      .Toastify__toast-icon {
+        background-color: $color-blue-10;
+        color: $color-blue-70;
+      }
+    }
+
+    &.Toastify__toast--success {
+      .Toastify__toast-icon {
+        background-color: $color-green-10;
+        color: $color-green-70;
+      }
+    }
+
+    &.Toastify__toast--warning {
+      .Toastify__toast-icon {
+        background-color: $color-red-10;
+        color: $color-red-70;
+      }
+    }
+
+    &.Toastify__toast--error {
+      .Toastify__toast-icon {
+        background-color: $color-red-10;
+        color: $color-red-70;
+      }
+    }
+  }
+}

@@ -29,6 +29,7 @@ import { theme } from 'styles/theme';
 import InviteMembers from './pages/invite-members/InviteMembers';
 import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 
 const queryClient = new QueryClient();
 
@@ -144,6 +145,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
+        <ToastNotifications />
       </QueryClientProvider>
     </ThemeProvider>
   );
