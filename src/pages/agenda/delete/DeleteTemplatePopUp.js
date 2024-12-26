@@ -54,8 +54,12 @@ const DeleteTemplatePopUp = () => {
       title={'Delete agenda template'}
       onClose={() => handleClose()}
       dialogControlButtons={[
-        <Button text="Cansel" type="secondary" onClick={handleClose} />,
-        <Button text="Delete" type="black" onClick={handleDelete} />,
+        <Button type="secondary" onClick={handleClose}>
+          Cansel
+        </Button>,
+        <Button type="black" onClick={handleDelete}>
+          Delete
+        </Button>,
       ]}
       width={'400px'}
     >

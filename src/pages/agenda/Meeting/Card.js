@@ -15,7 +15,7 @@ const MeetingCard = ({ title, dateStart, timeStart, period }) => {
         <Subheader1>{title}</Subheader1>
         {isHover && (
           <ButtonOverlay>
-            <Button text="Add agenda" size="small" />
+            <Button size="small">Add agenda</Button>
           </ButtonOverlay>
         )}
       </CardTitle>

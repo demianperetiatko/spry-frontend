@@ -26,13 +26,11 @@ const AgendaPage = () => {
         <AgendaHeader>
           <Heading2>Agenda</Heading2>
           <LinksContainer>
-            <Button text="How it works?" type={'tertiary'} />
+            <Button type={'tertiary'}>How it works?</Button>
             {!showMeeting && (
-              <Button
-                text="Meetings w/o agenda"
-                type={'secondary'}
-                onClick={() => toggleShowMeeting()}
-              />
+              <Button type={'secondary'} onClick={() => toggleShowMeeting()}>
+                Meetings w/o agenda
+              </Button>
             )}
             <Button
               icon="RiAddLine"
