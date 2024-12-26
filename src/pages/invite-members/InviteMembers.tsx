@@ -86,7 +86,9 @@ const InviteMembers = () => {
               size="medium"
               disabled={!emailsInput}
               onClick={parseEmails}
-            >Add</Button>
+            >
+              Add
+            </Button>
           </div>
           {parsedEmails.length === 0 ? (
             <p
