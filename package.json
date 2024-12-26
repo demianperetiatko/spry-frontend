@@ -16,6 +16,7 @@
     "dotenv": "^16.4.5",
     "firebase": "^10.12.2",
     "jwt-decode": "^4.0.0",
+    "rc-tooltip": "^6.3.2",
     "react": "^18.3.1",
     "react-confetti": "^6.1.0",
     "react-dom": "^18.3.1",

@@ -17,8 +17,6 @@ import Select from './Select/Select';
 import Toggle from './Switch/Toggle';
 import Checkbox from './Switch/Checkbox';
 
-import InfoTooltip from './InfoTooltip';
-
 import Dialog from './PopUp/Dialog';
 import Editor from './Input/Editor';
 
@@ -29,8 +27,6 @@ export { DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel };
 export { Select, SearchableSelect };
 
 export { Toggle, Checkbox };
-
-export { InfoTooltip };
 
 export { Button, ButtonLogIn, ButtonWithDropDown };
 

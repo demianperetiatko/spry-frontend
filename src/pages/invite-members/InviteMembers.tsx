@@ -79,24 +79,25 @@ const InviteMembers = () => {
               onClick={parseEmails}
             />
           </div>
-          {parsedEmails.length === 0 && (
+          {parsedEmails.length === 0 ? (
             <p
               className={classNames(styles.text, styles.helperText, 't-body2')}
             >
               [Additional hint. describe the way how to add users by bulk or
               emails with comma]
             </p>
+          ) : (
+            <div className={styles.emailsList}>
+              {parsedEmails.map((email, index) => (
+                <EmailPill
+                  key={index}
+                  email={email.email}
+                  isValid={email.isValid}
+                  removeEmail={removeEmail(email.email)}
+                />
+              ))}
+            </div>
           )}
-          <div className={styles.emailsList}>
-            {parsedEmails.map((email, index) => (
-              <EmailPill
-                key={index}
-                email={email.email}
-                isValid={email.isValid}
-                removeEmail={removeEmail(email.email)}
-              />
-            ))}
-          </div>
         </div>
       </div>
       <div className={styles.footer}>

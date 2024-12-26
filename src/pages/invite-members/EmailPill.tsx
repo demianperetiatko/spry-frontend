@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './EmailPill.module.scss';
 import classNames from 'classnames';
 import { RiCloseFill } from '@remixicon/react';
+import TooltipWrapper from 'components/Tooltip/Tooltip';
 
 type EmailPillProps = {
   email: string;
@@ -14,7 +15,7 @@ export default function EmailPill({
   isValid,
   removeEmail,
 }: EmailPillProps) {
-  return (
+  const validPill = (
     <div className={classNames(styles.emailPill, !isValid && styles.invalid)}>
       <span className={classNames('t-helper', styles.text)}>{email}</span>
       <button onClick={() => removeEmail(email)} className={styles.closeButton}>
@@ -22,4 +23,10 @@ export default function EmailPill({
       </button>
     </div>
   );
+
+  const invalidPill = (
+    <TooltipWrapper overlay="Email is invalid!">{validPill}</TooltipWrapper>
+  );
+
+  return isValid ? validPill : invalidPill;
 }

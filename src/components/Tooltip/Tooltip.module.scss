@@ -1,0 +1,13 @@
+@import "src/styles/colors";
+@import "src/styles/typography";
+
+.tooltipContainer {
+  padding: 6px 10px;
+  min-height: 30px;
+  background-color: $color-neutral-80;
+  color: $color-neutral-15;
+  border: none;
+  border-radius: 6px;
+
+  @extend .t-helper;
+}
