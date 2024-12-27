@@ -57,7 +57,7 @@ const DeleteTemplatePopUp = () => {
         <Button type="secondary" onClick={handleClose}>
           Cansel
         </Button>,
-        <Button type="black" onClick={handleDelete}>
+        <Button type="dark" onClick={handleDelete}>
           Delete
         </Button>,
       ]}

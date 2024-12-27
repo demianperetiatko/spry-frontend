@@ -5,7 +5,7 @@ interface ButtonWithDropDownProps {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'black';
+  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   options?: [];
   optionWidth?: '100%';
@@ -14,7 +14,7 @@ interface ButtonWithDropDownProps {
 
 const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   onClick,
-  icon = '',
+  icon,
   disabled = false,
   type = 'primary',
   size = 'medium',

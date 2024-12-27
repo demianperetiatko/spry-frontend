@@ -21,13 +21,12 @@ const Input: FC<InputProps> = ({
   label,
   value,
   onChange,
-  placeholder = '',
-  description = '',
+  placeholder,
+  description,
   disabled = false,
-  icon = '',
+  icon,
   size = 'medium',
-  errorMessage = '',
-  onClick,
+  errorMessage,
   ...rest
 }) => {
   const onChangeValue = (e) => {
@@ -36,7 +35,6 @@ const Input: FC<InputProps> = ({
   return (
     <div
       className={classNames(styles.inputGroup, styles[`inputGroup--${size}`])}
-      onClick={onClick}
     >
       <Label text={label} size={size} />
       <div className={styles.inputFieldContainer}>
@@ -60,7 +58,7 @@ const Input: FC<InputProps> = ({
         />
         {icon && (
           <div className={styles.iconContainer}>
-            <Icon name={icon} size={getIconSize(size)} />
+            <Icon name={icon} size={18} />
           </div>
         )}
       </div>
@@ -76,10 +74,6 @@ const Input: FC<InputProps> = ({
       )}
     </div>
   );
-};
-
-const getIconSize = (size: string): number => {
-  return size === 'small' ? 16 : 18;
 };
 
 export default Input;

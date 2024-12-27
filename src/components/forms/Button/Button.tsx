@@ -7,14 +7,14 @@ interface ButtonProps {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'black';
+  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
 }
 
 const Button: FC<ButtonProps> = ({
   onClick,
-  icon = '',
+  icon,
   disabled = false,
   type = 'primary',
   size = 'medium',
