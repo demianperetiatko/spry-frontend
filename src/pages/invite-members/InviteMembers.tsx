@@ -12,7 +12,7 @@ import { toast } from 'react-toastify';
 
 const InviteMembers = () => {
   const navigate = useNavigate();
-  const { mutateAsync, isPending, error } = useInviteMembers();
+  const { mutateAsync, isPending } = useInviteMembers();
   const [emailsInput, setEmailsInput] = useState<string>('');
   const [parsedEmails, setParsedEmails] = useState<string[]>([]);
 
