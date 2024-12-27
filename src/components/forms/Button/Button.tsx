@@ -20,6 +20,12 @@ const Button: FC<ButtonProps> = ({
   size = 'medium',
   children,
 }) => {
+  const content =
+    typeof children === 'string' ? (
+      <p className={'t-subheader1'}>{children}</p>
+    ) : (
+      children
+    );
   return (
     <button
       className={classNames(
@@ -27,13 +33,13 @@ const Button: FC<ButtonProps> = ({
         styles[`button--${type}`],
         styles[`button--${size}`],
         { [styles['button--disabled']]: disabled },
-        { [styles[`button--icon--${size}`]]: !children },
+        { [styles[`button--icon--${size}`]]: !content },
       )}
       onClick={onClick}
       disabled={disabled}
     >
       {icon && <Icon name={icon} size={getIconSize(size)} />}
-      {children}
+      {content}
     </button>
   );
 };
