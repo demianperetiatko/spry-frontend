@@ -1,0 +1,70 @@
+@import 'styles/colors';
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.inputFieldContainer {
+  position: relative;
+  width: 100%;
+}
+
+.textInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid $color-neutral-40;
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  &:hover {
+    background-color: $color-neutral-15;
+  }
+  &:active {
+    border-color: $color-neutral-60;
+  }
+  &:focus {
+    border-color: $color-neutral-60;
+    outline: none;
+  }
+
+  &--medium {
+    height: 32px;
+  }
+
+  &--large {
+    height: 40px;
+  }
+
+  &--withIcon {
+    padding-left: 34px;
+  }
+
+  &--disabled {
+    background-color: $color-neutral-15;
+    cursor: not-allowed;
+  }
+
+  &--error {
+    border-color: $color-red-60;
+  }
+}
+
+.iconContainer {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.helperText {
+  margin-top: 4px;
+  color: $color-neutral-70;
+}
+
+.errorMessage {
+  margin-top: 4px;
+  color: $color-red-60;
+}

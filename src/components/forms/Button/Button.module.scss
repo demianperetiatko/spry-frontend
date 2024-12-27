@@ -1,0 +1,104 @@
+@import 'styles/colors';
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  gap: 6px;
+
+  &--primary {
+    background-color: $color-yellow-50;
+    color: $color-neutral-80;
+
+    &:hover {
+      background-color: $color-yellow-55;
+    }
+
+    &:disabled {
+      background-color: $color-neutral-20;
+      color: $color-neutral-50;
+      cursor: not-allowed;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-neutral-25;
+    color: $color-neutral-80;
+
+    &:hover {
+      background-color: $color-neutral-30;
+    }
+
+    &:disabled {
+      background-color: $color-neutral-20;
+      color: $color-neutral-50;
+      cursor: not-allowed;
+    }
+  }
+
+  &--tertiary {
+    background-color: transparent;
+    color: $color-neutral-70;
+
+    &:hover {
+      background-color: $color-neutral-25;
+    }
+
+    &:disabled {
+      background-color: transparent;
+      color: $color-neutral-50;
+      cursor: not-allowed;
+    }
+  }
+
+  &--dark {
+    background-color: $color-neutral-80;
+    color: $color-neutral-15;
+
+    &:hover {
+      background-color: $color-neutral-70;
+    }
+
+    &:disabled {
+      background-color: $color-neutral-20;
+      color: $color-neutral-50;
+      cursor: not-allowed;
+    }
+  }
+
+  &--small {
+    height: 24px;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  &--medium {
+    height: 32px;
+    padding: 7px 12px;
+    border-radius: 6px;
+  }
+
+  &--large {
+    height: 40px;
+    padding: 11px 16px;
+    border-radius: 8px;
+  }
+
+  &--icon {
+    &--small {
+      padding: 4px;
+    }
+    &--medium {
+      padding: 7px;
+    }
+    &--large {
+      padding: 11px;
+    }
+  }
+
+  &--disabled {
+    pointer-events: none;
+  }
+}
