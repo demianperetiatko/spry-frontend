@@ -8,7 +8,7 @@
   cursor: pointer;
   gap: 6px;
 
-  &--primary {
+  &-primary {
     background-color: $color-yellow-50;
     color: $color-neutral-80;
 
@@ -23,7 +23,7 @@
     }
   }
 
-  &--secondary {
+  &-secondary {
     background-color: $color-neutral-25;
     color: $color-neutral-80;
 
@@ -38,7 +38,7 @@
     }
   }
 
-  &--tertiary {
+  &-tertiary {
     background-color: transparent;
     color: $color-neutral-70;
 
@@ -53,7 +53,7 @@
     }
   }
 
-  &--dark {
+  &-dark {
     background-color: $color-neutral-80;
     color: $color-neutral-15;
 
@@ -68,37 +68,37 @@
     }
   }
 
-  &--small {
+  &-small {
     height: 24px;
     padding: 4px 8px;
     border-radius: 4px;
   }
 
-  &--medium {
+  &-medium {
     height: 32px;
     padding: 7px 12px;
     border-radius: 6px;
   }
 
-  &--large {
+  &-large {
     height: 40px;
     padding: 11px 16px;
     border-radius: 8px;
   }
 
-  &--icon {
-    &--small {
+  &-icon {
+    &-small {
       padding: 4px;
     }
-    &--medium {
+    &-medium {
       padding: 7px;
     }
-    &--large {
+    &-large {
       padding: 11px;
     }
   }
 
-  &--disabled {
+  &-disabled {
     pointer-events: none;
   }
 }

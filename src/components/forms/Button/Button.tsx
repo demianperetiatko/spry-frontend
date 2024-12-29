@@ -30,10 +30,10 @@ const Button: FC<ButtonProps> = ({
     <button
       className={classNames(
         styles.button,
-        styles[`button--${type}`],
-        styles[`button--${size}`],
-        { [styles['button--disabled']]: disabled },
-        { [styles[`button--icon--${size}`]]: !content },
+        styles[`button-${type}`],
+        styles[`button-${size}`],
+        { [styles['button-disabled']]: disabled },
+        { [styles[`button-icon-${size}`]]: !content },
       )}
       onClick={onClick}
       disabled={disabled}
