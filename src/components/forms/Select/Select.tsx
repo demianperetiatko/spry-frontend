@@ -31,7 +31,10 @@ const Select: React.FC<SelectProps> = ({
   };
 
   const handleClickOutside = (event: MouseEvent) => {
-    if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+    if (
+      dropdownRef.current &&
+      !dropdownRef.current.contains(event.target as Node)
+    ) {
       setIsOpen(false);
     }
   };
@@ -56,6 +59,8 @@ const Select: React.FC<SelectProps> = ({
         size={size}
         readOnly={true}
         onClick={toggleDropdownVisibility}
+        icon={isOpen ? 'RiArrowUpSLine' : 'RiArrowDownSLine'}
+        iconPosition="right"
       />
       {isOpen && (
         <DropDownContainer>
