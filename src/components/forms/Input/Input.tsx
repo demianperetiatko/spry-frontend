@@ -10,6 +10,7 @@ interface InputProps {
   placeholder?: string;
   description?: string;
   disabled?: boolean;
+  readOnly?: boolean;
   icon?: string;
   size?: 'medium' | 'large';
   errorMessage?: string;
@@ -24,9 +25,11 @@ const Input: FC<InputProps> = ({
   placeholder,
   description,
   disabled = false,
+  readOnly = false,
   icon,
   size = 'medium',
   errorMessage,
+  onClick,
   ...rest
 }) => {
   const onChangeValue = (e) => {
@@ -37,7 +40,10 @@ const Input: FC<InputProps> = ({
       className={classNames(styles.inputGroup, styles[`inputGroup--${size}`])}
     >
       <Label text={label} size={size} />
-      <div className={styles.inputFieldContainer}>
+      <div
+        className={styles.inputFieldContainer}
+        onClick={!disabled ? onClick : undefined}
+      >
         <input
           className={classNames(
             styles.textInput,
@@ -54,6 +60,7 @@ const Input: FC<InputProps> = ({
           placeholder={placeholder}
           onChange={onChangeValue}
           disabled={disabled}
+          readOnly={readOnly}
           {...rest}
         />
         {icon && (
