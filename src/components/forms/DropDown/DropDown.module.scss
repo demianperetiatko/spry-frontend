@@ -81,6 +81,11 @@
       color: $color-neutral-80;
     }
   }
-
+}
+.separator {
+  border-bottom: 1px solid $color-neutral-30;
+  display: flex;
+  align-items: center;
+  margin: 0 8px 4px 8px;
 }
 

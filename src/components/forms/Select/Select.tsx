@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { DropDownContainer, DropDownBlock, Input } from 'components/forms';
+import { Input, DropDownMenu } from 'components/forms';
 import styles from './Select.module.scss';
 
 interface Option {
@@ -46,7 +46,6 @@ const Select: React.FC<SelectProps> = ({
     };
   }, []);
 
-  const hasNestedOptions = Array.isArray(options[0]);
   const allOptions = options.flat();
   const currentOption = allOptions.find(
     (option) => option.value === selectedValue,
@@ -63,29 +62,13 @@ const Select: React.FC<SelectProps> = ({
         iconPosition="right"
       />
       {isOpen && (
-        <DropDownContainer>
-          {hasNestedOptions ? (
-            options.map((group, index) => (
-              <React.Fragment key={index}>
-                <DropDownBlock
-                  value={selectedValue}
-                  options={group}
-                  onSelect={selectOption}
-                  size={size}
-                />
-                {index < options.length - 1 && (
-                  <div className={styles.separator} />
-                )}
-              </React.Fragment>
-            ))
-          ) : (
-            <DropDownBlock
-              value={selectedValue}
-              options={options as Option[]}
-              onSelect={selectOption}
-            />
-          )}
-        </DropDownContainer>
+        <DropDownMenu
+          value={currentOption.value}
+          options={options}
+          onSelect={selectOption}
+          size={size}
+          width="100%"
+        />
       )}
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { DropDownBlock, DropDownContainer, Input } from 'components/forms';
+import { DropDownMenu, Input } from 'components/forms';
 import styles from './Select.module.scss';
 
 interface Option {
@@ -87,28 +87,14 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
         readOnly={!isOpen}
       />
       {isOpen && (
-        <DropDownContainer>
-          {filteredOptions.flat().length > 0 ? (
-            filteredOptions.map((group, index) => (
-              <React.Fragment key={index}>
-                <DropDownBlock
-                  value={selectedValue}
-                  options={group}
-                  onSelect={handleOptionSelect}
-                  highlightSelected={true}
-                />
-                {index < filteredOptions.length - 1 && (
-                  <div className={styles.divider} />
-                )}
-              </React.Fragment>
-            ))
-          ) : (
-            <div className={styles['no-results']}>
-              No results for{' '}
-              <span className={styles['highlighted-text']}>"{searchTerm}"</span>
-            </div>
-          )}
-        </DropDownContainer>
+        <DropDownMenu
+          value={selectedValue}
+          options={filteredOptions}
+          onSelect={handleOptionSelect}
+          size={size}
+          width="100%"
+          noOptionsMessage={`No results for + ${searchTerm}`}
+        />
       )}
     </div>
   );

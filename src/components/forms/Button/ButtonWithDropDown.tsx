@@ -1,5 +1,5 @@
 import React, { FC, MouseEventHandler, ReactNode, useState } from 'react';
-import { Button, DropDownBlock, DropDownContainer } from 'components/forms';
+import { Button, DropDownMenu } from 'components/forms';
 
 interface Option {
   label: string;
@@ -48,9 +48,12 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
         {children}
       </Button>
       {isOpen && (
-        <DropDownContainer width={optionWidth}>
-          <DropDownBlock options={options} onSelect={selectOption} />
-        </DropDownContainer>
+        <DropDownMenu
+          options={options}
+          onSelect={selectOption}
+          size={size}
+          width={optionWidth}
+        />
       )}
     </div>
   );

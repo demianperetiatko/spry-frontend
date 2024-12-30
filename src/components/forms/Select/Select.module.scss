@@ -5,26 +5,3 @@
   position: relative;
   width: 100%;
 }
-
-.separator {
-  border-bottom: 1px solid $color-neutral-30;
-  display: flex;
-  align-items: center;
-  margin: 0 8px 4px 8px;
-}
-
-.no-results {
-  font-size: 14px;
-  color: #b0b0b0;
-}
-
-.highlighted-text {
-  color: $color-neutral-70;
-  height: 32px;
-}
-
-.divider {
-  height: 1px;
-  background-color: $color-neutral-30;
-  margin: 0 8px 4px 8px;
-}
