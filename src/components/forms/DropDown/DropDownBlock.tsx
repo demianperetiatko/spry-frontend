@@ -57,6 +57,7 @@ const DropdownBlock: FC<DropdownBlockProps> = ({
                 )}
                 <p className={'t-body2'}>{option.label}</p>
               </div>
+              {option.value === value && <Icon size={18} name="RiCheckLine" />}
             </div>
           </Fragment>
         ))}
