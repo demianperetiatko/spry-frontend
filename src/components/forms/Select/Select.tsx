@@ -21,7 +21,7 @@ const Select: React.FC<SelectProps> = ({
   size = 'medium',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const selectRef = useRef<HTMLDivElement | null>(null);
 
   const toggleDropdownVisibility = () => setIsOpen(!isOpen);
 
@@ -32,8 +32,8 @@ const Select: React.FC<SelectProps> = ({
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
-      dropdownRef.current &&
-      !dropdownRef.current.contains(event.target as Node)
+      selectRef.current &&
+      !selectRef.current.contains(event.target as Node)
     ) {
       setIsOpen(false);
     }
@@ -53,7 +53,7 @@ const Select: React.FC<SelectProps> = ({
   );
 
   return (
-    <div className={styles['select-container']} ref={dropdownRef}>
+    <div className={styles['select-container']} ref={selectRef}>
       <Input
         value={currentOption.label}
         size={size}

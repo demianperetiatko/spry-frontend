@@ -1,38 +1,39 @@
 import React, { useState, useEffect, useRef } from 'react';
-import styled from 'styled-components';
-import { Body2 } from 'styles/Typography';
-import {
-  DropDownBlock,
-  DropDownContainer,
-  DropDownItem,
-  Input,
-  Label,
-} from 'components/forms';
+import { DropDownBlock, DropDownContainer, Input } from 'components/forms';
+import styles from './Select.module.scss';
 
-const SearchableSelect = ({
-  label,
+interface Option {
+  label: string;
+  value: string | number;
+}
+
+interface SearchableSelectProps {
+  selectedValue: string | number;
+  onValueChange: (value: string | number) => void;
+  options: Option[][] | Option[];
+  placeholder?: string;
+  size?: 'medium' | 'large';
+}
+
+const SearchableSelect: React.FC<SearchableSelectProps> = ({
   selectedValue,
   onValueChange,
   options,
   placeholder = '',
-  size = 'small',
+  size = 'medium',
 }) => {
-  const [isDropDownVisible, setIsDropDownVisible] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredOptions, setFilteredOptions] = useState(options);
-  const dropdownRef = useRef(null);
+  const selectRef = useRef<HTMLDivElement | null>(null);
 
-  const handleInputChange = (event) => {
-    setSearchTerm(event.target.value);
-  };
-
-  const handleOptionSelect = (value) => {
+  const handleOptionSelect = (value: string | number) => {
     onValueChange(value);
-    setIsDropDownVisible(false);
+    setIsOpen(false);
   };
 
   const toggleDropDownVisibility = () => {
-    setIsDropDownVisible(!isDropDownVisible);
+    setIsOpen(!isOpen);
     setSearchTerm('');
   };
 
@@ -53,9 +54,12 @@ const SearchableSelect = ({
     updateFilteredOptions();
   }, [searchTerm, options]);
 
-  const handleClickOutside = (event) => {
-    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-      setIsDropDownVisible(false);
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      selectRef.current &&
+      !selectRef.current.contains(event.target as Node)
+    ) {
+      setIsOpen(false);
     }
   };
 
@@ -71,22 +75,18 @@ const SearchableSelect = ({
     .find((option) => option.value === selectedValue);
 
   return (
-    <Container ref={dropdownRef}>
-      <Label text={label} size={size} />
+    <div className={styles['select-container']} ref={selectRef}>
       <Input
         size={size}
-        value={
-          !isDropDownVisible && selectedOption
-            ? selectedOption.label
-            : searchTerm
-        }
+        value={!isOpen && selectedOption ? selectedOption.label : searchTerm}
         placeholder={placeholder}
-        onChange={handleInputChange}
+        onChange={(value) => setSearchTerm(value)}
         onClick={toggleDropDownVisibility}
-        icon={isDropDownVisible ? 'RiArrowUpSLine' : 'RiArrowDownSLine'}
+        icon={isOpen ? 'RiArrowUpSLine' : 'RiArrowDownSLine'}
         iconPosition="right"
+        readOnly={!isOpen}
       />
-      {isDropDownVisible && (
+      {isOpen && (
         <DropDownContainer>
           {filteredOptions.flat().length > 0 ? (
             filteredOptions.map((group, index) => (
@@ -97,41 +97,21 @@ const SearchableSelect = ({
                   onSelect={handleOptionSelect}
                   highlightSelected={true}
                 />
-                {index < filteredOptions.length - 1 && <Divider />}
+                {index < filteredOptions.length - 1 && (
+                  <div className={styles.divider} />
+                )}
               </React.Fragment>
             ))
           ) : (
-            <DropDownItem>
-              <NoResultsMessage>
-                No results for <HighlightedText>"{searchTerm}"</HighlightedText>
-              </NoResultsMessage>
-            </DropDownItem>
+            <div className={styles['no-results']}>
+              No results for{' '}
+              <span className={styles['highlighted-text']}>"{searchTerm}"</span>
+            </div>
           )}
         </DropDownContainer>
       )}
-    </Container>
+    </div>
   );
 };
-
-const Container = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`;
-
-const NoResultsMessage = styled(Body2)`
-  color: ${(props) => props.theme.colors.Neutral['50']};
-`;
-
-const HighlightedText = styled(Body2)`
-  color: ${(props) => props.theme.colors.Neutral['70']};
-`;
-
-const Divider = styled.div`
-  height: 1px;
-  background-color: ${({ theme }) => theme.colors.Neutral['30']};
-  margin: 0 8px 4px 8px;
-`;
 
 export default SearchableSelect;
