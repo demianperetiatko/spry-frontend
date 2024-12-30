@@ -1,13 +1,17 @@
 import React, { FC, MouseEventHandler, ReactNode, useState } from 'react';
-import { Button, DropDownBlock, DropDownContainer } from 'components/forms';
+import { Button, DropDownMenu } from 'components/forms';
 
+interface Option {
+  label: string;
+  value: string | number;
+}
 interface ButtonWithDropDownProps {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
   type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
-  options?: [];
+  options?: Option[];
   optionWidth?: '100%';
   children?: ReactNode;
 }
@@ -44,9 +48,12 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
         {children}
       </Button>
       {isOpen && (
-        <DropDownContainer width={optionWidth}>
-          <DropDownBlock options={options} onSelect={selectOption} />
-        </DropDownContainer>
+        <DropDownMenu
+          options={options}
+          onSelect={selectOption}
+          size={size}
+          width={optionWidth}
+        />
       )}
     </div>
   );

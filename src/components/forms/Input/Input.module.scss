@@ -1,17 +1,29 @@
+
 @import 'styles/colors';
 
-.inputGroup {
+.field-container {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.inputFieldContainer {
+.input-container {
   position: relative;
   width: 100%;
+  display: flex;
+  align-items: center;
+
+  &-withIcon {
+    &-left {
+      flex-direction: row;
+    }
+    &-right {
+      flex-direction: row-reverse;
+    }
+  }
 }
 
-.textInput {
+.input {
   width: 100%;
   padding: 10px;
   border: 1px solid $color-neutral-40;
@@ -21,50 +33,47 @@
   &:hover {
     background-color: $color-neutral-15;
   }
+
   &:active {
     border-color: $color-neutral-60;
   }
+
   &:focus {
     border-color: $color-neutral-60;
     outline: none;
   }
 
-  &--medium {
+  &-medium {
     height: 32px;
   }
 
-  &--large {
+  &-large {
     height: 40px;
   }
 
-  &--withIcon {
-    padding-left: 34px;
-  }
 
-  &--disabled {
+  &-disabled {
     background-color: $color-neutral-15;
     cursor: not-allowed;
   }
 
-  &--error {
+  &-error {
     border-color: $color-red-60;
   }
 }
 
-.iconContainer {
+.icon-container {
   position: absolute;
-  left: 10px;
+  display: flex;
+  justify-content: center;
   top: 50%;
   transform: translateY(-50%);
-  pointer-events: none;
-}
 
-.helperText {
-  margin-top: 4px;
-  color: $color-neutral-70;
-}
+  &-left {
+    left: 8px;
+  }
 
-.errorMessage {
-  margin-top: 4px;
-  color: $color-red-60;
+  &-right {
+    right: 8px;
+  }
 }
