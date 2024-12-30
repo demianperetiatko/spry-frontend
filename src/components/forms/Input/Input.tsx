@@ -12,6 +12,7 @@ interface InputProps {
   disabled?: boolean;
   readOnly?: boolean;
   icon?: string;
+  iconPosition?: 'left' | 'right';
   size?: 'medium' | 'large';
   errorMessage?: string;
   onClick?: () => void;
@@ -27,35 +28,35 @@ const Input: FC<InputProps> = ({
   disabled = false,
   readOnly = false,
   icon,
+  iconPosition = 'left',
   size = 'medium',
   errorMessage,
   onClick,
   ...rest
 }) => {
-  const onChangeValue = (e) => {
-    onChange(e.target.value);
+  const onChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (onChange) {
+      onChange(e.target.value);
+    }
   };
+
   return (
-    <div
-      className={classNames(styles.inputGroup, styles[`inputGroup--${size}`])}
-    >
-      <Label text={label} size={size} />
+    <div className={styles['field-container']}>
+      {label && <Label text={label} size={size} />}
       <div
-        className={styles.inputFieldContainer}
-        onClick={!disabled ? onClick : undefined}
+        className={classNames(
+          styles['input-container'],
+          styles[`input-container-withIcon-${iconPosition}`],
+        )}
+        onClick={!disabled && onClick ? onClick : undefined}
       >
         <input
-          className={classNames(
-            styles.textInput,
-            styles[`textInput--${size}`],
-            {
-              [styles['textInput--withIcon']]: icon,
-              [styles['textInput--disabled']]: disabled,
-              [styles['textInput--error']]: errorMessage,
-              't-body2': size === 'medium',
-              't-body1': size === 'large',
-            },
-          )}
+          className={classNames(styles.input, styles[`input-${size}`], {
+            [styles['input-disabled']]: disabled,
+            [styles['input-error']]: errorMessage,
+            't-body2': size === 'medium',
+            't-body1': size === 'large',
+          })}
           value={value}
           placeholder={placeholder}
           onChange={onChangeValue}
@@ -64,9 +65,14 @@ const Input: FC<InputProps> = ({
           {...rest}
         />
         {icon && (
-          <div className={styles.iconContainer}>
-            <Icon name={icon} size={18} />
-          </div>
+          <Icon
+            name={icon}
+            size={18}
+            className={classNames(
+              styles['icon-container'],
+              styles[`icon-container-${iconPosition}`],
+            )}
+          />
         )}
       </div>
       {description && (

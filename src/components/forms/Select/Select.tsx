@@ -53,7 +53,7 @@ const Select: React.FC<SelectProps> = ({
   );
 
   return (
-    <div className={styles.select} ref={dropdownRef}>
+    <div className={styles['select-container']} ref={dropdownRef}>
       <Input
         value={currentOption.label}
         size={size}
