@@ -44,15 +44,14 @@ const ItemList = () => {
           <ContainerHelp>
             <Body1>You don’t have any agenda templates created</Body1>
             <Helper>[Additional description]</Helper>
-            <Button
-              text={'Create template'}
-              onClick={() => navigate(`/agenda/add`)}
-            />
+            <Button onClick={() => navigate(`/agenda/add`)}>
+              Create template
+            </Button>
           </ContainerHelp>
           <ContainerHelp>
             <Body1>You have 4 upcoming meetings without agenda</Body1>
             <Helper>[Additional description]</Helper>
-            <Button text={'Show meetings w/o agenda'} type={'secondary'} />
+            <Button type={'secondary'}>Show meetings w/o agenda</Button>
           </ContainerHelp>
         </>
       )}

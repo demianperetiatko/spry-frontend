@@ -6,10 +6,7 @@ import StackedBarChart from './Chart/StackedBarChart';
 import Input from './Input/Input';
 import Label from './Label';
 
-import DropDownContainer from './DropDown/DropDownContainer';
-import DropDownBlock from './DropDown/DropDownBlock';
-import DropDownItem from './DropDown/DropDownItem';
-import DropDownLabel from './DropDown/DropDownLabel';
+import DropDownMenu from './DropDown/DropDownMenu';
 
 import SearchableSelect from './Select/SearchableSelect';
 import Select from './Select/Select';
@@ -22,7 +19,7 @@ import Editor from './Input/Editor';
 
 import Loading from './Loading';
 
-export { DropDownContainer, DropDownBlock, DropDownItem, DropDownLabel };
+export { DropDownMenu };
 
 export { Select, SearchableSelect };
 

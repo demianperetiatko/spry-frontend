@@ -77,17 +77,18 @@ const InviteMembers = () => {
             <Input
               value={emailsInput}
               onChange={(value) => setEmailsInput(value)}
-              size="small"
+              size="medium"
               onKeyDown={handleKeyDown}
               placeholder="Enter emails"
             />
             <Button
-              text="Add"
               type="primary"
               size="medium"
               disabled={!emailsInput}
               onClick={parseEmails}
-            />
+            >
+              Add
+            </Button>
           </div>
           {parsedEmails.length === 0 ? (
             <p

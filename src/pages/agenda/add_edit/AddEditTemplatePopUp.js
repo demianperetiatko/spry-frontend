@@ -70,8 +70,10 @@ const AddEditTemplatePopUp = () => {
       title={'Create agenda template'}
       onClose={handleClose}
       dialogControlButtons={[
-        <Button text="Cancel" type="secondary" onClick={handleClose} />,
-        <Button text="Save" onClick={handleSave} />,
+        <Button type="secondary" onClick={handleClose}>
+          Cancel
+        </Button>,
+        <Button onClick={handleSave}>Save</Button>,
       ]}
       width={'560px'}
     >

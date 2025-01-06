@@ -1,0 +1,79 @@
+
+@import 'styles/colors';
+
+.field-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  &-withIcon {
+    &-left {
+      flex-direction: row;
+    }
+    &-right {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid $color-neutral-40;
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  &:hover {
+    background-color: $color-neutral-15;
+  }
+
+  &:active {
+    border-color: $color-neutral-60;
+  }
+
+  &:focus {
+    border-color: $color-neutral-60;
+    outline: none;
+  }
+
+  &-medium {
+    height: 32px;
+  }
+
+  &-large {
+    height: 40px;
+  }
+
+
+  &-disabled {
+    background-color: $color-neutral-15;
+    cursor: not-allowed;
+  }
+
+  &-error {
+    border-color: $color-red-60;
+  }
+}
+
+.icon-container {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  top: 50%;
+  transform: translateY(-50%);
+
+  &-left {
+    left: 8px;
+  }
+
+  &-right {
+    right: 8px;
+  }
+}
