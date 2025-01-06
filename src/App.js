@@ -21,7 +21,7 @@ import AddEditTemplatePopUp from 'pages/agenda/add_edit/AddEditTemplatePopUp';
 import DeleteTemplatePopUp from 'pages/agenda/delete/DeleteTemplatePopUp';
 import FeedbackLoop from 'pages/FeedbackLoop';
 import PersonalView from 'pages/PersonalView';
-import Settings from 'pages/Settings';
+import MembersPage from 'pages/settings/MembersPage';
 import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
@@ -30,6 +30,7 @@ import InviteMembers from './pages/invite-members/InviteMembers';
 import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
+import Profile from './pages/Profile';
 
 const queryClient = new QueryClient();
 
@@ -114,7 +115,7 @@ const router = createBrowserRouter([
               },
               {
                 path: 'members',
-                element: <Settings />,
+                element: <MembersPage />,
               },
               {
                 path: 'teams',
@@ -127,6 +128,10 @@ const router = createBrowserRouter([
               {
                 path: 'wages',
                 element: <h3>Wages</h3>,
+              },
+              {
+                path: 'profile',
+                element: <Profile />,
               },
             ],
           },

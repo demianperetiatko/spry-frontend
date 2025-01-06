@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import classNames from 'classnames';
-import { Icon, Label } from 'components/forms';
+import { Icon } from 'components/forms';
 import styles from './Input.module.scss';
 
 interface InputProps {
@@ -41,22 +41,26 @@ const Input: FC<InputProps> = ({
   };
 
   return (
-    <div className={styles['field-container']}>
-      {label && <Label text={label} size={size} />}
+    <div className={styles.fieldContainer}>
+      {label && (
+        <label
+          className={classNames(styles.label, styles[size])}
+          htmlFor={rest.id}
+        >
+          {label}
+        </label>
+      )}
       <div
-        className={classNames(
-          styles['input-container'],
-          styles[`input-container-withIcon-${iconPosition}`],
-        )}
+        className={classNames(styles.inputContainer, styles[size], {
+          [styles[`withIcon-${iconPosition}`]]: icon,
+          [styles.disabled]: disabled,
+          [styles.hasError]: errorMessage,
+        })}
         onClick={!disabled && onClick ? onClick : undefined}
       >
+        {icon && <Icon name={icon} size={18} className={styles.icon} />}
         <input
-          className={classNames(styles.input, styles[`input-${size}`], {
-            [styles['input-disabled']]: disabled,
-            [styles['input-error']]: errorMessage,
-            't-body2': size === 'medium',
-            't-body1': size === 'large',
-          })}
+          className={classNames(styles.input)}
           value={value}
           placeholder={placeholder}
           onChange={onChangeValue}
@@ -64,24 +68,10 @@ const Input: FC<InputProps> = ({
           readOnly={readOnly}
           {...rest}
         />
-        {icon && (
-          <Icon
-            name={icon}
-            size={18}
-            className={classNames(
-              styles['icon-container'],
-              styles[`icon-container-${iconPosition}`],
-            )}
-          />
-        )}
       </div>
-      {description && (
-        <p className={classNames(styles.helperText, 't-helper')}>
-          {description}
-        </p>
-      )}
+      {description && <p className={styles.helperText}>{description}</p>}
       {errorMessage && (
-        <p className={classNames(styles.errorMessage, 't-helper')}>
+        <p className={classNames(styles.helperText, styles.errorText)}>
           {errorMessage}
         </p>
       )}
