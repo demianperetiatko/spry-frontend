@@ -2,17 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Input, DropDownMenu } from 'components/forms';
 import styles from './Select.module.scss';
 
-interface Option {
+type Option = {
   label: string;
   value: string | number;
-}
+};
 
-interface SelectProps {
+type SelectProps = {
   selectedValue: string | number;
   onValueChange: (value: string | number) => void;
   options: Option[][] | Option[];
   size?: 'medium' | 'large';
-}
+};
 
 const Select: React.FC<SelectProps> = ({
   selectedValue,

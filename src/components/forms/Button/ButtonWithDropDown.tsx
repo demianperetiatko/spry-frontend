@@ -1,11 +1,11 @@
 import React, { FC, MouseEventHandler, ReactNode, useState } from 'react';
 import { Button, DropDownMenu } from 'components/forms';
 
-interface Option {
+type Option = {
   label: string;
   value: string | number;
-}
-interface ButtonWithDropDownProps {
+};
+type ButtonWithDropDownProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
@@ -14,7 +14,7 @@ interface ButtonWithDropDownProps {
   options?: Option[];
   optionWidth?: '100%';
   children?: ReactNode;
-}
+};
 
 const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   onClick,

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Input.module.scss';
 
-interface InputProps {
+type InputProps = {
   label?: string;
   value: string;
   onChange?: (value: string) => void;
@@ -17,7 +17,7 @@ interface InputProps {
   errorMessage?: string;
   onClick?: () => void;
   [key: string]: any;
-}
+};
 
 const Input: FC<InputProps> = ({
   label,

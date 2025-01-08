@@ -45,9 +45,9 @@ const menuItemStyles = {
     background-color: ${({ theme }) => theme.colors.Neutral['30']};
   `,
 };
-interface ItemContainerProps {
+type ItemContainerProps = {
   $isActive: boolean;
-}
+};
 
 const ItemContainer = styled.div<ItemContainerProps>`
   display: flex;

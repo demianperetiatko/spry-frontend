@@ -3,13 +3,13 @@ import classNames from 'classnames';
 import Icon from '../Icon';
 import styles from './DropDown.module.scss';
 
-interface Option {
+type Option = {
   value: string;
   label: string;
   icon?: string;
-}
+};
 
-interface DropDownMenuProps {
+type DropDownMenuProps = {
   value: string;
   options: Option[][] | Option[];
   onSelect: (value: string) => void;
@@ -17,7 +17,7 @@ interface DropDownMenuProps {
   width?: string;
   noOptionsMessage?: string;
   className?: string;
-}
+};
 
 const DropDownMenu: FC<DropDownMenuProps> = ({
   value = '',

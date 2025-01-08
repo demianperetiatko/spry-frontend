@@ -2,18 +2,18 @@ import React, { useState, useEffect, useRef } from 'react';
 import { DropDownMenu, Input } from 'components/forms';
 import styles from './Select.module.scss';
 
-interface Option {
+type Option = {
   label: string;
   value: string | number;
-}
+};
 
-interface SearchableSelectProps {
+type SearchableSelectProps = {
   selectedValue: string | number;
   onValueChange: (value: string | number) => void;
   options: Option[][] | Option[];
   placeholder?: string;
   size?: 'medium' | 'large';
-}
+};
 
 const SearchableSelect: React.FC<SearchableSelectProps> = ({
   selectedValue,

@@ -19,13 +19,13 @@ export default function MembersPage() {
     pic?: string;
   };
 
-  interface Member {
+  type Member = {
     user: User;
     department: string;
     team: string;
     wage: number;
     status: string;
-  }
+  };
 
   const columns: Column<Member>[] = [
     {

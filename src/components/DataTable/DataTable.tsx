@@ -5,18 +5,18 @@ import classNames from 'classnames';
 
 type SortDirection = 'asc' | 'desc' | null;
 
-export interface Column<TData> {
+export type Column<TData> = {
   key: keyof TData | 'actions';
   header: string;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   render?: (value: TData[keyof TData], item: TData) => React.ReactNode;
-}
+};
 
-interface DataTableProps<TData> {
+type DataTableProps<TData> = {
   data: TData[];
   columns: Column<TData>[];
-}
+};
 
 export const DataTable = <TData extends Record<string, any>>({
   data,
