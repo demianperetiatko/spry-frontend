@@ -1,39 +1,33 @@
 import React, { useState, useMemo } from 'react';
 import styles from './DataTable.module.scss';
-import {
-  RiArrowDropDownFill,
-  RiArrowDropUpFill,
-  RiMore2Fill,
-} from '@remixicon/react';
+import { RiArrowDropDownFill, RiArrowDropUpFill } from '@remixicon/react';
 import classNames from 'classnames';
 
 type SortDirection = 'asc' | 'desc' | null;
 
-export interface Column<T> {
-  key: keyof T;
+export interface Column<TData> {
+  key: keyof TData | 'actions';
   header: string;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
-  render?: (value: T[keyof T], item: T) => React.ReactNode;
+  render?: (value: TData[keyof TData], item: TData) => React.ReactNode;
 }
 
-interface DataTableProps<T> {
-  data: T[];
-  columns: Column<T>[];
-  onRowAction?: (action: string, item: T) => void;
+interface DataTableProps<TData> {
+  data: TData[];
+  columns: Column<TData>[];
 }
 
-export const DataTable = <T extends Record<string, any>>({
+export const DataTable = <TData extends Record<string, any>>({
   data,
   columns,
-  onRowAction,
-}: DataTableProps<T>) => {
+}: DataTableProps<TData>) => {
   const [sortConfig, setSortConfig] = useState<{
-    key: keyof T;
+    key: keyof TData;
     direction: SortDirection;
-  }>({ key: '' as keyof T, direction: null });
+  }>({ key: '' as keyof TData, direction: null });
 
-  const handleSort = (key: keyof T) => {
+  const handleSort = (key: keyof TData) => {
     setSortConfig((current) => {
       // If clicking on a different column, start with ascending sort
       if (current.key !== key) {
@@ -116,7 +110,6 @@ export const DataTable = <T extends Record<string, any>>({
             )}
           </div>
         ))}
-        {onRowAction && <div className={styles.headerCell} />}
       </div>
 
       {/* Body */}
@@ -132,21 +125,6 @@ export const DataTable = <T extends Record<string, any>>({
                 : item[column.key]}
             </div>
           ))}
-          {onRowAction && (
-            <div className={`${styles.cell} ${styles.actionCell}`}>
-              <div className={styles.actionMenu}>
-                <RiMore2Fill size={20} />
-                <div className={styles.actionDropdown}>
-                  <button onClick={() => onRowAction('edit', item)}>
-                    Edit
-                  </button>
-                  <button onClick={() => onRowAction('delete', item)}>
-                    Delete
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       ))}
     </div>

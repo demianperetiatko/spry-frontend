@@ -16,6 +16,7 @@ interface DropDownMenuProps {
   size?: 'small' | 'medium' | 'large';
   width?: string;
   noOptionsMessage?: string;
+  className?: string;
 }
 
 const DropDownMenu: FC<DropDownMenuProps> = ({
@@ -25,6 +26,7 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
   size = 'medium',
   width = '100%',
   noOptionsMessage = 'No options available',
+  className,
 }) => {
   const renderOptions = (optionGroup: Option[], isLastGroup: boolean) => (
     <>
@@ -61,7 +63,7 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
 
   return (
     <div
-      className={classNames(styles['dropdown--container'])}
+      className={classNames(styles['dropdown--container'], className)}
       style={{ width: width }}
     >
       <div className={styles['dropdown--block']}>

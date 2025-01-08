@@ -21,6 +21,10 @@
 
   &:hover {
     background-color: $color-neutral-10;
+
+    .moreButton {
+      visibility: visible;
+    }
   }
 }
 
@@ -78,47 +82,22 @@
   }
 }
 
-.actionCell {
-  justify-content: flex-end;
-  position: relative;
-}
-
-.actionMenu {
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 4px;
+.rowActionsContainer {
   position: relative;
 
-  &:hover {
-    background-color: var(--hover-color, #f5f5f5);
-
-    .actionDropdown {
-      display: flex;
-    }
+  .dropdown {
+    right: 0;
+    min-width: 100px;
   }
-}
 
-.actionDropdown {
-  display: none;
-  flex-direction: column;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  background-color: white;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  z-index: 1;
-
-  button {
-    padding: 8px 16px;
-    border: none;
-    background: none;
-    text-align: left;
-    cursor: pointer;
-    white-space: nowrap;
-
-    &:hover {
-      background-color: var(--hover-color, #f5f5f5);
-    }
+  .moreButton {
+    background-color: $color-neutral-25;
+    height: 32px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    visibility: hidden;
   }
 }

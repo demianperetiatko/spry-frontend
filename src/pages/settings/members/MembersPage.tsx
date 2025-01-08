@@ -5,6 +5,7 @@ import { Column, DataTable } from 'components/DataTable/DataTable';
 import { mockMembers } from './mockMembers';
 import UserChip from 'components/UserChip/UserChip';
 import Pill from 'components/Pill/Pill';
+import { RowActions } from 'components/DataTable/RowActions';
 
 export default function MembersPage() {
   const statusMapping = {
@@ -61,24 +62,32 @@ export default function MembersPage() {
         <Pill label={value} color={statusMapping[value]} />
       ),
     },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      render: (_, item) => (
+        <RowActions
+          item={item}
+          actions={[
+            {
+              label: 'Edit',
+              handler: (item) => {
+                console.log(item, 'edit');
+              },
+            },
+            { label: 'Delete', handler: () => {} },
+          ]}
+        />
+      ),
+    },
   ];
 
   return (
     <>
       <PageHeader title="Members" />
       <PageContainer>
-        <h2>Page here</h2>
-        <DataTable
-          data={mockMembers}
-          columns={columns}
-          onRowAction={(action, item) => {
-            if (action === 'edit') {
-              // Handle edit
-            } else if (action === 'delete') {
-              // Handle delete
-            }
-          }}
-        />
+        <DataTable data={mockMembers} columns={columns} />
       </PageContainer>
     </>
   );
