@@ -10,6 +10,7 @@ interface ButtonProps {
   type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
+  className?: string;
 }
 
 const Button: FC<ButtonProps> = ({
@@ -19,6 +20,7 @@ const Button: FC<ButtonProps> = ({
   type = 'primary',
   size = 'medium',
   children,
+  className,
 }) => {
   const content =
     typeof children === 'string' ? (
@@ -34,6 +36,7 @@ const Button: FC<ButtonProps> = ({
         styles[`button-${size}`],
         { [styles['button-disabled']]: disabled },
         { [styles[`button-icon-${size}`]]: !content },
+        className,
       )}
       onClick={onClick}
       disabled={disabled}

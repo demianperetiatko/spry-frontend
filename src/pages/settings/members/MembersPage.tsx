@@ -76,7 +76,12 @@ export default function MembersPage() {
                 console.log(item, 'edit');
               },
             },
-            { label: 'Delete', handler: () => {} },
+            {
+              label: 'Delete',
+              handler: (item) => {
+                console.log(item, 'delete');
+              },
+            },
           ]}
         />
       ),

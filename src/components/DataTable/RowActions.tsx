@@ -4,6 +4,7 @@ import { RiMore2Fill } from '@remixicon/react';
 import DropDownMenu from 'components/forms/DropDown/DropDownMenu';
 import TransparentButton from 'components/TransparentButton/TransparentButton';
 import useOnClickOutside from 'globals/hooks/useOnClickOutside';
+import Button from 'components/forms/Button/Button';
 
 type RowActionsProps<T> = {
   item: T;
@@ -23,12 +24,12 @@ export const RowActions = <T extends Record<string, any>>({
 
   return (
     <div className={styles.rowActionsContainer} ref={menuRef}>
-      <TransparentButton
+      <Button
+        type="tertiary"
+        icon="RiMore2Fill"
         className={styles.moreButton}
         onClick={() => setIsOpen(!isOpen)}
-      >
-        <RiMore2Fill size={20} />
-      </TransparentButton>
+      />
       {isOpen && (
         <DropDownMenu
           value=""
