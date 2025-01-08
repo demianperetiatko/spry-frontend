@@ -2,6 +2,7 @@ import React, { HTMLAttributes } from 'react';
 import styles from './Pill.module.scss';
 import classNames from 'classnames';
 import { RiCloseFill } from '@remixicon/react';
+import TransparentButton from 'components/TransparentButton/TransparentButton';
 
 type PillColor = 'default' | 'error' | 'success' | 'info';
 
@@ -26,9 +27,12 @@ export default function Pill({
     >
       <span className={classNames('t-helper', styles.text)}>{label}</span>
       {onDelete && (
-        <button onClick={() => onDelete()} className={styles.deleteButton}>
+        <TransparentButton
+          onClick={() => onDelete()}
+          className={styles.deleteButton}
+        >
           <RiCloseFill size={16} />
-        </button>
+        </TransparentButton>
       )}
     </div>
   );
