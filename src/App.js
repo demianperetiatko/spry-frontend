@@ -21,7 +21,7 @@ import AddEditTemplatePopUp from 'pages/agenda/add_edit/AddEditTemplatePopUp';
 import DeleteTemplatePopUp from 'pages/agenda/delete/DeleteTemplatePopUp';
 import FeedbackLoop from 'pages/FeedbackLoop';
 import PersonalView from 'pages/PersonalView';
-import MembersPage from 'pages/settings/MembersPage';
+import MembersPage from 'pages/settings/members/MembersPage';
 import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';

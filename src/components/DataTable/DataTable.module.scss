@@ -1,0 +1,124 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.tableContainer {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid $color-neutral-30;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  transition: background-color 0.2s;
+  border-top: 1px solid $color-neutral-30;
+
+  &:hover {
+    background-color: $color-neutral-10;
+  }
+}
+
+.headerCell,
+.cell {
+  padding: 12px 16px;
+  min-width: 0;
+}
+
+.headerCell {
+  display: flex;
+  align-items: center;
+  user-select: none;
+  @extend .t-subheader2;
+  color: $color-neutral-60;
+
+  &.sortable {
+    cursor: pointer;
+  }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  @extend .t-body2;
+}
+
+.align-left {
+  justify-content: flex-start;
+}
+
+.align-center {
+  justify-content: center;
+}
+
+.align-right {
+  justify-content: flex-end;
+}
+
+.sortIndicator {
+  display: flex;
+  flex-direction: column;
+  margin-left: 4px;
+}
+
+.sortIcon {
+  color: $color-neutral-40;
+
+  &.active {
+    color: var(--active-icon-color, #000);
+  }
+
+  &:last-child {
+    margin-top: -10px;
+  }
+}
+
+.actionCell {
+  justify-content: flex-end;
+  position: relative;
+}
+
+.actionMenu {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  position: relative;
+
+  &:hover {
+    background-color: var(--hover-color, #f5f5f5);
+
+    .actionDropdown {
+      display: flex;
+    }
+  }
+}
+
+.actionDropdown {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+
+  button {
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: var(--hover-color, #f5f5f5);
+    }
+  }
+}
