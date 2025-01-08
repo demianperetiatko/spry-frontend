@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import styles from './DataTable.module.scss';
-import { RiMore2Fill } from '@remixicon/react';
 import DropDownMenu from 'components/forms/DropDown/DropDownMenu';
-import TransparentButton from 'components/TransparentButton/TransparentButton';
 import useOnClickOutside from 'globals/hooks/useOnClickOutside';
 import Button from 'components/forms/Button/Button';
 

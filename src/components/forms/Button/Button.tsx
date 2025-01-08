@@ -7,7 +7,7 @@ interface ButtonProps {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
+  type?: 'primary' | 'secondary' | 'tertiary' | 'dark' | 'transparent';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
