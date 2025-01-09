@@ -9,7 +9,16 @@
   z-index: 1000;
   padding: 8px;
   max-height: 212px;
+  min-width: 100%;
   overflow-y: auto;
+
+  &.right {
+    right: 0;
+  }
+
+  &.left {
+    left: 0;
+  }
 
   ::-webkit-scrollbar {
     width: 4px;

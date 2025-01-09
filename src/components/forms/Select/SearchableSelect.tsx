@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { DropDownMenu, Input } from 'components/forms';
 import styles from './Select.module.scss';
+import useOnClickOutside from 'globals/hooks/useOnClickOutside';
 
 type Option = {
   label: string;
@@ -26,6 +27,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredOptions, setFilteredOptions] = useState(options);
   const selectRef = useRef<HTMLDivElement | null>(null);
+  useOnClickOutside(selectRef, () => setIsOpen(false));
 
   const handleOptionSelect = (value: string | number) => {
     onValueChange(value);
@@ -54,22 +56,6 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
     updateFilteredOptions();
   }, [searchTerm, options]);
 
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      selectRef.current &&
-      !selectRef.current.contains(event.target as Node)
-    ) {
-      setIsOpen(false);
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
   const selectedOption = options
     .flat()
     .find((option) => option.value === selectedValue);
@@ -92,7 +78,6 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
           options={filteredOptions}
           onSelect={handleOptionSelect}
           size={size}
-          width="100%"
           noOptionsMessage={`No results for + ${searchTerm}`}
         />
       )}

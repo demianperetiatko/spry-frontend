@@ -22,7 +22,7 @@
   &:hover {
     background-color: $color-neutral-10;
 
-    .moreButton {
+    .rowActionsContainer {
       visibility: visible;
     }
   }
@@ -83,21 +83,5 @@
 }
 
 .rowActionsContainer {
-  position: relative;
-
-  .dropdown {
-    right: 0;
-    min-width: 100px;
-  }
-
-  .moreButton {
-    background-color: $color-neutral-25;
-    height: 32px;
-    width: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    visibility: hidden;
-  }
+  visibility: hidden;
 }

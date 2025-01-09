@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styles from './DataTable.module.scss';
-import DropDownMenu from 'components/forms/DropDown/DropDownMenu';
-import useOnClickOutside from 'globals/hooks/useOnClickOutside';
-import Button from 'components/forms/Button/Button';
+import ButtonWithDropDown from 'components/forms/Button/ButtonWithDropDown';
 
 type RowActionsProps<T> = {
   item: T;
@@ -16,36 +14,27 @@ export const RowActions = <T extends Record<string, any>>({
   item,
   actions,
 }: RowActionsProps<T>) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const menuRef = React.createRef<HTMLDivElement>();
-  useOnClickOutside(menuRef, () => setIsOpen(false));
+  const options = actions.map((action) => ({
+    label: action.label,
+    value: action.label,
+  }));
+
+  const handleChange = (value: string) => {
+    const action = actions.find((a) => a.label === value);
+    if (action) {
+      action.handler(item);
+    }
+  };
 
   return (
-    <div className={styles.rowActionsContainer} ref={menuRef}>
-      <Button
-        type="tertiary"
+    <div className={styles.rowActionsContainer}>
+      <ButtonWithDropDown
         icon="RiMore2Fill"
-        className={styles.moreButton}
-        onClick={() => setIsOpen(!isOpen)}
+        type="secondary"
+        size="medium"
+        options={options}
+        onSelect={handleChange}
       />
-      {isOpen && (
-        <DropDownMenu
-          value=""
-          className={styles.dropdown}
-          options={actions.map((action) => ({
-            value: action.label,
-            label: action.label,
-          }))}
-          onSelect={(value) => {
-            const action = actions.find((a) => a.label === value);
-            setIsOpen(false);
-            if (action) {
-              action.handler(item);
-            }
-          }}
-          size="medium"
-        />
-      )}
     </div>
   );
 };
