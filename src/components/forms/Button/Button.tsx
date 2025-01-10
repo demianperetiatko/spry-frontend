@@ -7,7 +7,7 @@ type ButtonProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'dark' | 'transparent';
+  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
