@@ -5,8 +5,8 @@ import styled from 'styled-components';
 
 const TeamLayout = () => {
   const tabs = [
-    { label: 'Overview', linkTo: '/team_view/overview' },
-    { label: 'Insights', linkTo: '/team_view/insights' },
+    { label: 'Overview', linkTo: '/team-view/overview' },
+    { label: 'Insights', linkTo: '/team-view/insights' },
   ];
   return (
     <>

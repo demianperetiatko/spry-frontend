@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
 
-interface ButtonProps {
+type ButtonProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
@@ -12,7 +12,7 @@ interface ButtonProps {
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
-}
+};
 
 const Button: FC<ButtonProps> = ({
   onClick,

@@ -3,28 +3,30 @@ import classNames from 'classnames';
 import Icon from '../Icon';
 import styles from './DropDown.module.scss';
 
-interface Option {
+type Option = {
   value: string;
   label: string;
   icon?: string;
-}
+};
 
-interface DropDownMenuProps {
+type DropDownMenuProps = {
   value: string;
   options: Option[][] | Option[];
   onSelect: (value: string) => void;
   size?: 'small' | 'medium' | 'large';
-  width?: string;
+  align?: 'left' | 'right';
   noOptionsMessage?: string;
-}
+  className?: string;
+};
 
 const DropDownMenu: FC<DropDownMenuProps> = ({
   value = '',
   options = [],
   onSelect,
   size = 'medium',
-  width = '100%',
+  align = 'right',
   noOptionsMessage = 'No options available',
+  className,
 }) => {
   const renderOptions = (optionGroup: Option[], isLastGroup: boolean) => (
     <>
@@ -61,8 +63,11 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
 
   return (
     <div
-      className={classNames(styles['dropdown--container'])}
-      style={{ width: width }}
+      className={classNames(
+        styles['dropdown--container'],
+        styles[align],
+        className,
+      )}
     >
       <div className={styles['dropdown--block']}>
         {options.length === 0 ? (

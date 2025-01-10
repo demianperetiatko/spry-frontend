@@ -1,0 +1,36 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.userChip {
+  align-items: center;
+  display: flex;
+  background: none;
+  line-height: 14px;
+}
+
+.userPic {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 28px;
+  height: 28px;
+  border-radius: 100%;
+  background-color: $color-neutral-30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.title {
+  color: $color-neutral-75;
+  @extend .t-body2;
+  font-weight: 500;
+  display: block;
+}
+
+.subtitle {
+  @extend .t-helper;
+  color: $color-neutral-60;
+  line-height: 16px;
+}

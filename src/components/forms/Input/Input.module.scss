@@ -1,18 +1,51 @@
 @import 'styles/colors';
+@import 'styles/typography';
 
-.field-container {
+.fieldContainer {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.input-container {
+.label {
+  margin-bottom: 4px;
+  color: $color-neutral-60;
+  @extend .t-helper;
+  font-weight: 500;
+
+  &.large {
+    @extend .t-body2;
+  }
+}
+
+.inputContainer {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
+  border: 1px solid $color-neutral-40;
+  border-radius: 4px;
+  padding: 6px 8px;
+  height: 32px;
+  gap: 6px;
 
-  &-withIcon {
+  .input {
+    width: 100%;
+    border: none;
+    background: none;
+    outline: none;
+    @extend .t-body2;
+  }
+
+  &:hover {
+    background-color: $color-neutral-15;
+  }
+
+  &:focus-within {
+    border-color: $color-neutral-60;
+  }
+
+  &.withIcon {
     &-left {
       flex-direction: row;
     }
@@ -20,54 +53,21 @@
       flex-direction: row-reverse;
     }
   }
-}
 
-.input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid $color-neutral-40;
-  border-radius: 4px;
-  box-sizing: border-box;
-
-  &:hover {
-    background-color: $color-neutral-15;
-  }
-
-  &:active {
-    border-color: $color-neutral-60;
-  }
-
-  &:focus {
-    border-color: $color-neutral-60;
-    outline: none;
-  }
-
-  &-medium {
-    height: 32px;
-  }
-
-  &-large {
-    height: 40px;
-  }
-
-  &-disabled {
+  &.disabled {
     background-color: $color-neutral-15;
     cursor: not-allowed;
   }
 
-  &-error {
+  &.hasError {
     border-color: $color-red-60;
   }
 
-  &-readonly {
+  &.readonly {
     cursor: default;
     border-color: transparent;
 
-    &:active {
-      border-color: transparent;
-    }
-
-    &:focus {
+    &:focus-within {
       border-color: transparent;
     }
 
@@ -75,20 +75,28 @@
       background-color: transparent;
     }
   }
+
+  &.large {
+    height: 40px;
+    padding: 8px;
+
+    .input {
+      @extend .t-body1;
+    }
+  }
 }
 
-.icon-container {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  top: 50%;
-  transform: translateY(-50%);
+.icon {
+  color: $color-neutral-50;
+}
 
-  &-left {
-    left: 8px;
-  }
+.helperText {
+  margin-top: 4px;
+  margin-bottom: 0;
+  color: $color-neutral-60;
+  @extend .t-helper;
+}
 
-  &-right {
-    right: 8px;
-  }
+.errorText {
+  color: $color-red-60;
 }

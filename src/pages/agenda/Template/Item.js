@@ -36,7 +36,6 @@ const Item = ({ template_id, name, description }) => {
             type="secondary"
             size="small"
             options={options}
-            optionWidth={'100px'}
             onClick={handleChange}
           />
         )}

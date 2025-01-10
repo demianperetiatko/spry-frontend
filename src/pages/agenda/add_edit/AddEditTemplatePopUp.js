@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-import { Input, Editor, Dialog, Button } from 'components/forms';
+import { Input, Editor, Button } from 'components/forms';
 import { getRequest, postRequest, putRequest } from 'globals/utils/api';
 import { useAgendaStore } from 'store/useAgendaStore';
 import { useNavigate, useParams } from 'react-router-dom';
+import Dialog from 'components/Dialog/Dialog';
 
 const AddEditTemplatePopUp = () => {
   const { setLoading, fetchAgendaTemplates } = useAgendaStore();
@@ -69,12 +70,14 @@ const AddEditTemplatePopUp = () => {
     <Dialog
       title={'Create agenda template'}
       onClose={handleClose}
-      dialogControlButtons={[
-        <Button type="secondary" onClick={handleClose}>
-          Cancel
-        </Button>,
-        <Button onClick={handleSave}>Save</Button>,
-      ]}
+      dialogControlButtons={
+        <>
+          <Button type="secondary" onClick={handleClose}>
+            Cancel
+          </Button>
+          <Button onClick={handleSave}>Save</Button>
+        </>
+      }
       width={'560px'}
     >
       <Input

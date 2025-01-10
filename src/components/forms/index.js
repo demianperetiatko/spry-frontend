@@ -14,7 +14,6 @@ import Select from './Select/Select';
 import Toggle from './Switch/Toggle';
 import Checkbox from './Switch/Checkbox';
 
-import Dialog from './PopUp/Dialog';
 import Editor from './Input/Editor';
 
 import Loading from './Loading';
@@ -30,4 +29,3 @@ export { Button, ButtonLogIn, ButtonWithDropDown };
 export { Icon, StackedBarChart, Label, Loading };
 
 export { Input, Editor };
-export { Dialog };
