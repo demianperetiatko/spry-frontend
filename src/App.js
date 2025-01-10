@@ -30,7 +30,7 @@ import InviteMembers from './pages/invite-members/InviteMembers';
 import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
-import Profile from './pages/Profile';
+import ProfilePage from './pages/profile/ProfilePage';
 
 const queryClient = new QueryClient();
 
@@ -131,7 +131,7 @@ const router = createBrowserRouter([
               },
               {
                 path: 'profile',
-                element: <Profile />,
+                element: <ProfilePage />,
               },
             ],
           },
