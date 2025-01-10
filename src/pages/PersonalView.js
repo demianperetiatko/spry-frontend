@@ -8,19 +8,34 @@ const PersonalView = () => {
       <div
         style={{
           display: 'flex',
-          flexDirection: 'row',
+          flexFlow: 'row wrap',
           gap: '20px',
           marginLeft: '20px',
+          maxWidth: '600px',
         }}
       >
         <Input
           label="Medium"
           size="medium"
+          id="test"
           placeholder="Type here"
-          icon="small_search"
+          icon="RiSearchLine"
           description="Description"
         />
-        <Input label="Small" placeholder="Type here" />
+        <Input
+          label="Large right icon"
+          size="large"
+          placeholder="Type here"
+          icon="RiArrowDownSLine"
+          iconPosition="right"
+        />
+        <Input disabled label="Disabled" />
+        <Input
+          label="With error"
+          size="large"
+          placeholder="Type here"
+          errorMessage="Error text"
+        />
       </div>
     </>
   );

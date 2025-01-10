@@ -9,7 +9,16 @@
   z-index: 1000;
   padding: 8px;
   max-height: 212px;
+  min-width: 100%;
   overflow-y: auto;
+
+  &.right {
+    right: 0;
+  }
+
+  &.left {
+    left: 0;
+  }
 
   ::-webkit-scrollbar {
     width: 4px;
@@ -27,10 +36,7 @@
   ::-webkit-scrollbar-track {
     background: transparent;
   }
-
-
 }
-
 
 .dropdown--block {
   width: 100%;
@@ -57,7 +63,6 @@
       &--icon {
         margin-right: 6px;
       }
-
     }
 
     &--small {
@@ -88,4 +93,3 @@
   align-items: center;
   margin: 0 8px 4px 8px;
 }
-
