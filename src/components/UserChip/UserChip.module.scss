@@ -6,20 +6,38 @@
   display: flex;
   background: none;
   line-height: 14px;
+  text-align: left;
 }
 
 .userPic {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  width: 28px;
-  height: 28px;
   border-radius: 100%;
   background-color: $color-neutral-30;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 8px;
+
+  &.small {
+    width: 20px;
+    height: 20px;
+  }
+
+  &.medium {
+    width: 28px;
+    height: 28px;
+  }
+
+  &.large {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.icon {
+  color: $color-neutral-70;
 }
 
 .title {

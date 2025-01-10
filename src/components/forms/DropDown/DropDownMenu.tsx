@@ -15,6 +15,7 @@ type DropDownMenuProps = {
   onSelect: (value: string) => void;
   size?: 'small' | 'medium' | 'large';
   align?: 'left' | 'right';
+  direction?: 'up' | 'down';
   noOptionsMessage?: string;
   className?: string;
 };
@@ -25,6 +26,7 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
   onSelect,
   size = 'medium',
   align = 'right',
+  direction = 'down',
   noOptionsMessage = 'No options available',
   className,
 }) => {
@@ -66,6 +68,7 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
       className={classNames(
         styles['dropdown--container'],
         styles[align],
+        styles[direction],
         className,
       )}
     >
