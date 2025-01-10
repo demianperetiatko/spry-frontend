@@ -12,6 +12,7 @@ import SingUpPage from 'pages/login/signUp';
 
 import ProtectedLayout from 'components/layout/ProtectedLayout';
 import TeamLayout from 'components/layout/TeamLayout';
+import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
 import OverviewPage from 'pages/team_view/overview';
 import Insights from 'pages/team_view/Insights';
@@ -31,7 +32,8 @@ import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 import ProfilePage from './pages/profile/ProfilePage';
-
+import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
+import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
 const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
@@ -47,6 +49,21 @@ const router = createBrowserRouter([
       {
         path: 'signup',
         element: <SingUpPage />,
+      },
+    ],
+  },
+  {
+    path: '/onboarding',
+    loader: protectedLoader,
+    element: <OnboardingLayout />,
+    children: [
+      {
+        path: 'profile',
+        element: <ProfileSetupStep />,
+      },
+      {
+        path: 'invite-members',
+        element: <InviteMembersStep />,
       },
     ],
   },

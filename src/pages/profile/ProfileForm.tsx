@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 import { Box, Column, Row, ImageEdit } from 'components';
 import { Input, Button } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
-
+import styles from './ProfileForm.module.scss';
 type ProfileFormProps = {
   profile: FormInputs & { photo_url?: string };
   isLoading: boolean;
@@ -73,46 +73,48 @@ const ProfileForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <ImageEdit
-        photoPreview={photoPreview}
-        onPhotoChange={handlePhotoChange}
-      />
-      <Column gap={20}>
-        <Row gap={12}>
-          <Box w={290}>
-            <Input
-              type="text"
-              label="Full name"
-              {...register('name')}
-              onChange={(value: string) =>
-                setValue('name', value, { shouldDirty: true })
-              }
-              value={watch('name')}
-            />
-          </Box>
-          {dirtyFields.name && (
-            <Box mt={21}>
-              <Button
-                type="secondary"
-                disabled={isLoading}
-                onClick={handleSubmit(onSubmit)}
-              >
-                Save
-              </Button>
-            </Box>
-          )}
-        </Row>
-
-        <Input
-          type="email"
-          label="Email"
-          {...register('email')}
-          value={watch('email')}
-          readOnly
+    <div className={styles.profileForm}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <ImageEdit
+          photoPreview={photoPreview}
+          onPhotoChange={handlePhotoChange}
         />
-      </Column>
-    </form>
+        <Column gap={20}>
+          <Row gap={12}>
+            <Box w={290}>
+              <Input
+                type="text"
+                label="Full name"
+                {...register('name')}
+                onChange={(value: string) =>
+                  setValue('name', value, { shouldDirty: true })
+                }
+                value={watch('name')}
+              />
+            </Box>
+            {dirtyFields.name && (
+              <Box mt={21}>
+                <Button
+                  type="secondary"
+                  disabled={isLoading}
+                  onClick={handleSubmit(onSubmit)}
+                >
+                  Save
+                </Button>
+              </Box>
+            )}
+          </Row>
+
+          <Input
+            type="email"
+            label="Email"
+            {...register('email')}
+            value={watch('email')}
+            readOnly
+          />
+        </Column>
+      </form>
+    </div>
   );
 };
 

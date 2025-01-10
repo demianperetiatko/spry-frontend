@@ -1,0 +1,35 @@
+@import 'src/styles/colors';
+
+.text {
+  color: $color-neutral-60;
+}
+
+.helperText {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.emailsContainer {
+  height: auto;
+  padding: 20px;
+  border: 1px solid #e3e3e5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-top: 32px;
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.emailsList {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 8px;
+  margin-top: 16px;
+}

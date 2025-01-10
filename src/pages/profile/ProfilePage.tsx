@@ -28,22 +28,20 @@ const ProfilePage = () => {
     <>
       <PageHeader title="Profile" />
       <PageContainer>
-        <Box m={24} p={20} w={400} border>
-          <ProfileForm
-            profile={profile}
-            isLoading={isLoading}
-            updateProfile={updateProfile}
-          />
-          <Divider m={[20, -20, 20, -20]} />
-          <Row gap={12}>
-            <Button type="tertiary" onClick={handleLogout}>
-              Logout
-            </Button>
-            <Button type="tertiary" color="error" onClick={handleDeleteAccount}>
-              Delete Account
-            </Button>
-          </Row>
-        </Box>
+        <ProfileForm
+          profile={profile}
+          isLoading={isLoading}
+          updateProfile={updateProfile}
+        />
+        <Divider m={[20, -20, 20, -20]} />
+        <Row gap={12}>
+          <Button type="tertiary" onClick={handleLogout}>
+            Logout
+          </Button>
+          <Button type="tertiary" color="error" onClick={handleDeleteAccount}>
+            Delete Account
+          </Button>
+        </Row>
       </PageContainer>
     </>
   );

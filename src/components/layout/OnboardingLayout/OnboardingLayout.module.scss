@@ -1,0 +1,25 @@
+@import 'src/styles/colors';
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  padding-bottom: 64px;
+}
+
+.logo {
+  margin: 0 auto;
+}
+
+.signOutButton {
+  position: absolute;
+  left: 24px;
+}
