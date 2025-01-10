@@ -10,19 +10,12 @@ import {
   PageContainer,
 } from 'components';
 import { Input, Button } from 'components/forms';
-import { useProfileStore } from '../../stores/profileStore';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
+import { useProfile } from 'globals/hooks';
 
 const ProfilePage = () => {
-  const {
-    profile,
-    isLoading,
-    error,
-    fetchProfile,
-    updateProfile,
-    logout,
-    deleteAccount,
-  } = useProfileStore();
+  const { profile, isLoading, updateProfile, logout, deleteAccount } =
+    useProfile();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,10 +26,6 @@ const ProfilePage = () => {
   const [isPhotoDirty, setIsPhotoDirty] = useState(false);
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
 
   useEffect(() => {
     if (profile) {
@@ -64,12 +53,9 @@ const ProfilePage = () => {
 
         const photoFormData = new FormData();
         photoFormData.append('photo_file', file);
-
-        const success = await updateProfile(photoFormData);
-        if (success) {
-          toast.success('Photo updated successfully');
-          setIsPhotoDirty(false);
-        }
+        await updateProfile(photoFormData);
+        toast.success('Photo updated successfully');
+        setIsPhotoDirty(false);
       };
       reader.readAsDataURL(file);
     }
@@ -77,26 +63,16 @@ const ProfilePage = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-
     const formDataToSend = new FormData();
     if (formData.name) {
       formDataToSend.append('name', formData.name);
     }
-
-    const success = await updateProfile(formDataToSend);
-    if (success) {
-      if (isNameDirty) {
-        toast.success('Name updated successfully');
-        setOriginalName(formData.name);
-      }
+    await updateProfile(formDataToSend);
+    if (isNameDirty) {
+      toast.success('Name updated successfully');
+      setOriginalName(formData.name);
     }
   };
-
-  useEffect(() => {
-    if (error) {
-      toast.error(error);
-    }
-  }, [error]);
 
   const handleLogout = async () => {
     await logout();
@@ -105,13 +81,10 @@ const ProfilePage = () => {
 
   const handleDeleteAccount = async () => {
     //TODO: enable when delete user with subscription discussed
-    return;
+    // return;
 
-    const success = await deleteAccount();
-    if (success) {
-      toast.success('Account deleted successfully');
-      navigate('/login');
-    }
+    await deleteAccount();
+    navigate('/login');
   };
 
   const isNameDirty = formData.name !== originalName;

@@ -1,4 +1,4 @@
-import apiClient from '../globals/apiClient';
+import apiClient from 'globals/apiClient';
 
 export type Profile = {
   name: string;

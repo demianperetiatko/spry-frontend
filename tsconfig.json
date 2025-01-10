@@ -7,7 +7,12 @@
     "strict": false,
     "checkJs": false,
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "globals/*": ["globals/*"],
+      "hooks/*": ["globals/hooks/*"],
+      "components/*": ["components/*"]
+    }
   },
   "include": ["src/**/*", "types.d.ts"],
   "exclude": ["node_modules"]
