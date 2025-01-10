@@ -42,7 +42,13 @@ const Input: FC<InputProps> = ({
 
   return (
     <div className={styles['field-container']}>
-      {label && <Label text={label} size={size} />}
+      {label && (
+        <Label
+          text={label}
+          size={size}
+          className={classNames(styles.label, styles[`label-${size}`])}
+        />
+      )}
       <div
         className={classNames(
           styles['input-container'],
@@ -53,6 +59,7 @@ const Input: FC<InputProps> = ({
         <input
           className={classNames(styles.input, styles[`input-${size}`], {
             [styles['input-disabled']]: disabled,
+            [styles['input-readonly']]: readOnly,
             [styles['input-error']]: errorMessage,
             't-body2': size === 'medium',
             't-body1': size === 'large',

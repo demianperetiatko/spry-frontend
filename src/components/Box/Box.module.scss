@@ -1,0 +1,10 @@
+@import 'styles/colors';
+
+.box {
+  display: block;
+}
+
+.withBorder {
+  border: 1px solid $color-neutral-30;
+  border-radius: 8px;
+}

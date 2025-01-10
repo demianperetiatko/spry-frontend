@@ -68,6 +68,12 @@
     }
   }
 
+  &-color {
+    &-error {
+      color: $color-red-60;
+    }
+  }
+
   &-small {
     height: 24px;
     padding: 4px 8px;
