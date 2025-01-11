@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Input, DropDownMenu } from 'components/forms';
 import styles from './Select.module.scss';
 import useOnClickOutside from 'globals/hooks/useOnClickOutside';
