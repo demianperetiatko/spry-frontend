@@ -47,6 +47,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx src",
     "format-staged": "prettier --write $(git diff --cached --name-only | grep -E '\\.[tj]sx?$|\\.(s?css)$' | xargs)"
   },
   "eslintConfig": {
