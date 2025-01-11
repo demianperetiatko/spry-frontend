@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Input, DropDownMenu } from 'components/forms';
 import styles from './Select.module.scss';
+import useOnClickOutside from 'globals/hooks/useOnClickOutside';
 
-interface Option {
+type Option = {
   label: string;
   value: string | number;
-}
+};
 
-interface SelectProps {
+type SelectProps = {
   selectedValue: string | number;
   onValueChange: (value: string | number) => void;
   options: Option[][] | Option[];
   size?: 'medium' | 'large';
-}
+};
 
 const Select: React.FC<SelectProps> = ({
   selectedValue,
@@ -22,6 +23,7 @@ const Select: React.FC<SelectProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement | null>(null);
+  useOnClickOutside(selectRef, () => setIsOpen(false));
 
   const toggleDropdownVisibility = () => setIsOpen(!isOpen);
 
@@ -29,22 +31,6 @@ const Select: React.FC<SelectProps> = ({
     onValueChange(value);
     setIsOpen(false);
   };
-
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      selectRef.current &&
-      !selectRef.current.contains(event.target as Node)
-    ) {
-      setIsOpen(false);
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
 
   const allOptions = options.flat();
   const currentOption = allOptions.find(
@@ -67,7 +53,6 @@ const Select: React.FC<SelectProps> = ({
           options={options}
           onSelect={selectOption}
           size={size}
-          width="100%"
         />
       )}
     </div>

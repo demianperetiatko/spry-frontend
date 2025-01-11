@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 
-import { Button, Dialog } from 'components/forms';
+import { Button } from 'components/forms';
 import { Body2Medium, Body2 } from 'styles/Typography';
 import { getRequest, deleteRequest } from 'globals/utils/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAgendaStore } from '../../../store/useAgendaStore';
+import Dialog from 'components/Dialog/Dialog';
 
 const DeleteTemplatePopUp = () => {
   const navigate = useNavigate();
@@ -53,14 +54,16 @@ const DeleteTemplatePopUp = () => {
     <Dialog
       title={'Delete agenda template'}
       onClose={() => handleClose()}
-      dialogControlButtons={[
-        <Button type="secondary" onClick={handleClose}>
-          Cansel
-        </Button>,
-        <Button type="dark" onClick={handleDelete}>
-          Delete
-        </Button>,
-      ]}
+      dialogControlButtons={
+        <>
+          <Button type="secondary" onClick={handleClose}>
+            Cancel
+          </Button>
+          <Button type="dark" onClick={handleDelete}>
+            Delete
+          </Button>
+        </>
+      }
       width={'400px'}
     >
       <Body2>
