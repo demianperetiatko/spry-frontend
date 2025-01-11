@@ -10,34 +10,18 @@
 }
 
 .userPic {
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-radius: 100%;
   background-color: $color-neutral-30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-right: 8px;
-
-  &.small {
-    width: 20px;
-    height: 20px;
-  }
-
-  &.medium {
-    width: 28px;
-    height: 28px;
-  }
-
-  &.large {
-    width: 34px;
-    height: 34px;
-  }
 }
 
 .icon {
-  color: $color-neutral-70;
+  & path {
+    color: $color-neutral-70;
+  }
+}
+
+.userInfoContainer {
+  width: 100%;
 }
 
 .title {
@@ -45,6 +29,12 @@
   @extend .t-body2;
   font-weight: 500;
   display: block;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  width: 100%;
 }
 
 .subtitle {

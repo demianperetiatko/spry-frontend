@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { Box, Column, Row, ImageEdit } from 'components';
+import { ImageEdit } from 'components';
 import { Input, Button } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
+
 import styles from './ProfileForm.module.scss';
+
 type ProfileFormProps = {
   profile: FormInputs & { photo_url?: string };
   isLoading: boolean;
@@ -26,6 +28,7 @@ const ProfileForm = ({
     handleSubmit,
     watch,
     setValue,
+    reset,
     formState: { dirtyFields },
   } = useForm<FormInputs>({
     defaultValues: {
@@ -54,8 +57,12 @@ const ProfileForm = ({
         formDataToSend.append('photo_file', file);
         formDataToSend.append('name', watch('name'));
 
-        await updateProfile(formDataToSend);
-        toast.success('Photo updated successfully');
+        try {
+          await updateProfile(formDataToSend);
+          toast.success('Photo updated successfully');
+        } catch (error) {
+          console.log(error);
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -66,55 +73,57 @@ const ProfileForm = ({
     if (data.name) {
       formDataToSend.append('name', data.name);
     }
-    await updateProfile(formDataToSend);
-    if (dirtyFields.name) {
-      toast.success('Name updated successfully');
+    try {
+      await updateProfile(formDataToSend);
+      if (dirtyFields.name) {
+        toast.success('Name updated successfully');
+        reset(data);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 
   return (
-    <div className={styles.profileForm}>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <ImageEdit
-          photoPreview={photoPreview}
-          onPhotoChange={handlePhotoChange}
-        />
-        <Column gap={20}>
-          <Row gap={12}>
-            <Box w={290}>
-              <Input
-                type="text"
-                label="Full name"
-                {...register('name')}
-                onChange={(value: string) =>
-                  setValue('name', value, { shouldDirty: true })
-                }
-                value={watch('name')}
-              />
-            </Box>
-            {dirtyFields.name && (
-              <Box mt={21}>
-                <Button
-                  type="secondary"
-                  disabled={isLoading}
-                  onClick={handleSubmit(onSubmit)}
-                >
-                  Save
-                </Button>
-              </Box>
-            )}
-          </Row>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <ImageEdit
+        photoPreview={photoPreview}
+        onPhotoChange={handlePhotoChange}
+      />
+      <div className={styles.formContainer}>
+        <div className={styles.nameRow}>
+          <div className={styles.nameInput}>
+            <Input
+              type="text"
+              label="Full name"
+              {...register('name')}
+              onChange={(value: string) =>
+                setValue('name', value, { shouldDirty: true })
+              }
+              value={watch('name')}
+            />
+          </div>
+          {dirtyFields.name && (
+            <Button
+              type="secondary"
+              disabled={isLoading}
+              onClick={handleSubmit(onSubmit)}
+              className={styles.saveButton}
+            >
+              Save
+            </Button>
+          )}
+        </div>
 
-          <Input
-            type="email"
-            label="Email"
-            {...register('email')}
-            value={watch('email')}
-            readOnly
-          />
-        </Column>
-      </form>
-    </div>
+        <Input
+          type="email"
+          label="Email"
+          {...register('email')}
+          value={watch('email')}
+          readOnly
+        />
+      </div>
+    </form>
   );
 };
 

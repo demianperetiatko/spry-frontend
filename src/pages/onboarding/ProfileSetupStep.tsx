@@ -11,11 +11,13 @@ export default function ProfileSetupStep() {
   return (
     <>
       <div className={styles.mainContainer}>
-        <ProfileForm
-          profile={profile}
-          isLoading={isLoading}
-          updateProfile={updateProfile}
-        />
+        <div className={styles.profileForm}>
+          <ProfileForm
+            profile={profile}
+            isLoading={isLoading}
+            updateProfile={updateProfile}
+          />
+        </div>
       </div>
       <div className={styles.footer}>
         <div className={styles.footerContainer}>

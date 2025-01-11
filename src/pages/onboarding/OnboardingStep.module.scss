@@ -12,6 +12,12 @@ $contentWidth: min(90%, 560px);
   margin-right: auto;
 }
 
+.profileForm {
+  padding: 20px;
+  border: 1px solid $color-neutral-30;
+  border-radius: 8px;
+}
+
 .footer {
   width: 100%;
   margin-top: auto;

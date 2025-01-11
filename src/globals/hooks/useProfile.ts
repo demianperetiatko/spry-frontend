@@ -16,11 +16,12 @@ export default function useProfile() {
     queryFn: profileService.getProfile,
   });
 
+  if (error) {
+    toast.error(error.message);
+  }
+
   const { mutateAsync: updateProfile } = useMutation({
     mutationFn: profileService.updateProfile,
-    onSuccess: (newProfile) => {
-      queryClient.setQueryData(PROFILE_QUERY_KEY, newProfile);
-    },
     onError: (error: Error) => {
       toast.error(error.message);
     },

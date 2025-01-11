@@ -8,7 +8,6 @@ type ButtonProps = {
   icon?: string;
   disabled?: boolean;
   type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
-  color?: 'error';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
@@ -19,7 +18,6 @@ const Button: FC<ButtonProps> = ({
   icon,
   disabled = false,
   type = 'primary',
-  color,
   size = 'medium',
   children,
   className,
@@ -36,7 +34,6 @@ const Button: FC<ButtonProps> = ({
         styles.button,
         styles[`button-${type}`],
         styles[`button-${size}`],
-        { [styles[`button-color-${color}`]]: color },
         { [styles['button-disabled']]: disabled },
         { [styles[`button-icon-${size}`]]: !content },
         className,

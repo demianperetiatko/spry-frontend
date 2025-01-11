@@ -1,10 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box, Divider, Row, PageContainer } from 'components';
+import { Divider, PageContainer } from 'components';
 import { Button } from 'components/forms';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import { useProfile } from 'globals/hooks';
 import ProfileForm from './ProfileForm';
+
+import styles from './ProfilePage.module.scss';
 
 const ProfilePage = () => {
   const { profile, isLoading, updateProfile, logout, deleteAccount } =
@@ -28,20 +30,26 @@ const ProfilePage = () => {
     <>
       <PageHeader title="Profile" />
       <PageContainer>
-        <ProfileForm
-          profile={profile}
-          isLoading={isLoading}
-          updateProfile={updateProfile}
-        />
-        <Divider m={[20, -20, 20, -20]} />
-        <Row gap={12}>
-          <Button type="tertiary" onClick={handleLogout}>
-            Logout
-          </Button>
-          <Button type="tertiary" color="error" onClick={handleDeleteAccount}>
-            Delete Account
-          </Button>
-        </Row>
+        <div className={styles.container}>
+          <ProfileForm
+            profile={profile}
+            isLoading={isLoading}
+            updateProfile={updateProfile}
+          />
+          <Divider className={styles.divider} />
+          <div className={styles.buttonsContainer}>
+            <Button type="tertiary" onClick={handleLogout}>
+              Logout
+            </Button>
+            <Button
+              type="tertiary"
+              className={styles.deleteButton}
+              onClick={handleDeleteAccount}
+            >
+              Delete Account
+            </Button>
+          </div>
+        </div>
       </PageContainer>
     </>
   );

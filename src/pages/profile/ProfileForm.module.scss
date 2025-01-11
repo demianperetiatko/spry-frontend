@@ -1,7 +1,19 @@
-@import 'src/styles/colors';
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-.profileForm {
-  padding: 20px;
-  border: 1px solid $color-neutral-30;
-  border-radius: 8px;
+.nameRow {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.nameInput {
+  width: 290px;
+}
+
+.saveButton {
+  margin-top: 21px;
 }

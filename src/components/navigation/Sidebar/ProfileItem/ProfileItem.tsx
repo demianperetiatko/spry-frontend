@@ -34,6 +34,7 @@ const ProfileItem = () => {
         userName={profile?.name}
         userPic={profile?.photo_url}
         size="small"
+        className={styles.userChip}
       />
     </ButtonWithDropDown>
   );

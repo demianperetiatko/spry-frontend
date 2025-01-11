@@ -1,43 +1,37 @@
 import React from 'react';
 import classNames from 'classnames';
+import { RiUserLine } from '@remixicon/react';
 import styles from './Avatar.module.scss';
-import DefaultAvatar from 'assets/images/default_avatar.svg';
 
 type AvatarProps = {
   src?: string;
-  alt: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'small' | 'medium' | 'large';
   isRounded?: boolean;
   className?: string;
+  iconClassName?: string;
 };
 
 const Avatar: React.FC<AvatarProps> = ({
   src,
-  alt,
-  size = 'md',
+  size = 'large',
   isRounded = false,
   className,
+  iconClassName,
 }) => {
-  const [hasError, setHasError] = React.useState(false);
-
-  const handleError = () => {
-    if (src !== DefaultAvatar) {
-      setHasError(true);
-    }
-  };
-
   return (
-    <img
-      src={hasError || !src ? DefaultAvatar : src}
-      alt={alt}
+    <div
       className={classNames(
         styles.avatar,
         styles[size],
         { [styles.rounded]: isRounded },
         className,
       )}
-      onError={handleError}
-    />
+      style={{ backgroundImage: `url(${src})` }}
+    >
+      {!src && (
+        <RiUserLine className={classNames(styles.icon, iconClassName)} />
+      )}
+    </div>
   );
 };
 

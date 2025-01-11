@@ -1,19 +1,14 @@
-import { RiUserLine } from '@remixicon/react';
-import styles from './UserChip.module.scss';
 import React from 'react';
 import classNames from 'classnames';
+import Avatar from 'components/Avatar/Avatar';
+import styles from './UserChip.module.scss';
 
 type UserChipProps = {
   userName?: string;
   userPic?: string;
   email?: string;
   size?: 'small' | 'medium' | 'large';
-};
-
-const iconSizes: { [key: string]: number } = {
-  small: 14,
-  medium: 16,
-  large: 18,
+  className?: string;
 };
 
 export default function UserChip({
@@ -21,20 +16,20 @@ export default function UserChip({
   userPic,
   email,
   size = 'medium',
+  className,
 }: UserChipProps): JSX.Element {
   const onlyEmail = !userName;
 
-  const iconSize = iconSizes[size];
-
   return (
-    <div className={styles.userChip}>
-      <div
-        className={classNames(styles.userPic, styles[size])}
-        style={{ backgroundImage: `url(${userPic})` }}
-      >
-        {!userPic && <RiUserLine size={iconSize} className={styles.icon} />}
-      </div>
-      <div>
+    <div className={classNames(styles.userChip, className)}>
+      <Avatar
+        className={classNames(styles.userPic)}
+        iconClassName={styles.icon}
+        size={size}
+        src={userPic}
+        isRounded
+      />
+      <div className={styles.userInfoContainer}>
         <span className={styles.title}>{onlyEmail ? email : userName}</span>
         {userName && <span className={styles.subtitle}>{email}</span>}
       </div>
