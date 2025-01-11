@@ -1,0 +1,19 @@
+@import 'styles/colors';
+
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  border: 3px solid $color-neutral-40;
+  accent-color: $color-neutral-70;
+
+  &:hover {
+    border: 3px solid $color-neutral-50;
+    accent-color: $color-neutral-80;
+  }
+}

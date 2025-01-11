@@ -2,12 +2,11 @@ import React from 'react';
 import cx from 'classnames';
 import styles from './TransparentButton.module.scss';
 
-interface TransparentButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+type TransparentButtonProps = {
   onClick?: (event?: React.MouseEvent<HTMLElement>) => void;
   children: React.ReactNode;
   className?: string;
-}
+} & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 function TransparentButton({
   children,

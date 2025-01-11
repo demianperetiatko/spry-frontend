@@ -1,0 +1,8 @@
+.chromeLogin {
+  cursor: pointer;
+
+  &:hover {
+    content: url('/assets/images/button/hovered_google.svg');
+    margin-bottom: -1px;
+  }
+}

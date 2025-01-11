@@ -1,20 +1,21 @@
 import React, { FC, Fragment } from 'react';
 import classNames from 'classnames';
 import Icon from '../Icon';
-import styles from './DropDown.module.scss';
+import styles from './DropDownMenu.module.scss';
 
 type Option = {
-  value: string;
+  value: string | number;
   label: string;
   icon?: string;
 };
 
 type DropDownMenuProps = {
-  value: string;
+  value?: string | number;
   options: Option[][] | Option[];
-  onSelect: (value: string) => void;
+  onSelect: (value: string | number) => void;
   size?: 'small' | 'medium' | 'large';
   align?: 'left' | 'right';
+  direction?: 'up' | 'down';
   noOptionsMessage?: string;
   className?: string;
 };
@@ -25,58 +26,50 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
   onSelect,
   size = 'medium',
   align = 'right',
+  direction = 'down',
   noOptionsMessage = 'No options available',
   className,
 }) => {
   const renderOptions = (optionGroup: Option[], isLastGroup: boolean) => (
     <>
-      {optionGroup.map((option, index) => (
+      {optionGroup.map((option) => (
         <Fragment key={option.value}>
           <div
-            className={classNames(
-              styles['dropdown--block--item'],
-              styles[`dropdown--block--item--${size}`],
-              {
-                [styles['dropdown--block--item--select']]:
-                  option.value === value,
-              },
-            )}
+            className={classNames(styles.item, styles[size], {
+              [styles.selected]: option.value === value,
+            })}
             onClick={() => onSelect(option.value)}
           >
-            <div className={styles['dropdown--block--item--label']}>
+            <div className={styles.itemLabel}>
               {option.icon && (
                 <Icon
-                  className={styles['dropdown--block--item--label--icon']}
+                  className={styles.itemIcon}
                   name={option.icon}
                   size={18}
                 />
               )}
-              <p className={'t-body2'}>{option.label}</p>
+              <p className="t-body2">{option.label}</p>
             </div>
             {option.value === value && <Icon size={18} name="RiCheckLine" />}
           </div>
         </Fragment>
       ))}
-      {!isLastGroup && <div className={styles.separator}></div>}
+      {!isLastGroup && <div className={styles.separator} />}
     </>
   );
 
   return (
     <div
       className={classNames(
-        styles['dropdown--container'],
+        styles.container,
         styles[align],
+        styles[direction],
         className,
       )}
     >
-      <div className={styles['dropdown--block']}>
+      <div className={styles.menu}>
         {options.length === 0 ? (
-          <div
-            className={classNames(
-              styles['dropdown--block--item'],
-              styles[`dropdown--block--item--${size}`],
-            )}
-          >
+          <div className={classNames(styles.item, styles[size])}>
             {noOptionsMessage}
           </div>
         ) : Array.isArray(options[0]) ? (
