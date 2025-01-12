@@ -6,12 +6,12 @@ import {
   Navigate,
 } from 'react-router-dom';
 
-import LogInLayout from 'components/layout/LogInLayout';
+import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import LogInPage from 'pages/login/logIn';
 import SingUpPage from 'pages/login/signUp';
 
-import ProtectedLayout from 'components/layout/ProtectedLayout';
-import TeamLayout from 'components/layout/TeamLayout';
+import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
+import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 
 import OverviewPage from 'pages/team_view/overview';
 import Insights from 'pages/team_view/Insights';

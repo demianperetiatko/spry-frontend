@@ -1,0 +1,11 @@
+@use 'styles/colors' as *;
+
+.contentHeader {
+  padding: 16px 32px 0 32px;
+  border-bottom: 1px solid $color-neutral-30;
+}
+
+.contentMain {
+  flex: 1;
+  padding: 32px;
+}

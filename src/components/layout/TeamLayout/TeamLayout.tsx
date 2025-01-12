@@ -1,32 +1,24 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Tabs } from 'components/navigation';
-import styled from 'styled-components';
 
-const TeamLayout = () => {
+import styles from './TeamLayout.module.scss';
+
+const TeamLayout = (): JSX.Element => {
   const tabs = [
     { label: 'Overview', linkTo: '/team-view/overview' },
     { label: 'Insights', linkTo: '/team-view/insights' },
   ];
   return (
     <>
-      <ContentHeader>
+      <div className={styles.contentHeader}>
         <Tabs tabs={tabs} />
-      </ContentHeader>
-      <ContentMain>
+      </div>
+      <div className={styles.contentMain}>
         <Outlet />
-      </ContentMain>
+      </div>
     </>
   );
 };
 
 export default TeamLayout;
-
-const ContentHeader = styled.div`
-  padding: 16px 32px 0 32px;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.Neutral['30']};
-`;
-const ContentMain = styled.div`
-  flex: 1;
-  padding: 32px;
-`;
