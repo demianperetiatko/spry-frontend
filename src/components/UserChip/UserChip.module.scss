@@ -15,9 +15,7 @@
 }
 
 .icon {
-  & path {
-    color: $color-neutral-70;
-  }
+  fill: $color-neutral-70;
 }
 
 .userInfoContainer {

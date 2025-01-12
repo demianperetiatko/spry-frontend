@@ -54,9 +54,7 @@
   .avatarIcon {
     width: 32px;
     height: 32px;
-    & path {
-      color: $color-neutral-40;
-    }
+    fill: $color-neutral-40;
   }
 }
 
