@@ -1,4 +1,4 @@
-@import 'styles/colors';
+@use 'styles/colors' as *;
 
 .divider {
   height: 1px;

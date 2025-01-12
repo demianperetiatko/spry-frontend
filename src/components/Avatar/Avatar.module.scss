@@ -1,4 +1,4 @@
-@import 'styles/colors';
+@use 'styles/colors' as *;
 
 .avatar {
   border-radius: 8px;
