@@ -9,7 +9,7 @@ import ProfileForm from './ProfileForm';
 import styles from './ProfilePage.module.scss';
 
 const ProfilePage = () => {
-  const { profile, isLoading, updateProfile, logout, deleteAccount } =
+  const { profile, isPending, updateProfile, logout, deleteAccount } =
     useProfile();
   const navigate = useNavigate();
 
@@ -33,7 +33,7 @@ const ProfilePage = () => {
         <div className={styles.container}>
           <ProfileForm
             profile={profile}
-            isLoading={isLoading}
+            isPending={isPending}
             updateProfile={updateProfile}
           />
           <Divider className={styles.divider} />

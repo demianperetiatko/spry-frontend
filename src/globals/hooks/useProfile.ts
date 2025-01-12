@@ -9,7 +9,7 @@ export default function useProfile() {
 
   const {
     data: profile,
-    isLoading,
+    isPending,
     error,
   } = useQuery({
     queryKey: PROFILE_QUERY_KEY,
@@ -49,7 +49,7 @@ export default function useProfile() {
 
   return {
     profile,
-    isLoading,
+    isPending,
     error,
     updateProfile,
     logout,

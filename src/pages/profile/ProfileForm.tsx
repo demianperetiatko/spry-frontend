@@ -8,19 +8,16 @@ import { Profile } from 'globals/services/profileService';
 import styles from './ProfileForm.module.scss';
 
 type ProfileFormProps = {
-  profile: FormInputs & { photo_url?: string };
-  isLoading: boolean;
+  profile: Omit<Profile, 'photo_url'>;
+  isPending: boolean;
   updateProfile: (data: FormData) => Promise<Profile>;
 };
 
-type FormInputs = {
-  name: string;
-  email: string;
-};
+type FormInputs = ProfileFormProps['profile'];
 
 const ProfileForm = ({
   profile,
-  isLoading,
+  isPending,
   updateProfile,
 }: ProfileFormProps) => {
   const {
@@ -106,7 +103,7 @@ const ProfileForm = ({
           {dirtyFields.name && (
             <Button
               type="secondary"
-              disabled={isLoading}
+              disabled={isPending}
               onClick={handleSubmit(onSubmit)}
               className={styles.saveButton}
             >
