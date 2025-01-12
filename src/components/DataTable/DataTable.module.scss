@@ -1,21 +1,14 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 
-.tableContainer {
-  display: flex;
-  flex-direction: column;
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
   border-radius: 8px;
   border: 1px solid $color-neutral-30;
 }
 
-.headerRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, auto));
-}
-
 .row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, auto));
   transition: background-color 0.2s;
   border-top: 1px solid $color-neutral-30;
 
