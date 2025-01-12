@@ -28,7 +28,7 @@ type EditorProps = {
   errorMessage?: string;
 };
 
-const Editor: React.FC<EditorProps> = ({
+const Editor = ({
   value,
   onChange,
   label,
@@ -36,7 +36,7 @@ const Editor: React.FC<EditorProps> = ({
   placeholder = '',
   description = '',
   errorMessage = '',
-}) => {
+}: EditorProps): JSX.Element => {
   const quillRef = useRef(null);
 
   const handleChange = (content: string) => {

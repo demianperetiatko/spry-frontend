@@ -10,12 +10,12 @@ type CheckboxProps = {
   className?: string;
 };
 
-const Checkbox: React.FC<CheckboxProps> = ({
+const Checkbox = ({
   label,
   value,
   onChange,
   className,
-}) => (
+}: CheckboxProps): JSX.Element => (
   <div className={classNames(styles.container, className)}>
     <input
       type="checkbox"

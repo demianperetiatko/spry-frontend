@@ -8,11 +8,11 @@ type SwitchLabelProps = {
   className?: string;
 };
 
-const SwitchLabel: React.FC<SwitchLabelProps> = ({
+const SwitchLabel = ({
   text,
   size = 'small',
   className,
-}) => {
+}: SwitchLabelProps): JSX.Element => {
   if (!text) return null;
 
   return (

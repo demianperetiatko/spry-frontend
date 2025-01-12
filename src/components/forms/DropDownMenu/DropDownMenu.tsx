@@ -1,4 +1,4 @@
-import React, { FC, Fragment } from 'react';
+import React, { Fragment } from 'react';
 import classNames from 'classnames';
 import Icon from '../Icon';
 import styles from './DropDownMenu.module.scss';
@@ -20,7 +20,7 @@ type DropDownMenuProps = {
   className?: string;
 };
 
-const DropDownMenu: FC<DropDownMenuProps> = ({
+const DropDownMenu = ({
   value = '',
   options = [],
   onSelect,
@@ -29,7 +29,7 @@ const DropDownMenu: FC<DropDownMenuProps> = ({
   direction = 'down',
   noOptionsMessage = 'No options available',
   className,
-}) => {
+}: DropDownMenuProps): JSX.Element => {
   const renderOptions = (optionGroup: Option[], isLastGroup: boolean) => (
     <>
       {optionGroup.map((option) => (

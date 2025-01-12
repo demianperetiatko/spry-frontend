@@ -7,7 +7,7 @@ type LoadingProps = {
   className?: string;
 };
 
-const Loading: React.FC<LoadingProps> = ({ isLoading, className }) => {
+const Loading = ({ isLoading, className }: LoadingProps): JSX.Element => {
   if (!isLoading) return null;
 
   return (

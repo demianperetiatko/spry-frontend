@@ -21,7 +21,12 @@ type CustomCursorProps = {
   height?: number;
 };
 
-const CustomCursor: React.FC<CustomCursorProps> = ({ x, y, width, height }) => {
+const CustomCursor = ({
+  x,
+  y,
+  width,
+  height,
+}: CustomCursorProps): JSX.Element => {
   const midX = x + width / 2;
   return (
     <g>
@@ -50,11 +55,11 @@ type CustomTooltipProps = {
   label?: string;
 };
 
-const CustomTooltip: React.FC<CustomTooltipProps> = ({
+const CustomTooltip = ({
   payload,
   label,
   active,
-}) => {
+}: CustomTooltipProps): JSX.Element => {
   if (active && payload && payload.length) {
     return (
       <div className={styles.tooltipContainer}>
@@ -79,14 +84,31 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
   return null;
 };
 
+type DataItem = {
+  [key: string]: string | number;
+};
+
+type BarItem = {
+  dataKey: string;
+  fill: string;
+};
+
+type StackedBarChartProps = {
+  title: string;
+  data: DataItem[];
+  xAxisKey: string;
+  bars: BarItem[];
+  activeXAxisLabel?: string;
+};
+
 const StackedBarChart = ({
   title,
   data,
   xAxisKey,
   bars,
   activeXAxisLabel = '',
-}) => {
-  const CustomXAxisLabel = ({ x, y, payload }) => {
+}: StackedBarChartProps): JSX.Element => {
+  const CustomXAxisLabel = ({ x, y, payload }): JSX.Element => {
     const isSpecialLabel = payload.value === activeXAxisLabel;
     return (
       <g>
