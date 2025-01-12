@@ -9,82 +9,89 @@ export type Column<TData> = {
   header: string;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
+  width?: string;
   render?: (value: TData[keyof TData], item: TData) => React.ReactNode;
 };
 
 type DataTableProps<TData> = {
   data: TData[];
   columns: Column<TData>[];
+  isLoading?: boolean;
 };
 
 export const DataTable = <TData extends Record<string, any>>({
   data,
   columns,
+  isLoading,
 }: DataTableProps<TData>) => {
   const { sortedData, sortConfig, handleSort } = useSortedData(data);
 
   return (
-    <table className={styles.dataTable}>
-      <thead>
-        <tr>
-          {columns.map((column) => (
-            <th
-              key={String(column.key)}
-              onClick={() => column.sortable && handleSort(column.key)}
-            >
-              <div
-                className={classNames(
-                  {
-                    [styles.headerCell]: true,
-                    [styles.sortable]: Boolean(column.sortable),
-                  },
-                  styles[`align-${column.align || 'left'}`],
-                )}
-              >
-                <span>{column.header}</span>
-                {column.sortable && (
-                  <div className={styles.sortIndicator}>
-                    <RiArrowDropUpFill
-                      className={classNames(styles.sortIcon, {
-                        [styles.active]:
-                          sortConfig.key === column.key &&
-                          sortConfig.direction === 'asc',
-                      })}
-                      size={20}
-                    />
-                    <RiArrowDropDownFill
-                      className={classNames(styles.sortIcon, {
-                        [styles.active]:
-                          sortConfig.key === column.key &&
-                          sortConfig.direction === 'desc',
-                      })}
-                      size={20}
-                    />
-                  </div>
-                )}
-              </div>
-            </th>
-          ))}
-        </tr>
-      </thead>
-
-      <tbody>
-        {sortedData.map((item, index) => (
-          <tr key={index} className={styles.row}>
+    <div className={styles.tableContainer}>
+      {/* TODO: Put a real loader here */}
+      {isLoading && <div className={styles.loader}>Loading...</div>}
+      <table className={styles.dataTable}>
+        <thead>
+          <tr>
             {columns.map((column) => (
-              <td key={String(column.key)}>
+              <th
+                key={String(column.key)}
+                style={{ width: column.width }}
+                onClick={() => column.sortable && handleSort(column.key)}
+              >
                 <div
-                  className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
+                  className={classNames(
+                    {
+                      [styles.headerCell]: true,
+                      [styles.sortable]: Boolean(column.sortable),
+                    },
+                    styles[`align-${column.align || 'left'}`],
+                  )}
                 >
-                  {column.render
-                    ? column.render(item[column.key], item)
-                    : item[column.key]}
+                  <span>{column.header}</span>
+                  {column.sortable && (
+                    <div className={styles.sortIndicator}>
+                      <RiArrowDropUpFill
+                        className={classNames(styles.sortIcon, {
+                          [styles.active]:
+                            sortConfig.key === column.key &&
+                            sortConfig.direction === 'asc',
+                        })}
+                        size={20}
+                      />
+                      <RiArrowDropDownFill
+                        className={classNames(styles.sortIcon, {
+                          [styles.active]:
+                            sortConfig.key === column.key &&
+                            sortConfig.direction === 'desc',
+                        })}
+                        size={20}
+                      />
+                    </div>
+                  )}
                 </div>
-              </td>
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {sortedData.map((item, index) => (
+            <tr key={index} className={styles.row}>
+              {columns.map((column) => (
+                <td key={String(column.key)}>
+                  <div
+                    className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
+                  >
+                    {column.render
+                      ? column.render(item[column.key], item)
+                      : item[column.key]}
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };

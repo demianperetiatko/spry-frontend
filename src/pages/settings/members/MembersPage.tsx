@@ -7,12 +7,26 @@ import Pill from 'components/Pill/Pill';
 import { RowActions } from 'components/DataTable/RowActions';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
+import { toast } from 'react-toastify';
 
 export default function MembersPage() {
-  const { membersList } = useMembers();
+  const { membersList, deleteMember } = useMembers();
   const { data: members } = membersList.data;
 
-  console.log(membersList.data, members);
+  const handleDelete = (id: number) => {
+    deleteMember
+      .mutateAsync(id)
+      .then(() => {
+        toast.success('Member deleted successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+
+  const isTableLoading = [membersList, deleteMember].some(
+    (item) => item.isPending,
+  );
 
   const statusMapping = {
     active: 'success',
@@ -36,7 +50,6 @@ export default function MembersPage() {
       key: 'department',
       header: 'Department',
       align: 'left',
-      sortable: true,
     },
     {
       key: 'team',
@@ -47,11 +60,11 @@ export default function MembersPage() {
       key: 'rate',
       header: 'Wage',
       align: 'center',
-      sortable: true,
       // render: (value) => `$${value}`,
     },
     {
       key: 'status',
+      width: '128px',
       header: 'Status',
       align: 'left',
       render: (value: string) => (
@@ -61,6 +74,7 @@ export default function MembersPage() {
     {
       key: 'actions',
       header: '',
+      width: '100px',
       align: 'right',
       render: (_, item) => (
         <RowActions
@@ -75,7 +89,7 @@ export default function MembersPage() {
             {
               label: 'Delete',
               handler: (item) => {
-                console.log(item, 'delete');
+                handleDelete(item.id);
               },
             },
           ]}
@@ -88,7 +102,11 @@ export default function MembersPage() {
     <>
       <PageHeader title="Members" />
       <PageContainer>
-        <DataTable data={members} columns={columns} />
+        <DataTable
+          data={members}
+          columns={columns}
+          isLoading={isTableLoading}
+        />
       </PageContainer>
     </>
   );

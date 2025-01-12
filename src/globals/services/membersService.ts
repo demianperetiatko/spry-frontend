@@ -16,11 +16,11 @@ export const membersService = {
   },
 
   // mocks until backend is ready
-  deleteMember: (memberId: string): Promise<void> => {
+  deleteMember: (memberId: number): Promise<void> => {
     return new Promise<void>((resolve) => {
       setTimeout(() => {
         resolve();
-      }, 3000);
+      }, 2000);
     });
   },
 
