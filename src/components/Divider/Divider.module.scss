@@ -1,0 +1,7 @@
+@use 'styles/colors' as *;
+
+.divider {
+  height: 1px;
+  background-color: $color-neutral-30;
+  border: none;
+}

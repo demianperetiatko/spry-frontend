@@ -71,6 +71,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
         icon={isOpen ? 'RiArrowUpSLine' : 'RiArrowDownSLine'}
         iconPosition="right"
         readOnly={!isOpen}
+        className={styles.input}
       />
       {isOpen && (
         <DropDownMenu

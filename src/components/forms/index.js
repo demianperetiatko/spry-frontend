@@ -4,7 +4,7 @@ import ButtonWithDropDown from './Button/ButtonWithDropDown';
 import Icon from './Icon';
 import StackedBarChart from './Chart/StackedBarChart';
 import Input from './Input/Input';
-import Label from './Label';
+import Label from './Label/Label';
 
 import DropDownMenu from './DropDown/DropDownMenu';
 

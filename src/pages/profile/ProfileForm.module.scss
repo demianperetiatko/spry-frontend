@@ -1,0 +1,33 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nameRow {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.nameInput {
+  width: 290px;
+}
+
+.emailContainer {
+  margin-top: 21px;
+
+  border-color: transparent;
+
+  &:focus-within {
+    border-color: transparent;
+  }
+
+  &:hover {
+    background-color: transparent;
+  }
+}
+
+.saveButton {
+  margin-top: 21px;
+}

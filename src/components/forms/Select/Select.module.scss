@@ -1,6 +1,10 @@
-@import 'styles/colors';
+@use 'styles/colors' as *;
 
 .select-container {
   position: relative;
   width: 100%;
+}
+
+.input {
+  border: 1px solid $color-neutral-40;
 }

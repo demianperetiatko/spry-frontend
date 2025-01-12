@@ -25,7 +25,7 @@ const SubmenuSidebar = ({
         </Button>
       </SidebarHeader>
       <SidebarMenu>
-        {selectedItem.subMenu.map((item) => (
+        {selectedItem.subMenu?.map((item) => (
           <Fragment key={item.path}>
             <SidebarItem
               icon={item.icon}

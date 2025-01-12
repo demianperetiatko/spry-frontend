@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import SidebarItem from './SidebarItem';
 import { Icon, Button } from 'components/forms';
 import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
+import ProfileItem from './ProfileItem/ProfileItem';
 
 const DefaultSidebar = (): JSX.Element => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -48,11 +49,12 @@ const DefaultSidebar = (): JSX.Element => {
       </SidebarMenu>
       <SidebarFooter>
         <SidebarItem
-          icon={settingsItem.icon}
-          label={settingsItem.label}
-          linkTo={settingsItem.path}
+          icon={settingsItem?.icon}
+          label={settingsItem?.label}
+          linkTo={settingsItem?.path}
           expanded={isExpanded}
         />
+        <ProfileItem />
       </SidebarFooter>
     </SidebarContainer>
   );

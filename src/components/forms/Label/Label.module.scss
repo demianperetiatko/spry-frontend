@@ -1,0 +1,19 @@
+@use 'styles/colors' as *;
+
+.label {
+  color: $color-neutral-60;
+  margin-bottom: 2px;
+  font-weight: 500;
+
+  &.small {
+    height: 18px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  &.medium {
+    height: 20px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

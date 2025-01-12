@@ -1,0 +1,58 @@
+@use 'styles/colors' as *;
+
+.avatar {
+  border-radius: 8px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: $color-neutral-30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  path {
+    color: $color-neutral-70;
+  }
+}
+
+.small {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.medium {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.large {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.rounded {
+  border-radius: 100%;
+}
