@@ -58,10 +58,11 @@ const InviteMembers = () => {
       <div className={styles.header}>
         <Button
           className={styles.signOutButton}
-          text="Sign out"
           onClick={() => navigate('/signup')}
           type="tertiary"
-        />
+        >
+          Sign out
+        </Button>
         <div className={styles.logo}>
           <Logo />
         </div>
@@ -114,11 +115,12 @@ const InviteMembers = () => {
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
           <Button
-            text="Skip this step"
             type="tertiary"
             size="large"
             onClick={() => navigate('/team-view')}
-          />
+          >
+            Skip this step
+          </Button>
           <Button
             type="primary"
             disabled={!isEmailsValid}

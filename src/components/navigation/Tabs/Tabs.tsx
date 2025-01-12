@@ -1,21 +1,24 @@
 import React from 'react';
 import Tab from './Tab';
-import styled from 'styled-components';
 
-const Tabs = ({ tabs }) => {
+import styles from './Tabs.module.scss';
+
+import { TabProps } from './Tab';
+
+type TabsProps = {
+  tabs: TabProps[];
+};
+
+const Tabs = ({ tabs }: TabsProps): JSX.Element => {
   return (
-    <StyledTabs>
+    <div className={styles.tabsContainer}>
       {tabs.map((tab, index) => (
         <React.Fragment key={index}>
           <Tab label={tab.label} linkTo={tab.linkTo} />
         </React.Fragment>
       ))}
-    </StyledTabs>
+    </div>
   );
 };
 
 export default Tabs;
-
-const StyledTabs = styled.div`
-  display: flex;
-`;

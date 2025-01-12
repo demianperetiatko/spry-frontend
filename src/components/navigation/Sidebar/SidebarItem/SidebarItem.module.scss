@@ -1,0 +1,27 @@
+@use 'styles/colors' as *;
+
+.item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  height: 38px;
+  border-radius: 6px;
+  padding: 0 10px;
+  margin-bottom: 4px;
+  color: $color-neutral-70;
+
+  &:hover {
+    color: $color-neutral-80;
+    background-color: $color-neutral-25;
+  }
+
+  &.active {
+    color: $color-neutral-80;
+    background-color: $color-neutral-30;
+  }
+}
+
+.itemLabel {
+  margin-left: 8px;
+  width: 145px;
+}

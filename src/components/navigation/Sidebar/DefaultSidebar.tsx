@@ -1,8 +1,10 @@
 import React, { Fragment, useState } from 'react';
-import styled from 'styled-components';
-import SidebarItem from './SidebarItem';
+import classNames from 'classnames';
+import SidebarItem from './SidebarItem/SidebarItem';
 import { Icon, Button } from 'components/forms';
 import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
+
+import styles from './Sidebar.module.scss';
 
 const DefaultSidebar = (): JSX.Element => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -19,11 +21,12 @@ const DefaultSidebar = (): JSX.Element => {
   const settingsItem = sidebarMenuConfig.at(-1);
 
   return (
-    <SidebarContainer
+    <div
+      className={styles.container}
       onMouseEnter={() => setIsHoveredSideBar(true)}
       onMouseLeave={() => setIsHoveredSideBar(false)}
     >
-      <SidebarHeader>
+      <div className={classNames(styles.header, styles.defaultHeader)}>
         {(isExpanded || !isHoveredSideBar) && <Icon size={32} name="logo" />}
         {isHoveredSideBar && (
           <Button
@@ -32,8 +35,10 @@ const DefaultSidebar = (): JSX.Element => {
             type="tertiary"
           />
         )}
-      </SidebarHeader>
-      <SidebarMenu isExpanded={isExpanded}>
+      </div>
+      <div
+        className={classNames(styles.menu, { [styles.expanded]: isExpanded })}
+      >
         {mainMenu.map((item) => (
           <Fragment key={item.path}>
             <SidebarItem
@@ -42,50 +47,20 @@ const DefaultSidebar = (): JSX.Element => {
               label={item.label}
               expanded={isExpanded}
             />
-            {item.separate && <Separator />}
+            {item.separate && <div className={styles.separator} />}
           </Fragment>
         ))}
-      </SidebarMenu>
-      <SidebarFooter>
+      </div>
+      <div className={styles.footer}>
         <SidebarItem
           icon={settingsItem.icon}
           label={settingsItem.label}
           linkTo={settingsItem.path}
           expanded={isExpanded}
         />
-      </SidebarFooter>
-    </SidebarContainer>
+      </div>
+    </div>
   );
 };
 
 export default DefaultSidebar;
-
-const SidebarContainer = styled.div``;
-
-const SidebarHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 16px 16px 0 16px;
-  padding-bottom: 20px;
-`;
-
-const SidebarMenu = styled.div<{ isExpanded: boolean }>`
-  flex: 1;
-  margin: 0 16px;
-  min-width: ${(props) => (props.isExpanded ? 192 : 38)}px;
-`;
-
-const SidebarFooter = styled.div`
-  margin: 0 16px 16px 16px;
-  position: absolute;
-  bottom: 0;
-`;
-
-const Separator = styled.div`
-  border-bottom: 1px solid #e3e3e5;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin: 16px 0;
-`;
