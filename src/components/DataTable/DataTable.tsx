@@ -23,7 +23,7 @@ export const DataTable = <TData extends Record<string, any>>({
   columns,
 }: DataTableProps<TData>) => {
   const [sortConfig, setSortConfig] = useState<{
-    key: keyof TData;
+    key: keyof TData | null;
     direction: SortDirection;
   }>({ key: '' as keyof TData, direction: null });
 

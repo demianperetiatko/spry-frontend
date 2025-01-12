@@ -6,7 +6,7 @@ import styles from './OnboardingStep.module.scss';
 import { useNavigate } from 'react-router-dom';
 
 export default function ProfileSetupStep() {
-  const { profile, isLoading, updateProfile } = useProfile();
+  const { profile, isPending, updateProfile } = useProfile();
   const navigate = useNavigate();
   return (
     <>
@@ -14,7 +14,7 @@ export default function ProfileSetupStep() {
         <div className={styles.profileForm}>
           <ProfileForm
             profile={profile}
-            isLoading={isLoading}
+            isPending={isPending}
             updateProfile={updateProfile}
           />
         </div>

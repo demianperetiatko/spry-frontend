@@ -40,7 +40,7 @@ const Select: React.FC<SelectProps> = ({
   return (
     <div className={styles['select-container']} ref={selectRef}>
       <Input
-        value={currentOption.label}
+        value={currentOption?.label}
         size={size}
         readOnly={true}
         onClick={toggleDropdownVisibility}
@@ -49,7 +49,7 @@ const Select: React.FC<SelectProps> = ({
       />
       {isOpen && (
         <DropDownMenu
-          value={currentOption.value}
+          value={currentOption?.value}
           options={options}
           onSelect={selectOption}
           size={size}

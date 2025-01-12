@@ -16,6 +16,8 @@ type InputProps = {
   size?: 'medium' | 'large';
   errorMessage?: string;
   onClick?: () => void;
+  className?: string;
+  containerClassName?: string;
   [key: string]: any;
 };
 
@@ -32,6 +34,8 @@ const Input: FC<InputProps> = ({
   size = 'medium',
   errorMessage,
   onClick,
+  className,
+  containerClassName,
   ...rest
 }) => {
   const onChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,17 +55,21 @@ const Input: FC<InputProps> = ({
         </label>
       )}
       <div
-        className={classNames(styles.inputContainer, styles[size], {
-          [styles[`withIcon-${iconPosition}`]]: icon,
-          [styles.disabled]: disabled,
-          [styles.hasError]: errorMessage,
-          [styles.readonly]: readOnly,
-        })}
+        className={classNames(
+          styles.inputContainer,
+          styles[size],
+          {
+            [styles[`withIcon-${iconPosition}`]]: icon,
+            [styles.disabled]: disabled,
+            [styles.hasError]: errorMessage,
+          },
+          containerClassName,
+        )}
         onClick={!disabled && onClick ? onClick : undefined}
       >
         {icon && <Icon name={icon} size={18} className={styles.icon} />}
         <input
-          className={classNames(styles.input)}
+          className={classNames(styles.input, className)}
           value={value}
           placeholder={placeholder}
           onChange={onChangeValue}

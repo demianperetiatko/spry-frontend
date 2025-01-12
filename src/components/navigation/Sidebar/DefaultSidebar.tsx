@@ -49,9 +49,9 @@ const DefaultSidebar = (): JSX.Element => {
       </SidebarMenu>
       <SidebarFooter>
         <SidebarItem
-          icon={settingsItem.icon}
-          label={settingsItem.label}
-          linkTo={settingsItem.path}
+          icon={settingsItem?.icon}
+          label={settingsItem?.label}
+          linkTo={settingsItem?.path}
           expanded={isExpanded}
         />
         <ProfileItem />

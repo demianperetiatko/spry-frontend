@@ -33,22 +33,27 @@ const Icon = ({
   color,
   className,
 }: IconProps): JSX.Element | null => {
-  let IconComponent = null;
-
   if (customIcons[name]) {
-    IconComponent = customIcons[name];
+    const CustomIcon = customIcons[name];
     return (
-      <IconComponent
+      <CustomIcon
         width={size}
         height={size}
         fill={color}
         className={className}
       />
     );
-  } else if (RemixIcons[name]) {
-    IconComponent = RemixIcons[name];
-    return <IconComponent size={size} color={color} className={className} />;
   }
+
+  if (name in RemixIcons) {
+    const RemixIcon = RemixIcons[name as keyof typeof RemixIcons] as React.FC<{
+      size?: number;
+      color?: string;
+      className?: string;
+    }>;
+    return <RemixIcon size={size} color={color} className={className} />;
+  }
+
   return null;
 };
 

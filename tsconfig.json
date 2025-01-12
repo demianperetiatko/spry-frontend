@@ -8,6 +8,7 @@
     "checkJs": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "strictNullChecks": true,
     "paths": {
       "globals/*": ["globals/*"],
       "hooks/*": ["globals/hooks/*"],

@@ -63,19 +63,6 @@
     border-color: $color-red-60;
   }
 
-  &.readonly {
-    cursor: default;
-    border-color: transparent;
-
-    &:focus-within {
-      border-color: transparent;
-    }
-
-    &:hover {
-      background-color: transparent;
-    }
-  }
-
   &.large {
     height: 40px;
     padding: 8px;

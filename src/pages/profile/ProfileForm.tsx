@@ -8,12 +8,12 @@ import { Profile } from 'globals/services/profileService';
 import styles from './ProfileForm.module.scss';
 
 type ProfileFormProps = {
-  profile: Omit<Profile, 'photo_url'>;
+  profile: Profile | undefined;
   isPending: boolean;
   updateProfile: (data: FormData) => Promise<Profile>;
 };
 
-type FormInputs = ProfileFormProps['profile'];
+type FormInputs = Omit<Profile, 'photo_url'>;
 
 const ProfileForm = ({
   profile,
@@ -118,6 +118,7 @@ const ProfileForm = ({
           {...register('email')}
           value={watch('email')}
           readOnly
+          containerClassName={styles.emailContainer}
         />
       </div>
     </form>
