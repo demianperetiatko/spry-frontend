@@ -10,12 +10,12 @@
 
 .headerRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(50px, auto));
 }
 
 .row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(50px, auto));
   transition: background-color 0.2s;
   border-top: 1px solid $color-neutral-30;
 

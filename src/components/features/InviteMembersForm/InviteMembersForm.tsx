@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
-import EmailPill from '../EmailPill';
-import Input from '../../../components/forms/Input/Input';
+import EmailPill from './EmailPill';
+import Input from 'components/forms/Input/Input';
 import Button from 'components/forms/Button/Button';
 import validateEmail from 'globals/utils/validateEmail';
 import styles from './InviteMembersForm.module.scss';

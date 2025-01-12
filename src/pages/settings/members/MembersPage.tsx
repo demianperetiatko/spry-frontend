@@ -2,38 +2,34 @@ import React from 'react';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
-import { mockMembers } from './mockMembers';
 import UserChip from 'components/UserChip/UserChip';
 import Pill from 'components/Pill/Pill';
 import { RowActions } from 'components/DataTable/RowActions';
+import { useMembers } from 'globals/hooks/useMembers';
+import { Member } from 'globals/types/Member';
 
 export default function MembersPage() {
+  const { membersList } = useMembers();
+  const { data: members } = membersList.data;
+
+  console.log(membersList.data, members);
+
   const statusMapping = {
-    Active: 'success',
-    'Invite pending': 'info',
-  };
-
-  type User = {
-    name?: string;
-    email: string;
-    pic?: string;
-  };
-
-  type Member = {
-    user: User;
-    department: string;
-    team: string;
-    wage: number;
-    status: string;
+    active: 'success',
+    pending: 'info',
   };
 
   const columns: Column<Member>[] = [
     {
-      key: 'user',
-      header: `Members (${mockMembers.length})`,
+      key: 'email',
+      header: `Members (${members?.length})`,
       align: 'left',
-      render: (user: User) => (
-        <UserChip userName={user.name} userPic={user.pic} email={user.email} />
+      render: (_, user: Member) => (
+        <UserChip
+          userName={user.name}
+          userPic={user.photo_url}
+          email={user.email}
+        />
       ),
     },
     {
@@ -48,11 +44,11 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'wage',
+      key: 'rate',
       header: 'Wage',
       align: 'center',
       sortable: true,
-      render: (value) => `$${value}`,
+      // render: (value) => `$${value}`,
     },
     {
       key: 'status',
@@ -92,7 +88,7 @@ export default function MembersPage() {
     <>
       <PageHeader title="Members" />
       <PageContainer>
-        <DataTable data={mockMembers} columns={columns} />
+        <DataTable data={members} columns={columns} />
       </PageContainer>
     </>
   );
