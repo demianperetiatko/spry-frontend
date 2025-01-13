@@ -12,11 +12,15 @@ const Label = ({
   text,
   size = 'medium',
   className,
+  ...props
 }: LabelProps): JSX.Element | null => {
   if (!text) return null;
 
   return (
-    <span className={classNames(styles.label, styles[size], className)}>
+    <span
+      className={classNames(styles.label, styles[size], className)}
+      {...props}
+    >
       {text}
     </span>
   );
