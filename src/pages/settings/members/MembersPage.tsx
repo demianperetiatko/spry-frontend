@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
@@ -8,10 +8,16 @@ import { RowActions } from 'components/DataTable/RowActions';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
 import { toast } from 'react-toastify';
+import Input from 'components/forms/Input/Input';
+import Button from 'components/forms/Button/Button';
+import styles from './MembersPage.module.scss';
+import InviteMembersDialog from './InviteMembersDialog/InviteMembersDialog';
 
 export default function MembersPage() {
-  const { membersList, deleteMember } = useMembers();
+  const { membersList, deleteMember, inviteMembers } = useMembers();
   const { data: members } = membersList.data;
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
 
   const handleDelete = (id: number) => {
     deleteMember
@@ -24,8 +30,36 @@ export default function MembersPage() {
       });
   };
 
-  const isTableLoading = [membersList, deleteMember].some(
-    (item) => item.isPending,
+  const handleSendInvitations = (emails: string[]) => {
+    inviteMembers
+      .mutateAsync({ emails })
+      .then(() => {
+        toast.success('Invitations sent successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      })
+      .finally(() => {
+        setIsInviteDialogOpen(false);
+      });
+  };
+
+  const filteredMembers = useMemo(() => {
+    if (!searchQuery) {
+      return members;
+    }
+
+    return members.filter((member) => {
+      return (
+        (member.name &&
+          member.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        member.email.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    });
+  }, [members, searchQuery]);
+
+  const isTableLoading = [membersList, deleteMember, inviteMembers].some(
+    (q) => q.isPending,
   );
 
   const statusMapping = {
@@ -36,7 +70,7 @@ export default function MembersPage() {
   const columns: Column<Member>[] = [
     {
       key: 'email',
-      header: `Members (${members?.length})`,
+      header: `Members (${filteredMembers.length})`,
       align: 'left',
       render: (_, user: Member) => (
         <UserChip
@@ -102,10 +136,31 @@ export default function MembersPage() {
     <>
       <PageHeader title="Members" />
       <PageContainer>
+        <div className={styles.membersActions}>
+          <div>
+            <Input
+              placeholder="Search by name or email"
+              type="text"
+              size="medium"
+              containerClassName={styles.membersSearch}
+              icon="RiSearchLine"
+              onChange={setSearchQuery}
+              value={searchQuery}
+            />
+          </div>
+          <Button type="primary" onClick={() => setIsInviteDialogOpen(true)}>
+            Invite Members
+          </Button>
+        </div>
         <DataTable
-          data={members}
+          data={filteredMembers}
           columns={columns}
           isLoading={isTableLoading}
+        />
+        <InviteMembersDialog
+          isOpen={isInviteDialogOpen}
+          onClose={() => setIsInviteDialogOpen(false)}
+          onSend={handleSendInvitations}
         />
       </PageContainer>
     </>

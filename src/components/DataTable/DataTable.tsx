@@ -75,21 +75,29 @@ export const DataTable = <TData extends Record<string, any>>({
           </tr>
         </thead>
         <tbody>
-          {sortedData.map((item, index) => (
-            <tr key={index} className={styles.row}>
-              {columns.map((column) => (
-                <td key={String(column.key)}>
-                  <div
-                    className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
-                  >
-                    {column.render
-                      ? column.render(item[column.key], item)
-                      : item[column.key]}
-                  </div>
-                </td>
-              ))}
+          {sortedData.length === 0 ? (
+            <tr>
+              <td colSpan={columns.length} className={styles.noData}>
+                No data available
+              </td>
             </tr>
-          ))}
+          ) : (
+            sortedData.map((item, index) => (
+              <tr key={index} className={styles.row}>
+                {columns.map((column) => (
+                  <td key={String(column.key)}>
+                    <div
+                      className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
+                    >
+                      {column.render
+                        ? column.render(item[column.key], item)
+                        : item[column.key]}
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>

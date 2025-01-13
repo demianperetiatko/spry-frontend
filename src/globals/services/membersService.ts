@@ -15,20 +15,7 @@ export const membersService = {
     return apiClient.post('/member/', values);
   },
 
-  // mocks until backend is ready
   deleteMember: (memberId: number): Promise<void> => {
-    return new Promise<void>((resolve) => {
-      setTimeout(() => {
-        resolve();
-      }, 2000);
-    });
+    return apiClient.delete(`/member/${memberId}`);
   },
-
-  // editMember: (memberId: string): Promise<void> => {
-  //   return new Promise<void>((resolve) => {
-  //     setTimeout(() => {
-  //     resolve();
-  //     }, 3000);
-  //   });
-  // },
 };

@@ -5,6 +5,7 @@ import Input from 'components/forms/Input/Input';
 import Button from 'components/forms/Button/Button';
 import validateEmail from 'globals/utils/validateEmail';
 import styles from './InviteMembersForm.module.scss';
+import TooltipWrapper from 'components/Tooltip/Tooltip';
 
 type InviteMembersFormProps = {
   onEmailsChange: (isEmailsValid: boolean, emails: string[]) => void;
@@ -55,13 +56,15 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
             onKeyDown={handleKeyDown}
             placeholder="Enter emails"
           />
-          <Button
-            className={styles.addButton}
-            disabled={!emailsInput}
-            onClick={parseEmails}
-          >
-            Add
-          </Button>
+          <TooltipWrapper overlay="Enter emails first" disabled={!!emailsInput}>
+            <Button
+              className={styles.addButton}
+              disabled={!emailsInput}
+              onClick={parseEmails}
+            >
+              Add
+            </Button>
+          </TooltipWrapper>
         </div>
         {parsedEmails.length === 0 ? (
           <p className={classNames(styles.text, styles.helperText, 't-body2')}>

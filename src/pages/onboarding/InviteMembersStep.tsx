@@ -34,12 +34,14 @@ const InviteMembersStep = () => {
           [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.]
         </p>
-        <InviteMembersForm
-          onEmailsChange={(valid, emails) => {
-            setIsEmailsValid(valid);
-            setParsedEmails(emails);
-          }}
-        />
+        <div style={{ marginTop: '32px' }}>
+          <InviteMembersForm
+            onEmailsChange={(valid, emails) => {
+              setIsEmailsValid(valid);
+              setParsedEmails(emails);
+            }}
+          />
+        </div>
       </div>
       <div className={styles.footer}>
         <div className={styles.footerContainer}>

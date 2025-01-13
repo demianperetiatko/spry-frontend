@@ -3,7 +3,9 @@ import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
 
-type ButtonProps = {
+type DefaulProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+
+type ButtonProps = Omit<DefaulProps, 'type'> & {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
@@ -21,6 +23,7 @@ const Button: FC<ButtonProps> = ({
   size = 'medium',
   children,
   className,
+  ...htmlButtonProps
 }) => {
   const content =
     typeof children === 'string' ? (
@@ -40,6 +43,7 @@ const Button: FC<ButtonProps> = ({
       )}
       onClick={onClick}
       disabled={disabled}
+      {...htmlButtonProps}
     >
       {icon && <Icon name={icon} size={getIconSize(size)} />}
       {content}
