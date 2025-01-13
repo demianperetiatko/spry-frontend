@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import styles from './Checkbox.module.scss';
-import SwitchLabel from './SwitchLabel';
+import { Label } from 'components/forms';
 
 type CheckboxProps = {
   label?: string;
@@ -23,7 +23,7 @@ const Checkbox = ({
       onChange={onChange}
       className={styles.checkbox}
     />
-    <SwitchLabel text={label} />
+    <Label text={label} className={styles.checkboxLabel} />
   </div>
 );
 

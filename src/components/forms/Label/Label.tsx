@@ -5,12 +5,21 @@ import classNames from 'classnames';
 type LabelProps = {
   text?: string;
   size?: 'small' | 'medium' | 'large';
+  className?: string;
 };
 
-const Label = ({ text, size = 'medium' }: LabelProps): JSX.Element | null => {
+const Label = ({
+  text,
+  size = 'medium',
+  className,
+}: LabelProps): JSX.Element | null => {
   if (!text) return null;
 
-  return <span className={classNames(styles.label, styles[size])}>{text}</span>;
+  return (
+    <span className={classNames(styles.label, styles[size], className)}>
+      {text}
+    </span>
+  );
 };
 
 export default Label;
