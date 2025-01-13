@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import styles from './Tab.module.scss';
+import styles from './Tabs.module.scss';
 
 export type TabProps = {
   label: string;
