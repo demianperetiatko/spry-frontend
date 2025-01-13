@@ -7,7 +7,7 @@ type LabelProps = {
   size?: 'small' | 'medium' | 'large';
 };
 
-const Label = ({ text, size = 'medium' }: LabelProps): JSX.Element => {
+const Label = ({ text, size = 'medium' }: LabelProps): JSX.Element | null => {
   if (!text) return null;
 
   return <span className={classNames(styles.label, styles[size])}>{text}</span>;

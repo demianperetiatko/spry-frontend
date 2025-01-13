@@ -1,0 +1,18 @@
+@use 'styles/colors' as *;
+
+.profileItem {
+  height: 38px;
+  padding: 0 10px 0 9px;
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  background-color: transparent;
+
+  &:hover {
+    background-color: $color-neutral-25;
+  }
+}
+
+.userChip {
+  width: 145px;
+}

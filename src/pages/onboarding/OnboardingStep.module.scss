@@ -1,0 +1,35 @@
+@import 'src/styles/colors';
+
+$contentWidth: min(90%, 560px);
+
+.text {
+  color: $color-neutral-60;
+}
+
+.mainContainer {
+  width: $contentWidth;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.profileForm {
+  padding: 20px;
+  border: 1px solid $color-neutral-30;
+  border-radius: 8px;
+}
+
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 20px;
+  border-top: 1px solid #e3e3e5;
+}
+
+.footerContainer {
+  display: flex;
+  gap: 24px;
+  flex-direction: row;
+  justify-content: flex-end;
+  width: $contentWidth;
+  margin: 0 auto;
+}

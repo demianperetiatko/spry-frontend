@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import SidebarItem from './SidebarItem/SidebarItem';
 import { Icon, Button } from 'components/forms';
 import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
+import ProfileItem from './ProfileItem/ProfileItem';
 
 import styles from './Sidebar.module.scss';
 
@@ -53,11 +54,12 @@ const DefaultSidebar = (): JSX.Element => {
       </div>
       <div className={styles.footer}>
         <SidebarItem
-          icon={settingsItem.icon}
-          label={settingsItem.label}
-          linkTo={settingsItem.path}
+          icon={settingsItem?.icon}
+          label={settingsItem?.label}
+          linkTo={settingsItem?.path}
           expanded={isExpanded}
         />
+        <ProfileItem />
       </div>
     </div>
   );

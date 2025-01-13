@@ -6,20 +6,20 @@
   display: flex;
   background: none;
   line-height: 14px;
+  text-align: left;
 }
 
 .userPic {
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 28px;
-  height: 28px;
-  border-radius: 100%;
   background-color: $color-neutral-30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-right: 8px;
+}
+
+.icon {
+  fill: $color-neutral-70;
+}
+
+.userInfoContainer {
+  width: 100%;
 }
 
 .title {
@@ -27,6 +27,12 @@
   @extend .t-body2;
   font-weight: 500;
   display: block;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  width: 100%;
 }
 
 .subtitle {

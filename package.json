@@ -21,6 +21,7 @@
     "react-confetti": "^6.1.0",
     "react-dom": "^18.3.1",
     "react-google-charts": "^4.0.1",
+    "react-hook-form": "^7.54.2",
     "react-quill": "^2.0.0",
     "react-router-dom": "^6.23.1",
     "react-scripts": "5.0.1",
@@ -47,6 +48,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx src",
     "format-staged": "prettier --write $(git diff --cached --name-only | grep -E '\\.[tj]sx?$|\\.(s?css)$' | xargs)"
   },
   "eslintConfig": {

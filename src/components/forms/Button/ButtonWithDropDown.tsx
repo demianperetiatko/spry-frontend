@@ -14,6 +14,8 @@ type ButtonWithDropDownProps = {
   size?: 'small' | 'medium' | 'large';
   options?: Option[];
   children?: ReactNode;
+  direction?: 'up' | 'down';
+  className?: string;
 };
 
 const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
@@ -24,6 +26,8 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   size = 'medium',
   options = [],
   children,
+  direction = 'down',
+  className,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleDropdownVisibility = () => {
@@ -45,11 +49,17 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
         type={type}
         size={size}
         onClick={toggleDropdownVisibility}
+        className={className}
       >
         {children}
       </Button>
       {isOpen && (
-        <DropDownMenu options={options} onSelect={selectOption} size={size} />
+        <DropDownMenu
+          options={options}
+          onSelect={selectOption}
+          size={size}
+          direction={direction}
+        />
       )}
     </div>
   );

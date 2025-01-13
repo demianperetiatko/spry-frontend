@@ -1,0 +1,71 @@
+@use 'styles/colors' as *;
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $color-neutral-40;
+  border-radius: 8px;
+  background-color: $color-neutral-15;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+
+  .editButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 2;
+  }
+
+  &:hover {
+    .editButton {
+      opacity: 1;
+    }
+  }
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover .dimOverlay {
+    opacity: 0.3;
+  }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  background-color: $color-neutral-15;
+
+  .avatarIcon {
+    width: 32px;
+    height: 32px;
+    fill: $color-neutral-40;
+  }
+}
+
+.dimOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 8px;
+}
