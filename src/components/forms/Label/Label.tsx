@@ -6,7 +6,7 @@ type LabelProps = {
   text?: string;
   size?: 'small' | 'medium' | 'large';
   className?: string;
-};
+} & React.LabelHTMLAttributes<HTMLLabelElement>;
 
 const Label = ({
   text,
