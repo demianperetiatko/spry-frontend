@@ -5,7 +5,7 @@ import styles from './Input.module.scss';
 
 type InputProps = {
   label?: string;
-  value: string;
+  value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
   description?: string;

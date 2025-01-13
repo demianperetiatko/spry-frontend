@@ -1,6 +1,6 @@
 import React, { ChangeEvent, useRef } from 'react';
-import Avatar from 'components/Avatar/Avatar';
-import Button from 'components/forms/Button/Button';
+import { Avatar } from 'components';
+import { Button } from 'components/forms';
 
 import styles from './ImageEdit.module.scss';
 interface ImageEditProps {

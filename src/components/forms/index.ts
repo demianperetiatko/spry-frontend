@@ -1,6 +1,6 @@
 // Button Components
 export { default as Button } from './Button/Button/Button';
-export { default as ButtonLogIn } from './Button/ButtonLogIn/ButtonLogIn';
+export { default as GoogleSignInButton } from './Button/GoogleSignInButton/GoogleSignInButton';
 export { default as ButtonWithDropDown } from './Button/ButtonWithDropDown';
 
 // Input Components

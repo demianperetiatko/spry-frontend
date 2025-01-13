@@ -22,10 +22,10 @@ type CustomCursorProps = {
 };
 
 const CustomCursor = ({
-  x,
-  y,
-  width,
-  height,
+  x = 0,
+  y = 0,
+  width = 0,
+  height = 0,
 }: CustomCursorProps): JSX.Element => {
   const midX = x + width / 2;
   return (
@@ -59,7 +59,7 @@ const CustomTooltip = ({
   payload,
   label,
   active,
-}: CustomTooltipProps): JSX.Element => {
+}: CustomTooltipProps): JSX.Element | null => {
   if (active && payload && payload.length) {
     return (
       <div className={styles.tooltipContainer}>

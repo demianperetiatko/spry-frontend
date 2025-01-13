@@ -7,8 +7,8 @@ import {
 } from 'react-router-dom';
 
 import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
-import LogInPage from 'pages/login/logIn';
-import SingUpPage from 'pages/login/signUp';
+import LogInPage from 'pages/login/LogInPage';
+import SingUpPage from 'pages/login/SignUpPage';
 
 import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
 import TeamLayout from 'components/layout/TeamLayout/TeamLayout';

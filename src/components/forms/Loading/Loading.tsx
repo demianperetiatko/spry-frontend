@@ -7,7 +7,10 @@ type LoadingProps = {
   className?: string;
 };
 
-const Loading = ({ isLoading, className }: LoadingProps): JSX.Element => {
+const Loading = ({
+  isLoading,
+  className,
+}: LoadingProps): JSX.Element | null => {
   if (!isLoading) return null;
 
   return (

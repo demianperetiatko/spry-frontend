@@ -5,18 +5,25 @@ const BACKEND_URL = (() => {
   return 'http://localhost:8000';
 })();
 
-const getHeaders = () => {
+const getHeaders = (): HeadersInit => {
   return {
     'Content-Type': 'application/json',
   };
 };
 
-const handleResponse = async (response) => {
+type ValidationError = {
+  loc: string[];
+  msg: string;
+};
+
+const handleResponse = async <T>(response: Response): Promise<T> => {
   if (!response.ok) {
     const errorData = await response.json();
 
     if (response.status === 422) {
-      const errors = errorData.detail.reduce((acc, curr) => {
+      const errors = (errorData.detail as ValidationError[]).reduce<
+        Record<string, string>
+      >((acc, curr) => {
         const key = curr.loc.slice(1).join('.');
         acc[key] = curr.msg.split(', ')[1];
         return acc;
@@ -35,7 +42,10 @@ const handleResponse = async (response) => {
   return response.json();
 };
 
-export const getRequest = async (endpoint, params = {}) => {
+export const getRequest = async <T>(
+  endpoint: string,
+  params: Record<string, string> = {},
+): Promise<T> => {
   const url = new URL(`${BACKEND_URL}${endpoint}`);
 
   Object.keys(params).forEach((key) =>
@@ -48,10 +58,13 @@ export const getRequest = async (endpoint, params = {}) => {
     credentials: 'include',
   });
 
-  return handleResponse(response);
+  return handleResponse<T>(response);
 };
 
-export const postRequest = async (endpoint, data) => {
+export const postRequest = async <T>(
+  endpoint: string,
+  data: unknown,
+): Promise<T> => {
   const response = await fetch(`${BACKEND_URL}${endpoint}`, {
     method: 'POST',
     headers: getHeaders(),
@@ -59,10 +72,13 @@ export const postRequest = async (endpoint, data) => {
     body: JSON.stringify(data),
   });
 
-  return handleResponse(response);
+  return handleResponse<T>(response);
 };
 
-export const putRequest = async (endpoint, data) => {
+export const putRequest = async <T>(
+  endpoint: string,
+  data: unknown,
+): Promise<T> => {
   const response = await fetch(`${BACKEND_URL}${endpoint}`, {
     method: 'PUT',
     headers: getHeaders(),
@@ -70,17 +86,17 @@ export const putRequest = async (endpoint, data) => {
     body: JSON.stringify(data),
   });
 
-  return handleResponse(response);
+  return handleResponse<T>(response);
 };
 
-export const deleteRequest = async (endpoint) => {
+export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
   const response = await fetch(`${BACKEND_URL}${endpoint}`, {
     method: 'DELETE',
     headers: getHeaders(),
     credentials: 'include',
   });
 
-  return handleResponse(response);
+  return handleResponse<T>(response);
 };
 
 const api = {
@@ -88,6 +104,6 @@ const api = {
   postRequest,
   putRequest,
   deleteRequest,
-};
+} as const;
 
 export default api;

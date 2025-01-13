@@ -38,7 +38,7 @@ const Select: React.FC<SelectProps> = ({
   );
 
   return (
-    <div className={styles['select-container']} ref={selectRef}>
+    <div className={styles.selectContainer} ref={selectRef}>
       <Input
         value={currentOption?.label}
         size={size}

@@ -1,3 +1,5 @@
+@use 'styles/colors' as *;
+
 .mainContainer {
   width: 100vw;
   height: 100vh;
@@ -31,7 +33,7 @@
 
 .link {
   text-decoration: none;
-  color: white;
+  color: $color-neutral-0;
   margin-right: 8px;
   display: flex;
   align-items: center;
@@ -79,7 +81,7 @@
   font-size: 18px;
   line-height: 28px;
   font-family: 'Inter';
-  color: #ffffff;
+  color: $color-neutral-0;
 }
 
 .styledDiv {
@@ -96,7 +98,7 @@
 .bigText {
   font-family: 'Inter';
   font-size: 8vh;
-  color: #ffffff;
+  color: $color-neutral-0;
   font-weight: 500;
   line-height: 82px;
 }

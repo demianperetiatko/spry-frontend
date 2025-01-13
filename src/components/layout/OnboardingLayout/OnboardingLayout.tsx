@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
-import Button from 'components/forms/Button/Button';
+import { Button } from 'components/forms';
 import { ReactComponent as Logo } from 'assets/images/logo_image.svg';
 import styles from './OnboardingLayout.module.scss';
 

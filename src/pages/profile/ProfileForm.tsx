@@ -115,7 +115,6 @@ const ProfileForm = ({
         <Input
           type="email"
           label="Email"
-          {...register('email')}
           value={watch('email')}
           readOnly
           containerClassName={styles.emailContainer}

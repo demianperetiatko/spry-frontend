@@ -12,7 +12,7 @@ const SwitchLabel = ({
   text,
   size = 'small',
   className,
-}: SwitchLabelProps): JSX.Element => {
+}: SwitchLabelProps): JSX.Element | null => {
   if (!text) return null;
 
   return (

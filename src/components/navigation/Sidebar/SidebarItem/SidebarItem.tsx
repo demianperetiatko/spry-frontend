@@ -6,9 +6,9 @@ import styles from './SidebarItem.module.scss';
 
 type SidebarItemProps = {
   icon?: string;
-  label: string;
+  label?: string;
   expanded: boolean;
-  linkTo: string;
+  linkTo?: string;
 };
 
 const SidebarItem = ({
@@ -19,10 +19,15 @@ const SidebarItem = ({
 }: SidebarItemProps): JSX.Element => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isActive = location.pathname.includes(linkTo);
+  const isActive = linkTo && location.pathname.includes(linkTo);
 
-  const getIconType = () => {
-    return isActive ? icon?.replace('Line', 'Fill') : icon;
+  const renderIcon = () => {
+    if (icon) {
+      return (
+        <Icon name={isActive ? icon.replace('Line', 'Fill') : icon} size={18} />
+      );
+    }
+    return null;
   };
 
   return (
@@ -34,9 +39,9 @@ const SidebarItem = ({
         },
         't-subheader1',
       )}
-      onClick={() => navigate(linkTo)}
+      onClick={() => linkTo && navigate(linkTo)}
     >
-      {icon && <Icon name={getIconType()} size={18} />}
+      {renderIcon()}
       {expanded && <span className={styles.itemLabel}>{label}</span>}
     </div>
   );

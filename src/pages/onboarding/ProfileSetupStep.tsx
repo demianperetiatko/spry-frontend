@@ -1,5 +1,5 @@
 import React from 'react';
-import Button from 'components/forms/Button/Button';
+import { Button } from 'components/forms';
 import { useProfile } from 'globals/hooks';
 import ProfileForm from 'pages/profile/ProfileForm';
 import styles from './OnboardingStep.module.scss';
