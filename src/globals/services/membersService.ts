@@ -27,7 +27,7 @@ export const membersService = {
       .catch(membersService._handleErrors);
   },
 
-  sendInvitations: (values: { emails: string[] }) => {
+  sendInvitations: (values: { emails: string[] }): Promise<AxiosResponse> => {
     return apiClient
       .post('/member/', values)
       .catch(membersService._handleErrors);
