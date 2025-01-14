@@ -27,7 +27,6 @@ import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
-import InviteMembers from './pages/invite-members/InviteMembers';
 import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
@@ -49,21 +48,6 @@ const router = createBrowserRouter([
       {
         path: 'signup',
         element: <SingUpPage />,
-      },
-    ],
-  },
-  {
-    path: '/onboarding',
-    loader: protectedLoader,
-    element: <OnboardingLayout />,
-    children: [
-      {
-        path: 'profile',
-        element: <ProfileSetupStep />,
-      },
-      {
-        path: 'invite-members',
-        element: <InviteMembersStep />,
       },
     ],
   },
@@ -155,8 +139,18 @@ const router = createBrowserRouter([
         ],
       },
       {
-        element: <InviteMembers />,
-        path: 'invite-members',
+        path: 'onboarding',
+        element: <OnboardingLayout />,
+        children: [
+          {
+            path: 'profile',
+            element: <ProfileSetupStep />,
+          },
+          {
+            path: 'invite-members',
+            element: <InviteMembersStep />,
+          },
+        ],
       },
     ],
   },
