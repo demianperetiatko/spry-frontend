@@ -26,15 +26,15 @@ const AgendaPage = () => {
         <AgendaHeader>
           <Heading2>Agenda</Heading2>
           <LinksContainer>
-            <Button type={'tertiary'}>How it works?</Button>
+            <Button variant={'tertiary'}>How it works?</Button>
             {!showMeeting && (
-              <Button type={'secondary'} onClick={() => toggleShowMeeting()}>
+              <Button variant={'secondary'} onClick={() => toggleShowMeeting()}>
                 Meetings w/o agenda
               </Button>
             )}
             <Button
               icon="RiAddLine"
-              type={'primary'}
+              variant={'primary'}
               onClick={() => navigate(`/agenda/add`)}
             />
           </LinksContainer>
@@ -63,7 +63,7 @@ const AgendaPage = () => {
             <LinksContainer>
               <Button
                 icon="RiCloseLine"
-                type="tertiary"
+                variant="tertiary"
                 onClick={() => toggleShowMeeting()}
               />
             </LinksContainer>

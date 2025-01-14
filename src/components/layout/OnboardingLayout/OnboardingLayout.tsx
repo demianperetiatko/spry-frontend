@@ -28,7 +28,7 @@ const OnboardingLayout = () => {
         <Button
           className={styles.signOutButton}
           onClick={() => navigate(link)}
-          type="tertiary"
+          variant="tertiary"
         >
           {text}
         </Button>

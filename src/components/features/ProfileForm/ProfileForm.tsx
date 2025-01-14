@@ -102,7 +102,7 @@ const ProfileForm = ({
           </div>
           {dirtyFields.name && (
             <Button
-              type="secondary"
+              variant="secondary"
               disabled={isPending}
               onClick={handleSubmit(onSubmit)}
               className={styles.saveButton}

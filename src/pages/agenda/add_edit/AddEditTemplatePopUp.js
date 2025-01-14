@@ -72,7 +72,7 @@ const AddEditTemplatePopUp = () => {
       onClose={handleClose}
       dialogControlButtons={
         <>
-          <Button type="secondary" onClick={handleClose}>
+          <Button variant="secondary" onClick={handleClose}>
             Cancel
           </Button>
           <Button onClick={handleSave}>Save</Button>

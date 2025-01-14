@@ -22,7 +22,7 @@ export default function ProfileSetupStep() {
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
           <Button
-            type="primary"
+            variant="primary"
             size="large"
             onClick={() => navigate('/onboarding/invite-members')}
           >

@@ -29,7 +29,7 @@ const Dialog: React.FC<DialogProps> = ({
           <div className={styles.buttonOverlay}>
             <Button
               icon="RiCloseLine"
-              type="tertiary"
+              variant="tertiary"
               size="small"
               onClick={onClose}
             />

@@ -7,7 +7,7 @@ type ButtonProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
@@ -17,7 +17,7 @@ const Button: FC<ButtonProps> = ({
   onClick,
   icon,
   disabled = false,
-  type = 'primary',
+  variant = 'primary',
   size = 'medium',
   children,
   className,
@@ -32,7 +32,7 @@ const Button: FC<ButtonProps> = ({
     <button
       className={classNames(
         styles.button,
-        styles[`button-${type}`],
+        styles[`button-${variant}`],
         styles[`button-${size}`],
         { [styles['button-disabled']]: disabled },
         { [styles[`button-icon-${size}`]]: !content },

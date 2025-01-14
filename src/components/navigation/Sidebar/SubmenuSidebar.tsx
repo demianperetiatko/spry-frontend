@@ -19,7 +19,7 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
     <div className={styles.container}>
       <div className={styles.header}>
         <Button
-          type="tertiary"
+          variant="tertiary"
           icon="RiArrowLeftSLine"
           onClick={() => navigate('/')}
         >

@@ -30,7 +30,7 @@ export const RowActions = <T extends Record<string, any>>({
     <div className={styles.rowActionsContainer}>
       <ButtonWithDropDown
         icon="RiMore2Fill"
-        type="secondary"
+        variant="secondary"
         size="medium"
         options={options}
         onSelect={handleChange}

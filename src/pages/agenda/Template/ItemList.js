@@ -51,7 +51,7 @@ const ItemList = () => {
           <ContainerHelp>
             <Body1>You have 4 upcoming meetings without agenda</Body1>
             <Helper>[Additional description]</Helper>
-            <Button type={'secondary'}>Show meetings w/o agenda</Button>
+            <Button variant={'secondary'}>Show meetings w/o agenda</Button>
           </ContainerHelp>
         </>
       )}

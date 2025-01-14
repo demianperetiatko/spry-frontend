@@ -38,11 +38,11 @@ const ProfilePage = () => {
           />
           <Divider className={styles.divider} />
           <div className={styles.buttonsContainer}>
-            <Button type="tertiary" onClick={handleLogout}>
+            <Button variant="tertiary" onClick={handleLogout}>
               Logout
             </Button>
             <Button
-              type="tertiary"
+              variant="tertiary"
               className={styles.deleteButton}
               onClick={handleDeleteAccount}
             >

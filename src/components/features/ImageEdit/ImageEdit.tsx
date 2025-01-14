@@ -32,7 +32,7 @@ const ImageEdit: React.FC<ImageEditProps> = ({
         <Button
           icon="RiEditLine"
           size="small"
-          type="secondary"
+          variant="secondary"
           className={styles.editButton}
           onClick={handleButtonClick}
         />

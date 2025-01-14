@@ -20,7 +20,7 @@ const ProfileItem = () => {
 
   return (
     <ButtonWithDropDown
-      type="secondary"
+      variant="secondary"
       size="medium"
       options={[
         { value: 'Settings', label: 'Profile settings' },

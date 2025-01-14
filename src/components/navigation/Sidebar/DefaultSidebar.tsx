@@ -33,7 +33,7 @@ const DefaultSidebar = (): JSX.Element => {
           <Button
             icon={isExpanded ? 'RiExpandLeftLine' : 'RiExpandRightLine'}
             onClick={toggleSideBar}
-            type="tertiary"
+            variant="tertiary"
           />
         )}
       </div>
