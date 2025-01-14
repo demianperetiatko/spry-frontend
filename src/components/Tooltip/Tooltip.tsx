@@ -6,9 +6,19 @@ import styles from './Tooltip.module.scss';
 
 type TooltipWrapperProps = TooltipProps & {
   children: React.ReactNode;
+  // prop to turn off tooltip
+  disabled?: boolean;
 };
 
-const TooltipWrapper = ({ children, ...props }: TooltipWrapperProps) => {
+const TooltipWrapper = ({
+  children,
+  disabled,
+  ...props
+}: TooltipWrapperProps) => {
+  if (disabled) {
+    return <>{children}</>;
+  }
+
   return (
     <Tooltip
       showArrow={false}
@@ -16,6 +26,7 @@ const TooltipWrapper = ({ children, ...props }: TooltipWrapperProps) => {
       mouseEnterDelay={0.2}
       {...props}
       classNames={{
+        root: styles.tooltip,
         body: styles.tooltipContainer,
       }}
     >

@@ -1,46 +1,129 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
+import { toast } from 'react-toastify';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
-import { mockMembers } from './mockMembers';
+import { RowActions } from 'components/DataTable/RowActions';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
-import { RowActions } from 'components/DataTable/RowActions';
+import { useMembers } from 'globals/hooks/useMembers';
+import { Member } from 'globals/types/Member';
+import { Input, Button } from 'components/forms';
+import styles from './MembersPage.module.scss';
+import InviteMembersDialog from './InviteMembersDialog/InviteMembersDialog';
 
 export default function MembersPage() {
+  const { membersList, deleteMember, inviteMembers, resendInvitation } =
+    useMembers();
+  const { data: members } = membersList.data;
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
+
+  const handleDelete = (id: number) => {
+    deleteMember
+      .mutateAsync(id)
+      .then(() => {
+        toast.success('Member deleted successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+
+  const handleSendInvitations = (emails: string[]) => {
+    inviteMembers
+      .mutateAsync({ emails })
+      .then(() => {
+        toast.success('Invitations sent successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      })
+      .finally(() => {
+        setIsInviteDialogOpen(false);
+      });
+  };
+
+  const handleResendInvitation = (id: number) => {
+    resendInvitation
+      .mutateAsync(id)
+      .then(() => {
+        toast.success('Invitation resent successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+
+  const getRowActions = (item: Member) => {
+    const actions = [
+      {
+        label: 'Edit',
+        handler: (item) => {
+          console.log(item, 'edit');
+        },
+      },
+      {
+        label: 'Delete',
+        handler: (item) => {
+          handleDelete(item.id);
+        },
+      },
+    ];
+    if (item.status === 'pending') {
+      actions.push({
+        label: 'Resend Invite',
+        handler: (item) => {
+          handleResendInvitation(item.id);
+        },
+      });
+    }
+    return actions;
+  };
+
+  const filteredMembers = useMemo(() => {
+    if (!searchQuery) {
+      return members;
+    }
+
+    return members.filter((member) => {
+      return (
+        (member.name &&
+          member.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        member.email.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    });
+  }, [members, searchQuery]);
+
+  const isTableLoading = [
+    membersList,
+    deleteMember,
+    inviteMembers,
+    resendInvitation,
+  ].some((q) => q.isPending);
+
   const statusMapping = {
-    Active: 'success',
-    'Invite pending': 'info',
-  };
-
-  type User = {
-    name?: string;
-    email: string;
-    pic?: string;
-  };
-
-  type Member = {
-    user: User;
-    department: string;
-    team: string;
-    wage: number;
-    status: string;
+    active: 'success',
+    pending: 'info',
   };
 
   const columns: Column<Member>[] = [
     {
-      key: 'user',
-      header: `Members (${mockMembers.length})`,
+      key: 'email',
+      header: `Members (${filteredMembers.length})`,
       align: 'left',
-      render: (user: User) => (
-        <UserChip userName={user.name} userPic={user.pic} email={user.email} />
+      render: (_, user: Member) => (
+        <UserChip
+          userName={user.name}
+          userPic={user.photo_url}
+          email={user.email}
+        />
       ),
     },
     {
       key: 'department',
       header: 'Department',
       align: 'left',
-      sortable: true,
     },
     {
       key: 'team',
@@ -48,14 +131,14 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'wage',
+      key: 'rate',
       header: 'Wage',
       align: 'center',
-      sortable: true,
-      render: (value) => `$${value}`,
+      // render: (value) => `$${value}`,
     },
     {
       key: 'status',
+      width: '128px',
       header: 'Status',
       align: 'left',
       render: (value: string) => (
@@ -65,25 +148,10 @@ export default function MembersPage() {
     {
       key: 'actions',
       header: '',
+      width: '100px',
       align: 'right',
       render: (_, item) => (
-        <RowActions
-          item={item}
-          actions={[
-            {
-              label: 'Edit',
-              handler: (item) => {
-                console.log(item, 'edit');
-              },
-            },
-            {
-              label: 'Delete',
-              handler: (item) => {
-                console.log(item, 'delete');
-              },
-            },
-          ]}
-        />
+        <RowActions item={item} actions={getRowActions(item)} />
       ),
     },
   ];
@@ -92,7 +160,32 @@ export default function MembersPage() {
     <>
       <PageHeader title="Members" />
       <PageContainer>
-        <DataTable data={mockMembers} columns={columns} />
+        <div className={styles.membersActions}>
+          <div>
+            <Input
+              placeholder="Search by name or email"
+              type="text"
+              size="medium"
+              containerClassName={styles.membersSearch}
+              icon="RiSearchLine"
+              onChange={setSearchQuery}
+              value={searchQuery}
+            />
+          </div>
+          <Button type="primary" onClick={() => setIsInviteDialogOpen(true)}>
+            Invite Members
+          </Button>
+        </div>
+        <DataTable
+          data={filteredMembers}
+          columns={columns}
+          isLoading={isTableLoading}
+        />
+        <InviteMembersDialog
+          isOpen={isInviteDialogOpen}
+          onClose={() => setIsInviteDialogOpen(false)}
+          onSend={handleSendInvitations}
+        />
       </PageContainer>
     </>
   );

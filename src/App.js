@@ -33,7 +33,15 @@ import ToastNotifications from 'components/ToastNotifications/ToastNotifications
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
-const queryClient = new QueryClient();
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: false,
+    },
+  },
+});
 
 const router = createBrowserRouter([
   {

@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/forms';
-import InviteMembersForm from '../invite-members/InviteMembersForm/InviteMembersForm';
-import { useInviteMembers } from '../invite-members/useInviteMembers';
 import { toast } from 'react-toastify';
 import styles from './OnboardingStep.module.scss';
 import classNames from 'classnames';
+import { useMembers } from 'globals/hooks/useMembers';
+import { InviteMembersForm } from 'components/features';
 
 const InviteMembersStep = () => {
   const navigate = useNavigate();
-  const { mutateAsync, isPending } = useInviteMembers();
+  const { inviteMembers } = useMembers(false);
   const [isEmailsValid, setIsEmailsValid] = useState<boolean>(false);
   const [parsedEmails, setParsedEmails] = useState<string[]>([]);
 
   const handleSendInvitationsClick = () => {
-    mutateAsync({ emails: parsedEmails })
+    inviteMembers
+      .mutateAsync({ emails: parsedEmails })
       .then(() => {
         toast.success('Invitations sent successfully');
         navigate('/team-view');
@@ -33,12 +34,14 @@ const InviteMembersStep = () => {
           [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.]
         </p>
-        <InviteMembersForm
-          onEmailsChange={(valid, emails) => {
-            setIsEmailsValid(valid);
-            setParsedEmails(emails);
-          }}
-        />
+        <div style={{ marginTop: '32px' }}>
+          <InviteMembersForm
+            onEmailsChange={(valid, emails) => {
+              setIsEmailsValid(valid);
+              setParsedEmails(emails);
+            }}
+          />
+        </div>
       </div>
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
@@ -57,7 +60,7 @@ const InviteMembersStep = () => {
           >
             {/* TODO: Implement isLoading for a Button */}
             <span className="t-subheader1">
-              {isPending ? 'Sending...' : 'Send invitations'}
+              {inviteMembers.isPending ? 'Sending...' : 'Send invitations'}
             </span>
           </Button>
         </div>

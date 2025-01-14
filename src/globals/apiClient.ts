@@ -23,6 +23,11 @@ type CustomErrorType = {
   }>;
 };
 
+export type DetailedErrors = {
+  status: number;
+  errors: Record<string, string>;
+};
+
 apiClient.interceptors.response.use(null, (error) => {
   // Do we need this?
   if (error.status === 422) {

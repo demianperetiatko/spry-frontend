@@ -4,7 +4,7 @@ import { RiUserLine } from '@remixicon/react';
 import styles from './Avatar.module.scss';
 
 type AvatarProps = {
-  src?: string;
+  src?: string | null;
   size?: 'small' | 'medium' | 'large';
   isRounded?: boolean;
   className?: string;
