@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import classNames from 'classnames';
 import { Outlet } from 'react-router-dom';
 import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react';
 
@@ -42,8 +43,9 @@ const LogInLayout = (): JSX.Element => {
   return (
     <div className={styles.mainContainer}>
       <div className={styles.leftBox}>
-        <div className={styles.styledDiv}>
-          <div className={styles.leftB} onClick={handleLeftClick}>
+        <div className={styles.contentContainer}>
+          <div className={classNames(styles.ellipse, styles.ellipseTop)} />
+          <div className={styles.leftButton} onClick={handleLeftClick}>
             <RiArrowLeftLine size={18} />
           </div>
           <div className={styles.commentsContainer}>
@@ -52,7 +54,7 @@ const LogInLayout = (): JSX.Element => {
             </div>
             <div className={styles.text}>{commentsData[currentIndex].text}</div>
             <a
-              className={styles.link}
+              className={classNames(styles.linkWithIcon, styles.link)}
               href={commentsData[currentIndex].link}
               target="_blank"
               rel="noreferrer"
@@ -61,9 +63,10 @@ const LogInLayout = (): JSX.Element => {
               <RiArrowRightLine size={18} />
             </a>
           </div>
-          <div className={styles.rightB} onClick={handleRightClick}>
+          <div className={styles.rightButton} onClick={handleRightClick}>
             <RiArrowRightLine size={18} />
           </div>
+          <div className={classNames(styles.ellipse, styles.ellipseBottom)} />
         </div>
       </div>
       <div className={styles.rightBox}>

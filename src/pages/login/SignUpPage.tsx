@@ -55,7 +55,10 @@ const SignupPage = (): JSX.Element => {
         </span>
         <span className={classNames(styles.signUp, styles.linksText)}>
           Already have an account?&nbsp;
-          <a href="/login" className={styles.customLink}>
+          <a
+            href="/login"
+            className={classNames(styles.linkWithIcon, styles.customLink)}
+          >
             Login <RiArrowRightLine size={14} />
           </a>
         </span>

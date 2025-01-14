@@ -24,7 +24,7 @@ const LoginPage = (): JSX.Element => {
     <div className={styles.loginContainer}>
       <img src={Logo} alt="Logo" className={styles.logoImage} />
       <div className={styles.textContainer}>
-        <div className={styles.textHeading}>Log in to get all the features</div>
+        <div className={styles.textHeading}>Log in</div>
         <div className={styles.googleLogin}>
           <GoogleSignInButton onClick={handleLogin} />
         </div>
@@ -52,7 +52,10 @@ const LoginPage = (): JSX.Element => {
         </span>
         <span className={classNames(styles.signUp, styles.linksText)}>
           Don't have an account?&nbsp;
-          <a href="/signup" className={styles.customLink}>
+          <a
+            href="/signup"
+            className={classNames(styles.linkWithIcon, styles.customLink)}
+          >
             Sign up <RiArrowRightLine size={14} />
           </a>
         </span>
