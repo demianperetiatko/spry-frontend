@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import DropDownGroup from './DropDownGroup';
 import styles from './DropDownMenu.module.scss';
+import DropDownItem from './DropDownItem';
 
 export type Option = {
   value: string | number;
@@ -31,7 +32,17 @@ const DropDownMenu = ({
   className,
 }: DropDownMenuProps): JSX.Element => {
   const hasOptions = options.length > 0;
-  const hasGroupedOptions = hasOptions && Array.isArray(options[0]);
+
+  const hasGroupedOptions = (
+    options: Option[] | Option[][],
+  ): options is Option[][] => {
+    return hasOptions && Array.isArray(options[0]);
+  };
+
+  // Filter out empty groups
+  const filteredOptions = Array.isArray(options[0])
+    ? (options as Option[][]).filter((group) => group.length > 0)
+    : options;
 
   return (
     <div
@@ -48,25 +59,35 @@ const DropDownMenu = ({
             {noOptionsMessage}
           </div>
         )}
-
-        {hasGroupedOptions ? (
-          (options as Option[][]).map((group, index) => (
+        {hasGroupedOptions(filteredOptions) ? (
+          filteredOptions.map((group: Option[], index: number) => (
             <DropDownGroup
               key={index}
-              options={group}
-              selectedValue={value}
-              size={size}
-              onSelect={onSelect}
-              showSeparator={index < options.length - 1}
-            />
+              showSeparator={index < filteredOptions.length - 1}
+            >
+              {group.map((option) => (
+                <DropDownItem
+                  key={option.value}
+                  option={option}
+                  isSelected={option.value === value}
+                  size={size}
+                  onSelect={onSelect}
+                />
+              ))}
+            </DropDownGroup>
           ))
         ) : (
-          <DropDownGroup
-            options={options as Option[]}
-            selectedValue={value}
-            size={size}
-            onSelect={onSelect}
-          />
+          <DropDownGroup>
+            {filteredOptions.map((option: Option) => (
+              <DropDownItem
+                key={option.value}
+                option={option}
+                isSelected={option.value === value}
+                size={size}
+                onSelect={onSelect}
+              />
+            ))}
+          </DropDownGroup>
         )}
       </div>
     </div>

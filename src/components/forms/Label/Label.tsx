@@ -17,12 +17,12 @@ const Label = ({
   if (!text) return null;
 
   return (
-    <span
+    <label
       className={classNames(styles.label, styles[size], className)}
       {...props}
     >
       {text}
-    </span>
+    </label>
   );
 };
 

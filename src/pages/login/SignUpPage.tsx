@@ -1,23 +1,24 @@
 import React from 'react';
 import classNames from 'classnames';
+import { toast } from 'react-toastify';
+import { authService } from 'globals/services/authService';
 import { RiArrowRightLine } from '@remixicon/react';
 import { GoogleSignInButton } from 'components/forms';
-import { getRequest } from 'globals/utils/api';
 import Logo from 'assets/images/logo_image.svg';
 
 import styles from './Auth.module.scss';
 
-type GoogleAuthResponse = {
-  uri: string;
-};
-
 const SignupPage = (): JSX.Element => {
   const handleSignUp = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    const result = await getRequest<GoogleAuthResponse>('/auth/google');
-    console.log(result);
-    if (result?.uri) {
-      window.location.assign(result.uri);
+    try {
+      const result = await authService.authWithGoogle();
+      if (result?.uri) {
+        window.location.assign(result.uri);
+      }
+    } catch (error) {
+      console.error('Error on signup:', error);
+      toast.error('Error on signup');
     }
   };
 

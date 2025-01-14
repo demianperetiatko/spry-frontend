@@ -1,36 +1,25 @@
-import React from 'react';
-import DropDownItem from './DropDownItem';
-import { Option } from './DropDownMenu';
+import React, { ReactElement } from 'react';
+import { DropDownItemProps } from './DropDownItem';
 import styles from './DropDownMenu.module.scss';
 
 type DropDownGroupProps = {
-  options: Option[];
-  selectedValue: Option['value'];
-  size: 'small' | 'medium' | 'large';
-  onSelect: (value: Option['value']) => void;
   showSeparator?: boolean;
+  children?:
+    | ReactElement<DropDownItemProps>
+    | ReactElement<DropDownItemProps>[]
+    | null;
 };
 
-const DropDownGroup = ({
-  options,
-  selectedValue,
-  size,
-  onSelect,
+const DropDownGroup: React.FC<DropDownGroupProps> = ({
   showSeparator = false,
-}: DropDownGroupProps): JSX.Element => {
+  children,
+}): JSX.Element | null => {
+  if (!children) return null;
   return (
-    <>
-      {options.map((option) => (
-        <DropDownItem
-          key={option.value}
-          option={option}
-          isSelected={option.value === selectedValue}
-          size={size}
-          onSelect={onSelect}
-        />
-      ))}
+    <div className={styles.dropdownGroup}>
+      {children}
       {showSeparator && <div className={styles.separator} />}
-    </>
+    </div>
   );
 };
 

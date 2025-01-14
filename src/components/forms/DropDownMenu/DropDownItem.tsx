@@ -4,7 +4,7 @@ import { Icon } from 'components/forms';
 import { Option } from './DropDownMenu';
 import styles from './DropDownMenu.module.scss';
 
-type DropDownItemProps = {
+export type DropDownItemProps = {
   option: Option;
   isSelected: boolean;
   size: 'small' | 'medium' | 'large';
