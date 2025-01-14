@@ -15,12 +15,6 @@
     &:hover {
       background-color: $color-yellow-55;
     }
-
-    &:disabled {
-      background-color: $color-neutral-20;
-      color: $color-neutral-50;
-      cursor: not-allowed;
-    }
   }
 
   &-secondary {
@@ -29,12 +23,6 @@
 
     &:hover {
       background-color: $color-neutral-30;
-    }
-
-    &:disabled {
-      background-color: $color-neutral-20;
-      color: $color-neutral-50;
-      cursor: not-allowed;
     }
   }
 
@@ -48,9 +36,13 @@
 
     &:disabled {
       background-color: transparent;
-      color: $color-neutral-50;
-      cursor: not-allowed;
     }
+  }
+
+  &:disabled {
+    background-color: $color-neutral-20;
+    color: $color-neutral-50;
+    cursor: not-allowed;
   }
 
   &-dark {
@@ -59,12 +51,6 @@
 
     &:hover {
       background-color: $color-neutral-70;
-    }
-
-    &:disabled {
-      background-color: $color-neutral-20;
-      color: $color-neutral-50;
-      cursor: not-allowed;
     }
   }
 
@@ -96,9 +82,5 @@
     &-large {
       padding: 11px;
     }
-  }
-
-  &-disabled {
-    pointer-events: none;
   }
 }

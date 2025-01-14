@@ -4,8 +4,8 @@ import Avatar from 'components/Avatar/Avatar';
 import styles from './UserChip.module.scss';
 
 type UserChipProps = {
-  userName?: string;
-  userPic?: string;
+  userName?: string | null;
+  userPic?: string | null;
   email?: string;
   size?: 'small' | 'medium' | 'large';
   className?: string;
