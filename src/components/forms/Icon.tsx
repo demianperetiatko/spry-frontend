@@ -4,7 +4,7 @@ import { ReactComponent as DollarSign } from 'assets/images/icons/dollar.svg';
 import { ReactComponent as DefaultLogo } from 'assets/images/default_logo.svg';
 import { ReactComponent as ChromeColor } from 'assets/images/icons/chrome-color.svg';
 import { ReactComponent as Facebook } from 'assets/images/icons/facebook.svg';
-import { ReactComponent as GoogleColor } from 'assets/images/icons/google color.svg';
+import { ReactComponent as GoogleColor } from 'assets/images/icons/google-color.svg';
 import { ReactComponent as Instagram } from 'assets/images/icons/instagram.svg';
 import { ReactComponent as Linkedin } from 'assets/images/icons/linkedin.svg';
 import { ReactComponent as X } from 'assets/images/icons/x.svg';
