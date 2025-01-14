@@ -14,7 +14,8 @@ import styles from './MembersPage.module.scss';
 import InviteMembersDialog from './InviteMembersDialog/InviteMembersDialog';
 
 export default function MembersPage() {
-  const { membersList, deleteMember, inviteMembers } = useMembers();
+  const { membersList, deleteMember, inviteMembers, resendInvitation } =
+    useMembers();
   const { data: members } = membersList.data;
   const [searchQuery, setSearchQuery] = useState('');
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
@@ -44,6 +45,43 @@ export default function MembersPage() {
       });
   };
 
+  const handleResendInvitation = (id: number) => {
+    resendInvitation
+      .mutateAsync(id)
+      .then(() => {
+        toast.success('Invitation resent successfully');
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+
+  const getRowActions = (item: Member) => {
+    const actions = [
+      {
+        label: 'Edit',
+        handler: (item) => {
+          console.log(item, 'edit');
+        },
+      },
+      {
+        label: 'Delete',
+        handler: (item) => {
+          handleDelete(item.id);
+        },
+      },
+    ];
+    if (item.status === 'pending') {
+      actions.push({
+        label: 'Resend Invite',
+        handler: (item) => {
+          handleResendInvitation(item.id);
+        },
+      });
+    }
+    return actions;
+  };
+
   const filteredMembers = useMemo(() => {
     if (!searchQuery) {
       return members;
@@ -58,9 +96,12 @@ export default function MembersPage() {
     });
   }, [members, searchQuery]);
 
-  const isTableLoading = [membersList, deleteMember, inviteMembers].some(
-    (q) => q.isPending,
-  );
+  const isTableLoading = [
+    membersList,
+    deleteMember,
+    inviteMembers,
+    resendInvitation,
+  ].some((q) => q.isPending);
 
   const statusMapping = {
     active: 'success',
@@ -111,23 +152,7 @@ export default function MembersPage() {
       width: '100px',
       align: 'right',
       render: (_, item) => (
-        <RowActions
-          item={item}
-          actions={[
-            {
-              label: 'Edit',
-              handler: (item) => {
-                console.log(item, 'edit');
-              },
-            },
-            {
-              label: 'Delete',
-              handler: (item) => {
-                handleDelete(item.id);
-              },
-            },
-          ]}
-        />
+        <RowActions item={item} actions={getRowActions(item)} />
       ),
     },
   ];

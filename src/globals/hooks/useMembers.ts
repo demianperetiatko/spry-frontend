@@ -21,6 +21,10 @@ export const useMembers = (fetchList = true) => {
     },
   });
 
+  const resendInvitation = useMutation({
+    mutationFn: membersService.resendInvitation,
+  });
+
   const deleteMember = useMutation({
     mutationFn: membersService.deleteMember,
     onSuccess: () => {
@@ -31,6 +35,7 @@ export const useMembers = (fetchList = true) => {
   return {
     membersList,
     inviteMembers,
+    resendInvitation,
     deleteMember,
   };
 };
