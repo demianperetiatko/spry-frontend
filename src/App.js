@@ -143,6 +143,10 @@ const router = createBrowserRouter([
         element: <OnboardingLayout />,
         children: [
           {
+            index: true,
+            element: <Navigate to="/profile" replace />,
+          },
+          {
             path: 'profile',
             element: <ProfileSetupStep />,
           },
