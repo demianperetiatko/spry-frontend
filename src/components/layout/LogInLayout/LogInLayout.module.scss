@@ -65,7 +65,9 @@
   border-radius: 8px;
   border: 1px solid #ffffff66;
   color: $color-neutral-15;
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
   cursor: pointer;
 
   &:hover {
