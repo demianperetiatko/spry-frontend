@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { ImageEdit } from 'components';
+import { ImageEdit } from 'components/features';
 import { Input, Button } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
 

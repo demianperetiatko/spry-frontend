@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import ButtonWithDropDown from 'components/forms/Button/ButtonWithDropDown';
-import { UserChip } from 'components/index';
+import { UserChip } from 'components/features';
 import { useProfile } from 'globals/hooks';
 import styles from './ProfileItem.module.scss';
 

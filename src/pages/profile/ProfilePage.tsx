@@ -4,7 +4,7 @@ import { Divider, PageContainer } from 'components';
 import { Button } from 'components/forms';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import { useProfile } from 'globals/hooks';
-import ProfileForm from './ProfileForm';
+import { ProfileForm } from 'components/features';
 
 import styles from './ProfilePage.module.scss';
 

@@ -3,7 +3,7 @@ import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
 import { mockMembers } from './mockMembers';
-import UserChip from 'components/UserChip/UserChip';
+import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { RowActions } from 'components/DataTable/RowActions';
 

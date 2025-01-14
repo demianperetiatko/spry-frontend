@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from 'components/forms';
 import { useProfile } from 'globals/hooks';
-import ProfileForm from 'pages/profile/ProfileForm';
+import { ProfileForm } from 'components/features';
 import styles from './OnboardingStep.module.scss';
 import { useNavigate } from 'react-router-dom';
 
