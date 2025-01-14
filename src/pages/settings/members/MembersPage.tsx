@@ -172,7 +172,7 @@ export default function MembersPage() {
               value={searchQuery}
             />
           </div>
-          <Button type="primary" onClick={() => setIsInviteDialogOpen(true)}>
+          <Button variant="primary" onClick={() => setIsInviteDialogOpen(true)}>
             Invite Members
           </Button>
         </div>
