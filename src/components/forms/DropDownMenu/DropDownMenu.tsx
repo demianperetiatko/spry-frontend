@@ -1,18 +1,18 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import Icon from '../Icon';
+import DropDownGroup from './DropDownGroup';
 import styles from './DropDownMenu.module.scss';
 
-type Option = {
+export type Option = {
   value: string | number;
   label: string;
   icon?: string;
 };
 
 type DropDownMenuProps = {
-  value?: string | number;
+  value?: Option['value'];
   options: Option[][] | Option[];
-  onSelect: (value: string | number) => void;
+  onSelect: (value: Option['value']) => void;
   size?: 'small' | 'medium' | 'large';
   align?: 'left' | 'right';
   direction?: 'up' | 'down';
@@ -30,33 +30,8 @@ const DropDownMenu = ({
   noOptionsMessage = 'No options available',
   className,
 }: DropDownMenuProps): JSX.Element => {
-  const renderOptions = (optionGroup: Option[], isLastGroup: boolean) => (
-    <>
-      {optionGroup.map((option) => (
-        <Fragment key={option.value}>
-          <div
-            className={classNames(styles.item, styles[size], {
-              [styles.selected]: option.value === value,
-            })}
-            onClick={() => onSelect(option.value)}
-          >
-            <div className={styles.itemLabel}>
-              {option.icon && (
-                <Icon
-                  className={styles.itemIcon}
-                  name={option.icon}
-                  size={18}
-                />
-              )}
-              <p className="t-body2">{option.label}</p>
-            </div>
-            {option.value === value && <Icon size={18} name="RiCheckLine" />}
-          </div>
-        </Fragment>
-      ))}
-      {!isLastGroup && <div className={styles.separator} />}
-    </>
-  );
+  const hasOptions = options.length > 0;
+  const hasGroupedOptions = hasOptions && Array.isArray(options[0]);
 
   return (
     <div
@@ -68,16 +43,30 @@ const DropDownMenu = ({
       )}
     >
       <div className={styles.menu}>
-        {options.length === 0 ? (
+        {!hasOptions && (
           <div className={classNames(styles.item, styles[size])}>
             {noOptionsMessage}
           </div>
-        ) : Array.isArray(options[0]) ? (
-          (options as Option[][]).map((optionGroup, index) =>
-            renderOptions(optionGroup, index === options.length - 1),
-          )
+        )}
+
+        {hasGroupedOptions ? (
+          (options as Option[][]).map((group, index) => (
+            <DropDownGroup
+              key={index}
+              options={group}
+              selectedValue={value}
+              size={size}
+              onSelect={onSelect}
+              showSeparator={index < options.length - 1}
+            />
+          ))
         ) : (
-          renderOptions(options as Option[], true)
+          <DropDownGroup
+            options={options as Option[]}
+            selectedValue={value}
+            size={size}
+            onSelect={onSelect}
+          />
         )}
       </div>
     </div>
