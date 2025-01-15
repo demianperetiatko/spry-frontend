@@ -61,10 +61,7 @@ const DropDownMenu = ({
         )}
         {hasGroupedOptions(filteredOptions) ? (
           filteredOptions.map((group: Option[], index: number) => (
-            <DropDownGroup
-              key={index}
-              showSeparator={index < filteredOptions.length - 1}
-            >
+            <DropDownGroup key={index}>
               {group.map((option) => (
                 <DropDownItem
                   key={option.value}
