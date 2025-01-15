@@ -152,7 +152,7 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Navigate to="/profile" replace />,
+            element: <Navigate to="profile" replace />,
           },
           {
             path: 'profile',

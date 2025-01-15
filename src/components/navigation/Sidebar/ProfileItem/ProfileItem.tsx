@@ -28,6 +28,7 @@ const ProfileItem = () => {
       ]}
       onSelect={handleSelect}
       className={styles.profileItem}
+      align="left"
       direction="up"
     >
       <UserChip

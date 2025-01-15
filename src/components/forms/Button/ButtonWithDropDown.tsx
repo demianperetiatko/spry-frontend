@@ -15,6 +15,7 @@ type ButtonWithDropDownProps = {
   options?: Option[];
   children?: ReactNode;
   direction?: 'up' | 'down';
+  align?: 'left' | 'right';
   className?: string;
 };
 
@@ -27,6 +28,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   options = [],
   children,
   direction = 'down',
+  align = 'right',
   className,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +60,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
           options={options}
           onSelect={selectOption}
           size={size}
+          align={align}
           direction={direction}
         />
       )}
