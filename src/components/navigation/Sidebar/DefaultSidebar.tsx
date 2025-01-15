@@ -52,7 +52,9 @@ const DefaultSidebar = (): JSX.Element => {
           </Fragment>
         ))}
       </div>
-      <div className={styles.footer}>
+      <div
+        className={classNames(styles.footer, { [styles.expanded]: isExpanded })}
+      >
         <SidebarItem
           icon={settingsItem?.icon}
           label={settingsItem?.label}

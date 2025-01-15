@@ -32,6 +32,11 @@
   margin: 0 16px 16px 16px;
   position: absolute;
   bottom: 0;
+  width: 38px;
+
+  &.expanded {
+    width: 192px;
+  }
 }
 
 .separator {
