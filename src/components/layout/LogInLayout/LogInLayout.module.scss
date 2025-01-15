@@ -110,8 +110,9 @@
 }
 
 .bigText {
-  font-family: 'Inter';
+  font-family: 'SharpGrotesk-Medium20', 'Inter', sans-serif;
   font-size: 8vh;
+  letter-spacing: 0.03em;
   color: $color-neutral-0;
   font-weight: 500;
   line-height: 82px;
