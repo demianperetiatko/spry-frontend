@@ -7,8 +7,7 @@ export { default as PageContainer } from './layout/PageContainer/PageContainer';
 
 // Image components
 export { default as Avatar } from './Avatar/Avatar';
-export { default as ImageEdit } from './ImageEdit/ImageEdit';
-export { default as UserChip } from './UserChip/UserChip';
 
-// Other components
+// Modal components
 export { default as Tooltip } from './Tooltip/Tooltip';
+export { default as Dialog } from './Dialog/Dialog';

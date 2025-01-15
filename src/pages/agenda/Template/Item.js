@@ -33,7 +33,7 @@ const Item = ({ template_id, name, description }) => {
         {isHover && (
           <ButtonWithDropDown
             icon="RiMore2Line"
-            type="secondary"
+            variant="secondary"
             size="small"
             options={options}
             onClick={handleChange}

@@ -10,7 +10,7 @@ type ButtonWithDropDownProps = {
   onSelect: (value: any) => void;
   icon?: string;
   disabled?: boolean;
-  type?: 'primary' | 'secondary' | 'tertiary' | 'dark';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'dark';
   size?: 'small' | 'medium' | 'large';
   options?: Option[];
   children?: ReactNode;
@@ -22,7 +22,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   onSelect,
   icon,
   disabled = false,
-  type = 'primary',
+  variant = 'primary',
   size = 'medium',
   options = [],
   children,
@@ -36,7 +36,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   const containerRef = React.createRef<HTMLDivElement>();
   useOnClickOutside(containerRef, () => setIsOpen(false));
 
-  const selectOption = (value) => {
+  const selectOption = (value: string) => {
     onSelect(value);
     setIsOpen(!isOpen);
   };
@@ -46,7 +46,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
       <Button
         icon={icon}
         disabled={disabled}
-        type={type}
+        variant={variant}
         size={size}
         onClick={toggleDropdownVisibility}
         className={className}

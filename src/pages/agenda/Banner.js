@@ -24,10 +24,14 @@ const Banner = () => {
           </Body2>
         </BannerDescription>
       </BannerText>
-      <Button type="dark" icon="RiChromeLine">
+      <Button variant="dark" icon="RiChromeLine">
         Get Chrome extension
       </Button>
-      <Button type="tertiary" icon="RiCloseLine" onClick={handleShowBanner} />
+      <Button
+        variant="tertiary"
+        icon="RiCloseLine"
+        onClick={handleShowBanner}
+      />
     </BannerContainer>
   );
 };

@@ -1,0 +1,141 @@
+@use 'styles/colors' as *;
+
+.mainContainer {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.leftBox {
+  height: auto;
+  width: 50%;
+  position: relative;
+  background-color: #140027;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.rightBox {
+  width: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+}
+
+.link {
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 21px;
+  color: $color-neutral-0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+
+  &:hover {
+    color: #ffcf40;
+  }
+
+  svg {
+    margin-left: 8px;
+  }
+}
+
+.linkWithIcon {
+  display: inline-flex;
+  align-items: end;
+}
+
+.leftButton,
+.rightButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #ffffff66;
+  color: $color-neutral-15;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.commentsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 464px;
+}
+
+.text {
+  text-align: center;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  font-family: 'Inter';
+  color: $color-neutral-0;
+  margin-top: 8px;
+  letter-spacing: 0.01em;
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px;
+  width: 100%;
+
+  @media (max-width: 1400px) {
+    flex-direction: column;
+    height: 100%;
+  }
+}
+
+.bigText {
+  font-family: 'SharpGrotesk-Medium20', 'Inter', sans-serif;
+  font-size: 8vh;
+  letter-spacing: 0.03em;
+  color: $color-neutral-0;
+  font-weight: 500;
+  line-height: 82px;
+}
+
+.ellipse {
+  position: absolute;
+
+  filter: blur(150.2px);
+  border: 158.34px solid;
+  border-image-source: linear-gradient(
+    180deg,
+    rgba(152, 103, 228, 0.45) 0%,
+    rgba(255, 188, 5, 0.45) 100%
+  );
+}
+
+.ellipseTop {
+  right: 10%;
+  top: -50%;
+}
+
+.ellipseBottom {
+  left: -10%;
+  bottom: -30%;
+}

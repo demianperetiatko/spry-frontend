@@ -1,7 +1,7 @@
 import React from 'react';
-import Button from 'components/forms/Button/Button';
+import { Button } from 'components/forms';
 import { useProfile } from 'globals/hooks';
-import ProfileForm from 'pages/profile/ProfileForm';
+import { ProfileForm } from 'components/features';
 import styles from './OnboardingStep.module.scss';
 import { useNavigate } from 'react-router-dom';
 
@@ -22,7 +22,7 @@ export default function ProfileSetupStep() {
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
           <Button
-            type="primary"
+            variant="primary"
             size="large"
             onClick={() => navigate('/onboarding/invite-members')}
           >

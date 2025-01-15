@@ -1,0 +1,37 @@
+@use 'styles/colors' as *;
+
+.tabsContainer {
+  display: flex;
+}
+
+.tabContainer {
+  height: 42px;
+  margin: 0 8px;
+  cursor: pointer;
+
+  &.selected {
+    color: $color-neutral-80;
+  }
+
+  &:not(.selected) {
+    color: $color-neutral-70;
+  }
+}
+
+.textContainer {
+  padding: 4px 8px;
+  margin-bottom: 6px;
+
+  &:hover {
+    background-color: $color-neutral-25;
+    border-radius: 6px;
+  }
+}
+
+.border {
+  height: 4px;
+  background-color: $color-neutral-70;
+  border-radius: 2px 2px 0 0;
+  width: 40px;
+  margin: 0 auto;
+}

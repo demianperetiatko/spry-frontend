@@ -1,30 +1,32 @@
 import React, { Fragment } from 'react';
-import styled from 'styled-components';
-import SidebarItem from './SidebarItem';
-import { Button } from 'components/forms';
-import { SideBarMenuItem } from 'components/navigation/Sidebar/types';
+import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
-import { Heading3 } from 'styles/Typography';
+import { Button } from 'components/forms';
+import SidebarItem from './SidebarItem/SidebarItem';
 
-const SubmenuSidebar = ({
-  selectedItem,
-}: {
+import styles from './Sidebar.module.scss';
+
+import { SideBarMenuItem } from './types';
+
+type SubmenuSidebarProps = {
   selectedItem: SideBarMenuItem;
-}): JSX.Element => {
+};
+
+const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
   const navigate = useNavigate();
 
   return (
-    <SidebarContainer>
-      <SidebarHeader>
+    <div className={styles.container}>
+      <div className={styles.header}>
         <Button
-          type="tertiary"
+          variant="tertiary"
           icon="RiArrowLeftSLine"
           onClick={() => navigate('/')}
         >
-          <Heading3>{selectedItem.label}</Heading3>
+          <h3>{selectedItem.label}</h3>
         </Button>
-      </SidebarHeader>
-      <SidebarMenu>
+      </div>
+      <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (
           <Fragment key={item.path}>
             <SidebarItem
@@ -33,36 +35,12 @@ const SubmenuSidebar = ({
               label={item.label}
               expanded={true}
             />
-            {item.separate && <Separator />}
+            {item.separate && <div className={styles.separator} />}
           </Fragment>
         ))}
-      </SidebarMenu>
-    </SidebarContainer>
+      </div>
+    </div>
   );
 };
 
 export default SubmenuSidebar;
-
-const SidebarContainer = styled.div``;
-
-const SidebarHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 16px 16px 0 16px;
-  padding-bottom: 20px;
-`;
-
-const SidebarMenu = styled.div`
-  flex: 1;
-  margin: 0 16px;
-  min-width: 192px;
-`;
-
-const Separator = styled.div`
-  border-bottom: 1px solid #e3e3e5;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin: 16px 0;
-`;

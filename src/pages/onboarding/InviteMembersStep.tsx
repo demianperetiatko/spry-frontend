@@ -46,14 +46,14 @@ const InviteMembersStep = () => {
       <div className={styles.footer}>
         <div className={styles.footerContainer}>
           <Button
-            type="tertiary"
+            variant="tertiary"
             size="large"
             onClick={() => navigate('/team-view')}
           >
             Skip this step
           </Button>
           <Button
-            type="primary"
+            variant="primary"
             disabled={!isEmailsValid}
             size="large"
             onClick={() => handleSendInvitationsClick()}

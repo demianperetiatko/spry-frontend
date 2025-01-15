@@ -1,8 +1,8 @@
-import Dialog from 'components/Dialog/Dialog';
-import { InviteMembersForm } from 'components/features';
-import Button from 'components/forms/Button/Button';
-import TooltipWrapper from 'components/Tooltip/Tooltip';
 import React, { useState } from 'react';
+import { Dialog } from 'components';
+import { InviteMembersForm } from 'components/features';
+import { Button } from 'components/forms';
+import { Tooltip as TooltipWrapper } from 'components';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -18,14 +18,14 @@ export default function InviteMembersDialog({
   const [emails, setEmails] = useState<string[]>([]);
   const [isValid, setIsValid] = useState<boolean>(false);
 
-  const onEmailsChange = (isValid, emails: string[]) => {
+  const onEmailsChange = (isValid: boolean, emails: string[]) => {
     setIsValid(isValid);
     setEmails(emails);
   };
 
   const dialogButtons = (
     <>
-      <Button type="secondary" onClick={onClose}>
+      <Button variant="secondary" onClick={onClose}>
         Cancel
       </Button>
       <TooltipWrapper
@@ -33,7 +33,7 @@ export default function InviteMembersDialog({
         disabled={isValid}
       >
         <Button
-          type="primary"
+          variant="primary"
           onClick={() => onSend(emails)}
           disabled={!isValid}
         >

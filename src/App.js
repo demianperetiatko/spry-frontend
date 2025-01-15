@@ -6,12 +6,12 @@ import {
   Navigate,
 } from 'react-router-dom';
 
-import LogInLayout from 'components/layout/LogInLayout';
-import LogInPage from 'pages/login/logIn';
-import SingUpPage from 'pages/login/signUp';
+import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
+import LogInPage from 'pages/login/LogInPage';
+import SingUpPage from 'pages/login/SignUpPage';
 
-import ProtectedLayout from 'components/layout/ProtectedLayout';
-import TeamLayout from 'components/layout/TeamLayout';
+import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
+import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
 import OverviewPage from 'pages/team_view/overview';
@@ -56,21 +56,6 @@ const router = createBrowserRouter([
       {
         path: 'signup',
         element: <SingUpPage />,
-      },
-    ],
-  },
-  {
-    path: '/onboarding',
-    loader: protectedLoader,
-    element: <OnboardingLayout />,
-    children: [
-      {
-        path: 'profile',
-        element: <ProfileSetupStep />,
-      },
-      {
-        path: 'invite-members',
-        element: <InviteMembersStep />,
       },
     ],
   },
@@ -158,6 +143,24 @@ const router = createBrowserRouter([
                 element: <ProfilePage />,
               },
             ],
+          },
+        ],
+      },
+      {
+        path: 'onboarding',
+        element: <OnboardingLayout />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to="/profile" replace />,
+          },
+          {
+            path: 'profile',
+            element: <ProfileSetupStep />,
+          },
+          {
+            path: 'invite-members',
+            element: <InviteMembersStep />,
           },
         ],
       },

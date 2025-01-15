@@ -1,15 +1,14 @@
 import React, { useMemo, useState } from 'react';
+import { toast } from 'react-toastify';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
-import UserChip from 'components/UserChip/UserChip';
-import Pill from 'components/Pill/Pill';
 import { RowActions } from 'components/DataTable/RowActions';
+import { UserChip } from 'components/features';
+import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
-import { toast } from 'react-toastify';
-import Input from 'components/forms/Input/Input';
-import Button from 'components/forms/Button/Button';
+import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import InviteMembersDialog from './InviteMembersDialog/InviteMembersDialog';
 
@@ -173,7 +172,7 @@ export default function MembersPage() {
               value={searchQuery}
             />
           </div>
-          <Button type="primary" onClick={() => setIsInviteDialogOpen(true)}>
+          <Button variant="primary" onClick={() => setIsInviteDialogOpen(true)}>
             Invite Members
           </Button>
         </div>

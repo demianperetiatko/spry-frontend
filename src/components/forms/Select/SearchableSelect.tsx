@@ -61,7 +61,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
     .find((option) => option.value === selectedValue);
 
   return (
-    <div className={styles['select-container']} ref={selectRef}>
+    <div className={styles.selectContainer} ref={selectRef}>
       <Input
         size={size}
         value={!isOpen && selectedOption ? selectedOption.label : searchTerm}

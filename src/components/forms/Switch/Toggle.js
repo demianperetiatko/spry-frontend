@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
-import SwitchLabel from './SwitchLabel';
+import { Label } from 'components/forms';
 
 const Toggle = ({ label, value, onChange }) => {
   return (
     <ToggleContainer>
-      <SwitchLabel text={label} />
+      <Label text={label} />
     </ToggleContainer>
   );
 };

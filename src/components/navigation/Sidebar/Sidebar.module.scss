@@ -1,0 +1,43 @@
+@use 'styles/colors' as *;
+
+.container {
+  height: 100%;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 16px 0 16px;
+  padding-bottom: 20px;
+}
+
+.defaultHeader {
+  margin-left: 20px;
+}
+
+.menu {
+  flex: 1;
+  margin: 0 16px;
+  transition: min-width 0.2s ease;
+  min-width: 38px;
+
+  &.expanded {
+    min-width: 192px;
+  }
+}
+
+.footer {
+  margin: 0 16px 16px 16px;
+  position: absolute;
+  bottom: 0;
+}
+
+.separator {
+  border-bottom: 1px solid $color-neutral-30;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 16px 0;
+}

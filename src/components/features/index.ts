@@ -1,3 +1,4 @@
-import InviteMembersForm from './InviteMembersForm/InviteMembersForm';
-
-export { InviteMembersForm };
+export { default as ImageEdit } from './ImageEdit/ImageEdit';
+export { default as ProfileForm } from './ProfileForm/ProfileForm';
+export { default as UserChip } from './UserChip/UserChip';
+export { default as InviteMembersForm } from './InviteMembersForm/InviteMembersForm';

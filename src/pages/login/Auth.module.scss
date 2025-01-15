@@ -1,0 +1,76 @@
+@use 'styles/colors' as *;
+
+.loginContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.logoImage {
+  width: 132px;
+  height: 24px;
+  margin-top: 50px;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.textHeading {
+  font-family: 'SharpGrotesk-Medium20', 'Inter', sans-serif;
+  font-size: 3.5vh;
+  color: $color-neutral-80;
+}
+
+.googleLogin {
+  margin-top: 40px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+}
+
+.linksText {
+  font-family: 'Inter';
+  color: $color-neutral-70;
+  font-weight: 400;
+  font-size: 2vh;
+  text-align: center;
+}
+
+.terms {
+  margin-bottom: 56px;
+}
+
+.signUp {
+  margin-bottom: 24px;
+
+  & svg {
+    margin-left: 4px;
+  }
+}
+
+.linkWithIcon {
+  display: inline-flex;
+  align-items: end;
+}
+
+.customLink {
+  text-decoration: none;
+  color: $color-blue-70;
+  font-family: 'Inter';
+  cursor: pointer;
+
+  &:hover {
+    color: $color-blue-80;
+  }
+}

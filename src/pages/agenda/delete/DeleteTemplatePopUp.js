@@ -56,10 +56,10 @@ const DeleteTemplatePopUp = () => {
       onClose={() => handleClose()}
       dialogControlButtons={
         <>
-          <Button type="secondary" onClick={handleClose}>
+          <Button variant="secondary" onClick={handleClose}>
             Cancel
           </Button>
-          <Button type="dark" onClick={handleDelete}>
+          <Button variant="dark" onClick={handleDelete}>
             Delete
           </Button>
         </>
