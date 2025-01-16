@@ -33,27 +33,7 @@ const LoginPage = (): JSX.Element => {
         </div>
       </div>
       <div className={styles.links}>
-        <span className={classNames(styles.terms, styles.linksText)}>
-          By using Spry Plan you agree to the{' '}
-          <a
-            className={styles.customLink}
-            href="https://spryplan.com/terms_of_use"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Terms of Use{' '}
-          </a>
-          and{' '}
-          <a
-            className={styles.customLink}
-            href="https://spryplan.com/privacy_policy"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Privacy Policy
-          </a>
-        </span>
-        <span className={classNames(styles.signUp, styles.linksText)}>
+        <span className={classNames(styles.authLink, styles.linksText)}>
           Don't have an account?&nbsp;
           <a
             href="/signup"

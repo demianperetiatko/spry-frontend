@@ -6,7 +6,7 @@ const GoogleSignInButton = ({ onClick }) => {
   return (
     <button type="button" className={styles.button} onClick={onClick}>
       <Icon name="google-color" size={18} />
-      <span className={styles.text}>Sign in with Google</span>
+      <span className={styles.text}>Continue with Google</span>
     </button>
   );
 };

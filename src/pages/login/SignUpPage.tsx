@@ -34,6 +34,15 @@ const SignupPage = (): JSX.Element => {
         </div>
       </div>
       <div className={styles.links}>
+        <span className={classNames(styles.authLink, styles.linksText)}>
+          Already have an account?&nbsp;
+          <a
+            href="/login"
+            className={classNames(styles.linkWithIcon, styles.customLink)}
+          >
+            Login <RiArrowRightLine size={14} />
+          </a>
+        </span>
         <span className={classNames(styles.terms, styles.linksText)}>
           By using Spry Plan you agree to the{' '}
           <a
@@ -52,15 +61,6 @@ const SignupPage = (): JSX.Element => {
             rel="noreferrer"
           >
             Privacy Policy
-          </a>
-        </span>
-        <span className={classNames(styles.signUp, styles.linksText)}>
-          Already have an account?&nbsp;
-          <a
-            href="/login"
-            className={classNames(styles.linkWithIcon, styles.customLink)}
-          >
-            Login <RiArrowRightLine size={14} />
           </a>
         </span>
       </div>
