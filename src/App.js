@@ -23,6 +23,7 @@ import DeleteTemplatePopUp from 'pages/agenda/delete/DeleteTemplatePopUp';
 import FeedbackLoop from 'pages/FeedbackLoop';
 import PersonalView from 'pages/PersonalView';
 import MembersPage from 'pages/settings/members/MembersPage';
+import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
@@ -128,7 +129,7 @@ const router = createBrowserRouter([
               },
               {
                 path: 'teams',
-                element: <h3>Teams</h3>,
+                element: <TeamsPage />,
               },
               {
                 path: 'departments',
