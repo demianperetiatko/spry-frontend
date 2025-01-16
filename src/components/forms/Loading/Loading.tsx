@@ -4,22 +4,24 @@ import styles from './Loading.module.scss';
 
 type LoadingProps = {
   isLoading: boolean;
-  className?: string;
+  wrapperClassName?: string;
+  overlay?: boolean;
 };
 
 const Loading = ({
   isLoading,
-  className,
+  wrapperClassName,
+  overlay = false,
 }: LoadingProps): JSX.Element | null => {
   if (!isLoading) return null;
 
-  return (
-    <div className={classNames(styles.container, className)}>
-      <div className={styles.wrapper}>
-        <div className={styles.spinner} />
-      </div>
+  const loader = (
+    <div className={classNames(styles.wrapper, wrapperClassName)}>
+      <div className={styles.spinner} />
     </div>
   );
+
+  return overlay ? <div className={styles.overlay}>{loader}</div> : loader;
 };
 
 export default Loading;
