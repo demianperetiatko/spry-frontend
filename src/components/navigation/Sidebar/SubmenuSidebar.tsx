@@ -17,14 +17,14 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
+      <div className={classNames(styles.header, styles.submenuHeader)}>
         <Button
           variant="tertiary"
           icon="RiArrowLeftSLine"
           onClick={() => navigate('/')}
-        >
-          <h3>{selectedItem.label}</h3>
-        </Button>
+          className={styles.backButton}
+        />
+        <h3>{selectedItem.label}</h3>
       </div>
       <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (
