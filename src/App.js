@@ -27,12 +27,13 @@ import NotFound from 'pages/NotFound';
 
 import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
-import apiClient from 'globals/apiClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
+import { authService } from 'globals/services/authService';
+import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -181,8 +182,8 @@ function App() {
 
 async function loginLoader() {
   try {
-    await apiClient.get('/auth/');
-    // await getRequest('/auth/');
+    const profile = await authService.auth();
+    queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
     return redirect('/');
   } catch (error) {
     return null;
@@ -191,7 +192,8 @@ async function loginLoader() {
 
 async function protectedLoader() {
   try {
-    await apiClient.get('/auth/');
+    const profile = await authService.auth();
+    queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
     return null;
   } catch (error) {
     return redirect('/login');
