@@ -8,6 +8,7 @@ import { Input, Button } from 'components/forms';
 import styles from './TeamsPage.module.scss';
 import { Team } from 'globals/types/Team';
 import { mockTeams } from './mockTeams';
+import { NoContentPanel } from 'components/features';
 
 export default function TeamsPage() {
   // const { teamsList } = useTeams();
@@ -83,27 +84,38 @@ export default function TeamsPage() {
     <>
       <PageHeader title="Teams" />
       <PageContainer>
-        <div className={styles.teamActions}>
-          <div>
-            <Input
-              placeholder="Search by name or email"
-              type="text"
-              size="medium"
-              containerClassName={styles.searchInput}
-              icon="RiSearchLine"
-              onChange={setSearchQuery}
-              value={searchQuery}
-            />
-          </div>
-          <Button
-            icon="RiAddFill"
-            variant="primary"
-            onClick={() => handleCreateTeam()}
-          >
-            Create Team
-          </Button>
-        </div>
-        <DataTable data={filteredTeams} columns={columns} />
+        {teamsList.length ? (
+          <>
+            <div className={styles.teamActions}>
+              <div>
+                <Input
+                  placeholder="Search by name or email"
+                  type="text"
+                  size="medium"
+                  containerClassName={styles.searchInput}
+                  icon="RiSearchLine"
+                  onChange={setSearchQuery}
+                  value={searchQuery}
+                />
+              </div>
+              <Button
+                icon="RiAddFill"
+                variant="primary"
+                onClick={() => handleCreateTeam()}
+              >
+                Create Team
+              </Button>
+            </div>
+            <DataTable data={filteredTeams} columns={columns} />
+          </>
+        ) : (
+          <NoContentPanel
+            title={"You don't have any Teams created"}
+            subtitle={'Create a new team to get started'}
+            buttonTitle="Create team"
+            action={() => true}
+          />
+        )}
       </PageContainer>
     </>
   );

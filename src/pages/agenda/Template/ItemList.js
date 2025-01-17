@@ -6,6 +6,7 @@ import { Body1, Body2, Helper } from 'styles/Typography';
 import { useAgendaStore } from 'store/useAgendaStore';
 import { Button } from 'components/forms';
 import { useNavigate } from 'react-router-dom';
+import { NoContentPanel } from 'components/features';
 
 const ItemList = () => {
   const navigate = useNavigate();
@@ -41,13 +42,12 @@ const ItemList = () => {
         </>
       ) : (
         <>
-          <ContainerHelp>
-            <Body1>You don’t have any agenda templates created</Body1>
-            <Helper>[Additional description]</Helper>
-            <Button onClick={() => navigate(`/agenda/add`)}>
-              Create template
-            </Button>
-          </ContainerHelp>
+          <NoContentPanel
+            title="You don’t have any agenda templates created"
+            subtitle="[Additional description]"
+            buttonTitle="Create template"
+            action={() => navigate(`/agenda/add`)}
+          />
           <ContainerHelp>
             <Body1>You have 4 upcoming meetings without agenda</Body1>
             <Helper>[Additional description]</Helper>
