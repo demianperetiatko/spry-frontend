@@ -69,6 +69,7 @@
     border-color 0.3s ease,
     color 0.3s ease;
   cursor: pointer;
+  user-select: none;
 
   &:hover {
     color: rgba(255, 255, 255, 0.8);
@@ -111,7 +112,7 @@
 
 .bigText {
   font-family: 'SharpGrotesk-Medium20', 'Inter', sans-serif;
-  font-size: 8vh;
+  font-size: 64px;
   letter-spacing: 0.03em;
   color: $color-neutral-0;
   font-weight: 500;
