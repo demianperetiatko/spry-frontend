@@ -1,3 +1,4 @@
+import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 
 export type Profile = {
@@ -12,20 +13,15 @@ export const profileService = {
     return data;
   },
 
-  updateProfile: async (profileData: FormData): Promise<Profile> => {
-    const { data } = await apiClient.put('/profile/', profileData, {
+  updateProfile: (profileData: FormData): Promise<AxiosResponse> => {
+    return apiClient.put('/profile/', profileData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
-    return data;
   },
 
-  logout: async (): Promise<void> => {
-    await apiClient.get('/auth/logout/');
-  },
-
-  deleteAccount: async (): Promise<void> => {
-    await apiClient.get('/auth/delete');
+  deleteAccount: (): Promise<AxiosResponse> => {
+    return apiClient.get('/auth/delete');
   },
 };

@@ -5,6 +5,7 @@ import { Button } from 'components/forms';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import { useProfile } from 'globals/hooks';
 import { ProfileForm } from 'components/features';
+import { toast } from 'react-toastify';
 
 import styles from './ProfilePage.module.scss';
 
@@ -19,11 +20,12 @@ const ProfilePage = () => {
   };
 
   const handleDeleteAccount = async () => {
-    //TODO: enable when delete user with subscription discussed
-    // return;
-
-    await deleteAccount();
-    navigate('/login');
+    try {
+      await deleteAccount();
+      navigate('/login');
+    } catch (error) {
+      toast.error('Failed to delete account');
+    }
   };
 
   return (

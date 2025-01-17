@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
+import { AxiosResponse } from 'axios';
 import { ImageEdit } from 'components/features';
 import { Input, Button } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
@@ -10,7 +11,7 @@ import styles from './ProfileForm.module.scss';
 type ProfileFormProps = {
   profile: Profile | undefined;
   isPending: boolean;
-  updateProfile: (data: FormData) => Promise<Profile>;
+  updateProfile: (data: FormData) => Promise<AxiosResponse>;
 };
 
 type FormInputs = Omit<Profile, 'photo_url'>;

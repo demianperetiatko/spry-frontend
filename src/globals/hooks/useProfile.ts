@@ -1,34 +1,35 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { profileService } from '../services/profileService';
 import { toast } from 'react-toastify';
+import { profileService } from '../services/profileService';
+import { authService } from 'globals/services/authService';
 
 export const PROFILE_QUERY_KEY = ['profile'];
 
 export default function useProfile() {
   const queryClient = useQueryClient();
 
-  const {
-    data: profile,
-    isPending,
-    error,
-  } = useQuery({
+  const profile = useQuery({
     queryKey: PROFILE_QUERY_KEY,
     queryFn: profileService.getProfile,
+    enabled: !queryClient.getQueryData(PROFILE_QUERY_KEY),
   });
 
-  if (error) {
-    toast.error(error.message);
+  if (profile.error) {
+    toast.error(profile.error.message);
   }
 
   const { mutateAsync: updateProfile } = useMutation({
     mutationFn: profileService.updateProfile,
+    onSuccess: () => {
+      profile.refetch();
+    },
     onError: (error: Error) => {
       toast.error(error.message);
     },
   });
 
   const { mutateAsync: logout } = useMutation({
-    mutationFn: profileService.logout,
+    mutationFn: authService.logout,
     onSuccess: () => {
       queryClient.setQueryData(PROFILE_QUERY_KEY, null);
     },
@@ -48,9 +49,9 @@ export default function useProfile() {
   });
 
   return {
-    profile,
-    isPending,
-    error,
+    profile: profile.data,
+    isPending: profile.isPending,
+    error: profile.error,
     updateProfile,
     logout,
     deleteAccount,
