@@ -3,6 +3,7 @@ import { Dialog } from 'components';
 import { InviteMembersForm } from 'components/features';
 import { Button } from 'components/forms';
 import { Tooltip as TooltipWrapper } from 'components';
+import { usePromiseModal } from '@prezly/react-promise-modal';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -10,7 +11,7 @@ type InviteMembersDialogProps = {
   onSend: (emails: string[]) => void;
 };
 
-export default function InviteMembersDialog({
+export function InviteMembersDialog({
   isOpen,
   onClose,
   onSend,
@@ -48,10 +49,23 @@ export default function InviteMembersDialog({
       isOpen={isOpen}
       width="570px"
       title="Invite Members"
-      onClose={onClose}
+      onDismiss={onClose}
       dialogActions={dialogButtons}
     >
       <InviteMembersForm onEmailsChange={onEmailsChange} />
     </Dialog>
   );
 }
+
+// use modal as a hook (returns a promise)
+export const useInviteMembersDialog = () => {
+  return usePromiseModal<string[]>(({ show, onSubmit, onDismiss }) => (
+    <InviteMembersDialog
+      isOpen={show}
+      onClose={onDismiss}
+      onSend={(emails) => {
+        onSubmit(emails);
+      }}
+    />
+  ));
+};

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@prezly/react-promise-modal": "^2.0.1",
     "@react-oauth/google": "^0.12.1",
     "@remixicon/react": "^4.5.0",
     "@tanstack/react-query": "^5.62.8",
