@@ -11,3 +11,4 @@ export { default as Avatar } from './Avatar/Avatar';
 // Modal components
 export { default as Tooltip } from './Tooltip/Tooltip';
 export { default as Dialog } from './Dialog/Dialog';
+export { ConfirmDialog, useConfirmDialog } from './Dialog/ConfirmDialog';

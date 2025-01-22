@@ -21,7 +21,7 @@ const AgendaPage = () => {
 
   return (
     <PageContainer>
-      <Loading isLoading={isLoading} />
+      <Loading isLoading={isLoading} overlay={true} />
       <AgendaContent>
         <AgendaHeader>
           <Heading2>Agenda</Heading2>

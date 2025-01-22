@@ -10,38 +10,48 @@ import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
-import InviteMembersDialog from './InviteMembersDialog/InviteMembersDialog';
+import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
+import { useConfirmDialog } from 'components';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
     useMembers();
   const { data: members } = membersList.data;
   const [searchQuery, setSearchQuery] = useState('');
-  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
+  const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
+    useInviteMembersDialog();
+  const { modal: confirmDeleteDialog, invoke: openConfirmDeleteDialog } =
+    useConfirmDialog({
+      title: 'Delete Member',
+      content: 'Are you sure you want to delete this member?',
+    });
 
-  const handleDelete = (id: number) => {
-    deleteMember
-      .mutateAsync(id)
-      .then(() => {
-        toast.success('Member deleted successfully');
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      });
+  const handleDelete = async (id: number) => {
+    const isConfirmed = await openConfirmDeleteDialog();
+    if (isConfirmed) {
+      deleteMember
+        .mutateAsync(id)
+        .then(() => {
+          toast.success('Member deleted successfully');
+        })
+        .catch((error) => {
+          toast.error(error.message);
+        });
+    }
   };
 
-  const handleSendInvitations = (emails: string[]) => {
-    inviteMembers
-      .mutateAsync({ emails })
-      .then(() => {
-        toast.success('Invitations sent successfully');
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      })
-      .finally(() => {
-        setIsInviteDialogOpen(false);
-      });
+  const handleSendInvitations = async () => {
+    const emails = await openInviteMembersDialog();
+    if (emails) {
+      inviteMembers
+        .mutateAsync({ emails })
+        .then(() => {
+          toast.success('Invitations sent successfully');
+        })
+        .catch((error) => {
+          toast.error(error.message);
+        });
+    }
   };
 
   const handleResendInvitation = (id: number) => {
@@ -172,7 +182,7 @@ export default function MembersPage() {
               value={searchQuery}
             />
           </div>
-          <Button variant="primary" onClick={() => setIsInviteDialogOpen(true)}>
+          <Button variant="primary" onClick={handleSendInvitations}>
             Invite Members
           </Button>
         </div>
@@ -181,11 +191,8 @@ export default function MembersPage() {
           columns={columns}
           isLoading={isTableLoading}
         />
-        <InviteMembersDialog
-          isOpen={isInviteDialogOpen}
-          onClose={() => setIsInviteDialogOpen(false)}
-          onSend={handleSendInvitations}
-        />
+        {inviteMembersDialog}
+        {confirmDeleteDialog}
       </PageContainer>
     </>
   );

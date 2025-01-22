@@ -1,24 +1,40 @@
 import React from 'react';
 import { Button } from 'components/forms';
 import styles from './Dialog.module.scss';
+import classNames from 'classnames';
+import { useContentOverflow } from 'globals/utils/useContentOverflow';
 
 export type DialogProps = {
-  isOpen?: boolean;
+  isOpen: boolean;
   title: string;
-  onClose: () => void;
+  onDismiss: () => void;
   children: React.ReactNode;
   width?: string;
   dialogActions?: React.ReactNode;
+  contentClassName?: string;
 };
 
 const Dialog: React.FC<DialogProps> = ({
   isOpen = true,
   title,
-  onClose,
+  onDismiss,
   children,
   width = 'auto',
   dialogActions,
+  contentClassName,
 }) => {
+  const contentRef = React.useRef<HTMLDivElement>(null);
+  const { hasOverflowTop, hasOverflowBottom } = useContentOverflow(contentRef);
+
+  const dialogContentClassNames = classNames(
+    styles.dialogContent,
+    contentClassName,
+    {
+      [styles.borderTop]: hasOverflowTop,
+      [styles.borderBottom]: hasOverflowBottom,
+    },
+  );
+
   if (!isOpen) return null;
 
   return (
@@ -26,16 +42,16 @@ const Dialog: React.FC<DialogProps> = ({
       <div className={styles.dialogBox} style={{ width }}>
         <div className={styles.dialogTitle}>
           <h4>{title}</h4>
-          <div className={styles.buttonOverlay}>
-            <Button
-              icon="RiCloseLine"
-              variant="tertiary"
-              size="small"
-              onClick={onClose}
-            />
-          </div>
+          <Button
+            icon="RiCloseLine"
+            variant="tertiary"
+            size="small"
+            onClick={onDismiss}
+          />
         </div>
-        <div className={styles.dialogBody}>{children}</div>
+        <div className={dialogContentClassNames} ref={contentRef}>
+          {children}
+        </div>
         {dialogActions && (
           <div className={styles.dialogControl}>{dialogActions}</div>
         )}

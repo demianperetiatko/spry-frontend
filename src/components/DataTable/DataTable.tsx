@@ -3,6 +3,7 @@ import styles from './DataTable.module.scss';
 import { RiArrowDropDownFill, RiArrowDropUpFill } from '@remixicon/react';
 import classNames from 'classnames';
 import { useSortedData } from './useSortedData';
+import { Loading } from 'components/forms';
 
 export type Column<TData> = {
   key: keyof TData | 'actions';
@@ -28,8 +29,9 @@ export const DataTable = <TData extends Record<string, any>>({
 
   return (
     <div className={styles.tableContainer}>
-      {/* TODO: Put a real loader here */}
-      {isLoading && <div className={styles.loader}>Loading...</div>}
+      {isLoading && (
+        <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
+      )}
       <table className={styles.dataTable}>
         <thead>
           <tr>
