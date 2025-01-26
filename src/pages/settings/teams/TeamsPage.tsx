@@ -9,11 +9,11 @@ import styles from './TeamsPage.module.scss';
 import { Team } from 'globals/types/Team';
 import { mockTeams } from './mockTeams';
 import { NoContentPanel } from 'components/features';
-import { useTeams } from 'globals/hooks/useTeam';
+// import { useTeams } from 'globals/hooks/useTeam';
 import { useCreateTeamDialog } from './CreateTeamDialog/CreateTeamDialog';
 
 export default function TeamsPage() {
-  const { createTeam } = useTeams();
+  // const { createTeam } = useTeams();
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
   const teamsList = mockTeams;
