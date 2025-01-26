@@ -7,6 +7,7 @@ interface FieldWrapperProps {
   label?: string;
   helperText?: string;
   errorMessage?: string;
+  className?: string;
   children: React.ReactElement;
 }
 
@@ -14,10 +15,11 @@ const FieldWrapper: React.FC<FieldWrapperProps> = ({
   label,
   helperText,
   errorMessage,
+  className,
   children,
 }) => {
   return (
-    <div className={styles.fieldContainer}>
+    <div className={classNames(styles.fieldContainer, className)}>
       <Label text={label} />
       {React.cloneElement(children, { error: !!errorMessage })}
       {helperText && <p className={styles.helperText}>{helperText}</p>}

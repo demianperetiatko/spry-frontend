@@ -1,9 +1,11 @@
 import React from 'react';
 import { Dialog } from 'components';
-import { Button, Input, SearchableSelect } from 'components/forms';
+import { Button, Input } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { useMembers } from 'globals/hooks/useMembers';
+import CustomSelect from 'components/forms/CustomSelect/CustomSelect';
+import FieldWrapper from 'components/forms/FieldWrapper/FieldWrapper';
 
 type CreateTeamFormValues = {
   name: string;
@@ -63,26 +65,29 @@ export function CreateTeamDialog({
       }
     >
       <form onSubmit={handleSubmit(onCreate)}>
-        <Input
-          type="text"
-          label="Team Name"
-          {...register('name', {
-            required: { message: 'Team name is required', value: true },
-          })}
-          errorMessage={errors.name?.message}
-          onChange={(value: string) => setValue('name', value)}
-        />
+        <FieldWrapper errorMessage={errors.name?.message} label="Team name">
+          <Input
+            type="text"
+            {...register('name', {
+              required: { message: 'Team name is required', value: true },
+            })}
+            onChange={(value: string) => setValue('name', value)}
+          />
+        </FieldWrapper>
         <Controller
           control={control}
+          rules={{ required: { message: 'Manager is required', value: true } }}
           name="manager_id"
-          render={({ field: { onChange, value } }) => (
-            <SearchableSelect
-              label="Manager"
-              placeholder="Search by name or email"
-              options={managerOptions}
-              selectedValue={value}
-              onValueChange={onChange}
-            />
+          render={({ field: { onChange, value }, fieldState: { error } }) => (
+            <FieldWrapper errorMessage={error?.message} label="Manager">
+              <CustomSelect
+                options={managerOptions}
+                menuPosition="fixed"
+                value={value}
+                onChange={onChange}
+                placeholder="Search by name or email"
+              />
+            </FieldWrapper>
           )}
         />
       </form>

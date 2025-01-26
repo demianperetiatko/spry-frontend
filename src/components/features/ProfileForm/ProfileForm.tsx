@@ -7,6 +7,7 @@ import { Input, Button } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
 
 import styles from './ProfileForm.module.scss';
+import FieldWrapper from 'components/forms/FieldWrapper/FieldWrapper';
 
 type ProfileFormProps = {
   profile: Profile | undefined;
@@ -91,15 +92,16 @@ const ProfileForm = ({
       <div className={styles.formContainer}>
         <div className={styles.nameRow}>
           <div className={styles.nameInput}>
-            <Input
-              type="text"
-              label="Full name"
-              {...register('name')}
-              onChange={(value: string) =>
-                setValue('name', value, { shouldDirty: true })
-              }
-              value={watch('name')}
-            />
+            <FieldWrapper label="Full name">
+              <Input
+                type="text"
+                {...register('name')}
+                onChange={(value: string) =>
+                  setValue('name', value, { shouldDirty: true })
+                }
+                value={watch('name')}
+              />
+            </FieldWrapper>
           </div>
           {dirtyFields.name && (
             <Button
@@ -113,13 +115,14 @@ const ProfileForm = ({
           )}
         </div>
 
-        <Input
-          type="email"
-          label="Email"
-          value={watch('email')}
-          readOnly
-          containerClassName={styles.emailContainer}
-        />
+        <FieldWrapper label="Email" className={styles.emailField}>
+          <Input
+            type="email"
+            value={watch('email')}
+            readOnly
+            containerClassName={styles.emailContainer}
+          />
+        </FieldWrapper>
       </div>
     </form>
   );

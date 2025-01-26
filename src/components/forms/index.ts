@@ -21,3 +21,5 @@ export { default as DropDownMenu } from './DropDownMenu/DropDownMenu';
 
 // Visualization Components
 export { default as StackedBarChart } from './StackedBarChart/StackedBarChart';
+
+export { default as FieldWrapper } from './FieldWrapper/FieldWrapper';
