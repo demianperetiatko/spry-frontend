@@ -107,31 +107,17 @@ const MeetingCostsPage = () => {
   const costType = watch('cost_type');
   const isActive = watch('cost_is_active');
 
-  const onSubmit: SubmitHandler<CostSettings> = async (data) => {
-    try {
-      await updateCostSettings(data);
-      toast.success('Meetings costs updated');
-    } catch (error) {
-      toast.error('Failed to save meeting costs');
-    }
-  };
-
-  const handleCancel = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-
-    if (initialValues) {
-      reset(initialValues);
-    }
-  };
-
-  const { modal: confirmDeactivateDialog, invoke: confirmDeactivate } =
-    useConfirmDialog({
-      title: 'Deactivate Meeting Costs?',
-      content:
-        'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
-      confirmText: 'Deactivate',
-      cancelText: 'Cancel',
-    });
+  const onSubmit: SubmitHandler<CostSettings> = useCallback(
+    async (data) => {
+      try {
+        await updateCostSettings(data);
+        toast.success('Meetings costs updated');
+      } catch (error) {
+        toast.error('Failed to save meeting costs');
+      }
+    },
+    [updateCostSettings],
+  );
 
   const { modal: confirmNavigateDialog, invoke: confirmNavigation } =
     useConfirmDialog({
@@ -142,10 +128,31 @@ const MeetingCostsPage = () => {
       cancelText: 'Discard changes',
     });
 
+  const handleCancel = useCallback(() => {
+    if (initialValues) {
+      reset(initialValues);
+    }
+  }, [initialValues, reset]);
+
+  const handleNavigationConfirm = useCallback(() => {
+    handleSubmit(onSubmit)();
+  }, [handleSubmit, onSubmit]);
+
   useNavigationPrompt({
     shouldBlock: isDirty,
     confirmNavigation,
+    onConfirm: handleNavigationConfirm,
+    onDismiss: handleCancel,
   });
+
+  const { modal: confirmDeactivateDialog, invoke: confirmDeactivate } =
+    useConfirmDialog({
+      title: 'Deactivate Meeting Costs?',
+      content:
+        'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
+      confirmText: 'Deactivate',
+      cancelText: 'Cancel',
+    });
 
   const handleCostIsActiveChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
