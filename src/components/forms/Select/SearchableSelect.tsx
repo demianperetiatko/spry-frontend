@@ -14,6 +14,7 @@ type SearchableSelectProps = {
   options: Option[][] | Option[];
   placeholder?: string;
   size?: 'medium' | 'large';
+  label?: string;
 };
 
 const SearchableSelect: React.FC<SearchableSelectProps> = ({
@@ -22,6 +23,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
   options,
   placeholder = '',
   size = 'medium',
+  label,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -64,6 +66,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
     <div className={styles.selectContainer} ref={selectRef}>
       <Input
         size={size}
+        label={label}
         value={!isOpen && selectedOption ? selectedOption.label : searchTerm}
         placeholder={placeholder}
         onChange={(value) => setSearchTerm(value)}
