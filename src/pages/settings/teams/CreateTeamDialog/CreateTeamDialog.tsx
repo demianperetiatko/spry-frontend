@@ -1,11 +1,9 @@
 import React from 'react';
 import { Dialog } from 'components';
-import { Button, Input } from 'components/forms';
+import { Button, Input, FieldWrapper, CustomSelect } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { useMembers } from 'globals/hooks/useMembers';
-import CustomSelect from 'components/forms/CustomSelect/CustomSelect';
-import FieldWrapper from 'components/forms/FieldWrapper/FieldWrapper';
 
 type CreateTeamFormValues = {
   name: string;

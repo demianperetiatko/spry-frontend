@@ -3,11 +3,10 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { AxiosResponse } from 'axios';
 import { ImageEdit } from 'components/features';
-import { Input, Button } from 'components/forms';
+import { Input, Button, FieldWrapper } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
 
 import styles from './ProfileForm.module.scss';
-import FieldWrapper from 'components/forms/FieldWrapper/FieldWrapper';
 
 type ProfileFormProps = {
   profile: Profile | undefined;

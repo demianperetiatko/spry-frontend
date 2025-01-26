@@ -61,6 +61,24 @@
     }
   }
 
+  .optionGroup {
+    border-bottom: 1px solid $color-neutral-20;
+    padding: 8px 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  .groupHeading {
+    margin: 0;
+  }
+
   .option {
     padding: 6px 8px;
     cursor: pointer;
@@ -82,5 +100,21 @@
     &:last-child {
       margin-bottom: 0;
     }
+  }
+
+  .defaultOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .icon,
+  .avatar {
+    margin-right: 4px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
   }
 }

@@ -3,6 +3,7 @@ import styles from './CustomSelect.module.scss';
 import Select from 'react-select';
 import { RiArrowDownSLine } from '@remixicon/react';
 import classNames from 'classnames';
+import DefaultOption from './DefaultOption';
 
 type CustomSelectProps = React.ComponentProps<typeof Select> & {
   error?: boolean;
@@ -13,6 +14,7 @@ const CustomSelect = (props: CustomSelectProps) => {
     <Select
       components={{
         IndicatorSeparator: null,
+        Option: DefaultOption,
         DropdownIndicator: () => (
           <div className={styles.indicator}>
             <RiArrowDownSLine size={18} />
@@ -31,6 +33,8 @@ const CustomSelect = (props: CustomSelectProps) => {
         valueContainer: () => styles.valueContainer,
         menu: () => styles.menu,
         menuList: () => styles.menuList,
+        group: () => styles.optionGroup,
+        groupHeading: () => styles.groupHeading,
         input: () => styles.input,
         option: ({ isSelected }) =>
           classNames(styles.option, isSelected && styles.selected),
