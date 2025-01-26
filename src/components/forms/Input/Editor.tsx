@@ -45,7 +45,7 @@ const Editor = ({
 
   return (
     <div className={classNames(styles.editorGroup, styles[size])}>
-      <Label text={label} size={size} />
+      <Label text={label} />
       <div
         className={classNames(styles.editorContainer, {
           [styles.error]: errorMessage,

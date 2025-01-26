@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 type LabelProps = {
   text?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'medium' | 'large';
   className?: string;
 } & React.LabelHTMLAttributes<HTMLLabelElement>;
 
