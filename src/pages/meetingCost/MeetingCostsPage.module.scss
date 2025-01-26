@@ -1,0 +1,80 @@
+@use 'styles/typography' as *;
+@use 'styles/colors' as *;
+
+.text {
+  margin-bottom: 24px;
+
+  p:first-child {
+    margin-top: 0;
+  }
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 400px;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid $color-neutral-40;
+}
+
+.enableMeetingCosts {
+  justify-content: space-between;
+
+  & {
+    @extend h3;
+  }
+}
+
+.costTypeRadioButton {
+  align-items: start;
+  &:not(:last-child) {
+    margin-bottom: 12px;
+  }
+}
+
+.costType {
+  margin-left: 8px;
+  margin-top: -2px;
+}
+
+.costTypeTitle {
+  font-weight: 500;
+  @extend .t-body2;
+}
+
+.costTypeDescription {
+  @extend .t-helper;
+  color: $color-neutral-60;
+  margin-top: 2px;
+}
+
+.costTypeLink {
+  color: $color-blue-70;
+  text-decoration: none;
+  &:hover {
+    color: $color-blue-80;
+  }
+}
+
+.formRowNarrow {
+  margin-top: 24px;
+}
+
+.formRow {
+  margin-top: 32px;
+}
+
+.averageCost {
+  margin-top: 12px;
+  width: 136px;
+}
+
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}

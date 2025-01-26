@@ -9,17 +9,19 @@ type Option = {
 };
 
 type SelectProps = {
-  selectedValue: string | number;
-  onValueChange: (value: string | number) => void;
+  value?: string | number;
+  onChange?: (value: string | number) => void;
   options: Option[][] | Option[];
   size?: 'medium' | 'large';
+  label?: string;
 };
 
 const Select: React.FC<SelectProps> = ({
-  selectedValue,
-  onValueChange,
+  value,
+  onChange,
   options,
   size = 'medium',
+  label,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement | null>(null);
@@ -28,18 +30,17 @@ const Select: React.FC<SelectProps> = ({
   const toggleDropdownVisibility = () => setIsOpen(!isOpen);
 
   const selectOption = (value: string | number) => {
-    onValueChange(value);
+    onChange?.(value);
     setIsOpen(false);
   };
 
   const allOptions = options.flat();
-  const currentOption = allOptions.find(
-    (option) => option.value === selectedValue,
-  );
+  const currentOption = allOptions.find((option) => option.value === value);
 
   return (
     <div className={styles.selectContainer} ref={selectRef}>
       <Input
+        label={label}
         value={currentOption?.label}
         size={size}
         readOnly={true}

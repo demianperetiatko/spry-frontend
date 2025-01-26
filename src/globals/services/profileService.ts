@@ -7,6 +7,15 @@ export type Profile = {
   photo_url?: string;
 };
 
+export type CostSettings = {
+  cost_is_active: boolean;
+  currency?: string;
+  cost_period?: string;
+  cost_type?: string;
+  average_cost?: number;
+  cost_visibility?: string;
+};
+
 export const profileService = {
   getProfile: async (): Promise<Profile> => {
     const { data } = await apiClient.get('/profile/');
@@ -23,5 +32,13 @@ export const profileService = {
 
   deleteAccount: (): Promise<AxiosResponse> => {
     return apiClient.get('/auth/delete');
+  },
+
+  getCostSettings: (): Promise<AxiosResponse<CostSettings>> => {
+    return apiClient.get('/settings/cost');
+  },
+
+  updateCostSettings: (costSettings: CostSettings): Promise<AxiosResponse> => {
+    return apiClient.put('/settings/cost', costSettings);
   },
 };

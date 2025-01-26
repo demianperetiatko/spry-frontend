@@ -10,8 +10,9 @@ export { default as SearchableSelect } from './Select/SearchableSelect';
 export { default as Select } from './Select/Select';
 
 // Toggle Components
-export { default as Toggle } from './Switch/Toggle';
-export { default as Checkbox } from './Switch/Checkbox';
+export { default as Toggle } from './Toggle/Toggle';
+export { default as Checkbox } from './Checkbox/Checkbox';
+export { default as RadioButtonGroup } from './RadioButtonGroup/RadioButtonGroup';
 
 // UI Components
 export { default as Icon } from './Icon';

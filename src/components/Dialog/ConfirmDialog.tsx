@@ -14,11 +14,13 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   onConfirm,
   confirmText = 'Confirm',
   cancelText = 'Cancel',
+  width = '400px',
   ...props
 }) => {
   return (
     <Dialog
       {...props}
+      width={width}
       contentClassName={styles.confirmContent}
       dialogActions={
         <>
@@ -38,11 +40,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 type UseConformDialogOptions = {
   title: string;
   content: React.ReactNode;
+  confirmText?: string;
+  cancelText?: string;
 };
 
 export const useConfirmDialog = ({
   title,
   content,
+  confirmText,
+  cancelText,
 }: UseConformDialogOptions) => {
   return usePromiseModal(({ show, onSubmit, onDismiss }) => (
     <ConfirmDialog
@@ -50,6 +56,8 @@ export const useConfirmDialog = ({
       title={title}
       onDismiss={onDismiss}
       onConfirm={() => onSubmit(true)}
+      confirmText={confirmText}
+      cancelText={cancelText}
     >
       {content}
     </ConfirmDialog>

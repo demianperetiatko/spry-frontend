@@ -33,6 +33,7 @@ import ToastNotifications from 'components/ToastNotifications/ToastNotifications
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
+import MeetingCostsPage from 'pages/meetingCost/MeetingCostsPage';
 import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 
@@ -137,8 +138,8 @@ const router = createBrowserRouter([
                 element: <h3>Departments</h3>,
               },
               {
-                path: 'wages',
-                element: <h3>Wages</h3>,
+                path: 'meeting-costs',
+                element: <MeetingCostsPage />,
               },
               {
                 path: 'profile',
