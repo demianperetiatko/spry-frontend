@@ -59,6 +59,22 @@
   }
 }
 
+.visibilityLabel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.visibilityLabelIcon {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.visibilityTooltip {
+  width: 240px;
+}
+
 .formRowNarrow {
   margin-top: 24px;
 }

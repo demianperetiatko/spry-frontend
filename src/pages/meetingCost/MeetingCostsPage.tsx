@@ -15,6 +15,8 @@ import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
 import { CostSettings } from 'globals/services/profileService';
 import { useProfile } from 'globals/hooks';
 import { toast } from 'react-toastify';
+import { RiInformationLine } from '@remixicon/react';
+import Tooltip from 'components/Tooltip/Tooltip';
 
 const defaultValues = {
   cost_is_active: false,
@@ -235,7 +237,23 @@ const MeetingCostsPage = () => {
 
                 <div className={styles.formRow}>
                   <FormInput name="cost_visibility" control={control}>
-                    <Select options={visibilityOptions} label="Visibility" />
+                    <Select
+                      options={visibilityOptions}
+                      label={
+                        <div className={styles.visibilityLabel}>
+                          Visibility
+                          <Tooltip
+                            overlay="Select who can view the Meetings costs"
+                            placement="top"
+                            rootClassName={styles.visibilityTooltip}
+                          >
+                            <RiInformationLine
+                              className={styles.visibilityLabelIcon}
+                            />
+                          </Tooltip>
+                        </div>
+                      }
+                    />
                   </FormInput>
                 </div>
 

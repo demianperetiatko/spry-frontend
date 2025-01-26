@@ -4,7 +4,7 @@ import { Icon } from 'components/forms';
 import styles from './Input.module.scss';
 
 type InputProps = {
-  label?: string;
+  label?: React.ReactNode;
   value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;

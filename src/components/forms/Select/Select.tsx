@@ -13,7 +13,7 @@ type SelectProps = {
   onChange?: (value: string | number) => void;
   options: Option[][] | Option[];
   size?: 'medium' | 'large';
-  label?: string;
+  label?: React.ReactNode;
 };
 
 const Select: React.FC<SelectProps> = ({
