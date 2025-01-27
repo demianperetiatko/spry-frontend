@@ -1,0 +1,20 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.helperText {
+  margin-top: 4px;
+  margin-bottom: 0;
+  color: $color-neutral-60;
+  @extend .t-helper;
+}
+
+.errorText {
+  color: $color-red-60;
+}

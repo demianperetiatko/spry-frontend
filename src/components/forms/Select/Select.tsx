@@ -1,61 +1,46 @@
-import React, { useState, useRef } from 'react';
-import { Input, DropDownMenu } from 'components/forms';
+import React from 'react';
 import styles from './Select.module.scss';
-import useOnClickOutside from 'globals/hooks/useOnClickOutside';
+import { default as ReactSelect } from 'react-select';
+import { RiArrowDownSLine } from '@remixicon/react';
+import classNames from 'classnames';
+import DefaultOption from './DefaultOption';
 
-type Option = {
-  label: string;
-  value: string | number;
+type SelectProps = React.ComponentProps<typeof ReactSelect> & {
+  isError?: boolean;
 };
 
-type SelectProps = {
-  selectedValue: string | number;
-  onValueChange: (value: string | number) => void;
-  options: Option[][] | Option[];
-  size?: 'medium' | 'large';
-};
-
-const Select: React.FC<SelectProps> = ({
-  selectedValue,
-  onValueChange,
-  options,
-  size = 'medium',
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const selectRef = useRef<HTMLDivElement | null>(null);
-  useOnClickOutside(selectRef, () => setIsOpen(false));
-
-  const toggleDropdownVisibility = () => setIsOpen(!isOpen);
-
-  const selectOption = (value: string | number) => {
-    onValueChange(value);
-    setIsOpen(false);
-  };
-
-  const allOptions = options.flat();
-  const currentOption = allOptions.find(
-    (option) => option.value === selectedValue,
-  );
-
+const Select = (props: SelectProps) => {
   return (
-    <div className={styles.selectContainer} ref={selectRef}>
-      <Input
-        value={currentOption?.label}
-        size={size}
-        readOnly={true}
-        onClick={toggleDropdownVisibility}
-        icon={isOpen ? 'RiArrowUpSLine' : 'RiArrowDownSLine'}
-        iconPosition="right"
-      />
-      {isOpen && (
-        <DropDownMenu
-          value={currentOption?.value}
-          options={options}
-          onSelect={selectOption}
-          size={size}
-        />
-      )}
-    </div>
+    <ReactSelect
+      components={{
+        IndicatorSeparator: null,
+        Option: DefaultOption,
+        DropdownIndicator: () => (
+          <div className={styles.indicator}>
+            <RiArrowDownSLine size={18} />
+          </div>
+        ),
+      }}
+      classNames={{
+        container: () => styles.selectWrapper,
+        control: ({ isFocused }) =>
+          classNames(
+            styles.control,
+            isFocused && styles.focused,
+            props.isError && styles.error,
+          ),
+        placeholder: () => styles.placeholder,
+        valueContainer: () => styles.valueContainer,
+        menu: () => styles.menu,
+        menuList: () => styles.menuList,
+        group: () => styles.optionGroup,
+        groupHeading: () => styles.groupHeading,
+        input: () => styles.input,
+        option: ({ isSelected }) =>
+          classNames(styles.option, isSelected && styles.selected),
+      }}
+      {...props}
+    />
   );
 };
 
