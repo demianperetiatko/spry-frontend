@@ -8,6 +8,7 @@ import {
 type ControlledInputProps<T extends FieldValues> = UseControllerProps<T> & {
   children: React.ReactNode;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  valueAsNumber?: boolean;
 };
 
 const FormInput = <T extends FieldValues>({
@@ -18,6 +19,7 @@ const FormInput = <T extends FieldValues>({
   shouldUnregister,
   children,
   onChange,
+  valueAsNumber,
   ...rest
 }: ControlledInputProps<T>) => {
   const { field } = useController({
@@ -32,6 +34,7 @@ const FormInput = <T extends FieldValues>({
     ...field,
     ...rest,
     onChange: onChange ?? field.onChange,
+    valueAsNumber,
   });
 };
 

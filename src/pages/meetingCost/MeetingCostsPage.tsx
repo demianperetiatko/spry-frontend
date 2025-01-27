@@ -57,8 +57,8 @@ const MeetingCostsPage = () => {
   }, [costSettings, reset]);
 
   const currencyOptions = [
-    { label: 'US Dollar', value: 'USD' },
-    { label: 'Euro', value: 'EUR' },
+    { label: 'US Dollar', value: 'USD', sign: '$' },
+    { label: 'Euro', value: 'EUR', sign: '€' },
   ];
 
   const periodOptions = [
@@ -106,6 +106,7 @@ const MeetingCostsPage = () => {
 
   const costType = watch('cost_type');
   const isActive = watch('cost_is_active');
+  const currency = watch('currency');
 
   const onSubmit: SubmitHandler<CostSettings> = useCallback(
     async (data) => {
@@ -177,6 +178,10 @@ const MeetingCostsPage = () => {
     [confirmDeactivate, setValue, updateCostSettings],
   );
 
+  const getCurrencySign = (currency: string | undefined) => {
+    return currencyOptions.find((option) => option.value === currency)?.sign;
+  };
+
   return (
     <>
       <PageHeader title="Meeting Costs" />
@@ -231,11 +236,27 @@ const MeetingCostsPage = () => {
                       name="average_cost"
                       control={control}
                       shouldUnregister
-                      rules={{ required: "This field can't be empty" }}
+                      valueAsNumber
+                      rules={{
+                        required: "This field can't be empty",
+                        min: {
+                          value: 0,
+                          message: 'The amount must be at least 0',
+                        },
+                        pattern: {
+                          value: /^\d*\.?\d{0,2}$/,
+                          message: 'Please enter a valid amount',
+                        },
+                      }}
                     >
                       <Input
                         placeholder="Enter"
                         label="Amount"
+                        prefix={
+                          <span className={styles.costPrefix}>
+                            {getCurrencySign(currency)}
+                          </span>
+                        }
                         errorMessage={errors.average_cost?.message}
                       />
                     </FormInput>
