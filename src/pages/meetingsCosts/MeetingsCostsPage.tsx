@@ -29,7 +29,7 @@ const defaultValues = {
   cost_visibility: 'owner',
 };
 
-const MeetingCostsPage = () => {
+const MeetingsCostsPage = () => {
   const {
     handleSubmit,
     formState: { isDirty, errors },
@@ -308,4 +308,4 @@ const MeetingCostsPage = () => {
   );
 };
 
-export default MeetingCostsPage;
+export default MeetingsCostsPage;
