@@ -6,7 +6,7 @@ export { default as ButtonWithDropDown } from './Button/ButtonWithDropDown';
 // Input Components
 export { default as Input } from './Input/Input';
 export { default as Editor } from './Input/Editor';
-export { default as CustomSelect } from './CustomSelect/CustomSelect';
+export { default as Select } from './Select/Select';
 
 // Toggle Components
 export { default as Toggle } from './Switch/Toggle';

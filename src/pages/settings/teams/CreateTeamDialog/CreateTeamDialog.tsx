@@ -1,6 +1,6 @@
 import React from 'react';
 import { Dialog } from 'components';
-import { Button, Input, FieldWrapper, CustomSelect } from 'components/forms';
+import { Button, Input, FieldWrapper, Select } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { useMembers } from 'globals/hooks/useMembers';
@@ -78,7 +78,7 @@ export function CreateTeamDialog({
           name="manager_id"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <FieldWrapper errorMessage={error?.message} label="Manager">
-              <CustomSelect
+              <Select
                 options={managerOptions}
                 menuPosition="fixed"
                 value={value}

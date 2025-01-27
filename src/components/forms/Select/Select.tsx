@@ -1,17 +1,17 @@
 import React from 'react';
-import styles from './CustomSelect.module.scss';
-import Select from 'react-select';
+import styles from './Select.module.scss';
+import { default as ReactSelect } from 'react-select';
 import { RiArrowDownSLine } from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption from './DefaultOption';
 
-type CustomSelectProps = React.ComponentProps<typeof Select> & {
+type SelectProps = React.ComponentProps<typeof ReactSelect> & {
   error?: boolean;
 };
 
-const CustomSelect = (props: CustomSelectProps) => {
+const Select = (props: SelectProps) => {
   return (
-    <Select
+    <ReactSelect
       components={{
         IndicatorSeparator: null,
         Option: DefaultOption,
@@ -44,4 +44,4 @@ const CustomSelect = (props: CustomSelectProps) => {
   );
 };
 
-export default CustomSelect;
+export default Select;

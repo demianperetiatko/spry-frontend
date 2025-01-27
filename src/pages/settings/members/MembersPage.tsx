@@ -8,7 +8,7 @@ import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
-import { Input, Button, FieldWrapper, CustomSelect } from 'components/forms';
+import { Input, Button, FieldWrapper, Select } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
 import { useConfirmDialog } from 'components';
@@ -184,7 +184,7 @@ export default function MembersPage() {
           </div>
           <div style={{ width: '300px' }}>
             <FieldWrapper label="Manager">
-              <CustomSelect
+              <Select
                 isSearchable={false}
                 options={members.map((member) => ({
                   value: member.id,

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-import { CustomSelect } from 'components/forms';
+import { Select } from 'components/forms';
 
 import { formatDate } from 'globals/utils/date';
 
@@ -121,20 +121,20 @@ const OverviewPage = () => {
   return (
     <MainContainer>
       <MenuContainer>
-        <CustomSelect
+        <Select
           options={memberOptions}
           placeholder="Search by name or email"
           defaultValue={memberOptions[0].options[0]}
           onChange={handleChange}
         />
         <div></div>
-        <CustomSelect
+        <Select
           defaultValue={periodOptions[0].options[2]}
           onChange={handleChangeSelectPeriod}
           isSearchable={false}
           options={periodOptions}
         />
-        <CustomSelect
+        <Select
           selectedValue={typeView}
           defaultValue={viewOptions[0]}
           isSearchable={false}

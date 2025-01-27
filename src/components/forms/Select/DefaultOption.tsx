@@ -1,7 +1,7 @@
 import { RiCheckLine } from '@remixicon/react';
 import React from 'react';
 import { components, OptionProps } from 'react-select';
-import styles from './CustomSelect.module.scss';
+import styles from './Select.module.scss';
 import Icon from '../Icon';
 import Avatar from 'components/Avatar/Avatar';
 
