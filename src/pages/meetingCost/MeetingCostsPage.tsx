@@ -1,22 +1,24 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import Toggle from '../../components/forms/Toggle/Toggle';
-import FormInput from '../../components/forms/Checkbox/FormInput';
-import RadioButtonGroup from '../../components/forms/RadioButtonGroup/RadioButtonGroup';
-import PageHeader from 'components/layout/PageHeader/PageHeader';
-import PageContainer from 'components/layout/PageContainer/PageContainer';
-import styles from './MeetingCostsPage.module.scss';
-import Select from 'components/forms/Select/Select';
-import Input from 'components/forms/Input/Input';
-import Button from 'components/forms/Button/Button/Button';
 import { Link } from 'react-router-dom';
-import useNavigationPrompt from 'globals/hooks/useNavigationPrompt';
-import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
-import { CostSettings } from 'globals/services/profileService';
-import { useProfile } from 'globals/hooks';
 import { toast } from 'react-toastify';
 import { RiInformationLine } from '@remixicon/react';
-import Tooltip from 'components/Tooltip/Tooltip';
+import PageHeader from 'components/layout/PageHeader/PageHeader';
+import PageContainer from 'components/layout/PageContainer/PageContainer';
+import {
+  Select,
+  Input,
+  Button,
+  Toggle,
+  RadioButtonGroup,
+} from 'components/forms';
+import { Tooltip } from 'components';
+import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
+import { CostSettings } from 'globals/services/profileService';
+import { useProfile, useNavigationPrompt } from 'globals/hooks';
+import FormInput from '../../components/forms/Checkbox/FormInput';
+
+import styles from './MeetingCostsPage.module.scss';
 
 const defaultValues = {
   cost_is_active: false,
