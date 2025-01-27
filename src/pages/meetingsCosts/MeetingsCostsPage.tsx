@@ -18,7 +18,7 @@ import { CostSettings } from 'globals/services/profileService';
 import { useProfile, useNavigationPrompt } from 'globals/hooks';
 import FormInput from '../../components/forms/Checkbox/FormInput';
 
-import styles from './MeetingCostsPage.module.scss';
+import styles from './MeetingsCostsPage.module.scss';
 
 const defaultValues = {
   cost_is_active: false,
@@ -186,7 +186,7 @@ const MeetingsCostsPage = () => {
 
   return (
     <>
-      <PageHeader title="Meeting Costs" />
+      <PageHeader title="Meetings costs" />
       <PageContainer>
         <div className={styles.text}>
           <p>
