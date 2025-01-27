@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import DefaultOption from './DefaultOption';
 
 type SelectProps = React.ComponentProps<typeof ReactSelect> & {
-  error?: boolean;
+  isError?: boolean;
 };
 
 const Select = (props: SelectProps) => {
@@ -27,7 +27,7 @@ const Select = (props: SelectProps) => {
           classNames(
             styles.control,
             isFocused && styles.focused,
-            props.error && styles.error,
+            props.isError && styles.error,
           ),
         placeholder: () => styles.placeholder,
         valueContainer: () => styles.valueContainer,
