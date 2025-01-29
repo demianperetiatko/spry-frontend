@@ -24,9 +24,7 @@
 .enableMeetingCosts {
   justify-content: space-between;
 
-  & {
-    @extend h3;
-  }
+  @extend h3;
 }
 
 .costTypeRadioButton {

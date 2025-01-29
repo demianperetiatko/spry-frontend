@@ -65,8 +65,15 @@ const MeetingsCostsPage = () => {
 
   useEffect(() => {
     const normalizedValues = {
-      ...costSettings?.data,
       ...defaultValues,
+      ...Object.fromEntries(
+        Object.entries(costSettings?.data || {}).map(([key, value]) => [
+          key,
+          value === null
+            ? defaultValues[key as keyof typeof defaultValues]
+            : value,
+        ]),
+      ),
     };
     setInitialValues(normalizedValues);
     reset(normalizedValues);
@@ -152,6 +159,7 @@ const MeetingsCostsPage = () => {
 
       try {
         await updateCostSettings(data);
+        setInitialValues(data);
         toast.success('Meetings costs updated');
       } catch (error) {
         if (error.status === 422 && error.errors) {
@@ -205,6 +213,7 @@ const MeetingsCostsPage = () => {
         } else {
           try {
             await updateCostSettings({ cost_is_active: newValue });
+            setInitialValues({ ...initialValues, cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
           } catch (error) {
             toast.error('Failed to save meeting costs');
@@ -214,7 +223,7 @@ const MeetingsCostsPage = () => {
 
       setValue('cost_is_active', newValue, { shouldDirty: true });
     },
-    [confirmDeactivate, setValue, updateCostSettings],
+    [confirmDeactivate, initialValues, setValue, updateCostSettings],
   );
 
   const getCurrencySign = (currency: string | undefined) => {
