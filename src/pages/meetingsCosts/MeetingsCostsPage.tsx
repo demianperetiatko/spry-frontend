@@ -15,7 +15,7 @@ import {
 } from 'components/forms';
 import { Tooltip } from 'components';
 import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
-import { CostSettings } from 'globals/services/profileService';
+import { CostSettings } from 'globals/services/organizationService';
 import { useOrganization, useNavigationPrompt } from 'globals/hooks';
 
 import styles from './MeetingsCostsPage.module.scss';

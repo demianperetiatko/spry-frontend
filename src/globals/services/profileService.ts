@@ -24,12 +24,4 @@ export const profileService = {
   deleteAccount: (): Promise<AxiosResponse> => {
     return apiClient.get('/auth/delete');
   },
-
-  getCostSettings: (): Promise<AxiosResponse<CostSettings>> => {
-    return apiClient.get('/settings/cost');
-  },
-
-  updateCostSettings: (costSettings: CostSettings): Promise<AxiosResponse> => {
-    return apiClient.put('/settings/cost', costSettings);
-  },
 };
