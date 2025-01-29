@@ -4,7 +4,6 @@ import { profileService } from '../services/profileService';
 import { authService } from 'globals/services/authService';
 
 export const PROFILE_QUERY_KEY = ['profile'];
-export const COST_SETTINGS_QUERY_KEY = ['costSettings'];
 
 export default function useProfile() {
   const queryClient = useQueryClient();
@@ -19,29 +18,10 @@ export default function useProfile() {
     toast.error(profile.error.message);
   }
 
-  const costSettings = useQuery({
-    queryKey: COST_SETTINGS_QUERY_KEY,
-    queryFn: profileService.getCostSettings,
-  });
-
-  if (costSettings.error) {
-    toast.error(costSettings.error.message);
-  }
-
   const { mutateAsync: updateProfile } = useMutation({
     mutationFn: profileService.updateProfile,
     onSuccess: () => {
       profile.refetch();
-    },
-    onError: (error: Error) => {
-      toast.error(error.message);
-    },
-  });
-
-  const { mutateAsync: updateCostSettings } = useMutation({
-    mutationFn: profileService.updateCostSettings,
-    onSuccess: () => {
-      costSettings.refetch();
     },
     onError: (error: Error) => {
       toast.error(error.message);
@@ -70,14 +50,11 @@ export default function useProfile() {
 
   return {
     profile: profile.data,
-    costSettings: costSettings.data,
     isPending: profile.isPending,
     errors: {
       profile: profile.error,
-      costSettings: costSettings.error,
     },
     updateProfile,
-    updateCostSettings,
     logout,
     deleteAccount,
   };

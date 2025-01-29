@@ -4,7 +4,7 @@ import styles from './FieldWrapper.module.scss';
 import classNames from 'classnames';
 
 interface FieldWrapperProps {
-  label?: string;
+  label?: React.ReactNode;
   helperText?: string;
   errorMessage?: string;
   className?: string;
@@ -22,7 +22,7 @@ const FieldWrapper: React.FC<FieldWrapperProps> = ({
 }) => {
   return (
     <div className={classNames(styles.fieldContainer, className)}>
-      <Label text={label} size={size} />
+    <Label text={label} size={size} />
       {React.cloneElement(children, { isError: !!errorMessage, size: size })}
       {helperText && <p className={styles.helperText}>{helperText}</p>}
       {errorMessage && (

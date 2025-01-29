@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm, SubmitHandler, Controller } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { RiInformationLine } from '@remixicon/react';
@@ -11,12 +11,12 @@ import {
   Button,
   Toggle,
   RadioButtonGroup,
+  FieldWrapper,
 } from 'components/forms';
 import { Tooltip } from 'components';
 import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
 import { CostSettings } from 'globals/services/profileService';
-import { useProfile, useNavigationPrompt } from 'globals/hooks';
-import FormInput from '../../components/forms/Checkbox/FormInput';
+import { useOrganization, useNavigationPrompt } from 'globals/hooks';
 
 import styles from './MeetingsCostsPage.module.scss';
 
@@ -29,6 +29,24 @@ const defaultValues = {
   cost_visibility: 'owner',
 };
 
+const HOURS_PER_MONTH = 168;
+const MONTHS_PER_YEAR = 12;
+
+const periodConversionRates: Record<string, Record<string, number>> = {
+  hour: {
+    month: HOURS_PER_MONTH,
+    year: HOURS_PER_MONTH * MONTHS_PER_YEAR,
+  },
+  month: {
+    hour: 1 / HOURS_PER_MONTH,
+    year: MONTHS_PER_YEAR,
+  },
+  year: {
+    hour: 1 / (HOURS_PER_MONTH * MONTHS_PER_YEAR),
+    month: 1 / MONTHS_PER_YEAR,
+  },
+};
+
 const MeetingsCostsPage = () => {
   const {
     handleSubmit,
@@ -37,9 +55,12 @@ const MeetingsCostsPage = () => {
     watch,
     reset,
     setValue,
+    register,
+    getValues,
+    setError,
   } = useForm<CostSettings>({ defaultValues });
 
-  const { costSettings, updateCostSettings } = useProfile();
+  const { costSettings, updateCostSettings } = useOrganization();
   const [initialValues, setInitialValues] = useState<CostSettings | null>(null);
 
   useEffect(() => {
@@ -102,7 +123,7 @@ const MeetingsCostsPage = () => {
 
   const visibilityOptions = [
     { label: 'Space owner (You)', value: 'owner' },
-    { label: 'Team managers', value: 'owner_manager' },
+    { label: 'Team managers', value: 'manager' },
     { label: 'All members', value: 'all' },
   ];
 
@@ -110,25 +131,13 @@ const MeetingsCostsPage = () => {
   const isActive = watch('cost_is_active');
   const currency = watch('currency');
 
-  const onSubmit: SubmitHandler<CostSettings> = useCallback(
-    async (data) => {
-      try {
-        await updateCostSettings(data);
-        toast.success('Meetings costs updated');
-      } catch (error) {
-        toast.error('Failed to save meeting costs');
-      }
-    },
-    [updateCostSettings],
-  );
-
   const { modal: confirmNavigateDialog, invoke: confirmNavigation } =
     useConfirmDialog({
       title: 'Save changes?',
       content:
         'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
-      confirmText: 'Save',
-      cancelText: 'Discard changes',
+      confirmButtonText: 'Save',
+      cancelButtonText: 'Discard changes',
     });
 
   const handleCancel = useCallback(() => {
@@ -136,6 +145,41 @@ const MeetingsCostsPage = () => {
       reset(initialValues);
     }
   }, [initialValues, reset]);
+
+  const onSubmit: SubmitHandler<CostSettings> = useCallback(
+    async (data) => {
+      if (
+        data.cost_type === 'per_member' &&
+        data.average_cost &&
+        costSettings?.data.average_cost !== null
+      ) {
+        const confirmed = await confirmNavigation();
+        if (!confirmed) return;
+      }
+
+      try {
+        await updateCostSettings(data);
+        toast.success('Meetings costs updated');
+      } catch (error) {
+        if (error.status === 422 && error.errors) {
+          Object.entries(error.errors).forEach(([fieldName, errorMessage]) => {
+            setError(fieldName as keyof CostSettings, {
+              type: 'server',
+              message: errorMessage as string,
+            });
+          });
+        } else {
+          toast.error('Failed to save meeting costs');
+        }
+      }
+    },
+    [
+      costSettings?.data.average_cost,
+      confirmNavigation,
+      updateCostSettings,
+      setError,
+    ],
+  );
 
   const handleNavigationConfirm = useCallback(() => {
     handleSubmit(onSubmit)();
@@ -153,8 +197,8 @@ const MeetingsCostsPage = () => {
       title: 'Deactivate Meeting Costs?',
       content:
         'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
-      confirmText: 'Deactivate',
-      cancelText: 'Cancel',
+      confirmButtonText: 'Deactivate',
+      cancelButtonText: 'Cancel',
     });
 
   const handleCostIsActiveChange = useCallback(
@@ -184,6 +228,31 @@ const MeetingsCostsPage = () => {
     return currencyOptions.find((option) => option.value === currency)?.sign;
   };
 
+  const convertCost = (
+    amount: number,
+    fromPeriod: string,
+    toPeriod: string,
+  ): number => {
+    if (fromPeriod === toPeriod) return amount;
+    const rate = periodConversionRates[fromPeriod][toPeriod];
+    return Math.round(amount * rate * 100) / 100;
+  };
+
+  const handlePeriodChange = useCallback(
+    (option: { label: string; value: string }) => {
+      const { cost_period: oldPeriod, average_cost: averageCost } = getValues();
+      const newPeriod = option.value;
+
+      if (!averageCost || !oldPeriod) return;
+
+      const newCost = convertCost(averageCost, oldPeriod, newPeriod);
+      setValue('average_cost', newCost, { shouldDirty: true });
+
+      setValue('cost_period', newPeriod, { shouldDirty: true });
+    },
+    [getValues, setValue],
+  );
+
   return (
     <>
       <PageHeader title="Meetings costs" />
@@ -197,94 +266,152 @@ const MeetingsCostsPage = () => {
         </div>
         <div className={styles.formContainer}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <FormInput
+            <Controller
               name="cost_is_active"
               control={control}
-              onChange={handleCostIsActiveChange}
-            >
-              <Toggle
-                label="Enable meeting costs"
-                className={styles.enableMeetingCosts}
-                direction="left"
-              />
-            </FormInput>
+              render={({ field }) => (
+                <Toggle
+                  label="Enable meeting costs"
+                  className={styles.enableMeetingCosts}
+                  direction="left"
+                  checked={field.value}
+                  onChange={handleCostIsActiveChange}
+                />
+              )}
+            />
 
             {isActive && (
               <>
                 <div className={styles.formRowNarrow}>
-                  <FormInput name="currency" control={control}>
-                    <Select options={currencyOptions} label="Currency" />
-                  </FormInput>
+                  <Controller
+                    name="currency"
+                    control={control}
+                    render={({ field, fieldState: { error } }) => (
+                      <FieldWrapper
+                        label="Currency"
+                        errorMessage={error?.message}
+                      >
+                        <Select
+                          options={currencyOptions}
+                          value={currencyOptions.find(
+                            (option) => option.value === field.value,
+                          )}
+                          onChange={(option: {
+                            label: string;
+                            value: string;
+                          }) => field.onChange(option?.value)}
+                        />
+                      </FieldWrapper>
+                    )}
+                  />
                 </div>
 
                 <div className={styles.formRowNarrow}>
-                  <FormInput name="cost_period" control={control}>
-                    <Select options={periodOptions} label="Cost period" />
-                  </FormInput>
+                  <Controller
+                    name="cost_period"
+                    control={control}
+                    render={({ field, fieldState: { error } }) => (
+                      <FieldWrapper
+                        label="Cost period"
+                        errorMessage={error?.message}
+                      >
+                        <Select
+                          options={periodOptions}
+                          value={periodOptions.find(
+                            (option) => option.value === field.value,
+                          )}
+                          onChange={handlePeriodChange}
+                        />
+                      </FieldWrapper>
+                    )}
+                  />
                 </div>
 
                 <div className={styles.formRow}>
-                  <FormInput name="cost_type" control={control}>
-                    <RadioButtonGroup
-                      options={costTypeOptions}
-                      className={styles.costTypeRadioButton}
-                    />
-                  </FormInput>
+                  <Controller
+                    name="cost_type"
+                    control={control}
+                    render={({ field }) => (
+                      <RadioButtonGroup
+                        options={costTypeOptions}
+                        className={styles.costTypeRadioButton}
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
+                  />
                 </div>
 
                 {costType === 'average' && (
                   <div className={styles.averageCost}>
-                    <FormInput
-                      name="average_cost"
-                      control={control}
-                      shouldUnregister
-                      valueAsNumber
-                      rules={{
-                        required: "This field can't be empty",
-                        min: {
-                          value: 0,
-                          message: 'The amount must be at least 0',
-                        },
-                        pattern: {
-                          value: /^\d*\.?\d{0,2}$/,
-                          message: 'Please enter a valid amount',
-                        },
-                      }}
+                    <FieldWrapper
+                      label="Amount"
+                      errorMessage={errors.average_cost?.message}
                     >
                       <Input
+                        {...register('average_cost', {
+                          required: "This field can't be empty",
+                          valueAsNumber: true,
+                          validate: (value: number) => {
+                            if (value < 0)
+                              return 'The amount must be at least 0';
+                            if (!/^\d*\.?\d{0,2}$/.test(String(value)))
+                              return 'Please enter a valid amount';
+                            return true;
+                          },
+                        })}
+                        value={watch('average_cost')?.toString()}
+                        onChange={(value: string) =>
+                          setValue('average_cost', Number(value), {
+                            shouldDirty: true,
+                          })
+                        }
                         placeholder="Enter"
-                        label="Amount"
                         prefix={
                           <span className={styles.costPrefix}>
                             {getCurrencySign(currency)}
                           </span>
                         }
-                        errorMessage={errors.average_cost?.message}
                       />
-                    </FormInput>
+                    </FieldWrapper>
                   </div>
                 )}
 
                 <div className={styles.formRow}>
-                  <FormInput name="cost_visibility" control={control}>
-                    <Select
-                      options={visibilityOptions}
-                      label={
-                        <div className={styles.visibilityLabel}>
-                          Visibility
-                          <Tooltip
-                            overlay="Select who can view the Meetings costs"
-                            placement="top"
-                            rootClassName={styles.visibilityTooltip}
-                          >
-                            <RiInformationLine
-                              className={styles.visibilityLabelIcon}
-                            />
-                          </Tooltip>
-                        </div>
-                      }
-                    />
-                  </FormInput>
+                  <Controller
+                    name="cost_visibility"
+                    control={control}
+                    render={({ field, fieldState: { error } }) => (
+                      <FieldWrapper
+                        errorMessage={error?.message}
+                        label={
+                          <div className={styles.visibilityLabel}>
+                            Visibility
+                            <Tooltip
+                              overlay="Select who can view the Meetings costs"
+                              placement="top"
+                              rootClassName={styles.visibilityTooltip}
+                            >
+                              <RiInformationLine
+                                className={styles.visibilityLabelIcon}
+                              />
+                            </Tooltip>
+                          </div>
+                        }
+                      >
+                        <Select
+                          options={visibilityOptions}
+                          value={visibilityOptions.find(
+                            (option) => option.value === field.value,
+                          )}
+                          onChange={(option: {
+                            label: string;
+                            value: string;
+                          }) => field.onChange(option?.value)}
+                        />
+                      </FieldWrapper>
+                    )}
+                  />
                 </div>
 
                 {isDirty && (

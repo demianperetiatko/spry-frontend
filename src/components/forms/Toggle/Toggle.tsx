@@ -5,14 +5,14 @@ import styles from './Toggle.module.scss';
 type ToggleProps = {
   label: string;
   name?: string;
-  value?: boolean;
+  checked?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
   direction?: 'left' | 'right';
 } & React.InputHTMLAttributes<HTMLInputElement>;
 
 const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
-  ({ label, name, value, onChange, className, direction, ...rest }, ref) => {
+  ({ label, name, checked, onChange, className, direction, ...rest }, ref) => {
     return (
       <label
         className={classNames(styles.toggleLabel, className, {
@@ -24,7 +24,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             type="checkbox"
             className={styles.toggleInput}
             name={name}
-            checked={value}
+            checked={checked}
             onChange={onChange}
             ref={ref}
             {...rest}
