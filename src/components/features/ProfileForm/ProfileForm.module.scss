@@ -1,7 +1,6 @@
 .formContainer {
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
 .nameRow {
@@ -14,10 +13,12 @@
   width: 290px;
 }
 
-.emailContainer {
-  margin-top: 21px;
-  padding-left: 0px;
+.emailField {
+  margin-bottom: 0;
+}
 
+.emailContainer {
+  padding-left: 0px;
   border-color: transparent;
 
   &:focus-within {

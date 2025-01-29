@@ -9,9 +9,13 @@ import styles from './TeamsPage.module.scss';
 import { Team } from 'globals/types/Team';
 import { mockTeams } from './mockTeams';
 import { NoContentPanel } from 'components/features';
+// import { useTeams } from 'globals/hooks/useTeam';
+import { useCreateTeamDialog } from './CreateTeamDialog/CreateTeamDialog';
 
 export default function TeamsPage() {
-  // const { teamsList } = useTeams();
+  // const { createTeam } = useTeams();
+  const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
+    useCreateTeamDialog();
   const teamsList = mockTeams;
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -19,8 +23,9 @@ export default function TeamsPage() {
     console.log('delete team', id);
   };
 
-  const handleCreateTeam = () => {
-    console.log('create team');
+  const handleCreateTeam = async () => {
+    const result = await showCreateTeamDialog();
+    console.log('create team', result);
   };
 
   const handleEditTeam = (id: number) => {
@@ -117,6 +122,7 @@ export default function TeamsPage() {
           />
         )}
       </PageContainer>
+      {createTeamDialog}
     </>
   );
 }

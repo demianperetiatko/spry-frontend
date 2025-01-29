@@ -4,7 +4,6 @@ import { Icon } from 'components/forms';
 import styles from './Input.module.scss';
 
 type InputProps = {
-  label?: React.ReactNode;
   value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
@@ -15,7 +14,7 @@ type InputProps = {
   iconPosition?: 'left' | 'right';
   prefix?: React.ReactNode;
   size?: 'medium' | 'large';
-  errorMessage?: string;
+  isError?: boolean;
   onClick?: () => void;
   className?: string;
   containerClassName?: string;
@@ -23,18 +22,16 @@ type InputProps = {
 };
 
 const Input: FC<InputProps> = ({
-  label,
   value,
   onChange,
   placeholder,
-  description,
   disabled = false,
   readOnly = false,
   icon,
   iconPosition = 'left',
   prefix,
   size = 'medium',
-  errorMessage,
+  isError,
   onClick,
   className,
   containerClassName,
@@ -48,14 +45,6 @@ const Input: FC<InputProps> = ({
 
   return (
     <div className={styles.fieldContainer}>
-      {label && (
-        <label
-          className={classNames(styles.label, styles[size])}
-          htmlFor={rest.id}
-        >
-          {label}
-        </label>
-      )}
       <div
         className={classNames(
           styles.inputContainer,
@@ -63,7 +52,7 @@ const Input: FC<InputProps> = ({
           {
             [styles[`withIcon-${iconPosition}`]]: icon,
             [styles.disabled]: disabled,
-            [styles.hasError]: errorMessage,
+            [styles.hasError]: isError,
           },
           containerClassName,
         )}
@@ -81,12 +70,6 @@ const Input: FC<InputProps> = ({
           {...rest}
         />
       </div>
-      {description && <p className={styles.helperText}>{description}</p>}
-      {errorMessage && (
-        <p className={classNames(styles.helperText, styles.errorText)}>
-          {errorMessage}
-        </p>
-      )}
     </div>
   );
 };

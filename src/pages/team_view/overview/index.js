@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-import { SearchableSelect, Select } from 'components/forms';
+import { Select } from 'components/forms';
 
 import { formatDate } from 'globals/utils/date';
 
@@ -33,21 +33,38 @@ const OverviewPage = () => {
   };
 
   const periodOptions = [
-    [
-      { value: 'next_30_days', label: 'Next 30 days' },
-      { value: 'last_30_days', label: 'Last 30 days' },
-      {
-        value: 'current_month',
-        label: `Current month (${getCurrentMonthAbbreviation()})`,
-      },
-    ],
-    [{ value: 'custom', label: 'Custom', icon: 'RiCalendarEventLine' }],
+    {
+      label: '',
+      options: [
+        { value: 'next_30_days', label: 'Next 30 days' },
+        { value: 'last_30_days', label: 'Last 30 days' },
+        {
+          value: 'current_month',
+          label: `Current month (${getCurrentMonthAbbreviation()})`,
+        },
+      ],
+    },
+    {
+      label: '',
+      options: [
+        { value: 'custom', label: 'Custom', icon: 'RiCalendarEventLine' },
+      ],
+    },
   ];
   const viewOptions = [
     { value: 'week', label: 'Weekly view' },
     { value: 'day', label: 'Daily view' },
   ];
-  const memberOptions = [[{ value: 'all', label: 'Whole team' }], member];
+  const memberOptions = [
+    {
+      label: '',
+      options: [{ value: 'all', label: 'Whole team' }],
+    },
+    {
+      label: '',
+      options: member,
+    },
+  ];
   const handleChange = (value) => {
     setSelMember(value);
   };
@@ -89,9 +106,10 @@ const OverviewPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const result = await getRequest('/team/');
+        const result = await getRequest('/member/');
         if (result) {
-          setMember(transformData(result));
+          console.log('result', result);
+          setMember(transformData(result.data));
         }
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -103,20 +121,23 @@ const OverviewPage = () => {
   return (
     <MainContainer>
       <MenuContainer>
-        <SearchableSelect
-          selectedValue={selMember}
-          onValueChange={handleChange}
+        <Select
           options={memberOptions}
-          placeholderInput="Search by name or email"
+          placeholder="Search by name or email"
+          defaultValue={memberOptions[0].options[0]}
+          onChange={handleChange}
         />
         <div></div>
         <Select
-          selectedValue={periodValue}
-          onValueChange={handleChangeSelectPeriod}
+          defaultValue={periodOptions[0].options[2]}
+          onChange={handleChangeSelectPeriod}
+          isSearchable={false}
           options={periodOptions}
         />
         <Select
           selectedValue={typeView}
+          defaultValue={viewOptions[0]}
+          isSearchable={false}
           onValueChange={handleTeamChange}
           options={viewOptions}
         />

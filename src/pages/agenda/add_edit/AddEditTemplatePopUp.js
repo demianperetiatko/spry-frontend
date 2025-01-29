@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Input, Editor, Button } from 'components/forms';
+import { Input, Editor, Button, FieldWrapper } from 'components/forms';
 import { getRequest, postRequest, putRequest } from 'globals/utils/api';
 import { useAgendaStore } from 'store/useAgendaStore';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -80,12 +80,12 @@ const AddEditTemplatePopUp = () => {
       }
       width={'560px'}
     >
-      <Input
-        label="Name"
-        value={data.title}
-        onChange={(value) => handleInputChange('title', value)}
-        errorMessage={error?.title}
-      />
+      <FieldWrapper label="Name" errorMessage={error?.title}>
+        <Input
+          value={data.title}
+          onChange={(value) => handleInputChange('title', value)}
+        />
+      </FieldWrapper>
       <Editor
         label="Content"
         value={data.description}
