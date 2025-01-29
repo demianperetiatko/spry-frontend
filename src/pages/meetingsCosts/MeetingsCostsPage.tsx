@@ -65,15 +65,8 @@ const MeetingsCostsPage = () => {
 
   useEffect(() => {
     const normalizedValues = {
-      cost_is_active:
-        costSettings?.data.cost_is_active ?? defaultValues.cost_is_active,
-      currency: costSettings?.data.currency ?? defaultValues.currency,
-      cost_period: costSettings?.data.cost_period ?? defaultValues.cost_period,
-      cost_type: costSettings?.data.cost_type ?? defaultValues.cost_type,
-      average_cost:
-        costSettings?.data.average_cost ?? defaultValues.average_cost,
-      cost_visibility:
-        costSettings?.data.cost_visibility ?? defaultValues.cost_visibility,
+      ...costSettings?.data,
+      ...defaultValues,
     };
     setInitialValues(normalizedValues);
     reset(normalizedValues);
@@ -240,17 +233,21 @@ const MeetingsCostsPage = () => {
 
   const handlePeriodChange = useCallback(
     (option: { label: string; value: string }) => {
-      const { cost_period: oldPeriod, average_cost: averageCost } = getValues();
       const newPeriod = option.value;
 
-      if (!averageCost || !oldPeriod) return;
+      if (costType === 'average') {
+        const { cost_period: oldPeriod, average_cost: averageCost } =
+          getValues();
 
-      const newCost = convertCost(averageCost, oldPeriod, newPeriod);
-      setValue('average_cost', newCost, { shouldDirty: true });
+        if (averageCost && oldPeriod) {
+          const newCost = convertCost(averageCost, oldPeriod, newPeriod);
+          setValue('average_cost', newCost, { shouldDirty: true });
+        }
+      }
 
       setValue('cost_period', newPeriod, { shouldDirty: true });
     },
-    [getValues, setValue],
+    [costType, getValues, setValue],
   );
 
   return (
