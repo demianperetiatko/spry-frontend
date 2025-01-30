@@ -83,7 +83,13 @@ const MeetingsCostsPage = () => {
   const { data: costSettings } = costSettingsData || { data: undefined };
 
   useEffect(() => {
-    reset(getMergedCostSettings(costSettings));
+    const filteredCostSettings = Object.entries(costSettings || {}).filter(
+      (value) => value !== null,
+    );
+    reset({
+      ...defaultValues,
+      ...Object.fromEntries(filteredCostSettings),
+    });
   }, [costSettings, reset]);
 
   const costTypeOptions = [
@@ -430,24 +436,6 @@ const useDeactivateDialog = () => {
     confirmButtonText: 'Deactivate',
     cancelButtonText: 'Cancel',
   });
-};
-
-const getNormalizedValue = (value: any, key: keyof typeof defaultValues) => {
-  return value === null ? defaultValues[key] : value;
-};
-
-const getMergedCostSettings = (
-  costSettingsData: Partial<CostSettings> | undefined,
-) => {
-  const entries = Object.entries(costSettingsData || {}).map(([key, value]) => [
-    key,
-    getNormalizedValue(value, key as keyof typeof defaultValues),
-  ]);
-
-  return {
-    ...defaultValues,
-    ...Object.fromEntries(entries),
-  };
 };
 
 export default MeetingsCostsPage;
