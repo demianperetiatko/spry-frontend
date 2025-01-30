@@ -58,7 +58,7 @@ function useNavigationPrompt({
     } else {
       onDismiss();
       setBlockedNavigation(null);
-      blocker.proceed?.();
+      blocker.reset?.();
     }
   }, [confirmNavigation, blocker, onConfirm, onDismiss]);
 
@@ -69,7 +69,7 @@ function useNavigationPrompt({
   }, [blockedNavigation, handleConfirm]);
 
   useEffect(() => {
-    if (!shouldBlock) {
+    if (blocker.state === 'blocked' && !shouldBlock) {
       setBlockedNavigation(null);
       blocker.reset?.();
     }

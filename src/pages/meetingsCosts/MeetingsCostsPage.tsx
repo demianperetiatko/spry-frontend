@@ -79,6 +79,7 @@ const MeetingsCostsPage = () => {
 
   const { costSettings: costSettingsData, updateCostSettings } =
     useOrganization();
+  const { mutateAsync: mutateSettings } = updateCostSettings;
 
   const { data: costSettings } = costSettingsData || { data: undefined };
 
@@ -142,7 +143,7 @@ const MeetingsCostsPage = () => {
       }
 
       try {
-        await updateCostSettings(data);
+        await mutateSettings(data);
         toast.success('Meetings costs updated');
       } catch (error) {
         if (error.status === 422 && error.errors) {
@@ -157,7 +158,7 @@ const MeetingsCostsPage = () => {
         }
       }
     },
-    [costSettings?.average_cost, confirmSubmit, updateCostSettings, setError],
+    [costSettings?.average_cost, confirmSubmit, mutateSettings, setError],
   );
 
   const handleCancel = useCallback(() => {
@@ -189,7 +190,7 @@ const MeetingsCostsPage = () => {
           return;
         } else {
           try {
-            await updateCostSettings({ cost_is_active: newValue });
+            await mutateSettings({ cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
           } catch (error) {
             toast.error('Failed to save meeting costs');
@@ -199,7 +200,7 @@ const MeetingsCostsPage = () => {
 
       setValue('cost_is_active', newValue, { shouldDirty: true });
     },
-    [confirmDeactivate, setValue, updateCostSettings],
+    [confirmDeactivate, mutateSettings, setValue],
   );
 
   const getCurrencySign = (currency: string | undefined) => {

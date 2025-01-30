@@ -14,7 +14,7 @@ export default function useOrganization() {
     toast.error(costSettings.error.message);
   }
 
-  const { mutateAsync: updateCostSettings } = useMutation({
+  const updateCostSettings = useMutation({
     mutationFn: organizationService.updateCostSettings,
     onSuccess: () => {
       costSettings.refetch();
