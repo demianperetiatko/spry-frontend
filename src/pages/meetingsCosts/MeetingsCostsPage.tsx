@@ -29,6 +29,23 @@ const defaultValues = {
   cost_visibility: 'owner',
 };
 
+const currencyOptions = [
+  { label: 'US Dollar', value: 'USD', sign: '$' },
+  { label: 'Euro', value: 'EUR', sign: '€' },
+];
+
+const periodOptions = [
+  { label: 'Year', value: 'year' },
+  { label: 'Month', value: 'month' },
+  { label: 'Hour', value: 'hour' },
+];
+
+const visibilityOptions = [
+  { label: 'Space owner (You)', value: 'owner' },
+  { label: 'Team managers', value: 'manager' },
+  { label: 'All members', value: 'all' },
+];
+
 const HOURS_PER_MONTH = 168;
 const MONTHS_PER_YEAR = 12;
 
@@ -60,35 +77,14 @@ const MeetingsCostsPage = () => {
     setError,
   } = useForm<CostSettings>({ defaultValues });
 
-  const { costSettings, updateCostSettings } = useOrganization();
-  const [initialValues, setInitialValues] = useState<CostSettings | null>(null);
+  const { costSettings: costSettingsData, updateCostSettings } =
+    useOrganization();
+
+  const { data: costSettings } = costSettingsData || { data: undefined };
 
   useEffect(() => {
-    const normalizedValues = {
-      ...defaultValues,
-      ...Object.fromEntries(
-        Object.entries(costSettings?.data || {}).map(([key, value]) => [
-          key,
-          value === null
-            ? defaultValues[key as keyof typeof defaultValues]
-            : value,
-        ]),
-      ),
-    };
-    setInitialValues(normalizedValues);
-    reset(normalizedValues);
+    reset(getMergedCostSettings(costSettings));
   }, [costSettings, reset]);
-
-  const currencyOptions = [
-    { label: 'US Dollar', value: 'USD', sign: '$' },
-    { label: 'Euro', value: 'EUR', sign: '€' },
-  ];
-
-  const periodOptions = [
-    { label: 'Year', value: 'year' },
-    { label: 'Month', value: 'month' },
-    { label: 'Hour', value: 'hour' },
-  ];
 
   const costTypeOptions = [
     {
@@ -121,45 +117,26 @@ const MeetingsCostsPage = () => {
     },
   ];
 
-  const visibilityOptions = [
-    { label: 'Space owner (You)', value: 'owner' },
-    { label: 'Team managers', value: 'manager' },
-    { label: 'All members', value: 'all' },
-  ];
-
   const costType = watch('cost_type');
   const isActive = watch('cost_is_active');
   const currency = watch('currency');
 
-  const { modal: confirmNavigateDialog, invoke: confirmNavigation } =
-    useConfirmDialog({
-      title: 'Save changes?',
-      content:
-        'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
-      confirmButtonText: 'Save',
-      cancelButtonText: 'Discard changes',
-    });
-
-  const handleCancel = useCallback(() => {
-    if (initialValues) {
-      reset(initialValues);
-    }
-  }, [initialValues, reset]);
+  const { modal: confirmSubmitDialog, invoke: confirmSubmit } =
+    useSubmitDialog();
 
   const onSubmit: SubmitHandler<CostSettings> = useCallback(
     async (data) => {
       if (
         data.cost_type === 'per_member' &&
         data.average_cost &&
-        costSettings?.data.average_cost !== null
+        costSettings?.average_cost !== null
       ) {
-        const confirmed = await confirmNavigation();
+        const confirmed = await confirmSubmit();
         if (!confirmed) return;
       }
 
       try {
         await updateCostSettings(data);
-        setInitialValues(data);
         toast.success('Meetings costs updated');
       } catch (error) {
         if (error.status === 422 && error.errors) {
@@ -174,33 +151,27 @@ const MeetingsCostsPage = () => {
         }
       }
     },
-    [
-      costSettings?.data.average_cost,
-      confirmNavigation,
-      updateCostSettings,
-      setError,
-    ],
+    [costSettings?.average_cost, confirmSubmit, updateCostSettings, setError],
   );
+
+  const handleCancel = useCallback(() => {
+    reset(defaultValues);
+  }, [reset]);
 
   const handleNavigationConfirm = useCallback(() => {
     handleSubmit(onSubmit)();
   }, [handleSubmit, onSubmit]);
 
-  useNavigationPrompt({
+  const { confirmNavigateDialog } = useNavigationPrompt({
     shouldBlock: isDirty,
-    confirmNavigation,
     onConfirm: handleNavigationConfirm,
     onDismiss: handleCancel,
+    content:
+      'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
   });
 
   const { modal: confirmDeactivateDialog, invoke: confirmDeactivate } =
-    useConfirmDialog({
-      title: 'Deactivate Meeting Costs?',
-      content:
-        'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
-      confirmButtonText: 'Deactivate',
-      cancelButtonText: 'Cancel',
-    });
+    useDeactivateDialog();
 
   const handleCostIsActiveChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -213,7 +184,6 @@ const MeetingsCostsPage = () => {
         } else {
           try {
             await updateCostSettings({ cost_is_active: newValue });
-            setInitialValues({ ...initialValues, cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
           } catch (error) {
             toast.error('Failed to save meeting costs');
@@ -223,7 +193,7 @@ const MeetingsCostsPage = () => {
 
       setValue('cost_is_active', newValue, { shouldDirty: true });
     },
-    [confirmDeactivate, initialValues, setValue, updateCostSettings],
+    [confirmDeactivate, setValue, updateCostSettings],
   );
 
   const getCurrencySign = (currency: string | undefined) => {
@@ -435,10 +405,49 @@ const MeetingsCostsPage = () => {
           </form>
         </div>
         {confirmNavigateDialog}
+        {confirmSubmitDialog}
         {confirmDeactivateDialog}
       </PageContainer>
     </>
   );
+};
+
+const useSubmitDialog = () => {
+  return useConfirmDialog({
+    title: 'Save changes?',
+    content:
+      'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
+    confirmButtonText: 'Save',
+    cancelButtonText: 'Discard changes',
+  });
+};
+
+const useDeactivateDialog = () => {
+  return useConfirmDialog({
+    title: 'Deactivate Meeting Costs?',
+    content:
+      'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
+    confirmButtonText: 'Deactivate',
+    cancelButtonText: 'Cancel',
+  });
+};
+
+const getNormalizedValue = (value: any, key: keyof typeof defaultValues) => {
+  return value === null ? defaultValues[key] : value;
+};
+
+const getMergedCostSettings = (
+  costSettingsData: Partial<CostSettings> | undefined,
+) => {
+  const entries = Object.entries(costSettingsData || {}).map(([key, value]) => [
+    key,
+    getNormalizedValue(value, key as keyof typeof defaultValues),
+  ]);
+
+  return {
+    ...defaultValues,
+    ...Object.fromEntries(entries),
+  };
 };
 
 export default MeetingsCostsPage;

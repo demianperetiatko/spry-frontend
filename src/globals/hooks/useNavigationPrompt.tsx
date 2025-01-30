@@ -1,11 +1,15 @@
+import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
 import { useEffect, useCallback, useState } from 'react';
 import { useBlocker, Location, NavigationType } from 'react-router-dom';
 
 type NavigationPromptProps = {
   shouldBlock: boolean;
-  confirmNavigation: () => Promise<any>;
   onConfirm: () => void;
   onDismiss: () => void;
+  title?: string;
+  content?: string;
+  confirmButtonText?: string;
+  cancelButtonText?: string;
 };
 
 type BlockerFunctionArgs = {
@@ -16,9 +20,12 @@ type BlockerFunctionArgs = {
 
 function useNavigationPrompt({
   shouldBlock,
-  confirmNavigation,
   onConfirm,
   onDismiss,
+  title = 'Save changes?',
+  content = 'Do you want to save changes?',
+  confirmButtonText = 'Save',
+  cancelButtonText = 'Discard changes',
 }: NavigationPromptProps) {
   const [blockedNavigation, setBlockedNavigation] =
     useState<BlockerFunctionArgs | null>(null);
@@ -33,6 +40,14 @@ function useNavigationPrompt({
   );
 
   const blocker = useBlocker(handleBlockedNavigation);
+
+  const { modal: confirmNavigateDialog, invoke: confirmNavigation } =
+    useConfirmDialog({
+      title,
+      content,
+      confirmButtonText,
+      cancelButtonText,
+    });
 
   const handleConfirm = useCallback(async () => {
     const confirmed = await confirmNavigation();
@@ -81,6 +96,11 @@ function useNavigationPrompt({
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, [handleBeforeUnload, shouldBlock]);
+
+  return {
+    confirmNavigateDialog,
+    confirmNavigation,
+  };
 }
 
 export default useNavigationPrompt;
