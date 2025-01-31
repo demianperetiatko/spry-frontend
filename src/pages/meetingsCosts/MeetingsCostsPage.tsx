@@ -77,20 +77,13 @@ const MeetingsCostsPage = () => {
     setError,
   } = useForm<CostSettings>({ defaultValues });
 
-  const { costSettings: costSettingsData, updateCostSettings } =
-    useOrganization();
+  const { costSettings, updateCostSettings } = useOrganization();
   const { mutateAsync: mutateSettings } = updateCostSettings;
 
-  const { data: costSettings } = costSettingsData || { data: undefined };
-
   useEffect(() => {
-    const filteredCostSettings = Object.entries(costSettings || {}).filter(
-      (value) => value !== null,
-    );
-    reset({
-      ...defaultValues,
-      ...Object.fromEntries(filteredCostSettings),
-    });
+    if (costSettings?.cost_is_active) {
+      reset({ ...costSettings });
+    }
   }, [costSettings, reset]);
 
   const costTypeOptions = [
@@ -131,10 +124,26 @@ const MeetingsCostsPage = () => {
   const { modal: confirmSubmitDialog, invoke: confirmSubmit } =
     useSubmitDialog();
 
+  const handleValidationError = useCallback(
+    (error: { status: number; errors?: Record<string, string> }) => {
+      if (error.status === 422 && error.errors) {
+        Object.entries(error.errors).forEach(([fieldName, errorMessage]) => {
+          setError(fieldName as keyof CostSettings, {
+            type: 'server',
+            message: errorMessage as string,
+          });
+        });
+      } else {
+        toast.error('Failed to save meeting costs');
+      }
+    },
+    [setError],
+  );
+
   const onSubmit: SubmitHandler<CostSettings> = useCallback(
     async (data) => {
       if (
-        data.cost_type === 'per_member' &&
+        data.cost_type === 'average' &&
         data.average_cost &&
         costSettings?.average_cost !== null
       ) {
@@ -146,19 +155,15 @@ const MeetingsCostsPage = () => {
         await mutateSettings(data);
         toast.success('Meetings costs updated');
       } catch (error) {
-        if (error.status === 422 && error.errors) {
-          Object.entries(error.errors).forEach(([fieldName, errorMessage]) => {
-            setError(fieldName as keyof CostSettings, {
-              type: 'server',
-              message: errorMessage as string,
-            });
-          });
-        } else {
-          toast.error('Failed to save meeting costs');
-        }
+        handleValidationError(error);
       }
     },
-    [costSettings?.average_cost, confirmSubmit, mutateSettings, setError],
+    [
+      costSettings?.average_cost,
+      confirmSubmit,
+      mutateSettings,
+      handleValidationError,
+    ],
   );
 
   const handleCancel = useCallback(() => {
@@ -192,15 +197,14 @@ const MeetingsCostsPage = () => {
           try {
             await mutateSettings({ cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
+            setValue('cost_is_active', newValue, { shouldDirty: true });
           } catch (error) {
-            toast.error('Failed to save meeting costs');
+            handleValidationError(error);
           }
         }
       }
-
-      setValue('cost_is_active', newValue, { shouldDirty: true });
     },
-    [confirmDeactivate, mutateSettings, setValue],
+    [confirmDeactivate, mutateSettings, setValue, handleValidationError],
   );
 
   const getCurrencySign = (currency: string | undefined) => {
