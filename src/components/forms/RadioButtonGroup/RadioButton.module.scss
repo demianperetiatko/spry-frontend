@@ -1,0 +1,126 @@
+@use 'styles/colors' as *;
+
+@use 'styles/colors' as *;
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.radioInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:checked + .radioCircle {
+    border-color: $color-neutral-70;
+    &::after {
+      background-color: $color-neutral-70;
+    }
+  }
+
+  &:checked:hover + .radioCircle {
+    border-color: $color-neutral-80;
+    &::after {
+      background-color: $color-neutral-80;
+    }
+  }
+
+  &:checked + .radioCircle::after {
+    display: block;
+  }
+}
+
+.radioCircle {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  border-radius: 50%;
+  border: 2px solid $color-neutral-40;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    border-color: $color-neutral-50;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $color-neutral-0;
+    top: 2px;
+    left: 2px;
+    display: none;
+  }
+}
+
+.radioText {
+  margin-left: 8px;
+}
+
+.radioContainer {
+  display: flex;
+  align-items: center;
+}
+
+.radioInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:checked + .radioCircle {
+    border-color: $color-neutral-70;
+    &::after {
+      background-color: $color-neutral-70;
+    }
+  }
+
+  &:checked:hover + .radioCircle {
+    border-color: $color-neutral-80;
+    &::after {
+      background-color: $color-neutral-80;
+    }
+  }
+
+  &:checked + .radioCircle::after {
+    display: block;
+  }
+}
+
+.radioCircle {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  border-radius: 50%;
+  border: 2px solid $color-neutral-40;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    border-color: $color-neutral-50;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $color-neutral-0;
+    top: 2px;
+    left: 2px;
+    display: none;
+  }
+}
+
+.radioText {
+  margin-left: 8px;
+}

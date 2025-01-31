@@ -12,6 +12,7 @@ type InputProps = {
   readOnly?: boolean;
   icon?: string;
   iconPosition?: 'left' | 'right';
+  prefix?: React.ReactNode;
   size?: 'medium' | 'large';
   isError?: boolean;
   onClick?: () => void;
@@ -28,6 +29,7 @@ const Input: FC<InputProps> = ({
   readOnly = false,
   icon,
   iconPosition = 'left',
+  prefix,
   size = 'medium',
   isError,
   onClick,
@@ -57,6 +59,7 @@ const Input: FC<InputProps> = ({
         onClick={!disabled && onClick ? onClick : undefined}
       >
         {icon && <Icon name={icon} size={18} className={styles.icon} />}
+        {prefix}
         <input
           className={classNames(styles.input, className)}
           value={value}

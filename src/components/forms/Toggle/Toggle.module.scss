@@ -1,0 +1,71 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  @extend .t-body2;
+
+  &.align {
+    &-right {
+      flex-direction: row;
+    }
+
+    &-left {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.toggleContainer {
+  position: relative;
+  display: flex;
+}
+
+.toggleInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:checked + .toggleSlider {
+    background-color: $color-neutral-70;
+  }
+
+  &:checked:hover + .toggleSlider {
+    background-color: $color-neutral-80;
+  }
+
+  &:checked + .toggleSlider::before {
+    transform: translateX(14px);
+  }
+}
+
+.toggleSlider {
+  position: relative;
+  cursor: pointer;
+  width: 32px;
+  height: 18px;
+  background-color: $color-neutral-40;
+  transition: background-color 0.3s;
+  border-radius: 100px;
+
+  &:hover {
+    background-color: $color-neutral-50;
+  }
+
+  &::before {
+    position: absolute;
+    content: '';
+    height: 12px;
+    width: 12px;
+    left: 3px;
+    top: 3px;
+    background-color: $color-neutral-0;
+    transition: background-color 0.4s;
+    border-radius: 50%;
+  }
+}
