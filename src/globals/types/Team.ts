@@ -1,8 +1,9 @@
-import { Member } from './Member';
-
 export type Team = {
   id: number;
   name: string;
-  members: number;
-  manager: Member;
+  team_members_count: number;
+  manager_email: string;
+  manager_name: string | null;
+  manager_id: number;
+  manager_photo: string | null;
 };

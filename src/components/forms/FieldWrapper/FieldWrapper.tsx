@@ -12,26 +12,25 @@ interface FieldWrapperProps {
   size?: 'medium' | 'large';
 }
 
-const FieldWrapper: React.FC<FieldWrapperProps> = ({
-  label,
-  helperText,
-  errorMessage,
-  className,
-  children,
-  size,
-}) => {
-  return (
-    <div className={classNames(styles.fieldContainer, className)}>
-      <Label text={label} size={size} />
-      {React.cloneElement(children, { isError: !!errorMessage, size: size })}
-      {helperText && <p className={styles.helperText}>{helperText}</p>}
-      {errorMessage && (
-        <p className={classNames(styles.helperText, styles.errorText)}>
-          {errorMessage}
-        </p>
-      )}
-    </div>
-  );
-};
+const FieldWrapper = React.forwardRef<HTMLDivElement, FieldWrapperProps>(
+  ({ label, helperText, errorMessage, className, children, size }, ref) => {
+    return (
+      <div className={classNames(styles.fieldContainer, className)}>
+        <Label text={label} size={size} />
+        {React.cloneElement(children, {
+          isError: !!errorMessage,
+          size: size,
+          ref,
+        })}
+        {helperText && <p className={styles.helperText}>{helperText}</p>}
+        {errorMessage && (
+          <p className={classNames(styles.helperText, styles.errorText)}>
+            {errorMessage}
+          </p>
+        )}
+      </div>
+    );
+  },
+);
 
 export default FieldWrapper;

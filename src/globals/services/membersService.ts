@@ -2,11 +2,6 @@ import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
 
-type GetMembersResponse = {
-  data: Member[];
-  total_count: number;
-};
-
 export const membersService = {
   _handleErrors: (error) => {
     if ('errors' in error) {
@@ -20,10 +15,10 @@ export const membersService = {
       throw new Error(error?.response?.data?.detail || 'Something went wrong');
     }
   },
-  getMembers: (): Promise<GetMembersResponse> => {
+  getMembers: (): Promise<Member[]> => {
     return apiClient
       .get('/member/')
-      .then(({ data }) => data)
+      .then(({ data }) => data.data)
       .catch(membersService._handleErrors);
   },
 

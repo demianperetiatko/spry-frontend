@@ -7,6 +7,16 @@ type GetTeamsResponse = {
   total_count: number;
 };
 
+export type ParsedMember = {
+  member_id: number;
+  type: 'manager' | 'member';
+};
+
+export type CreateTeamValues = {
+  name: string;
+  team_members: ParsedMember[];
+};
+
 export const teamsService = {
   _handleErrors: (error) => {
     if ('errors' in error) {
@@ -27,10 +37,7 @@ export const teamsService = {
       .catch(teamsService._handleErrors);
   },
 
-  createTeam: (values: {
-    emails: string[];
-    name: string;
-  }): Promise<AxiosResponse> => {
+  createTeam: (values: CreateTeamValues): Promise<AxiosResponse> => {
     return apiClient.post('/team/', values).catch(teamsService._handleErrors);
   },
 

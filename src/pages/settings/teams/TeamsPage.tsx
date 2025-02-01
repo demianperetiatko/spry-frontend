@@ -3,20 +3,19 @@ import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 import { Column, DataTable } from 'components/DataTable/DataTable';
 import { RowActions } from 'components/DataTable/RowActions';
-import { Member } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './TeamsPage.module.scss';
 import { Team } from 'globals/types/Team';
-import { mockTeams } from './mockTeams';
-import { NoContentPanel } from 'components/features';
-// import { useTeams } from 'globals/hooks/useTeam';
+import { NoContentPanel, UserChip } from 'components/features';
+import { useTeams } from 'globals/hooks/useTeams';
 import { useCreateTeamDialog } from './CreateTeamDialog/CreateTeamDialog';
+import { toast } from 'react-toastify';
 
 export default function TeamsPage() {
-  // const { createTeam } = useTeams();
+  const { createTeam, teamsListQuery } = useTeams();
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
-  const teamsList = mockTeams;
+  const { data: teamsList } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleDelete = (id: number) => {
@@ -25,29 +24,36 @@ export default function TeamsPage() {
 
   const handleCreateTeam = async () => {
     const result = await showCreateTeamDialog();
-    console.log('create team', result);
+    if (result) {
+      createTeam
+        .mutateAsync(result)
+        .then(() => {
+          toast.success('Team created successfully');
+        })
+        .catch(() => {
+          toast.error('Failed to create team');
+        });
+    }
   };
 
   const handleEditTeam = (id: number) => {
     console.log('edit team', id);
   };
 
-  const getRowActions = () => {
-    return [
-      {
-        label: 'Edit',
-        handler: (team) => {
-          handleEditTeam(team.id);
-        },
+  const rowActions = [
+    {
+      label: 'Edit',
+      handler: (team) => {
+        handleEditTeam(team.id);
       },
-      {
-        label: 'Delete',
-        handler: (team) => {
-          handleDelete(team.id);
-        },
+    },
+    {
+      label: 'Delete',
+      handler: (team) => {
+        handleDelete(team.id);
       },
-    ];
-  };
+    },
+  ];
 
   const filteredTeams = useMemo(() => {
     if (!searchQuery) {
@@ -66,22 +72,28 @@ export default function TeamsPage() {
       align: 'left',
     },
     {
-      key: 'members',
+      key: 'team_members_count',
       header: 'Members',
       align: 'center',
     },
     {
-      key: 'manager',
+      key: 'manager_id',
       header: 'Manager',
       align: 'left',
-      render: (manager: Member) => manager.name,
+      render: (_, team) => (
+        <UserChip
+          userName={team.manager_name}
+          userPic={team.manager_photo}
+          email={team.manager_email}
+        />
+      ),
     },
     {
       key: 'actions',
       header: '',
       width: '100px',
       align: 'right',
-      render: (_, team) => <RowActions item={team} actions={getRowActions()} />,
+      render: (_, team) => <RowActions item={team} actions={rowActions} />,
     },
   ];
 

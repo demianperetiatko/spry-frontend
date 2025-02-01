@@ -8,7 +8,7 @@ import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member } from 'globals/types/Member';
-import { Input, Button, FieldWrapper, Select } from 'components/forms';
+import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
 import { useConfirmDialog } from 'components';
@@ -16,7 +16,7 @@ import { useConfirmDialog } from 'components';
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
     useMembers();
-  const { data: members } = membersList.data;
+  const members = membersList.data;
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
@@ -181,18 +181,6 @@ export default function MembersPage() {
               onChange={setSearchQuery}
               value={searchQuery}
             />
-          </div>
-          <div style={{ width: '300px' }}>
-            <FieldWrapper label="Manager">
-              <Select
-                isSearchable={false}
-                options={members.map((member) => ({
-                  value: member.id,
-                  label: member.email,
-                }))}
-                placeholder="Search by name or email"
-              />
-            </FieldWrapper>
           </div>
           <Button variant="primary" onClick={handleSendInvitations}>
             Invite Members

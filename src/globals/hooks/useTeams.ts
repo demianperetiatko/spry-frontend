@@ -4,31 +4,30 @@ import { teamsService } from 'globals/services/teamsService';
 export const TEAMS_QUERY_KEY = ['teams'];
 
 export const useTeams = () => {
-  const teamsList = useQuery({
+  const teamsListQuery = useQuery({
     queryKey: TEAMS_QUERY_KEY,
-    queryFn: () => teamsService.getTeams(),
-    initialData: {
-      data: [],
-      total_count: 0,
+    queryFn: () => {
+      return teamsService.getTeams().then(({ data }) => data);
     },
+    initialData: [],
   });
 
   const createTeam = useMutation({
     mutationFn: teamsService.createTeam,
     onSuccess: () => {
-      teamsList.refetch();
+      teamsListQuery.refetch();
     },
   });
 
   const deleteTeam = useMutation({
     mutationFn: teamsService.deleteTeam,
     onSuccess: () => {
-      teamsList.refetch();
+      teamsListQuery.refetch();
     },
   });
 
   return {
-    teamsList,
+    teamsListQuery,
     createTeam,
     deleteTeam,
   };

@@ -4,20 +4,24 @@ import { Button, Input, FieldWrapper, Select } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { useMembers } from 'globals/hooks/useMembers';
+import MemberPicker from './MemberPicker';
+import { CreateTeamValues, ParsedMember } from 'globals/services/teamsService';
 
 type CreateTeamFormValues = {
   name: string;
-  manager_id: string;
-  members: {
-    type: 'manager' | 'member';
-    member_id: string;
-  }[];
+  manager_id: number;
+};
+
+type ManagerOption = {
+  label: string;
+  value: number;
+  avatar: string | null;
 };
 
 type CreateTeamDialogProps = {
   isOpen: boolean;
   onClose: () => void;
-  onCreate: (values: CreateTeamFormValues) => void;
+  onCreate: (values: CreateTeamValues) => void;
 };
 
 export function CreateTeamDialog({
@@ -25,25 +29,33 @@ export function CreateTeamDialog({
   onClose,
   onCreate,
 }: CreateTeamDialogProps) {
+  const [teamMembers, setTeamMembers] = React.useState<ParsedMember[]>([]);
   const { membersList } = useMembers(true);
   const {
     register,
     handleSubmit,
     setValue,
     control,
+    watch,
     formState: { errors },
   } = useForm<CreateTeamFormValues>();
 
-  const managerOptions = membersList.data.data.map((member) => ({
+  const managerOptions = membersList.data.map((member) => ({
     label: member.email,
     value: member.id,
+    avatar: member.photo_url,
   }));
 
   const handleCreate = () => {
-    handleSubmit(onCreate, (values) => {
-      console.log('invalid values', values);
+    handleSubmit((values) => {
+      onCreate({
+        name: values.name,
+        team_members: teamMembers,
+      });
     })();
   };
+
+  const managerId = watch('manager_id');
 
   return (
     <Dialog
@@ -62,7 +74,7 @@ export function CreateTeamDialog({
         </>
       }
     >
-      <form onSubmit={handleSubmit(onCreate)}>
+      <form>
         <FieldWrapper errorMessage={errors.name?.message} label="Team name">
           <Input
             type="text"
@@ -81,30 +93,34 @@ export function CreateTeamDialog({
               <Select
                 options={managerOptions}
                 menuPosition="fixed"
-                value={value}
-                onChange={onChange}
+                value={managerOptions.find((option) => option.value === value)}
+                onChange={(selectedOption: ManagerOption) => {
+                  onChange(selectedOption.value);
+                }}
                 placeholder="Search by name or email"
               />
             </FieldWrapper>
           )}
         />
       </form>
+      <MemberPicker
+        allMembers={membersList.data}
+        managerId={managerId}
+        onChange={setTeamMembers}
+      />
     </Dialog>
   );
 }
 
 // use modal as a hook (returns a promise)
 export const useCreateTeamDialog = () => {
-  return usePromiseModal<CreateTeamFormValues>(
-    ({ show, onSubmit, onDismiss }) => (
-      <CreateTeamDialog
-        isOpen={show}
-        onClose={onDismiss}
-        onCreate={(values) => {
-          console.log('hook values', values);
-          onSubmit(values);
-        }}
-      />
-    ),
-  );
+  return usePromiseModal<CreateTeamValues>(({ show, onSubmit, onDismiss }) => (
+    <CreateTeamDialog
+      isOpen={show}
+      onClose={onDismiss}
+      onCreate={(values) => {
+        onSubmit(values);
+      }}
+    />
+  ));
 };

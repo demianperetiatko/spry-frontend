@@ -8,10 +8,7 @@ export const useMembers = (fetchList = true) => {
     queryKey: MEMBERS_QUERY_KEY,
     queryFn: () => membersService.getMembers(),
     enabled: fetchList,
-    initialData: {
-      data: [],
-      total_count: 0,
-    },
+    initialData: [],
   });
 
   const inviteMembers = useMutation({
