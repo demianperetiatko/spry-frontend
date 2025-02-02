@@ -6,27 +6,29 @@ import styles from './Dialog.module.scss';
 
 type ConfirmDialogProps = Omit<DialogProps, 'dialogActions'> & {
   onConfirm: () => void;
-  confirmText?: string;
-  cancelText?: string;
+  confirmButtonText?: string;
+  cancelButtonText?: string;
 };
 
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   onConfirm,
-  confirmText = 'Confirm',
-  cancelText = 'Cancel',
+  confirmButtonText = 'Confirm',
+  cancelButtonText = 'Cancel',
+  width = '400px',
   ...props
 }) => {
   return (
     <Dialog
       {...props}
+      width={width}
       contentClassName={styles.confirmContent}
       dialogActions={
         <>
           <Button variant="tertiary" onClick={props.onDismiss}>
-            {cancelText}
+            {cancelButtonText}
           </Button>
           <Button variant="dark" onClick={onConfirm}>
-            {confirmText}
+            {confirmButtonText}
           </Button>
         </>
       }
@@ -38,11 +40,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 type UseConformDialogOptions = {
   title: string;
   content: React.ReactNode;
+  confirmButtonText?: string;
+  cancelButtonText?: string;
 };
 
 export const useConfirmDialog = ({
   title,
   content,
+  confirmButtonText,
+  cancelButtonText,
 }: UseConformDialogOptions) => {
   return usePromiseModal(({ show, onSubmit, onDismiss }) => (
     <ConfirmDialog
@@ -50,6 +56,8 @@ export const useConfirmDialog = ({
       title={title}
       onDismiss={onDismiss}
       onConfirm={() => onSubmit(true)}
+      confirmButtonText={confirmButtonText}
+      cancelButtonText={cancelButtonText}
     >
       {content}
     </ConfirmDialog>

@@ -51,7 +51,9 @@ export default function useProfile() {
   return {
     profile: profile.data,
     isPending: profile.isPending,
-    error: profile.error,
+    errors: {
+      profile: profile.error,
+    },
     updateProfile,
     logout,
     deleteAccount,

@@ -18,7 +18,7 @@ const sidebarMenuConfig: SideBarMenu = [
       { label: 'Members', path: 'members' },
       { label: 'Teams', path: 'teams' },
       { label: 'Departments', path: 'departments' },
-      { label: 'Wages', path: 'wages', separate: true },
+      { label: 'Meetings costs', path: 'meetings-costs', separate: true },
       { label: 'Profile', path: 'profile' },
       { label: 'Notifications', path: 'notifications' },
       { label: 'Billing', path: 'billing' },

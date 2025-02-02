@@ -4,7 +4,7 @@ import styles from './FieldWrapper.module.scss';
 import classNames from 'classnames';
 
 interface FieldWrapperProps {
-  label?: string;
+  label?: React.ReactNode;
   helperText?: string;
   errorMessage?: string;
   className?: string;

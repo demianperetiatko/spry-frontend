@@ -3,7 +3,7 @@ import styles from './Label.module.scss';
 import classNames from 'classnames';
 
 type LabelProps = {
-  text?: string;
+  text?: React.ReactNode;
   size?: 'medium' | 'large';
   className?: string;
 } & React.LabelHTMLAttributes<HTMLLabelElement>;
