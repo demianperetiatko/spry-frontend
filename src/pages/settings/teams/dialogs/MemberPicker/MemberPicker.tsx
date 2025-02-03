@@ -1,23 +1,25 @@
 import { Button, Select } from 'components/forms';
 import { Member } from 'globals/types/Member';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
-import { ParsedMember } from 'globals/services/teamsService';
 
-type MemberOption = {
+export type MemberOption = {
   label: string;
   value: number;
   avatar: string | null;
   name: string | null;
   email: string;
+  showAvatar?: boolean;
+  isManager: boolean;
 };
 
 type MemberPickerProps = {
   allMembers: Member[];
   managerId?: number;
-  onChange: (members: ParsedMember[]) => void;
+  selectedMembers: MemberOption[];
+  onChange: (members: MemberOption[]) => void;
 };
 
 const TeamMember = ({
@@ -55,67 +57,48 @@ const TeamMember = ({
 export default function MemberPicker({
   allMembers,
   managerId,
+  selectedMembers,
   onChange,
 }: MemberPickerProps) {
-  const [selectedMembers, setSelectedMembers] = React.useState<MemberOption[]>(
-    [],
-  );
+  const memberOptions: MemberOption[] = allMembers.map((member) => ({
+    label: member.email,
+    value: member.id,
+    avatar: member.photo_url,
+    name: member.name,
+    email: member.email,
+    isManager: member.id === managerId,
+    showAvatar: true,
+  }));
 
-  // return parsed members on change
+  // watch for managerId change and add manager to the team
   useEffect(() => {
-    const parsedMembers = selectedMembers.map((member) => ({
-      member_id: member.value,
-      type: 'member',
-    }));
     if (managerId) {
-      parsedMembers.push({ member_id: managerId, type: 'manager' });
+      // find manager in the memberOptions
+      const manager = memberOptions.find(
+        (member) => member.value === managerId,
+      );
+      if (manager) {
+        // delete prev manager or user with same id;
+        const membersWithoutManager = selectedMembers.filter(
+          (member) => !member.isManager && member.value !== managerId,
+        );
+        onChange([manager, ...membersWithoutManager]);
+      }
     }
-    onChange(parsedMembers as ParsedMember[]);
-  }, [selectedMembers, managerId, onChange]);
-
-  const memberOptions: MemberOption[] = allMembers
-    .filter((member) => member.id !== managerId)
-    .map((member) => ({
-      label: member.email,
-      value: member.id,
-      avatar: member.photo_url,
-      name: member.name,
-      email: member.email,
-    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [managerId]);
 
   const addMembers = (members: MemberOption[]) => {
-    setSelectedMembers(members);
+    onChange(members);
   };
 
   const removeMember = (memberId: number) => {
-    setSelectedMembers(
-      selectedMembers.filter((member) => member.value !== memberId),
-    );
+    onChange(selectedMembers.filter((member) => member.value !== memberId));
   };
-
-  const manager = useMemo(() => {
-    const managerMember = allMembers.find((member) => member.id === managerId);
-    if (managerMember) {
-      return {
-        label: managerMember.email,
-        value: managerMember.id,
-        avatar: managerMember.photo_url,
-        name: managerMember.name,
-        email: managerMember.email,
-      };
-    }
-    return null;
-  }, [managerId, allMembers]);
-
-  const membersWithoutManager = selectedMembers.filter(
-    (member) => member.value !== managerId,
-  );
-
-  const totalMemberCount = membersWithoutManager.length + (manager ? 1 : 0);
 
   return (
     <div>
-      <p className={styles.title}>Members ({totalMemberCount})</p>
+      <p className={styles.title}>Members ({selectedMembers.length})</p>
       <div className={styles.memberPicker}>
         <div className={styles.header}>
           <Select
@@ -135,12 +118,12 @@ export default function MemberPicker({
           />
         </div>
         <ul className={styles.membersList}>
-          {manager && <TeamMember key={managerId} member={manager} isManager />}
-          {membersWithoutManager.map((member) => (
+          {/* {manager && <TeamMember key={managerId} member={manager} isManager />} */}
+          {selectedMembers.map((member) => (
             <TeamMember
               key={member.value}
               member={member}
-              isManager={false}
+              isManager={member.isManager}
               onRemove={removeMember}
             />
           ))}

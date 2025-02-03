@@ -1,9 +1,9 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
-import { Team } from 'globals/types/Team';
+import { TeamDetails, TeamListItem } from 'globals/types/Team';
 
-type GetTeamsResponse = {
-  data: Team[];
+type TeamsListResponse = {
+  data: TeamListItem[];
   total_count: number;
 };
 
@@ -30,9 +30,16 @@ export const teamsService = {
       throw new Error(error?.response?.data?.detail || 'Something went wrong');
     }
   },
-  getTeams: (): Promise<GetTeamsResponse> => {
+  getTeamsList: (): Promise<TeamsListResponse> => {
     return apiClient
       .get('/team/')
+      .then(({ data }) => data)
+      .catch(teamsService._handleErrors);
+  },
+
+  getTeamDetails: (teamId: number): Promise<TeamDetails> => {
+    return apiClient
+      .get(`/team/${teamId}`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },

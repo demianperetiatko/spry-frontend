@@ -5,16 +5,18 @@ import { Column, DataTable } from 'components/DataTable/DataTable';
 import { RowActions } from 'components/DataTable/RowActions';
 import { Input, Button } from 'components/forms';
 import styles from './TeamsPage.module.scss';
-import { Team } from 'globals/types/Team';
+import { TeamListItem } from 'globals/types/Team';
 import { NoContentPanel, UserChip } from 'components/features';
-import { useTeams } from 'globals/hooks/useTeams';
-import { useCreateTeamDialog } from './CreateTeamDialog/CreateTeamDialog';
+import { useTeamsList } from 'globals/hooks/useTeamsList';
+import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
+import { useEditTeamDialog } from './dialogs/EditTeamDialog';
 
 export default function TeamsPage() {
-  const { createTeam, teamsListQuery } = useTeams();
+  const { createTeam, teamsListQuery } = useTeamsList();
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
+  const { modal: editTeamDialog, invoke: showEditTeamDialog } = useEditTeamDialog();
   const { data: teamsList } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -36,8 +38,9 @@ export default function TeamsPage() {
     }
   };
 
-  const handleEditTeam = (id: number) => {
-    console.log('edit team', id);
+  const handleEditTeam = async (id: number) => {
+    const result = await showEditTeamDialog({ teamId: id });
+    console.log(result, 'edit team');
   };
 
   const rowActions = [
@@ -65,7 +68,7 @@ export default function TeamsPage() {
     });
   }, [teamsList, searchQuery]);
 
-  const columns: Column<Team>[] = [
+  const columns: Column<TeamListItem>[] = [
     {
       key: 'name',
       header: `Teams (${filteredTeams.length})`,
@@ -135,6 +138,7 @@ export default function TeamsPage() {
         )}
       </PageContainer>
       {createTeamDialog}
+      {editTeamDialog}
     </>
   );
 }

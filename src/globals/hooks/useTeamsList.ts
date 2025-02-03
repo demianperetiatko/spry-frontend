@@ -3,11 +3,11 @@ import { teamsService } from 'globals/services/teamsService';
 
 export const TEAMS_QUERY_KEY = ['teams'];
 
-export const useTeams = () => {
+export const useTeamsList = () => {
   const teamsListQuery = useQuery({
     queryKey: TEAMS_QUERY_KEY,
     queryFn: () => {
-      return teamsService.getTeams().then(({ data }) => data);
+      return teamsService.getTeamsList().then(({ data }) => data);
     },
     initialData: [],
   });

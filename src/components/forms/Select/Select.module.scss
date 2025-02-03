@@ -106,11 +106,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 22px;
   }
 
   .icon,
   .avatar {
-    margin-right: 4px;
+    margin-right: 8px;
   }
 
   .label {
