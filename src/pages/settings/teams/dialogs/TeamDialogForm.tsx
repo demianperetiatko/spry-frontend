@@ -69,11 +69,7 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
           }}
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <FieldWrapper errorMessage={error?.message} label="Team name">
-              <Input
-                type="text"
-                value={value}
-                onChange={(value: string) => onChange(value)}
-              />
+              <Input type="text" value={value} onChange={onChange} />
             </FieldWrapper>
           )}
         />

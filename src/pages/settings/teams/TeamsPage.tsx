@@ -140,7 +140,7 @@ export default function TeamsPage() {
                   size="medium"
                   containerClassName={styles.searchInput}
                   icon="RiSearchLine"
-                  onChange={setSearchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   value={searchQuery}
                 />
               </div>

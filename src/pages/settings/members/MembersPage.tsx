@@ -178,7 +178,7 @@ export default function MembersPage() {
               size="medium"
               containerClassName={styles.membersSearch}
               icon="RiSearchLine"
-              onChange={setSearchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               value={searchQuery}
             />
           </div>

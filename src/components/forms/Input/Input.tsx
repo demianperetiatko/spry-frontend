@@ -1,77 +1,68 @@
-import React, { FC } from 'react';
+import React, { forwardRef } from 'react';
 import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Input.module.scss';
 
-type InputProps = {
-  value?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
-  description?: string;
-  disabled?: boolean;
-  readOnly?: boolean;
+type HTMLInputProps = Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'size' | 'prefix'
+>;
+type InputProps = HTMLInputProps & {
   icon?: string;
   iconPosition?: 'left' | 'right';
   prefix?: React.ReactNode;
   size?: 'medium' | 'large';
   isError?: boolean;
-  onClick?: () => void;
   className?: string;
   containerClassName?: string;
-  [key: string]: any;
 };
 
-const Input: FC<InputProps> = ({
-  value,
-  onChange,
-  placeholder,
-  disabled = false,
-  readOnly = false,
-  icon,
-  iconPosition = 'left',
-  prefix,
-  size = 'medium',
-  isError,
-  onClick,
-  className,
-  containerClassName,
-  ...rest
-}) => {
-  const onChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e.target.value);
-    }
-  };
-
-  return (
-    <div className={styles.fieldContainer}>
-      <div
-        className={classNames(
-          styles.inputContainer,
-          styles[size],
-          {
-            [styles[`withIcon-${iconPosition}`]]: icon,
-            [styles.disabled]: disabled,
-            [styles.hasError]: isError,
-          },
-          containerClassName,
-        )}
-        onClick={!disabled && onClick ? onClick : undefined}
-      >
-        {icon && <Icon name={icon} size={18} className={styles.icon} />}
-        {prefix}
-        <input
-          className={classNames(styles.input, className)}
-          value={value}
-          placeholder={placeholder}
-          onChange={onChangeValue}
-          disabled={disabled}
-          readOnly={readOnly}
-          {...rest}
-        />
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  (
+    {
+      value,
+      onChange,
+      placeholder,
+      icon,
+      iconPosition = 'left',
+      prefix,
+      size = 'medium',
+      isError,
+      className,
+      containerClassName,
+      disabled,
+      ...rest
+    },
+    ref,
+  ) => {
+    return (
+      <div className={styles.fieldContainer}>
+        <div
+          className={classNames(
+            styles.inputContainer,
+            styles[size],
+            {
+              [styles[`withIcon-${iconPosition}`]]: icon,
+              [styles.disabled]: disabled,
+              [styles.hasError]: isError,
+            },
+            containerClassName,
+          )}
+        >
+          {icon && <Icon name={icon} size={18} className={styles.icon} />}
+          {prefix}
+          <input
+            ref={ref}
+            className={classNames(styles.input, className)}
+            value={value}
+            placeholder={placeholder}
+            onChange={onChange}
+            {...rest}
+          />
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  },
+);
 
 export default Input;

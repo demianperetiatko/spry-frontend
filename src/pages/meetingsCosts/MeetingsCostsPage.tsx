@@ -202,6 +202,8 @@ const MeetingsCostsPage = () => {
             handleValidationError(error);
           }
         }
+      } else {
+        setValue('cost_is_active', newValue, { shouldDirty: true });
       }
     },
     [confirmDeactivate, mutateSettings, setValue, handleValidationError],
@@ -347,12 +349,9 @@ const MeetingsCostsPage = () => {
                             return true;
                           },
                         })}
+                        type="number"
+                        min={0}
                         value={watch('average_cost')?.toString()}
-                        onChange={(value: string) =>
-                          setValue('average_cost', Number(value), {
-                            shouldDirty: true,
-                          })
-                        }
                         placeholder="Enter"
                         prefix={
                           <span className={styles.costPrefix}>
@@ -379,9 +378,11 @@ const MeetingsCostsPage = () => {
                               placement="top"
                               rootClassName={styles.visibilityTooltip}
                             >
-                              <RiInformationLine
-                                className={styles.visibilityLabelIcon}
-                              />
+                              <div style={{ display: 'flex' }}>
+                                <RiInformationLine
+                                  className={styles.visibilityLabelIcon}
+                                />
+                              </div>
                             </Tooltip>
                           </div>
                         }
