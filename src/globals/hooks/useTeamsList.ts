@@ -19,6 +19,13 @@ export const useTeamsList = () => {
     },
   });
 
+  const editTeam = useMutation({
+    mutationFn: teamsService.updateTeam,
+    onSuccess: () => {
+      teamsListQuery.refetch();
+    },
+  });
+
   const deleteTeam = useMutation({
     mutationFn: teamsService.deleteTeam,
     onSuccess: () => {
@@ -30,5 +37,6 @@ export const useTeamsList = () => {
     teamsListQuery,
     createTeam,
     deleteTeam,
+    editTeam,
   };
 };

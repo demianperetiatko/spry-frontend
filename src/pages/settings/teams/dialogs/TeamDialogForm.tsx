@@ -6,14 +6,8 @@ import MemberPicker, { MemberOption } from './MemberPicker/MemberPicker';
 
 export type TeamDialogFormValues = {
   name: string;
-  manager_id: number;
+  team_manager: MemberOption;
   team_members: MemberOption[];
-};
-
-type ManagerSelectOption = {
-  label: string;
-  value: number;
-  avatar: string | null;
 };
 
 type TeamDialogFormProps = {
@@ -23,15 +17,46 @@ type TeamDialogFormProps = {
 
 export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
   const { control, setValue, watch } = formData;
-  const managerId = watch('manager_id');
   const teamMembers = watch('team_members');
 
-  const managerOptions: ManagerSelectOption[] = allMembers.map((member) => ({
+  const managerOptions: MemberOption[] = allMembers.map((member) => ({
     label: member.email,
     value: member.id,
+    isManager: true,
+    name: member.name,
+    email: member.email,
     showAvatar: true,
     avatar: member.photo_url,
   }));
+
+  const handleManagerChange = (newManager: MemberOption) => {
+    // Same manager already in team - do nothing
+    const existingSameManager = teamMembers.find(
+      (member) => member.value === newManager.value && member.isManager,
+    );
+    if (existingSameManager) {
+      return;
+    }
+    // Remove manager status from any member that is currently a manager
+    const updatedMembers = teamMembers.map((member) =>
+      member.isManager ? { ...member, isManager: false } : member,
+    );
+
+    // Check if the user (with newManager id) already exists in the team
+    const userIndex = updatedMembers.findIndex(
+      (member) => member.value === newManager.value,
+    );
+
+    if (userIndex !== -1) {
+      // If the user with managerId already in team - make him manager
+      updatedMembers[userIndex].isManager = true;
+    } else {
+      // If no manager in team add new manager;
+      updatedMembers.push({ ...newManager, isManager: true });
+    }
+
+    setValue('team_members', updatedMembers, { shouldDirty: true });
+  };
 
   return (
     <>
@@ -57,17 +82,18 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
           rules={{
             required: { message: 'This field can’t be empty ', value: true },
           }}
-          name="manager_id"
+          name="team_manager"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <FieldWrapper errorMessage={error?.message} label="Manager">
               <Select
                 options={managerOptions}
                 menuPosition="fixed"
-                value={managerOptions.find((option) => option.value === value)}
-                onChange={(selectedOption: ManagerSelectOption) => {
-                  onChange(selectedOption.value);
+                value={value}
+                onChange={(value: MemberOption) => {
+                  onChange(value);
+                  handleManagerChange(value);
                 }}
-                placeholder="Search by name or email"
+                placeholder="Search by email"
               />
             </FieldWrapper>
           )}
@@ -76,9 +102,8 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
       <MemberPicker
         allMembers={allMembers}
         selectedMembers={teamMembers}
-        managerId={managerId}
-        onChange={(v) => {
-          setValue('team_members', v, { shouldDirty: true });
+        onChange={(newMembers) => {
+          setValue('team_members', newMembers, { shouldDirty: true });
         }}
       />
     </>

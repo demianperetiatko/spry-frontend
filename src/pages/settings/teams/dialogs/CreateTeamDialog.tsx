@@ -32,7 +32,7 @@ export function CreateTeamDialog({
     handleSubmit((values) => {
       onCreate({
         name: values.name,
-        team_members: parseTeamMembers(values.team_members, values.manager_id),
+        team_members: parseTeamMembers(values.team_members),
       });
     })();
   };

@@ -17,6 +17,10 @@ export type CreateTeamValues = {
   team_members: ParsedMember[];
 };
 
+type UpdateTeamValues = CreateTeamValues & {
+  team_id: number;
+};
+
 export const teamsService = {
   _handleErrors: (error) => {
     if ('errors' in error) {
@@ -46,6 +50,15 @@ export const teamsService = {
 
   createTeam: (values: CreateTeamValues): Promise<AxiosResponse> => {
     return apiClient.post('/team/', values).catch(teamsService._handleErrors);
+  },
+
+  updateTeam: (values: UpdateTeamValues): Promise<AxiosResponse> => {
+    return apiClient
+      .put(`/team/${values.team_id}`, {
+        name: values.name,
+        team_members: values.team_members,
+      })
+      .catch(teamsService._handleErrors);
   },
 
   deleteTeam: (teamId: number): Promise<AxiosResponse> => {

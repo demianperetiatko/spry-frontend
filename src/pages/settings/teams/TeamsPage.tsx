@@ -11,17 +11,34 @@ import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
 import { useEditTeamDialog } from './dialogs/EditTeamDialog';
+import { useConfirmDialog } from 'components/index';
 
 export default function TeamsPage() {
-  const { createTeam, teamsListQuery } = useTeamsList();
+  const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
-  const { modal: editTeamDialog, invoke: showEditTeamDialog } = useEditTeamDialog();
+  const { modal: editTeamDialog, invoke: showEditTeamDialog } =
+    useEditTeamDialog();
+  const { modal: confirmDeleteDialog, invoke: showConfirmDeleteDialog } =
+    useConfirmDialog({
+      title: 'Delete team',
+      content: 'Are you sure you want to delete this team?',
+    });
   const { data: teamsList } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
-  const handleDelete = (id: number) => {
-    console.log('delete team', id);
+  const handleDelete = async (id: number) => {
+    const result = await showConfirmDeleteDialog();
+    if (result) {
+      deleteTeam
+        .mutateAsync(id)
+        .then(() => {
+          toast.success('Team deleted successfully');
+        })
+        .catch(() => {
+          toast.error('Failed to delete team');
+        });
+    }
   };
 
   const handleCreateTeam = async () => {
@@ -40,7 +57,16 @@ export default function TeamsPage() {
 
   const handleEditTeam = async (id: number) => {
     const result = await showEditTeamDialog({ teamId: id });
-    console.log(result, 'edit team');
+    if (result) {
+      editTeam
+        .mutateAsync({ team_id: id, ...result })
+        .then(() => {
+          toast.success('Team updated successfully');
+        })
+        .catch(() => {
+          toast.error('Failed to update team');
+        });
+    }
   };
 
   const rowActions = [
@@ -139,6 +165,7 @@ export default function TeamsPage() {
       </PageContainer>
       {createTeamDialog}
       {editTeamDialog}
+      {confirmDeleteDialog}
     </>
   );
 }

@@ -45,13 +45,11 @@ export function EditTeamDialog({
         isManager: member.type === 'manager',
       }));
 
-      const managerId = teamDetails.team_members.find(
-        (member) => member.type === 'manager',
-      )?.member_id;
+      const manager = teamMembers.find((member) => member.isManager);
 
       reset({
         name: teamDetails.name,
-        manager_id: managerId,
+        team_manager: manager,
         team_members: teamMembers,
       });
     }
@@ -61,7 +59,7 @@ export function EditTeamDialog({
     handleSubmit((values) => {
       onEdit({
         name: values.name,
-        team_members: parseTeamMembers(values.team_members, values.manager_id),
+        team_members: parseTeamMembers(values.team_members),
       });
     })();
   };

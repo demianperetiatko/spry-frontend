@@ -1,6 +1,6 @@
 import { Button, Select } from 'components/forms';
 import { Member } from 'globals/types/Member';
-import React, { useEffect } from 'react';
+import React, { useMemo } from 'react';
 import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
@@ -17,7 +17,6 @@ export type MemberOption = {
 
 type MemberPickerProps = {
   allMembers: Member[];
-  managerId?: number;
   selectedMembers: MemberOption[];
   onChange: (members: MemberOption[]) => void;
 };
@@ -56,7 +55,6 @@ const TeamMember = ({
 
 export default function MemberPicker({
   allMembers,
-  managerId,
   selectedMembers,
   onChange,
 }: MemberPickerProps) {
@@ -66,27 +64,9 @@ export default function MemberPicker({
     avatar: member.photo_url,
     name: member.name,
     email: member.email,
-    isManager: member.id === managerId,
+    isManager: false,
     showAvatar: true,
   }));
-
-  // watch for managerId change and add manager to the team
-  useEffect(() => {
-    if (managerId) {
-      // find manager in the memberOptions
-      const manager = memberOptions.find(
-        (member) => member.value === managerId,
-      );
-      if (manager) {
-        // delete prev manager or user with same id;
-        const membersWithoutManager = selectedMembers.filter(
-          (member) => !member.isManager && member.value !== managerId,
-        );
-        onChange([manager, ...membersWithoutManager]);
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [managerId]);
 
   const addMembers = (members: MemberOption[]) => {
     onChange(members);
@@ -95,6 +75,14 @@ export default function MemberPicker({
   const removeMember = (memberId: number) => {
     onChange(selectedMembers.filter((member) => member.value !== memberId));
   };
+
+  const sortedMembers = useMemo(() => {
+    return selectedMembers.sort((a, b) => {
+      if (a.isManager) return -1;
+      if (b.isManager) return 1;
+      return 0;
+    });
+  }, [selectedMembers]);
 
   return (
     <div>
@@ -114,12 +102,11 @@ export default function MemberPicker({
               addMembers(members);
             }}
             menuPosition="fixed"
-            placeholder="Search by name or email"
+            placeholder="Add users by email"
           />
         </div>
         <ul className={styles.membersList}>
-          {/* {manager && <TeamMember key={managerId} member={manager} isManager />} */}
-          {selectedMembers.map((member) => (
+          {sortedMembers.map((member) => (
             <TeamMember
               key={member.value}
               member={member}
