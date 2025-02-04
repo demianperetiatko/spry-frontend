@@ -25,7 +25,6 @@ const ProfileForm = ({
     register,
     handleSubmit,
     watch,
-    setValue,
     reset,
     formState: { dirtyFields },
   } = useForm<FormInputs>({
@@ -38,11 +37,10 @@ const ProfileForm = ({
 
   useEffect(() => {
     if (profile) {
-      setValue('name', profile.name || '', { shouldDirty: false });
-      setValue('email', profile.email || '', { shouldDirty: false });
+      reset(profile);
       setPhotoPreview(profile.photo_url || '');
     }
-  }, [profile, setValue]);
+  }, [profile, reset]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -92,14 +90,7 @@ const ProfileForm = ({
         <div className={styles.nameRow}>
           <div className={styles.nameInput}>
             <FieldWrapper label="Full name">
-              <Input
-                type="text"
-                {...register('name')}
-                onChange={(value: string) =>
-                  setValue('name', value, { shouldDirty: true })
-                }
-                value={watch('name')}
-              />
+              <Input type="text" {...register('name')} />
             </FieldWrapper>
           </div>
           {dirtyFields.name && (

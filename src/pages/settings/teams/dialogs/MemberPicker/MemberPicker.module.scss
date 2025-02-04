@@ -1,0 +1,58 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.memberPicker {
+  border-radius: 6px;
+  border: 1px solid $color-neutral-30;
+}
+
+.header {
+  padding: 12px;
+}
+
+.membersList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid $color-neutral-30;
+
+  .removeButton {
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    visibility: hidden;
+  }
+
+  &:hover {
+    background-color: $color-neutral-15;
+
+    .removeButton {
+      visibility: visible;
+    }
+  }
+
+  &:last-child {
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+.title {
+  margin-bottom: 12px;
+  margin-top: 0;
+  padding: 0;
+  @extend .t-body2;
+  font-weight: 500;
+}
+
+.managerPill {
+  margin-left: 8px;
+  margin-bottom: auto;
+}

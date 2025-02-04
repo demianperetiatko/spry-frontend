@@ -1,35 +1,12 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { teamsService } from 'globals/services/teamsService';
 
-export const TEAMS_QUERY_KEY = ['teams'];
+export const TEAM_QUERY_KEY = 'team';
 
-export const useTeams = () => {
-  const teamsList = useQuery({
-    queryKey: TEAMS_QUERY_KEY,
-    queryFn: () => teamsService.getTeams(),
-    initialData: {
-      data: [],
-      total_count: 0,
-    },
+export const useTeam = (teamId?: number) => {
+  return useQuery({
+    queryKey: [TEAM_QUERY_KEY, teamId],
+    queryFn: () => teamsService.getTeamDetails(teamId!),
+    enabled: !!teamId,
   });
-
-  const createTeam = useMutation({
-    mutationFn: teamsService.createTeam,
-    onSuccess: () => {
-      teamsList.refetch();
-    },
-  });
-
-  const deleteTeam = useMutation({
-    mutationFn: teamsService.deleteTeam,
-    onSuccess: () => {
-      teamsList.refetch();
-    },
-  });
-
-  return {
-    teamsList,
-    createTeam,
-    deleteTeam,
-  };
 };

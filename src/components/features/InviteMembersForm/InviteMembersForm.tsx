@@ -50,7 +50,7 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
         <div className={styles.inputWrapper}>
           <Input
             value={emailsInput}
-            onChange={(value) => setEmailsInput(value)}
+            onChange={(e) => setEmailsInput(e.target.value)}
             size="medium"
             onKeyDown={handleKeyDown}
             placeholder="Enter emails"

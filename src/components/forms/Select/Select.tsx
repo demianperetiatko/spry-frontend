@@ -12,15 +12,6 @@ type SelectProps = React.ComponentProps<typeof ReactSelect> & {
 const Select = (props: SelectProps) => {
   return (
     <ReactSelect
-      components={{
-        IndicatorSeparator: null,
-        Option: DefaultOption,
-        DropdownIndicator: () => (
-          <div className={styles.indicator}>
-            <RiArrowDownSLine size={18} />
-          </div>
-        ),
-      }}
       classNames={{
         container: () => styles.selectWrapper,
         control: ({ isFocused }) =>
@@ -40,6 +31,16 @@ const Select = (props: SelectProps) => {
           classNames(styles.option, isSelected && styles.selected),
       }}
       {...props}
+      components={{
+        IndicatorSeparator: null,
+        Option: DefaultOption,
+        DropdownIndicator: () => (
+          <div className={styles.indicator}>
+            <RiArrowDownSLine size={18} />
+          </div>
+        ),
+        ...props.components,
+      }}
     />
   );
 };

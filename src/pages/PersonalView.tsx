@@ -19,7 +19,6 @@ const PersonalView = () => {
             id="test"
             placeholder="Type here"
             icon="RiSearchLine"
-            description="Description"
           />
         </FieldWrapper>
         <FieldWrapper label="Large right icon">

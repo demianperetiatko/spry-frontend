@@ -1,10 +1,24 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
-import { Team } from 'globals/types/Team';
+import { TeamDetails, TeamListItem } from 'globals/types/Team';
 
-type GetTeamsResponse = {
-  data: Team[];
+type TeamsListResponse = {
+  data: TeamListItem[];
   total_count: number;
+};
+
+export type ParsedMember = {
+  member_id: number;
+  type: 'manager' | 'member';
+};
+
+export type CreateTeamValues = {
+  name: string;
+  team_members: ParsedMember[];
+};
+
+type UpdateTeamValues = CreateTeamValues & {
+  team_id: number;
 };
 
 export const teamsService = {
@@ -20,18 +34,31 @@ export const teamsService = {
       throw new Error(error?.response?.data?.detail || 'Something went wrong');
     }
   },
-  getTeams: (): Promise<GetTeamsResponse> => {
+  getTeamsList: (): Promise<TeamsListResponse> => {
     return apiClient
       .get('/team/')
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },
 
-  createTeam: (values: {
-    emails: string[];
-    name: string;
-  }): Promise<AxiosResponse> => {
+  getTeamDetails: (teamId: number): Promise<TeamDetails> => {
+    return apiClient
+      .get(`/team/${teamId}`)
+      .then(({ data }) => data)
+      .catch(teamsService._handleErrors);
+  },
+
+  createTeam: (values: CreateTeamValues): Promise<AxiosResponse> => {
     return apiClient.post('/team/', values).catch(teamsService._handleErrors);
+  },
+
+  updateTeam: (values: UpdateTeamValues): Promise<AxiosResponse> => {
+    return apiClient
+      .put(`/team/${values.team_id}`, {
+        name: values.name,
+        team_members: values.team_members,
+      })
+      .catch(teamsService._handleErrors);
   },
 
   deleteTeam: (teamId: number): Promise<AxiosResponse> => {

@@ -7,13 +7,14 @@ import Avatar from 'components/Avatar/Avatar';
 
 const DefaultOption = (props: OptionProps) => {
   const icon = (props.data as any).icon;
+  const showAvatar = (props.data as any).showAvatar;
   const avatar = (props.data as any).avatar;
   return (
     <components.Option {...props}>
       <div className={styles.defaultOption}>
         <div className={styles.label}>
           {icon && <Icon name={icon} className={styles.icon} size={18} />}
-          {avatar && (
+          {showAvatar && (
             <Avatar
               size="small"
               isRounded={true}
