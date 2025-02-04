@@ -147,7 +147,7 @@ export default function TeamsPage() {
               <Button
                 icon="RiAddFill"
                 variant="primary"
-                onClick={() => handleCreateTeam()}
+                onClick={handleCreateTeam}
               >
                 Create Team
               </Button>
@@ -159,7 +159,7 @@ export default function TeamsPage() {
             title={"You don't have any Teams created"}
             subtitle={'Create a new team to get started'}
             buttonTitle="Create team"
-            action={() => true}
+            action={handleCreateTeam}
           />
         )}
       </PageContainer>

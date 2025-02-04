@@ -22,7 +22,7 @@ export function EditTeamDialog({
   onClose,
   onEdit,
 }: EditTeamDialogProps) {
-  const { teamDetails, isFetching } = useTeam(teamId);
+  const { data: teamDetails, isFetching } = useTeam(teamId);
   const { membersList } = useMembers(true);
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
