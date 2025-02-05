@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
-import { ProfileType } from 'globals/services/profileService';
+import { ProfileType } from 'globals/constants/profile';
 
 type CheckAccessProps = {
   allowedProfileTypes?: ProfileType[];

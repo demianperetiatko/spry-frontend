@@ -1,13 +1,6 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
-
-export const PROFILE_TYPES = {
-  owner: 'owner',
-  manager: 'manager',
-  member: 'member',
-} as const;
-
-export type ProfileType = keyof typeof PROFILE_TYPES;
+import { ProfileType } from 'globals/constants/profile';
 
 export type Profile = {
   name: string;

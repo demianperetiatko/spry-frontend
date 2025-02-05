@@ -37,7 +37,7 @@ import MeetingsCostsPage from 'pages/meetingsCosts/MeetingsCostsPage';
 import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
-import { PROFILE_TYPES } from 'globals/services/profileService';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const queryClient = new QueryClient({
   defaultOptions: {

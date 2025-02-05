@@ -17,10 +17,10 @@ import { Tooltip } from 'components';
 import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
 import { CostSettings } from 'globals/services/organizationService';
 import { useOrganization, useNavigationPrompt } from 'globals/hooks';
-import { currencyOptions } from './utils';
+import { currencyOptions } from 'globals/constants/currency';
+import { useMembers } from 'globals/hooks/useMembers';
 
 import styles from './MeetingsCostsPage.module.scss';
-import { useMembers } from 'globals/hooks/useMembers';
 
 const defaultValues = {
   cost_is_active: false,

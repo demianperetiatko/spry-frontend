@@ -14,7 +14,7 @@ import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialo
 import { Tooltip, useConfirmDialog } from 'components';
 import { useOrganization, useProfile } from 'globals/hooks';
 import { RiInformationLine } from '@remixicon/react';
-import { currencyOptions } from 'pages/meetingsCosts/utils';
+import { currencyOptions } from 'globals/constants/currency';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =

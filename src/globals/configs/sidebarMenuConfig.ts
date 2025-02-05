@@ -1,5 +1,5 @@
 import { SideBarMenu } from 'components/navigation/Sidebar/types';
-import { PROFILE_TYPES } from 'globals/services/profileService';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const sidebarMenuConfig: SideBarMenu = [
   { icon: 'RiGroup3Line', label: 'Team view', path: 'team-view' },

@@ -1,4 +1,4 @@
-import { ProfileType } from 'globals/services/profileService';
+import { ProfileType } from 'globals/constants/profile';
 
 export type SideBarMenuItem = {
   label: string;
