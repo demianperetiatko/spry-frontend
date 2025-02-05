@@ -7,7 +7,7 @@ import { Loading } from 'components/forms';
 
 export type Column<TData> = {
   key: keyof TData | 'actions';
-  header: string;
+  header: React.ReactNode;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   width?: string;

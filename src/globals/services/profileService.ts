@@ -1,10 +1,19 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 
+export const PROFILE_TYPES = {
+  owner: 'owner',
+  manager: 'manager',
+  member: 'member',
+} as const;
+
+export type ProfileType = keyof typeof PROFILE_TYPES;
+
 export type Profile = {
   name: string;
   email: string;
   photo_url?: string;
+  type: ProfileType;
 };
 
 export const profileService = {

@@ -17,8 +17,10 @@ import { Tooltip } from 'components';
 import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
 import { CostSettings } from 'globals/services/organizationService';
 import { useOrganization, useNavigationPrompt } from 'globals/hooks';
+import { currencyOptions } from './utils';
 
 import styles from './MeetingsCostsPage.module.scss';
+import { useMembers } from 'globals/hooks/useMembers';
 
 const defaultValues = {
   cost_is_active: false,
@@ -28,11 +30,6 @@ const defaultValues = {
   average_cost: 0,
   cost_visibility: 'owner',
 };
-
-const currencyOptions = [
-  { label: 'US Dollar', value: 'USD', sign: '$' },
-  { label: 'Euro', value: 'EUR', sign: '€' },
-];
 
 const periodOptions = [
   { label: 'Year', value: 'year' },
@@ -78,13 +75,18 @@ const MeetingsCostsPage = () => {
   } = useForm<CostSettings>({ defaultValues });
 
   const { costSettings, updateCostSettings } = useOrganization();
+
   const { mutateAsync: mutateSettings } = updateCostSettings;
+  const { data: costSettingsData } = costSettings;
+
+  const { membersList } = useMembers();
+  const { data: members } = membersList;
 
   useEffect(() => {
-    if (costSettings?.cost_is_active) {
-      reset({ ...costSettings });
+    if (costSettingsData?.cost_is_active) {
+      reset({ ...costSettingsData });
     }
-  }, [costSettings, reset]);
+  }, [costSettingsData, reset]);
 
   const costTypeOptions = [
     {
@@ -140,15 +142,23 @@ const MeetingsCostsPage = () => {
     [setError],
   );
 
+  const handleCancel = useCallback(() => {
+    reset();
+  }, [reset]);
+
   const onSubmit: SubmitHandler<CostSettings> = useCallback(
     async (data) => {
       if (
-        data.cost_type === 'average' &&
-        data.average_cost &&
-        costSettings?.average_cost !== null
+        (costSettingsData?.cost_type === 'average' &&
+          costSettingsData?.average_cost !== null) ||
+        (costSettingsData?.cost_type === 'per_member' &&
+          members?.some((member) => member.rate !== null))
       ) {
         const confirmed = await confirmSubmit();
-        if (!confirmed) return;
+        if (!confirmed) {
+          handleCancel();
+          return;
+        }
       }
 
       try {
@@ -159,16 +169,15 @@ const MeetingsCostsPage = () => {
       }
     },
     [
-      costSettings?.average_cost,
+      costSettingsData?.cost_type,
+      costSettingsData?.average_cost,
+      members,
       confirmSubmit,
+      handleCancel,
       mutateSettings,
       handleValidationError,
     ],
   );
-
-  const handleCancel = useCallback(() => {
-    reset(defaultValues);
-  }, [reset]);
 
   const handleNavigationConfirm = useCallback(() => {
     handleSubmit(onSubmit)();
@@ -197,7 +206,7 @@ const MeetingsCostsPage = () => {
           try {
             await mutateSettings({ cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
-            setValue('cost_is_active', newValue, { shouldDirty: true });
+            setValue('cost_is_active', newValue);
           } catch (error) {
             handleValidationError(error);
           }

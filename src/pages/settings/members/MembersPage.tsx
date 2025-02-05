@@ -11,12 +11,21 @@ import { Member } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
-import { useConfirmDialog } from 'components';
+import { Tooltip, useConfirmDialog } from 'components';
+import { useOrganization, useProfile } from 'globals/hooks';
+import { RiInformationLine } from '@remixicon/react';
+import { currencyOptions } from 'pages/meetingsCosts/utils';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
     useMembers();
-  const members = membersList.data;
+  const { data: members } = membersList;
+
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
+
+  const { profile } = useProfile();
+
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
@@ -110,6 +119,7 @@ export default function MembersPage() {
     deleteMember,
     inviteMembers,
     resendInvitation,
+    costSettings,
   ].some((q) => q.isPending);
 
   const statusMapping = {
@@ -117,54 +127,126 @@ export default function MembersPage() {
     pending: 'info',
   };
 
-  const columns: Column<Member>[] = [
-    {
-      key: 'email',
-      header: `Members (${filteredMembers.length})`,
-      align: 'left',
-      render: (_, user: Member) => (
-        <UserChip
-          userName={user.name}
-          userPic={user.photo_url}
-          email={user.email}
-        />
-      ),
-    },
-    {
-      key: 'department',
-      header: 'Department',
-      align: 'left',
-    },
-    {
-      key: 'team',
-      header: 'Team',
-      align: 'left',
-    },
-    {
-      key: 'rate',
-      header: 'Wage',
-      align: 'center',
-      // render: (value) => `$${value}`,
-    },
-    {
-      key: 'status',
-      width: '128px',
-      header: 'Status',
-      align: 'left',
-      render: (value: string) => (
-        <Pill label={value} color={statusMapping[value]} />
-      ),
-    },
-    {
-      key: 'actions',
-      header: '',
-      width: '100px',
-      align: 'right',
-      render: (_, item) => (
-        <RowActions item={item} actions={getRowActions(item)} />
-      ),
-    },
-  ];
+  const getCostHeader = () => {
+    if (!costSettingsData?.cost_is_active) {
+      return (
+        <div className={styles.costTooltip}>
+          Cost (Disabled)
+          <Tooltip
+            overlay="You can activate this feature it in Meetings costs settings"
+            placement="top"
+            rootClassName={styles.costTooltipRoot}
+          >
+            <div className={styles.costTooltipIcon}>
+              <RiInformationLine />
+            </div>
+          </Tooltip>
+        </div>
+      );
+    }
+
+    return `Cost per ${costSettingsData?.cost_period} ${
+      costSettingsData?.cost_type === 'average' ? '(Average)' : ''
+    }`;
+  };
+
+  const getCostValue = (value: number | null) => {
+    if (!costSettingsData?.cost_is_active) {
+      return '-';
+    }
+
+    const costValue =
+      costSettingsData.cost_type === 'average'
+        ? costSettingsData.average_cost
+        : value;
+
+    if (costValue === null) {
+      return '-';
+    }
+
+    return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${costValue}`;
+  };
+
+  const shouldShowRate = () => {
+    if (profile?.type === 'owner') return true;
+
+    if (profile?.type === 'manager') {
+      return (
+        costSettingsData?.cost_is_active &&
+        ['manager', 'member'].includes(costSettingsData?.cost_visibility ?? '')
+      );
+    }
+
+    if (profile?.type === 'member') {
+      return (
+        costSettingsData?.cost_is_active &&
+        costSettingsData?.cost_visibility === 'member'
+      );
+    }
+
+    return false;
+  };
+
+  const getColumns = (): Column<Member>[] => {
+    const baseColumns: Column<Member>[] = [
+      {
+        key: 'email',
+        header: `Members (${filteredMembers.length})`,
+        align: 'left',
+        render: (_, user: Member) => (
+          <UserChip
+            userName={user.name}
+            userPic={user.photo_url}
+            email={user.email}
+          />
+        ),
+      },
+      {
+        key: 'department',
+        header: 'Department',
+        align: 'left',
+      },
+      {
+        key: 'team',
+        header: 'Team',
+        align: 'left',
+      },
+    ];
+
+    if (shouldShowRate()) {
+      baseColumns.push({
+        key: 'rate',
+        header: getCostHeader(),
+        align: 'center',
+        render: (value: number | null) => getCostValue(value),
+      });
+    }
+
+    baseColumns.push(
+      {
+        key: 'status',
+        width: '128px',
+        header: 'Status',
+        align: 'left',
+        render: (value: string) => (
+          <Pill label={value} color={statusMapping[value]} />
+        ),
+      },
+      {
+        key: 'actions',
+        header: '',
+        width: '100px',
+        align: 'right',
+        render: (_, item) => (
+          <RowActions item={item} actions={getRowActions(item)} />
+        ),
+      },
+    );
+
+    return baseColumns;
+  };
+
+  const columns = getColumns();
 
   return (
     <>

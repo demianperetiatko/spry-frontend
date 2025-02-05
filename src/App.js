@@ -36,6 +36,8 @@ import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
 import MeetingsCostsPage from 'pages/meetingsCosts/MeetingsCostsPage';
 import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
+import CheckAccess from 'components/features/CheckAccess';
+import { PROFILE_TYPES } from 'globals/services/profileService';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -139,7 +141,11 @@ const router = createBrowserRouter([
               },
               {
                 path: 'meetings-costs',
-                element: <MeetingsCostsPage />,
+                element: (
+                  <CheckAccess allowedProfileTypes={[PROFILE_TYPES.owner]}>
+                    <MeetingsCostsPage />
+                  </CheckAccess>
+                ),
               },
               {
                 path: 'profile',
