@@ -15,6 +15,7 @@ import { Tooltip, useConfirmDialog } from 'components';
 import { useOrganization, useProfile } from 'globals/hooks';
 import { RiInformationLine } from '@remixicon/react';
 import { currencyOptions } from 'globals/constants/currency';
+import { PROFILE_TYPES, ProfileType } from 'globals/constants/profile';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
@@ -168,85 +169,81 @@ export default function MembersPage() {
   };
 
   const shouldShowRate = () => {
-    if (profile?.type === 'owner') return true;
+    if (profile?.type === PROFILE_TYPES.owner) return true;
 
-    if (profile?.type === 'manager') {
-      return (
-        costSettingsData?.cost_is_active &&
-        ['manager', 'member'].includes(costSettingsData?.cost_visibility ?? '')
-      );
-    }
+    const profileTypeToCostVisibility: Record<
+      ProfileType,
+      readonly ProfileType[]
+    > = {
+      [PROFILE_TYPES.owner]: [
+        PROFILE_TYPES.owner,
+        PROFILE_TYPES.manager,
+        PROFILE_TYPES.member,
+      ],
+      [PROFILE_TYPES.manager]: [PROFILE_TYPES.manager, PROFILE_TYPES.member],
+      [PROFILE_TYPES.member]: [PROFILE_TYPES.member],
+    };
 
-    if (profile?.type === 'member') {
-      return (
-        costSettingsData?.cost_is_active &&
-        costSettingsData?.cost_visibility === 'member'
-      );
-    }
+    const allowedTypes =
+      profileTypeToCostVisibility[profile?.type as ProfileType];
 
-    return false;
-  };
-
-  const getColumns = (): Column<Member>[] => {
-    const baseColumns: Column<Member>[] = [
-      {
-        key: 'email',
-        header: `Members (${filteredMembers.length})`,
-        align: 'left',
-        render: (_, user: Member) => (
-          <UserChip
-            userName={user.name}
-            userPic={user.photo_url}
-            email={user.email}
-          />
-        ),
-      },
-      {
-        key: 'department',
-        header: 'Department',
-        align: 'left',
-      },
-      {
-        key: 'team',
-        header: 'Team',
-        align: 'left',
-      },
-    ];
-
-    if (shouldShowRate()) {
-      baseColumns.push({
-        key: 'rate',
-        header: getCostHeader(),
-        align: 'center',
-        render: (value: number | null) => getCostValue(value),
-      });
-    }
-
-    baseColumns.push(
-      {
-        key: 'status',
-        width: '128px',
-        header: 'Status',
-        align: 'left',
-        render: (value: string) => (
-          <Pill label={value} color={statusMapping[value]} />
-        ),
-      },
-      {
-        key: 'actions',
-        header: '',
-        width: '100px',
-        align: 'right',
-        render: (_, item) => (
-          <RowActions item={item} actions={getRowActions(item)} />
-        ),
-      },
+    return (
+      allowedTypes &&
+      costSettingsData?.cost_is_active &&
+      costSettingsData?.cost_visibility &&
+      allowedTypes.includes(costSettingsData.cost_visibility)
     );
-
-    return baseColumns;
   };
 
-  const columns = getColumns();
+  const columns: Column<Member>[] = [
+    {
+      key: 'email',
+      header: `Members (${filteredMembers.length})`,
+      align: 'left',
+      render: (_, user: Member) => (
+        <UserChip
+          userName={user.name}
+          userPic={user.photo_url}
+          email={user.email}
+        />
+      ),
+    },
+    {
+      key: 'department',
+      header: 'Department',
+      align: 'left',
+    },
+    {
+      key: 'team',
+      header: 'Team',
+      align: 'left',
+    },
+    {
+      key: 'rate',
+      header: getCostHeader(),
+      align: 'center',
+      render: (value: number | null) => getCostValue(value),
+      hidden: !shouldShowRate(),
+    },
+    {
+      key: 'status',
+      width: '128px',
+      header: 'Status',
+      align: 'left',
+      render: (value: string) => (
+        <Pill label={value} color={statusMapping[value]} />
+      ),
+    },
+    {
+      key: 'actions',
+      header: '',
+      width: '100px',
+      align: 'right',
+      render: (_, item) => (
+        <RowActions item={item} actions={getRowActions(item)} />
+      ),
+    },
+  ];
 
   return (
     <>

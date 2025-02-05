@@ -19,6 +19,7 @@ import { CostSettings } from 'globals/services/organizationService';
 import { useOrganization, useNavigationPrompt } from 'globals/hooks';
 import { currencyOptions } from 'globals/constants/currency';
 import { useMembers } from 'globals/hooks/useMembers';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 import styles from './MeetingsCostsPage.module.scss';
 
@@ -28,7 +29,7 @@ const defaultValues = {
   cost_period: 'hour',
   cost_type: 'per_member',
   average_cost: 0,
-  cost_visibility: 'owner',
+  cost_visibility: PROFILE_TYPES.owner,
 };
 
 const periodOptions = [
