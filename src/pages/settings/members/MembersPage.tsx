@@ -169,9 +169,11 @@ export default function MembersPage() {
   };
 
   const shouldShowRate = () => {
+    if (!profile) return false;
+
     if (profile?.type === PROFILE_TYPES.owner) return true;
 
-    const profileTypeToCostVisibility: Record<
+    const costVisibilityByProfileType: Record<
       ProfileType,
       readonly ProfileType[]
     > = {
@@ -184,14 +186,12 @@ export default function MembersPage() {
       [PROFILE_TYPES.member]: [PROFILE_TYPES.member],
     };
 
-    const allowedTypes =
-      profileTypeToCostVisibility[profile?.type as ProfileType];
+    const allowedProfileTypes = costVisibilityByProfileType[profile?.type];
 
     return (
-      allowedTypes &&
       costSettingsData?.cost_is_active &&
       costSettingsData?.cost_visibility &&
-      allowedTypes.includes(costSettingsData.cost_visibility)
+      allowedProfileTypes.includes(costSettingsData.cost_visibility)
     );
   };
 
