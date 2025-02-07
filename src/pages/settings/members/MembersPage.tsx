@@ -15,7 +15,7 @@ import { Tooltip, useConfirmDialog } from 'components';
 import { useOrganization, useProfile } from 'globals/hooks';
 import { RiInformationLine } from '@remixicon/react';
 import { currencyOptions } from 'globals/constants/currency';
-import { PROFILE_TYPES, ProfileType } from 'globals/constants/profile';
+import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
@@ -151,42 +151,24 @@ export default function MembersPage() {
     }`;
   };
 
-  const getCostValue = (value: number | null) => {
+  const getCostValue = (value: string | null) => {
     if (!costSettingsData?.cost_is_active) {
       return '-';
     }
 
-    const costValue =
-      costSettingsData.cost_type === 'average'
-        ? costSettingsData.average_cost
-        : value;
-
-    if (costValue === null) {
+    if (value === null) {
       return '-';
     }
 
-    return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${costValue}`;
+    return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${value}`;
   };
 
-  const shouldShowRate = () => {
+  const shouldShowCost = () => {
     if (!profile) return false;
 
-    if (profile?.type === PROFILE_TYPES.owner) return true;
+    if (profile.type === PROFILE_TYPES.owner) return true;
 
-    const costVisibilityByProfileType: Record<
-      ProfileType,
-      readonly ProfileType[]
-    > = {
-      [PROFILE_TYPES.owner]: [
-        PROFILE_TYPES.owner,
-        PROFILE_TYPES.manager,
-        PROFILE_TYPES.member,
-      ],
-      [PROFILE_TYPES.manager]: [PROFILE_TYPES.manager, PROFILE_TYPES.member],
-      [PROFILE_TYPES.member]: [PROFILE_TYPES.member],
-    };
-
-    const allowedProfileTypes = costVisibilityByProfileType[profile?.type];
+    const allowedProfileTypes = PROFILE_TYPES_MAP[profile.type];
 
     return (
       costSettingsData?.cost_is_active &&
@@ -219,11 +201,11 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'rate',
+      key: 'cost',
       header: getCostHeader(),
       align: 'center',
-      render: (value: number | null) => getCostValue(value),
-      hidden: !shouldShowRate(),
+      render: (value: string | null) => getCostValue(value),
+      hidden: !shouldShowCost(),
     },
     {
       key: 'status',

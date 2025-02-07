@@ -5,7 +5,7 @@ export type Member = {
   id: number;
   department: string;
   team: string;
-  rate: string;
+  cost: string;
   status: MemberStatus;
 };
 

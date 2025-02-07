@@ -7,7 +7,7 @@ export type CostSettings = {
   currency?: string;
   cost_period?: string;
   cost_type?: string;
-  average_cost?: number;
+  average_cost?: number | null;
   cost_visibility?: ProfileType;
 };
 

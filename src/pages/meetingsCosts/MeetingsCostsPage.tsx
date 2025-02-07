@@ -23,12 +23,12 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 
 import styles from './MeetingsCostsPage.module.scss';
 
-const defaultValues = {
+const defaultValues: CostSettings = {
   cost_is_active: false,
   currency: 'USD',
   cost_period: 'hour',
   cost_type: 'per_member',
-  average_cost: 0,
+  average_cost: null,
   cost_visibility: PROFILE_TYPES.owner,
 };
 
@@ -153,7 +153,7 @@ const MeetingsCostsPage = () => {
         (costSettingsData?.cost_type === 'average' &&
           costSettingsData?.average_cost !== null) ||
         (costSettingsData?.cost_type === 'per_member' &&
-          members?.some((member) => member.rate !== null))
+          members?.some((member) => member.cost !== null))
       ) {
         const confirmed = await confirmSubmit();
         if (!confirmed) {
@@ -350,7 +350,11 @@ const MeetingsCostsPage = () => {
                       <Input
                         {...register('average_cost', {
                           required: "This field can't be empty",
-                          valueAsNumber: true,
+                          setValueAs: (value) => {
+                            return value
+                              ? parseFloat(String(value).replace(',', '.'))
+                              : value;
+                          },
                           validate: (value: number) => {
                             if (value < 0)
                               return 'The amount must be at least 0';
