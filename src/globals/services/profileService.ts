@@ -1,10 +1,12 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
+import { ProfileType } from 'globals/constants/profile';
 
 export type Profile = {
   name: string;
   email: string;
   photo_url?: string;
+  type: ProfileType;
 };
 
 export const profileService = {

@@ -11,12 +11,22 @@ import { Member } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
-import { useConfirmDialog } from 'components';
+import { Tooltip, useConfirmDialog } from 'components';
+import { useOrganization, useProfile } from 'globals/hooks';
+import { RiInformationLine } from '@remixicon/react';
+import { currencyOptions } from 'globals/constants/currency';
+import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
     useMembers();
-  const members = membersList.data;
+  const { data: members } = membersList;
+
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
+
+  const { profile } = useProfile();
+
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
@@ -110,11 +120,61 @@ export default function MembersPage() {
     deleteMember,
     inviteMembers,
     resendInvitation,
+    costSettings,
   ].some((q) => q.isPending);
 
   const statusMapping = {
     active: 'success',
     pending: 'info',
+  };
+
+  const getCostHeader = () => {
+    if (!costSettingsData?.cost_is_active) {
+      return (
+        <div className={styles.costTooltip}>
+          Cost (Disabled)
+          <Tooltip
+            overlay="You can activate this feature it in Meetings costs settings"
+            placement="top"
+            rootClassName={styles.costTooltipRoot}
+          >
+            <div className={styles.costTooltipIcon}>
+              <RiInformationLine />
+            </div>
+          </Tooltip>
+        </div>
+      );
+    }
+
+    return `Cost per ${costSettingsData?.cost_period} ${
+      costSettingsData?.cost_type === 'average' ? '(Average)' : ''
+    }`;
+  };
+
+  const getCostValue = (value: string | null) => {
+    if (!costSettingsData?.cost_is_active) {
+      return '-';
+    }
+
+    if (value === null) {
+      return '-';
+    }
+
+    return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${value}`;
+  };
+
+  const shouldShowCost = () => {
+    if (!profile) return false;
+
+    if (profile.type === PROFILE_TYPES.owner) return true;
+
+    const allowedProfileTypes = PROFILE_TYPES_MAP[profile.type];
+
+    return (
+      costSettingsData?.cost_is_active &&
+      costSettingsData?.cost_visibility &&
+      allowedProfileTypes.includes(costSettingsData.cost_visibility)
+    );
   };
 
   const columns: Column<Member>[] = [
@@ -141,10 +201,11 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'rate',
-      header: 'Wage',
+      key: 'cost',
+      header: getCostHeader(),
       align: 'center',
-      // render: (value) => `$${value}`,
+      render: (value: string | null) => getCostValue(value),
+      hidden: !shouldShowCost(),
     },
     {
       key: 'status',
