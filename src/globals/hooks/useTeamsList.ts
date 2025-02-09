@@ -9,7 +9,7 @@ export const useTeamsList = () => {
     queryFn: () => {
       return teamsService.getTeamsList().then(({ data }) => data);
     },
-    initialData: [],
+    staleTime: 1000 * 60 * 5,
   });
 
   const createTeam = useMutation({
@@ -34,7 +34,10 @@ export const useTeamsList = () => {
   });
 
   return {
-    teamsListQuery,
+    teamsListQuery: {
+      ...teamsListQuery,
+      data: teamsListQuery.data || [],
+    },
     createTeam,
     deleteTeam,
     editTeam,

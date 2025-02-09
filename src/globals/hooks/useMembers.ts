@@ -8,7 +8,7 @@ export const useMembers = (fetchList = true) => {
     queryKey: MEMBERS_QUERY_KEY,
     queryFn: () => membersService.getMembers(),
     enabled: fetchList,
-    initialData: [],
+    staleTime: 1000 * 60 * 5,
   });
 
   const inviteMembers = useMutation({
@@ -30,7 +30,10 @@ export const useMembers = (fetchList = true) => {
   });
 
   return {
-    membersList,
+    membersList: {
+      ...membersList,
+      data: membersList.data || [],
+    },
     inviteMembers,
     resendInvitation,
     deleteMember,
