@@ -7,7 +7,7 @@ import { RowActions } from 'components/DataTable/RowActions';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
-import { Member } from 'globals/types/Member';
+import { Member, MemberTeam } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
@@ -16,6 +16,12 @@ import { useOrganization, useProfile } from 'globals/hooks';
 import { RiInformationLine } from '@remixicon/react';
 import { currencyOptions } from 'globals/constants/currency';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
+import MemberTeams from './MemberTeams';
+
+const statusMapping = {
+  active: 'success',
+  pending: 'info',
+};
 
 export default function MembersPage() {
   const { membersList, deleteMember, inviteMembers, resendInvitation } =
@@ -123,12 +129,8 @@ export default function MembersPage() {
     costSettings,
   ].some((q) => q.isPending);
 
-  const statusMapping = {
-    active: 'success',
-    pending: 'info',
-  };
-
-  const getCostHeader = () => {
+  const costHeader = useMemo(() => {
+    console.log('costSettingsData');
     if (!costSettingsData?.cost_is_active) {
       return (
         <div className={styles.costTooltip}>
@@ -149,7 +151,7 @@ export default function MembersPage() {
     return `Cost per ${costSettingsData?.cost_period} ${
       costSettingsData?.cost_type === 'average' ? '(Average)' : ''
     }`;
-  };
+  }, [costSettingsData]);
 
   const getCostValue = (value: string | null) => {
     if (!costSettingsData?.cost_is_active) {
@@ -163,7 +165,7 @@ export default function MembersPage() {
     return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${value}`;
   };
 
-  const shouldShowCost = () => {
+  const shouldShowCost = useMemo(() => {
     if (!profile) return false;
 
     if (profile.type === PROFILE_TYPES.owner) return true;
@@ -175,7 +177,7 @@ export default function MembersPage() {
       costSettingsData?.cost_visibility &&
       allowedProfileTypes.includes(costSettingsData.cost_visibility)
     );
-  };
+  }, [profile, costSettingsData]);
 
   const columns: Column<Member>[] = [
     {
@@ -196,16 +198,17 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'team',
+      key: 'teams',
       header: 'Team',
       align: 'left',
+      render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
       key: 'cost',
-      header: getCostHeader(),
+      header: costHeader,
       align: 'center',
       render: (value: string | null) => getCostValue(value),
-      hidden: !shouldShowCost(),
+      hidden: !shouldShowCost,
     },
     {
       key: 'status',
