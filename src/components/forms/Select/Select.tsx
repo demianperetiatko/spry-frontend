@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './Select.module.scss';
 import { default as ReactSelect } from 'react-select';
-import { RiArrowDownSLine } from '@remixicon/react';
+import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption from './DefaultOption';
 
@@ -27,6 +27,8 @@ const Select = (props: SelectProps) => {
         group: () => styles.optionGroup,
         groupHeading: () => styles.groupHeading,
         input: () => styles.input,
+        multiValue: () => styles.multiValue,
+        multiValueLabel: () => styles.multiValueLabel,
         option: ({ isSelected }) =>
           classNames(styles.option, isSelected && styles.selected),
       }}
@@ -34,6 +36,11 @@ const Select = (props: SelectProps) => {
       components={{
         IndicatorSeparator: null,
         Option: DefaultOption,
+        MultiValueRemove: (props) => (
+          <div {...props.innerProps} className={styles.multiValueRemove}>
+            <RiCloseLine size={16} />
+          </div>
+        ),
         DropdownIndicator: () => (
           <div className={styles.indicator}>
             <RiArrowDownSLine size={18} />
