@@ -123,7 +123,6 @@
   .multiValueRemove {
     display: flex;
     align-items: center;
-    margin-right: 4px;
     opacity: 0.6;
     color: $color-neutral-70;
     cursor: pointer;
@@ -142,9 +141,14 @@
     align-items: center;
     color: $color-neutral-70;
     background-color: $color-neutral-25;
+    padding-left: 4px;
+    padding-right: 4px;
   }
 
   .multiValueLabel {
+    font-weight: 500;
     line-height: 16px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 }
