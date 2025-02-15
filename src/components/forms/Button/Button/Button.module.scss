@@ -1,10 +1,12 @@
 @use 'styles/colors' as *;
+@use 'styles/typography' as *;
 
 .button {
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
+  font-weight: 500;
   cursor: pointer;
   gap: 6px;
 
@@ -83,4 +85,13 @@
       padding: 11px;
     }
   }
+}
+
+.buttonText {
+  @extend .t-subheader1;
+}
+
+.loadingIndicator {
+  width: 20px;
+  height: 20px;
 }
