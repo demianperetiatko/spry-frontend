@@ -5,7 +5,7 @@ export type Member = {
   id: number;
   department: string;
   teams: Array<MemberTeam>;
-  cost: string;
+  cost: number | null;
   status: MemberStatus;
 };
 

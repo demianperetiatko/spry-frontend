@@ -22,6 +22,13 @@ export const useMembers = (fetchList = true) => {
     mutationFn: membersService.resendInvitation,
   });
 
+  const editMember = useMutation({
+    mutationFn: membersService.editMember,
+    onSuccess: () => {
+      fetchList && membersList.refetch();
+    },
+  });
+
   const deleteMember = useMutation({
     mutationFn: membersService.deleteMember,
     onSuccess: () => {
@@ -34,6 +41,7 @@ export const useMembers = (fetchList = true) => {
       ...membersList,
       data: membersList.data || [],
     },
+    editMember,
     inviteMembers,
     resendInvitation,
     deleteMember,
