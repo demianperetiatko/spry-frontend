@@ -1,9 +1,11 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { membersService } from 'globals/services/membersService';
+import { TEAMS_QUERY_KEY } from './useTeamsList';
 
 export const MEMBERS_QUERY_KEY = ['members'];
 
 export const useMembers = (fetchList = true) => {
+  const queryClient = useQueryClient();
   const membersList = useQuery({
     queryKey: MEMBERS_QUERY_KEY,
     queryFn: () => membersService.getMembers(),
@@ -26,6 +28,10 @@ export const useMembers = (fetchList = true) => {
     mutationFn: membersService.editMember,
     onSuccess: () => {
       fetchList && membersList.refetch();
+      queryClient.invalidateQueries({
+        queryKey: TEAMS_QUERY_KEY,
+        refetchType: 'none',
+      });
     },
   });
 

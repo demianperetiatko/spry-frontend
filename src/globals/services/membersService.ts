@@ -38,7 +38,7 @@ export const membersService = {
 
   editMember: ({ id, ...rest }: EditmemberFields): Promise<AxiosResponse> => {
     return apiClient
-      .put(`/member/${id}`, rest)
+      .put(`/member/${id}/`, rest)
       .catch(membersService._handleErrors);
   },
 
