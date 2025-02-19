@@ -2,6 +2,8 @@ import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
 
+export type EditmemberFields = Pick<Member, 'id' | 'cost' | 'teams'>;
+
 export const membersService = {
   _handleErrors: (error) => {
     if ('errors' in error) {
@@ -31,6 +33,12 @@ export const membersService = {
   resendInvitation: (memberId: number): Promise<AxiosResponse> => {
     return apiClient
       .post(`/member/${memberId}/resend-invitation`)
+      .catch(membersService._handleErrors);
+  },
+
+  editMember: ({ id, ...rest }: EditmemberFields): Promise<AxiosResponse> => {
+    return apiClient
+      .put(`/member/${id}/`, rest)
       .catch(membersService._handleErrors);
   },
 

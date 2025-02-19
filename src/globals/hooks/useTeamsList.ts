@@ -1,15 +1,17 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { teamsService } from 'globals/services/teamsService';
+import { MEMBERS_QUERY_KEY } from './useMembers';
 
 export const TEAMS_QUERY_KEY = ['teams'];
 
 export const useTeamsList = () => {
+  const queryClient = useQueryClient();
   const teamsListQuery = useQuery({
     queryKey: TEAMS_QUERY_KEY,
     queryFn: () => {
       return teamsService.getTeamsList().then(({ data }) => data);
     },
-    initialData: [],
+    staleTime: 1000 * 60 * 5,
   });
 
   const createTeam = useMutation({
@@ -23,6 +25,10 @@ export const useTeamsList = () => {
     mutationFn: teamsService.updateTeam,
     onSuccess: () => {
       teamsListQuery.refetch();
+      queryClient.invalidateQueries({
+        queryKey: MEMBERS_QUERY_KEY,
+        refetchType: 'none',
+      });
     },
   });
 
@@ -34,7 +40,10 @@ export const useTeamsList = () => {
   });
 
   return {
-    teamsListQuery,
+    teamsListQuery: {
+      ...teamsListQuery,
+      data: teamsListQuery.data || [],
+    },
     createTeam,
     deleteTeam,
     editTeam,

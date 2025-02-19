@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import { Button } from 'components/forms';
 import SidebarItem from './SidebarItem/SidebarItem';
+import CheckAccess from 'components/features/CheckAccess';
 
 import styles from './Sidebar.module.scss';
 
@@ -29,12 +30,14 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
       <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (
           <Fragment key={item.path}>
-            <SidebarItem
-              icon={item.icon}
-              linkTo={`${selectedItem.path}/${item.path}`}
-              label={item.label}
-              expanded={true}
-            />
+            <CheckAccess allowedProfileTypes={item.allowedProfileTypes}>
+              <SidebarItem
+                icon={item.icon}
+                linkTo={`${selectedItem.path}/${item.path}`}
+                label={item.label}
+                expanded={true}
+              />
+            </CheckAccess>
             {item.separate && <div className={styles.separator} />}
           </Fragment>
         ))}

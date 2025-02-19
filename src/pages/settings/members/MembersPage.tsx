@@ -7,16 +7,40 @@ import { RowActions } from 'components/DataTable/RowActions';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
-import { Member } from 'globals/types/Member';
+import { Member, MemberTeam } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
-import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
-import { useConfirmDialog } from 'components';
+import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
+import { Tooltip, useConfirmDialog } from 'components';
+import { useOrganization, useProfile } from 'globals/hooks';
+import { RiInformationLine } from '@remixicon/react';
+import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
+import MemberTeams from './MemberTeams';
+import { useEditMemberDialog } from './dialogs/EditMemberDialog';
+import { getCostLabel } from 'globals/utils/getCostLabel';
+import { optionsToMemberTeams } from './utils';
+import { getCurrencySign } from 'globals/utils/getCurrencySign';
+
+const statusMapping = {
+  active: 'success',
+  pending: 'info',
+};
 
 export default function MembersPage() {
-  const { membersList, deleteMember, inviteMembers, resendInvitation } =
-    useMembers();
-  const members = membersList.data;
+  const {
+    membersList,
+    deleteMember,
+    inviteMembers,
+    resendInvitation,
+    editMember,
+  } = useMembers();
+  const { data: members } = membersList;
+
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
+
+  const { profile } = useProfile();
+
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
@@ -25,6 +49,8 @@ export default function MembersPage() {
       title: 'Delete Member',
       content: 'Are you sure you want to delete this member?',
     });
+  const { modal: editMemberDialog, invoke: openEditMemberDialog } =
+    useEditMemberDialog();
 
   const handleDelete = async (id: number) => {
     const isConfirmed = await openConfirmDeleteDialog();
@@ -65,12 +91,32 @@ export default function MembersPage() {
       });
   };
 
+  const handleEdit = async (member: Member) => {
+    const values = await openEditMemberDialog({ member });
+
+    if (values) {
+      const editValues = {
+        cost: +values.cost,
+        teams: optionsToMemberTeams(values.teams),
+        id: member.id,
+      };
+      editMember
+        .mutateAsync(editValues)
+        .then(() => {
+          toast.success('Member updated successfully');
+        })
+        .catch((error) => {
+          toast.error(error.message);
+        });
+    }
+  };
+
   const getRowActions = (item: Member) => {
     const actions = [
       {
         label: 'Edit',
         handler: (item) => {
-          console.log(item, 'edit');
+          handleEdit(item);
         },
       },
       {
@@ -110,12 +156,56 @@ export default function MembersPage() {
     deleteMember,
     inviteMembers,
     resendInvitation,
+    costSettings,
   ].some((q) => q.isPending);
 
-  const statusMapping = {
-    active: 'success',
-    pending: 'info',
+  const costHeader = useMemo(() => {
+    if (!costSettingsData?.cost_is_active) {
+      return (
+        <div className={styles.costTooltip}>
+          Cost (Disabled)
+          <Tooltip
+            overlay="You can activate this feature it in Meetings costs settings"
+            placement="top"
+            rootClassName={styles.costTooltipRoot}
+          >
+            <div className={styles.costTooltipIcon}>
+              <RiInformationLine />
+            </div>
+          </Tooltip>
+        </div>
+      );
+    }
+
+    return getCostLabel(costSettingsData);
+  }, [costSettingsData]);
+
+  const getCostValue = (value: string | null) => {
+    if (!costSettingsData?.cost_is_active) {
+      return '-';
+    }
+
+    if (value === null) {
+      return '-';
+    }
+    const currency = getCurrencySign(costSettingsData?.currency);
+    const formattedValue = parseFloat(value);
+    return `${currency} ${formattedValue}`;
   };
+
+  const shouldShowCost = useMemo(() => {
+    if (!profile) return false;
+
+    if (profile.type === PROFILE_TYPES.owner) return true;
+
+    const allowedProfileTypes = PROFILE_TYPES_MAP[profile.type];
+
+    return (
+      costSettingsData?.cost_is_active &&
+      costSettingsData?.cost_visibility &&
+      allowedProfileTypes.includes(costSettingsData.cost_visibility)
+    );
+  }, [profile, costSettingsData]);
 
   const columns: Column<Member>[] = [
     {
@@ -136,15 +226,17 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'team',
+      key: 'teams',
       header: 'Team',
       align: 'left',
+      render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
-      key: 'rate',
-      header: 'Wage',
+      key: 'cost',
+      header: costHeader,
       align: 'center',
-      // render: (value) => `$${value}`,
+      render: (value: string | null) => getCostValue(value),
+      hidden: !shouldShowCost,
     },
     {
       key: 'status',
@@ -193,6 +285,7 @@ export default function MembersPage() {
         />
         {inviteMembersDialog}
         {confirmDeleteDialog}
+        {editMemberDialog}
       </PageContainer>
     </>
   );

@@ -4,9 +4,15 @@ export type Member = {
   photo_url: string | null;
   id: number;
   department: string;
-  team: string;
-  rate: string;
+  teams: Array<MemberTeam>;
+  cost: number | null;
   status: MemberStatus;
+};
+
+export type MemberTeam = {
+  team_id: number;
+  team_name: string;
+  is_manager: boolean;
 };
 
 export type MemberStatus = 'active' | 'pending';

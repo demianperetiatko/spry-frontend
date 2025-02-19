@@ -1,3 +1,5 @@
+@use 'styles/colors' as *;
+
 .membersActions {
   display: flex;
   justify-content: space-between;
@@ -6,4 +8,43 @@
 
 .membersSearch {
   width: 240px;
+}
+
+.costTooltipRoot {
+  width: 196px;
+}
+
+.costTooltip {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.costTooltipIcon {
+  svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 4px;
+  }
+
+  &:hover {
+    svg {
+      color: $color-neutral-70;
+    }
+  }
+}
+
+.teamCount {
+  color: $color-blue-80;
+  cursor: pointer;
+}
+
+.teamsTooltip {
+  max-width: 200px;
+}
+
+.teamsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }

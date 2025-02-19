@@ -2,6 +2,7 @@ import React, { FC, MouseEventHandler, ReactNode } from 'react';
 import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
+import { ReactComponent as LoadingRipples } from 'assets/images/loadingRipples.svg';
 
 type DefaulProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -13,6 +14,8 @@ type ButtonProps = Omit<DefaulProps, 'type'> & {
   size?: 'small' | 'medium' | 'large';
   children?: ReactNode;
   className?: string;
+  isLoading?: boolean;
+  loadingText?: string;
 };
 
 const Button: FC<ButtonProps> = ({
@@ -23,11 +26,13 @@ const Button: FC<ButtonProps> = ({
   size = 'medium',
   children,
   className,
+  isLoading,
+  loadingText = 'Loading...',
   ...htmlButtonProps
 }) => {
   const content =
     typeof children === 'string' ? (
-      <p className={'t-subheader1'}>{children}</p>
+      <span className={styles.buttonText}>{children}</span>
     ) : (
       children
     );
@@ -45,8 +50,17 @@ const Button: FC<ButtonProps> = ({
       disabled={disabled}
       {...htmlButtonProps}
     >
-      {icon && <Icon name={icon} size={getIconSize(size)} />}
-      {content}
+      {isLoading ? (
+        <>
+          <LoadingRipples className={styles.loadingIndicator} />
+          <span className={styles.buttonText}>{loadingText}</span>
+        </>
+      ) : (
+        <>
+          {icon && <Icon name={icon} size={getIconSize(size)} />}
+          {content}
+        </>
+      )}
     </button>
   );
 };

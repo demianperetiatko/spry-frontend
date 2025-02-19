@@ -7,10 +7,11 @@ import { Loading } from 'components/forms';
 
 export type Column<TData> = {
   key: keyof TData | 'actions';
-  header: string;
+  header: React.ReactNode;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   width?: string;
+  hidden?: boolean;
   render?: (value: TData[keyof TData], item: TData) => React.ReactNode;
 };
 
@@ -27,6 +28,7 @@ export const DataTable = <TData extends Record<string, any>>({
 }: DataTableProps<TData>) => {
   const { sortedData, sortConfig, handleSort } = useSortedData(data);
 
+  const visibleColumns = columns.filter((column) => !column.hidden);
   return (
     <div className={styles.tableContainer}>
       {isLoading && (
@@ -35,7 +37,7 @@ export const DataTable = <TData extends Record<string, any>>({
       <table className={styles.dataTable}>
         <thead>
           <tr>
-            {columns.map((column) => (
+            {visibleColumns.map((column) => (
               <th
                 key={String(column.key)}
                 style={{ width: column.width }}
@@ -79,14 +81,14 @@ export const DataTable = <TData extends Record<string, any>>({
         <tbody>
           {sortedData.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className={styles.noData}>
+              <td colSpan={visibleColumns.length} className={styles.noData}>
                 No data available
               </td>
             </tr>
           ) : (
             sortedData.map((item, index) => (
               <tr key={index} className={styles.row}>
-                {columns.map((column) => (
+                {visibleColumns.map((column) => (
                   <td key={String(column.key)}>
                     <div
                       className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}

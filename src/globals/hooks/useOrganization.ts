@@ -7,8 +7,8 @@ export const COST_SETTINGS_QUERY_KEY = ['costSettings'];
 export default function useOrganization() {
   const costSettings = useQuery({
     queryKey: COST_SETTINGS_QUERY_KEY,
-    queryFn: () =>
-      organizationService.getCostSettings().then((response) => response.data),
+    queryFn: () => organizationService.getCostSettings(),
+    staleTime: 1000 * 60 * 5,
   });
 
   if (costSettings.error) {
@@ -23,7 +23,7 @@ export default function useOrganization() {
   });
 
   return {
-    costSettings: costSettings.data,
+    costSettings,
     updateCostSettings,
   };
 }
