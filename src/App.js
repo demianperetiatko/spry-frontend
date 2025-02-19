@@ -17,9 +17,7 @@ import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayou
 import OverviewPage from 'pages/team_view/overview';
 import Insights from 'pages/team_view/Insights';
 
-import AgendaPage from 'pages/agenda';
-import AddEditTemplatePopUp from 'pages/agenda/add_edit/AddEditTemplatePopUp';
-import DeleteTemplatePopUp from 'pages/agenda/delete/DeleteTemplatePopUp';
+import AgendaPage from 'pages/agenda/AgendaPage';
 import FeedbackLoop from 'pages/FeedbackLoop';
 import PersonalView from 'pages/PersonalView';
 import MembersPage from 'pages/settings/members/MembersPage';
@@ -95,20 +93,6 @@ const router = createBrowserRouter([
           {
             path: 'agenda',
             element: <AgendaPage />,
-            children: [
-              {
-                path: 'add',
-                element: <AddEditTemplatePopUp />,
-              },
-              {
-                path: ':agenda-template-id/edit',
-                element: <AddEditTemplatePopUp />,
-              },
-              {
-                path: ':agenda-template-id/delete',
-                element: <DeleteTemplatePopUp />,
-              },
-            ],
           },
           {
             path: 'feedback-loop',

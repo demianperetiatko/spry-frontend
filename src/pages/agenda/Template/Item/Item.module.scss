@@ -1,0 +1,40 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.container {
+  height: 136px;
+  width: 280px;
+  padding: 16px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: $color-neutral-15;
+  box-shadow: 0 0 0 1px $color-neutral-0;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $color-neutral-50;
+
+    .dropdown {
+      display: block;
+    }
+  }
+}
+
+.name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: $color-neutral-80;
+  margin-bottom: 12px;
+  height: 24px;
+  @extend .t-subheader1;
+}
+
+.description {
+  text-align: left;
+  color: $color-neutral-60;
+  @extend .t-helper;
+}
+
+.dropdown {
+  display: none;
+}
