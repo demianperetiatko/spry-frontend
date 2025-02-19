@@ -1,0 +1,34 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.memberPanel {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-neutral-15;
+  border: 1px solid $color-neutral-30;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.panelSection {
+  padding: 16px;
+  border-bottom: 1px solid $color-neutral-30;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.panelText {
+  margin-top: 0;
+  @extend .t-helper;
+}
+
+.costField {
+  width: 150px;
+}
+
+.noFieldMessage {
+  margin-top: 0;
+  @extend .t-body2;
+}

@@ -33,3 +33,18 @@
     }
   }
 }
+
+.teamCount {
+  color: $color-blue-80;
+  cursor: pointer;
+}
+
+.teamsTooltip {
+  max-width: 200px;
+}
+
+.teamsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

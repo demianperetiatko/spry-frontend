@@ -5,7 +5,17 @@ import styles from './Select.module.scss';
 import Icon from '../Icon';
 import Avatar from 'components/Avatar/Avatar';
 
-const DefaultOption = (props: OptionProps) => {
+export type DefaultOptionProps = {
+  label: string;
+  value: string | number;
+  isFixed?: boolean;
+  icon?: string;
+  showAvatar?: boolean;
+  avatar?: string | null;
+  [x: string]: any;
+};
+
+const DefaultOption = (props: OptionProps<DefaultOptionProps, false>) => {
   const icon = (props.data as any).icon;
   const showAvatar = (props.data as any).showAvatar;
   const avatar = (props.data as any).avatar;

@@ -36,30 +36,29 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     ref,
   ) => {
     return (
-      <div className={styles.fieldContainer}>
-        <div
-          className={classNames(
-            styles.inputContainer,
-            styles[size],
-            {
-              [styles[`withIcon-${iconPosition}`]]: icon,
-              [styles.disabled]: disabled,
-              [styles.hasError]: isError,
-            },
-            containerClassName,
-          )}
-        >
-          {icon && <Icon name={icon} size={18} className={styles.icon} />}
-          {prefix}
-          <input
-            ref={ref}
-            className={classNames(styles.input, className)}
-            value={value}
-            placeholder={placeholder}
-            onChange={onChange}
-            {...rest}
-          />
-        </div>
+      <div
+        className={classNames(
+          styles.inputContainer,
+          styles[size],
+          {
+            [styles[`withIcon-${iconPosition}`]]: icon,
+            [styles.disabled]: disabled,
+            [styles.hasError]: isError,
+          },
+          containerClassName,
+        )}
+      >
+        {icon && <Icon name={icon} size={18} className={styles.icon} />}
+        {prefix}
+        <input
+          ref={ref}
+          className={classNames(styles.input, className)}
+          value={value}
+          placeholder={placeholder}
+          onChange={onChange}
+          disabled={disabled}
+          {...rest}
+        />
       </div>
     );
   },

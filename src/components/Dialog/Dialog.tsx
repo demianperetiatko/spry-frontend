@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button } from 'components/forms';
 import styles from './Dialog.module.scss';
 import classNames from 'classnames';
@@ -25,6 +25,18 @@ const Dialog: React.FC<DialogProps> = ({
 }) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const { hasOverflowTop, hasOverflowBottom } = useContentOverflow(contentRef);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onDismiss();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onDismiss]);
 
   const dialogContentClassNames = classNames(
     styles.dialogContent,

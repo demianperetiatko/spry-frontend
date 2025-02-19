@@ -22,6 +22,7 @@ import { useMembers } from 'globals/hooks/useMembers';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 
 import styles from './MeetingsCostsPage.module.scss';
+import { getCurrencySign } from 'globals/utils/getCurrencySign';
 
 const defaultValues: CostSettings = {
   cost_is_active: false,
@@ -218,10 +219,6 @@ const MeetingsCostsPage = () => {
     },
     [confirmDeactivate, mutateSettings, setValue, handleValidationError],
   );
-
-  const getCurrencySign = (currency: string | undefined) => {
-    return currencyOptions.find((option) => option.value === currency)?.sign;
-  };
 
   const convertCost = (
     amount: number,

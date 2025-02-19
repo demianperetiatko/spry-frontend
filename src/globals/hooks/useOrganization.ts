@@ -8,6 +8,7 @@ export default function useOrganization() {
   const costSettings = useQuery({
     queryKey: COST_SETTINGS_QUERY_KEY,
     queryFn: () => organizationService.getCostSettings(),
+    staleTime: 1000 * 60 * 5,
   });
 
   if (costSettings.error) {

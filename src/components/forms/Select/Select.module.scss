@@ -8,6 +8,7 @@
     outline: none;
     padding: 0;
     box-shadow: none;
+    border-radius: 6px;
     @extend .t-body2;
 
     &.focused {
@@ -117,5 +118,37 @@
   .label {
     display: flex;
     align-items: center;
+  }
+
+  .multiValueRemove {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    color: $color-neutral-70;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .multiValue {
+    margin-left: 0;
+    margin-right: 6px;
+    border-radius: 4px;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    color: $color-neutral-70;
+    background-color: $color-neutral-25;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .multiValueLabel {
+    font-weight: 500;
+    line-height: 16px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 }

@@ -7,19 +7,33 @@ import { RowActions } from 'components/DataTable/RowActions';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
-import { Member } from 'globals/types/Member';
+import { Member, MemberTeam } from 'globals/types/Member';
 import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
-import { useInviteMembersDialog } from './InviteMembersDialog/InviteMembersDialog';
+import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
 import { Tooltip, useConfirmDialog } from 'components';
 import { useOrganization, useProfile } from 'globals/hooks';
 import { RiInformationLine } from '@remixicon/react';
-import { currencyOptions } from 'globals/constants/currency';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
+import MemberTeams from './MemberTeams';
+import { useEditMemberDialog } from './dialogs/EditMemberDialog';
+import { getCostLabel } from 'globals/utils/getCostLabel';
+import { optionsToMemberTeams } from './utils';
+import { getCurrencySign } from 'globals/utils/getCurrencySign';
+
+const statusMapping = {
+  active: 'success',
+  pending: 'info',
+};
 
 export default function MembersPage() {
-  const { membersList, deleteMember, inviteMembers, resendInvitation } =
-    useMembers();
+  const {
+    membersList,
+    deleteMember,
+    inviteMembers,
+    resendInvitation,
+    editMember,
+  } = useMembers();
   const { data: members } = membersList;
 
   const { costSettings } = useOrganization();
@@ -35,6 +49,8 @@ export default function MembersPage() {
       title: 'Delete Member',
       content: 'Are you sure you want to delete this member?',
     });
+  const { modal: editMemberDialog, invoke: openEditMemberDialog } =
+    useEditMemberDialog();
 
   const handleDelete = async (id: number) => {
     const isConfirmed = await openConfirmDeleteDialog();
@@ -75,12 +91,32 @@ export default function MembersPage() {
       });
   };
 
+  const handleEdit = async (member: Member) => {
+    const values = await openEditMemberDialog({ member });
+
+    if (values) {
+      const editValues = {
+        cost: +values.cost,
+        teams: optionsToMemberTeams(values.teams),
+        id: member.id,
+      };
+      editMember
+        .mutateAsync(editValues)
+        .then(() => {
+          toast.success('Member updated successfully');
+        })
+        .catch((error) => {
+          toast.error(error.message);
+        });
+    }
+  };
+
   const getRowActions = (item: Member) => {
     const actions = [
       {
         label: 'Edit',
         handler: (item) => {
-          console.log(item, 'edit');
+          handleEdit(item);
         },
       },
       {
@@ -123,12 +159,7 @@ export default function MembersPage() {
     costSettings,
   ].some((q) => q.isPending);
 
-  const statusMapping = {
-    active: 'success',
-    pending: 'info',
-  };
-
-  const getCostHeader = () => {
+  const costHeader = useMemo(() => {
     if (!costSettingsData?.cost_is_active) {
       return (
         <div className={styles.costTooltip}>
@@ -146,10 +177,8 @@ export default function MembersPage() {
       );
     }
 
-    return `Cost per ${costSettingsData?.cost_period} ${
-      costSettingsData?.cost_type === 'average' ? '(Average)' : ''
-    }`;
-  };
+    return getCostLabel(costSettingsData);
+  }, [costSettingsData]);
 
   const getCostValue = (value: string | null) => {
     if (!costSettingsData?.cost_is_active) {
@@ -159,11 +188,12 @@ export default function MembersPage() {
     if (value === null) {
       return '-';
     }
-
-    return `${currencyOptions.find((c) => c.value === costSettingsData?.currency)?.sign} ${value}`;
+    const currency = getCurrencySign(costSettingsData?.currency);
+    const formattedValue = parseFloat(value);
+    return `${currency} ${formattedValue}`;
   };
 
-  const shouldShowCost = () => {
+  const shouldShowCost = useMemo(() => {
     if (!profile) return false;
 
     if (profile.type === PROFILE_TYPES.owner) return true;
@@ -175,7 +205,7 @@ export default function MembersPage() {
       costSettingsData?.cost_visibility &&
       allowedProfileTypes.includes(costSettingsData.cost_visibility)
     );
-  };
+  }, [profile, costSettingsData]);
 
   const columns: Column<Member>[] = [
     {
@@ -196,16 +226,17 @@ export default function MembersPage() {
       align: 'left',
     },
     {
-      key: 'team',
+      key: 'teams',
       header: 'Team',
       align: 'left',
+      render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
       key: 'cost',
-      header: getCostHeader(),
+      header: costHeader,
       align: 'center',
       render: (value: string | null) => getCostValue(value),
-      hidden: !shouldShowCost(),
+      hidden: !shouldShowCost,
     },
     {
       key: 'status',
@@ -254,6 +285,7 @@ export default function MembersPage() {
         />
         {inviteMembersDialog}
         {confirmDeleteDialog}
+        {editMemberDialog}
       </PageContainer>
     </>
   );
