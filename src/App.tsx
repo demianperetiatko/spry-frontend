@@ -5,6 +5,8 @@ import {
   redirect,
   Navigate,
 } from 'react-router-dom';
+import { ThemeProvider } from 'styled-components';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import LogInPage from 'pages/login/LogInPage';
@@ -14,7 +16,7 @@ import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
 import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
-import OverviewPage from 'pages/team_view/overview';
+import OverviewPage from 'pages/team_view/overview/OverviewPage';
 import Insights from 'pages/team_view/Insights';
 
 import AgendaPage from 'pages/agenda/AgendaPage';
@@ -23,10 +25,7 @@ import PersonalView from 'pages/PersonalView';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';
-
-import { ThemeProvider } from 'styled-components';
 import { theme } from 'styles/theme';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
@@ -161,7 +160,7 @@ const router = createBrowserRouter([
   },
 ]);
 
-function App() {
+const App = (): JSX.Element => {
   return (
     <ThemeProvider theme={theme}>
       <QueryClientProvider client={queryClient}>
@@ -170,9 +169,9 @@ function App() {
       </QueryClientProvider>
     </ThemeProvider>
   );
-}
+};
 
-async function loginLoader() {
+async function loginLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
@@ -182,7 +181,7 @@ async function loginLoader() {
   }
 }
 
-async function protectedLoader() {
+async function protectedLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);

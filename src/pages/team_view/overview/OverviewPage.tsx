@@ -1,38 +1,48 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
-
 import { Select } from 'components/forms';
-
 import { formatDate } from 'globals/utils/date';
-
 import InfosContainer from './InfosContainer';
 import PlotsContainer from './PlotsContainer';
-import { getRequest } from 'globals/utils/api';
+import styles from './OverviewPage.module.scss';
+import { useMembers } from 'globals/hooks/useMembers';
 
-function transformData(inputArray) {
+type Member = {
+  id: number;
+  email: string;
+};
+
+type SelectOption = {
+  value: string | number;
+  label: string;
+  icon?: string;
+};
+
+type OptionGroup = {
+  label: string;
+  options: SelectOption[];
+};
+
+function transformData(inputArray: Member[]): SelectOption[] {
   return inputArray.map((item) => ({
     value: item.id,
     label: item.email,
   }));
 }
 
-const OverviewPage = () => {
-  const [selMember, setSelMember] = useState('all');
+const OverviewPage = (): JSX.Element => {
+  const [selMember, setSelMember] = useState<string>('all');
+  const [periodValue, setPeriodValue] = useState<string>('current_month');
+  const [typeView, setTypeView] = useState<string>('week');
+  const [startDate, setStartDate] = useState<string>('');
+  const [endDate, setEndDate] = useState<string>('');
+  const [member, setMember] = useState<SelectOption[]>([]);
 
-  const [periodValue, setPeriodValue] = useState('current_month');
-
-  const [typeView, setTypeView] = useState('week');
-
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [member, setMember] = useState([]);
-
-  const getCurrentMonthAbbreviation = () => {
+  const getCurrentMonthAbbreviation = (): string => {
     const now = new Date();
     return formatDate(now, 'MMM');
   };
 
-  const periodOptions = [
+  const periodOptions: OptionGroup[] = [
     {
       label: '',
       options: [
@@ -51,11 +61,13 @@ const OverviewPage = () => {
       ],
     },
   ];
-  const viewOptions = [
+
+  const viewOptions: SelectOption[] = [
     { value: 'week', label: 'Weekly view' },
     { value: 'day', label: 'Daily view' },
   ];
-  const memberOptions = [
+
+  const memberOptions: OptionGroup[] = [
     {
       label: '',
       options: [{ value: 'all', label: 'Whole team' }],
@@ -65,20 +77,21 @@ const OverviewPage = () => {
       options: member,
     },
   ];
-  const handleChange = (value) => {
+
+  const handleChange = (value: string): void => {
     setSelMember(value);
   };
 
-  const handleTeamChange = (value) => {
+  const handleTeamChange = (value: string): void => {
     setTypeView(value);
   };
 
-  const handleChangeSelectPeriod = (value) => {
+  const handleChangeSelectPeriod = (value: string): void => {
     setPeriodValue(value);
   };
 
   useEffect(() => {
-    let start, end;
+    let start: Date, end: Date;
     switch (periodValue) {
       case 'current_month':
         start = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -95,32 +108,24 @@ const OverviewPage = () => {
         start.setDate(end.getDate() - 30);
         break;
       default:
-        start = '';
-        end = '';
-        break;
+        return;
     }
     setStartDate(formatDate(start));
     setEndDate(formatDate(end));
   }, [periodValue]);
 
+  const { membersList } = useMembers();
+  const { data: members } = membersList;
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await getRequest('/member/');
-        if (result) {
-          console.log('result', result);
-          setMember(transformData(result.data));
-        }
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    };
-    fetchData();
-  }, []);
+    if (members) {
+      setMember(transformData(members));
+    }
+  }, [members]);
 
   return (
-    <MainContainer>
-      <MenuContainer>
+    <div className={styles.mainContainer}>
+      <div className={styles.menuContainer}>
         <Select
           options={memberOptions}
           placeholder="Search by name or email"
@@ -135,13 +140,13 @@ const OverviewPage = () => {
           options={periodOptions}
         />
         <Select
-          selectedValue={typeView}
+          value={typeView}
           defaultValue={viewOptions[0]}
           isSearchable={false}
-          onValueChange={handleTeamChange}
+          onChange={handleTeamChange}
           options={viewOptions}
         />
-      </MenuContainer>
+      </div>
       <InfosContainer
         selMember={selMember}
         startDate={startDate}
@@ -154,20 +159,8 @@ const OverviewPage = () => {
         endDate={endDate}
         typeView={typeView}
       />
-    </MainContainer>
+    </div>
   );
 };
 
 export default OverviewPage;
-
-const MainContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-`;
-
-const MenuContainer = styled.div`
-  display: grid;
-  grid-template-columns: 278px 1fr 200px 132px;
-  grid-column-gap: 16px;
-`;

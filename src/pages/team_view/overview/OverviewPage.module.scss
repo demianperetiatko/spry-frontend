@@ -1,0 +1,11 @@
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.menuContainer {
+  display: grid;
+  grid-template-columns: 278px 1fr 200px 132px;
+  grid-column-gap: 16px;
+}

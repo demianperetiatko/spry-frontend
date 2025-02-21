@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Insights = () => {
+const Insights = (): JSX.Element => {
   return <div>Insights</div>;
 };
 

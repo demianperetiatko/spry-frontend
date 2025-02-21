@@ -1,4 +1,17 @@
-export const colors = {
+type ColorShades = {
+  [key: string]: string;
+};
+
+export type Colors = {
+  Neutral: ColorShades;
+  Yellow: ColorShades;
+  Red: ColorShades;
+  Green: ColorShades;
+  Blue: ColorShades;
+  Chart: ColorShades;
+};
+
+export const colors: Colors = {
   Neutral: {
     80: '#1A1A1A',
     70: '#474747',

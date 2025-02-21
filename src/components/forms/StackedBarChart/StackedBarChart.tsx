@@ -1,6 +1,5 @@
 import React from 'react';
 import { colors } from 'styles/colors';
-import { Body1, Helper } from 'styles/Typography';
 import {
   BarChart,
   Bar,
@@ -63,7 +62,7 @@ const CustomTooltip = ({
   if (active && payload && payload.length) {
     return (
       <div className={styles.tooltipContainer}>
-        <Body1>{label}</Body1>
+        <div className={styles.tooltipLabel}>{label}</div>
         {payload.map((info, index) => (
           <div className={styles.tooltipInfo} key={index}>
             <div className={styles.legendEntry}>
@@ -73,9 +72,9 @@ const CustomTooltip = ({
                   { '--legend-bg-color': info.fill } as React.CSSProperties
                 }
               />
-              <Helper>{info.dataKey}</Helper>
+              <div className={styles.legendDataKey}>{info.dataKey}</div>
             </div>
-            <Helper>{info.value}</Helper>
+            <div className={styles.legendValue}>{info.value}</div>
           </div>
         ))}
       </div>
@@ -94,7 +93,7 @@ type BarItem = {
 };
 
 type StackedBarChartProps = {
-  title: string;
+  title: React.ReactNode;
   data: DataItem[];
   xAxisKey: string;
   bars: BarItem[];
@@ -160,7 +159,7 @@ const StackedBarChart = ({
                 className={styles.legendColorBox}
                 style={{ '--legend-bg-color': bar.fill } as React.CSSProperties}
               />
-              <Helper>{bar.dataKey}</Helper>
+              <div className={styles.legendDataKey}>{bar.dataKey}</div>
             </div>
           ))}
         </div>
