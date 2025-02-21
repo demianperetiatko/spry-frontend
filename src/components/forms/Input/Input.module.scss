@@ -1,5 +1,5 @@
 @use 'styles/colors' as *;
-@import 'styles/typography';
+@use 'styles/typography' as *;
 
 .fieldContainer {
   display: flex;

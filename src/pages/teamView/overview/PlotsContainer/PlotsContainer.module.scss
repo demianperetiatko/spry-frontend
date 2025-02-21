@@ -1,0 +1,15 @@
+@use 'styles/typography' as *;
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(564px, 1fr));
+  gap: 24px;
+}
+
+.labelIcon {
+  margin-left: 8px;
+}
+
+.plotName {
+  @extend .t-body1;
+}

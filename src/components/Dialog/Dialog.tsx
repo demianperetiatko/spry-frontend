@@ -12,6 +12,7 @@ export type DialogProps = {
   width?: string;
   dialogActions?: React.ReactNode;
   contentClassName?: string;
+  contentBorderBottom?: boolean;
 };
 
 const Dialog: React.FC<DialogProps> = ({
@@ -22,6 +23,7 @@ const Dialog: React.FC<DialogProps> = ({
   width = 'auto',
   dialogActions,
   contentClassName,
+  contentBorderBottom,
 }) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const { hasOverflowTop, hasOverflowBottom } = useContentOverflow(contentRef);
@@ -43,7 +45,7 @@ const Dialog: React.FC<DialogProps> = ({
     contentClassName,
     {
       [styles.borderTop]: hasOverflowTop,
-      [styles.borderBottom]: hasOverflowBottom,
+      [styles.borderBottom]: hasOverflowBottom || contentBorderBottom,
     },
   );
 

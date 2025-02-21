@@ -1,6 +1,5 @@
 import React from 'react';
-import { colors } from 'styles/colors';
-import { Body1, Helper } from 'styles/Typography';
+import classNames from 'classnames';
 import {
   BarChart,
   Bar,
@@ -35,8 +34,7 @@ const CustomCursor = ({
         y1={y}
         x2={midX}
         y2={y + height}
-        stroke={colors.Neutral[40]}
-        strokeWidth={1}
+        className={styles.cursorLine}
       />
     </g>
   );
@@ -63,7 +61,7 @@ const CustomTooltip = ({
   if (active && payload && payload.length) {
     return (
       <div className={styles.tooltipContainer}>
-        <Body1>{label}</Body1>
+        <div className={styles.tooltipLabel}>{label}</div>
         {payload.map((info, index) => (
           <div className={styles.tooltipInfo} key={index}>
             <div className={styles.legendEntry}>
@@ -73,9 +71,9 @@ const CustomTooltip = ({
                   { '--legend-bg-color': info.fill } as React.CSSProperties
                 }
               />
-              <Helper>{info.dataKey}</Helper>
+              <div className={styles.legendDataKey}>{info.dataKey}</div>
             </div>
-            <Helper>{info.value}</Helper>
+            <div className={styles.legendValue}>{info.value}</div>
           </div>
         ))}
       </div>
@@ -94,11 +92,41 @@ type BarItem = {
 };
 
 type StackedBarChartProps = {
-  title: string;
+  title: React.ReactNode;
   data: DataItem[];
   xAxisKey: string;
   bars: BarItem[];
   activeXAxisLabel?: string;
+};
+
+type CustomXAxisLabelProps = {
+  x: number;
+  y: number;
+  payload: {
+    value: string;
+  };
+};
+
+const CustomXAxisLabel = ({
+  x,
+  y,
+  payload,
+}: CustomXAxisLabelProps): React.ReactElement => {
+  return (
+    <g>
+      <text
+        x={x}
+        y={y}
+        dy={15}
+        textAnchor="middle"
+        className={classNames(styles.activeLabel)}
+        fontSize={12}
+        fontFamily="Roboto"
+      >
+        {payload.value}
+      </text>
+    </g>
+  );
 };
 
 const StackedBarChart = ({
@@ -108,46 +136,35 @@ const StackedBarChart = ({
   bars,
   activeXAxisLabel = '',
 }: StackedBarChartProps): JSX.Element => {
-  const CustomXAxisLabel = ({ x, y, payload }): JSX.Element => {
-    const isSpecialLabel = payload.value === activeXAxisLabel;
-    return (
-      <g>
-        <text
-          x={x}
-          y={y}
-          dy={15}
-          textAnchor="middle"
-          fill={isSpecialLabel ? colors.Neutral[80] : colors.Neutral[50]}
-          fontSize={12}
-          fontFamily="Roboto"
-        >
-          {payload.value}
-        </text>
-      </g>
-    );
+  const isValidDataPoint = (
+    chartData: DataItem[],
+    axisKey: string,
+    label: string,
+  ): boolean => {
+    return chartData.some((item) => item[axisKey] === label);
   };
 
-  const getReferenceLineProps = (data, xAxisKey, activeXAxisLabel) => {
-    if (Array.isArray(data)) {
-      const index = data.findIndex(
-        (item) => item[xAxisKey] === activeXAxisLabel,
-      );
-      if (index !== -1) {
-        return {
-          x: activeXAxisLabel,
-          stroke: colors.Neutral[40],
-          strokeWidth: 1,
-        };
-      }
+  const renderReferenceLine = (
+    chartData: DataItem[],
+    axisKey: string,
+    activeLabel: string,
+  ): JSX.Element | null => {
+    if (!activeLabel || !chartData.length) {
+      return null;
     }
+
+    if (isValidDataPoint(chartData, axisKey, activeLabel)) {
+      return (
+        <ReferenceLine
+          x={activeLabel}
+          className={styles.referenceLine}
+          strokeWidth={1}
+        />
+      );
+    }
+
     return null;
   };
-
-  const referenceLineProps = getReferenceLineProps(
-    data,
-    xAxisKey,
-    activeXAxisLabel,
-  );
 
   return (
     <div className={styles.chartContainer}>
@@ -160,7 +177,7 @@ const StackedBarChart = ({
                 className={styles.legendColorBox}
                 style={{ '--legend-bg-color': bar.fill } as React.CSSProperties}
               />
-              <Helper>{bar.dataKey}</Helper>
+              <div className={styles.legendDataKey}>{bar.dataKey}</div>
             </div>
           ))}
         </div>
@@ -172,28 +189,28 @@ const StackedBarChart = ({
         >
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke={colors.Neutral[40]}
+            className={styles.gridLine}
             height={1}
             vertical={false}
           />
           <XAxis
             dataKey={xAxisKey}
             tick={CustomXAxisLabel}
-            axisLine={{ stroke: colors.Neutral[40] }}
-            tickLine={{ stroke: colors.Neutral[40] }}
+            axisLine={{ className: styles.axisLine }}
+            tickLine={{ className: styles.tickLine }}
           />
           <YAxis
             tick={{
               fontSize: 12,
               fontFamily: 'Roboto',
-              fill: colors.Neutral[50],
+              className: styles.yAxisTick,
             }}
             interval={0}
             tickCount={6}
             tickLine={false}
             axisLine={false}
           />
-          {referenceLineProps && <ReferenceLine {...referenceLineProps} />}
+          {renderReferenceLine(data, xAxisKey, activeXAxisLabel)}
           {bars.map((bar, index) => (
             <Bar
               key={index}
@@ -204,7 +221,7 @@ const StackedBarChart = ({
             />
           ))}
           <Tooltip content={<CustomTooltip />} cursor={<CustomCursor />} />
-          <ReferenceLine y={0} stroke={colors.Neutral[40]} height={1} />
+          <ReferenceLine y={0} className={styles.zeroLine} height={1} />
         </BarChart>
       </ResponsiveContainer>
     </div>
