@@ -1,0 +1,80 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.editorContainer {
+  border: 1px solid $color-neutral-40;
+  border-radius: 6px;
+
+  &:focus-within {
+    border-color: $color-neutral-80;
+
+    .editorToolbar {
+      display: flex;
+    }
+  }
+
+  &.error {
+    border-color: $color-red-60;
+  }
+}
+
+.editorToolbar {
+  display: none;
+  border-top: 1px solid $color-neutral-40;
+}
+
+.editorContent {
+  height: 100%;
+  min-height: 178px;
+  max-height: 386px;
+  padding: 8px;
+
+  :global {
+    .ProseMirror {
+      outline: none;
+      display: flex;
+      flex-direction: column;
+      height: inherit;
+      min-height: inherit;
+      max-height: 370px;
+      overflow: auto;
+
+      &[data-placeholder]:not(:focus):before {
+        content: attr(placeholder);
+        position: absolute;
+        color: $color-neutral-50;
+        pointer-events: none;
+
+        @include t-body2;
+      }
+
+      p,
+      ul,
+      ol,
+      li {
+        margin: 0;
+        @include t-body2;
+      }
+
+      ul,
+      ol {
+        padding-left: 18px;
+      }
+
+      > p:last-child {
+        flex: 1;
+      }
+    }
+  }
+}
+
+.editorLink {
+  color: $color-blue-70;
+  text-decoration: none;
+  cursor: default;
+
+  &:hover {
+    color: $color-blue-60;
+    text-decoration: underline;
+  }
+}

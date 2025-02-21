@@ -1,6 +1,5 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import { Heading2 } from 'styles/Typography';
 import { Button, Loading } from 'components/forms';
 import ItemList from './Template/ItemList/ItemList';
 import Banner from './Banner/Banner';
@@ -34,7 +33,7 @@ const AgendaPage = (): JSX.Element => {
       <Loading isLoading={templates.isLoading} overlay={true} />
       <div className={styles.content}>
         <div className={styles.header}>
-          <Heading2>Agenda</Heading2>
+          <h2>Agenda</h2>
           <div className={styles.links}>
             <Button variant="tertiary" onClick={() => {}}>
               How it works?

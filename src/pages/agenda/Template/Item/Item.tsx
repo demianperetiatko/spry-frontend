@@ -70,15 +70,16 @@ const Item = ({ template }: ItemProps): JSX.Element => {
   return (
     <div className={styles.container}>
       <div className={styles.name}>
-        {template.title}
-        <ButtonWithDropDown
-          icon="RiMore2Line"
-          variant="secondary"
-          size="medium"
-          options={options}
-          onSelect={handleChange}
-          className={styles.dropdown}
-        />
+        <span>{template.title}</span>
+        <div className={styles.dropdown}>
+          <ButtonWithDropDown
+            icon="RiMore2Line"
+            variant="secondary"
+            size="small"
+            options={options}
+            onSelect={handleChange}
+          />
+        </div>
       </div>
       <div className={styles.description}>
         <span dangerouslySetInnerHTML={{ __html: template.description }} />

@@ -5,6 +5,8 @@ import { usePromiseModal } from '@prezly/react-promise-modal';
 import { AgendaTemplate } from 'globals/services/agendaService';
 import { useForm, Controller } from 'react-hook-form';
 
+import styles from './AddEditTemplateDialog.module.scss';
+
 type TemplateFormData = {
   title: string;
   description: string;
@@ -27,8 +29,7 @@ function AddEditTemplateDialog({
     register,
     control,
     handleSubmit,
-    formState: { errors },
-    reset,
+    formState: { errors, isSubmitting },
   } = useForm<TemplateFormData>({
     defaultValues: {
       title: template?.title || '',
@@ -36,27 +37,31 @@ function AddEditTemplateDialog({
     },
   });
 
-  React.useEffect(() => {
-    if (template) {
-      reset({
-        title: template.title,
-        description: template.description,
-      });
-    }
-  }, [template, reset]);
-
   const onSubmit = (data: TemplateFormData) => {
     onSave(data);
   };
 
   const dialogButtons = (
     <>
-      <Button variant="secondary" onClick={onClose}>
+      <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
         Cancel
       </Button>
-      <Button onClick={handleSubmit(onSubmit)}>Save</Button>
+      <Button
+        onClick={handleSubmit(onSubmit)}
+        disabled={isSubmitting || Object.keys(errors).length > 0}
+      >
+        Save
+      </Button>
     </>
   );
+
+  const hasHtmlContent = (html: string): boolean => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const hasContent = (div.textContent || '').trim().length > 0;
+    div.remove();
+    return hasContent;
+  };
 
   return (
     <Dialog
@@ -65,12 +70,19 @@ function AddEditTemplateDialog({
       title={template ? 'Edit agenda template' : 'Create agenda template'}
       onDismiss={onClose}
       dialogActions={dialogButtons}
+      contentBorderBottom
     >
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldWrapper label="Name" errorMessage={errors.title?.message}>
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+        <FieldWrapper
+          label="Name"
+          errorMessage={errors.title?.message}
+          className={styles.nameField}
+        >
           <Input
+            placeholder="Enter"
             {...register('title', {
-              required: 'Title is required',
+              validate: (value) =>
+                value.trim().length > 0 || 'This field can’t be empty',
             })}
           />
         </FieldWrapper>
@@ -79,15 +91,21 @@ function AddEditTemplateDialog({
           name="description"
           control={control}
           rules={{
-            required: 'Content is required',
+            validate: (value) =>
+              hasHtmlContent(value) || 'This field can’t be empty ',
           }}
           render={({ field }) => (
-            <Editor
+            <FieldWrapper
               label="Content"
-              value={field.value}
-              onChange={field.onChange}
               errorMessage={errors.description?.message}
-            />
+            >
+              <Editor
+                placeholder="Enter"
+                value={field.value}
+                onChange={field.onChange}
+                isError={Boolean(errors.description)}
+              />
+            </FieldWrapper>
           )}
         />
       </form>

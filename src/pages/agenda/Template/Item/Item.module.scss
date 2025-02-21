@@ -4,6 +4,8 @@
 .container {
   height: 136px;
   width: 280px;
+  display: flex;
+  flex-direction: column;
   padding: 16px;
   border-radius: 8px;
   box-sizing: border-box;
@@ -23,18 +25,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
   color: $color-neutral-80;
   margin-bottom: 12px;
-  height: 24px;
+  padding-right: 32px;
+  position: relative;
   @extend .t-subheader1;
 }
 
 .description {
   text-align: left;
   color: $color-neutral-60;
+  overflow: hidden;
   @extend .t-helper;
 }
 
 .dropdown {
   display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
 }
