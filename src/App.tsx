@@ -24,7 +24,6 @@ import PersonalView from 'pages/PersonalView';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';
-import { theme } from 'styles/theme';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';

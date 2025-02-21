@@ -10,7 +10,7 @@ import {
   periodOptions,
   memberOptionsBase,
   PeriodOptionType,
-} from './OverviewOptions';
+} from './overviewOptions';
 
 export type SelectOption = {
   value: string | number;
