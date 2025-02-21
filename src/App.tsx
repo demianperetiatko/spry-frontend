@@ -16,8 +16,8 @@ import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
 import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
-import OverviewPage from 'pages/team_view/overview/OverviewPage';
-import Insights from 'pages/team_view/Insights';
+import OverviewPage from 'pages/teamView/overview/OverviewPage';
+import Insights from 'pages/teamView/Insights';
 
 import AgendaPage from 'pages/agenda/AgendaPage';
 import FeedbackLoop from 'pages/FeedbackLoop';
