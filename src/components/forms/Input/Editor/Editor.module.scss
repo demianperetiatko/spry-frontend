@@ -40,20 +40,23 @@
       overflow: auto;
 
       &[data-placeholder]:not(:focus):before {
-        content: attr(placeholder);
+        content: attr(data-placeholder);
         position: absolute;
         color: $color-neutral-50;
         pointer-events: none;
-
-        @include t-body2;
       }
 
       p,
       ul,
       ol,
-      li {
+      li,
+      &[data-placeholder] {
         margin: 0;
-        @include t-body2;
+        font-family: 'Roboto';
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.0085em;
       }
 
       ul,

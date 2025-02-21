@@ -58,6 +58,9 @@ const Editor = ({
       }
     },
     editorProps: {
+      attributes: {
+        'data-placeholder': placeholder,
+      },
       handleClick: (view, pos, event) => {
         const hasLink = handleProseMirrorClick(view, pos, event);
         if (editor && hasLink) {
