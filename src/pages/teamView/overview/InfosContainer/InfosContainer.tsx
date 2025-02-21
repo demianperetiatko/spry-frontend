@@ -16,7 +16,13 @@ const InfosContainer = ({
 }: InfosContainerProps) => {
   useEffect(() => {
     if (selMember && startDate && endDate && typeView) {
-      console.log(1);
+      console.log('Changed props for InfosContainer');
+      console.table({
+        'Selected Member': selMember,
+        'Start Date': startDate,
+        'End Date': endDate,
+        'View Type': typeView,
+      });
     }
   }, [selMember, startDate, endDate, typeView]);
 
