@@ -40,6 +40,43 @@
   align-items: center;
 }
 
+.cursorLine {
+  stroke: $color-neutral-40;
+  stroke-width: 1;
+}
+
+.gridLine {
+  stroke: $color-neutral-40;
+}
+
+.axisLine {
+  stroke: $color-neutral-40;
+}
+
+.tickLine {
+  stroke: $color-neutral-40;
+}
+
+.referenceLine {
+  stroke: $color-neutral-40;
+}
+
+.zeroLine {
+  stroke: $color-neutral-40;
+}
+
+.label {
+  fill: $color-neutral-50;
+
+  &.active {
+    fill: $color-neutral-80;
+  }
+}
+
+.yAxisTick {
+  fill: $color-neutral-50;
+}
+
 .legendContainer {
   display: flex;
   flex-direction: row;
@@ -51,6 +88,8 @@
   display: flex;
   align-items: center;
   color: $color-neutral-70;
+
+  @extend .t-helper;
 }
 
 .legendColorBox {
@@ -63,5 +102,5 @@
 
 .legendDataKey,
 .legendValue {
-  @extend .t-body1;
+  @extend .t-helper;
 }

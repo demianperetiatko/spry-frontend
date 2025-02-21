@@ -1,108 +1,65 @@
 import React, { useEffect, useState } from 'react';
 import { Select } from 'components/forms';
 import { formatDate } from 'globals/utils/date';
-import InfosContainer from './InfosContainer';
-import PlotsContainer from './PlotsContainer';
+import InfosContainer from './InfosContainer/InfosContainer';
+import PlotsContainer from './PlotsContainer/PlotsContainer';
 import styles from './OverviewPage.module.scss';
 import { useMembers } from 'globals/hooks/useMembers';
+import {
+  viewOptions,
+  periodOptions,
+  memberOptionsBase,
+  PeriodOptionType,
+} from './OverviewOptions';
 
-type Member = {
-  id: number;
-  email: string;
-};
-
-type SelectOption = {
+export type SelectOption = {
   value: string | number;
   label: string;
   icon?: string;
 };
 
-type OptionGroup = {
+export type OptionGroup = {
   label: string;
   options: SelectOption[];
 };
 
-function transformData(inputArray: Member[]): SelectOption[] {
-  return inputArray.map((item) => ({
-    value: item.id,
-    label: item.email,
-  }));
-}
-
 const OverviewPage = (): JSX.Element => {
   const [selMember, setSelMember] = useState<string>('all');
-  const [periodValue, setPeriodValue] = useState<string>('current_month');
-  const [typeView, setTypeView] = useState<string>('week');
+  const [periodValue, setPeriodValue] = useState<SelectOption>(
+    periodOptions[0].options[2],
+  );
+  const [typeView, setTypeView] = useState<SelectOption>(viewOptions[0]);
   const [startDate, setStartDate] = useState<string>('');
   const [endDate, setEndDate] = useState<string>('');
-  const [member, setMember] = useState<SelectOption[]>([]);
-
-  const getCurrentMonthAbbreviation = (): string => {
-    const now = new Date();
-    return formatDate(now, 'MMM');
-  };
-
-  const periodOptions: OptionGroup[] = [
-    {
-      label: '',
-      options: [
-        { value: 'next_30_days', label: 'Next 30 days' },
-        { value: 'last_30_days', label: 'Last 30 days' },
-        {
-          value: 'current_month',
-          label: `Current month (${getCurrentMonthAbbreviation()})`,
-        },
-      ],
-    },
-    {
-      label: '',
-      options: [
-        { value: 'custom', label: 'Custom', icon: 'RiCalendarEventLine' },
-      ],
-    },
-  ];
-
-  const viewOptions: SelectOption[] = [
-    { value: 'week', label: 'Weekly view' },
-    { value: 'day', label: 'Daily view' },
-  ];
-
-  const memberOptions: OptionGroup[] = [
-    {
-      label: '',
-      options: [{ value: 'all', label: 'Whole team' }],
-    },
-    {
-      label: '',
-      options: member,
-    },
-  ];
+  const [memberOptions, setMemberOptions] = useState<OptionGroup[]>([
+    memberOptionsBase[0],
+  ]);
 
   const handleChange = (value: string): void => {
     setSelMember(value);
   };
 
-  const handleTeamChange = (value: string): void => {
+  const handleTeamChange = (value: SelectOption): void => {
     setTypeView(value);
   };
 
-  const handleChangeSelectPeriod = (value: string): void => {
+  const handleChangeSelectPeriod = (value: SelectOption): void => {
     setPeriodValue(value);
   };
 
   useEffect(() => {
     let start: Date, end: Date;
-    switch (periodValue) {
-      case 'current_month':
+    switch (periodValue.value) {
+      case PeriodOptionType.CURRENT_MONTH:
         start = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
         end = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
         break;
-      case 'next_30_days':
+      case PeriodOptionType.NEXT_30_DAYS:
         start = new Date();
         end = new Date();
         end.setDate(start.getDate() + 30);
         break;
-      case 'last_30_days':
+      case PeriodOptionType.LAST_30_DAYS:
         end = new Date();
         start = new Date();
         start.setDate(end.getDate() - 30);
@@ -112,14 +69,23 @@ const OverviewPage = (): JSX.Element => {
     }
     setStartDate(formatDate(start));
     setEndDate(formatDate(end));
-  }, [periodValue]);
+  }, [periodValue.value]);
 
   const { membersList } = useMembers();
   const { data: members } = membersList;
 
   useEffect(() => {
     if (members) {
-      setMember(transformData(members));
+      setMemberOptions([
+        ...memberOptionsBase,
+        {
+          label: '',
+          options: members.map((item) => ({
+            value: item.id,
+            label: item.email,
+          })),
+        },
+      ]);
     }
   }, [members]);
 
@@ -151,13 +117,13 @@ const OverviewPage = (): JSX.Element => {
         selMember={selMember}
         startDate={startDate}
         endDate={endDate}
-        typeView={typeView}
+        typeView={typeView.value.toString()}
       />
       <PlotsContainer
         selMember={selMember}
         startDate={startDate}
         endDate={endDate}
-        typeView={typeView}
+        typeView={typeView.value.toString()}
       />
     </div>
   );
