@@ -1,5 +1,4 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
 import { Button, Loading } from 'components/forms';
 import ItemList from './Template/ItemList/ItemList';
 import Banner from './Banner/Banner';
@@ -52,7 +51,6 @@ const AgendaPage = (): JSX.Element => {
           </div>
         </div>
       </div>
-      <Outlet />
       {addTemplateDialog}
     </div>
   );
