@@ -5,7 +5,6 @@ import {
   redirect,
   Navigate,
 } from 'react-router-dom';
-import { ThemeProvider } from 'styled-components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
@@ -162,12 +161,10 @@ const router = createBrowserRouter([
 
 const App = (): JSX.Element => {
   return (
-    <ThemeProvider theme={theme}>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-        <ToastNotifications />
-      </QueryClientProvider>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+      <ToastNotifications />
+    </QueryClientProvider>
   );
 };
 
