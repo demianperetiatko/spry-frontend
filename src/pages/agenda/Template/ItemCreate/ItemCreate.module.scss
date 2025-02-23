@@ -1,0 +1,43 @@
+@use 'styles/colors' as *;
+@use 'styles/typography' as *;
+
+.container {
+  height: 136px;
+  width: 279px;
+  padding: 40px 41px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: $color-neutral-15;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $color-neutral-50;
+
+    & .plus {
+      background-color: $color-yellow-30;
+    }
+  }
+}
+
+.text {
+  text-align: center;
+  margin-top: 10px;
+  color: $color-neutral-80;
+  @extend .t-body2;
+}
+
+.plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: $color-neutral-20;
+  margin: 0 auto;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}

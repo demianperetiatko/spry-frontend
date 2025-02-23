@@ -1,0 +1,11 @@
+.nameField {
+  width: 280px;
+}
+
+.form {
+  margin-top: -16px;
+
+  & :last-child {
+    margin-bottom: 0;
+  }
+}
