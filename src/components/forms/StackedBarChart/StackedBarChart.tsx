@@ -105,12 +105,14 @@ type CustomXAxisLabelProps = {
   payload: {
     value: string;
   };
+  activeXAxisLabel?: string;
 };
 
 const CustomXAxisLabel = ({
   x,
   y,
   payload,
+  activeXAxisLabel,
 }: CustomXAxisLabelProps): React.ReactElement => {
   return (
     <g>
@@ -119,7 +121,9 @@ const CustomXAxisLabel = ({
         y={y}
         dy={15}
         textAnchor="middle"
-        className={classNames(styles.activeLabel)}
+        className={classNames(styles.xAxisLabel, {
+          [styles.active]: payload.value === activeXAxisLabel,
+        })}
         fontSize={12}
         fontFamily="Roboto"
       >
@@ -195,7 +199,12 @@ const StackedBarChart = ({
           />
           <XAxis
             dataKey={xAxisKey}
-            tick={CustomXAxisLabel}
+            tick={(props) => (
+              <CustomXAxisLabel
+                {...props}
+                activeXAxisLabel={activeXAxisLabel}
+              />
+            )}
             axisLine={{ className: styles.axisLine }}
             tickLine={{ className: styles.tickLine }}
           />

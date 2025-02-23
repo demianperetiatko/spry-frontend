@@ -101,7 +101,7 @@ export default function TeamsPage() {
       align: 'left',
     },
     {
-      key: 'team_members_count',
+      key: 'members_count',
       header: 'Members',
       align: 'center',
     },

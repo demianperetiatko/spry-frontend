@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { StackedBarChart, Icon } from 'components/forms';
 import { formatDate } from 'globals/utils/date';
-import { colors } from 'styles/colors';
 import { isWithinInterval, parse, endOfDay } from 'date-fns';
 import useTeamChart from 'globals/hooks/useTeamChart';
 import { PlotData } from 'globals/services/teamsService';
@@ -19,6 +18,11 @@ type BarConfig = {
   dataKey: string;
   fill: string;
 };
+
+const CHART_COLORS = {
+  RECURRING: '#165DFF',
+  ONE_TIME: '#14C9C9',
+} as const;
 
 const PlotsContainer = ({
   selMember,
@@ -62,8 +66,8 @@ const PlotsContainer = ({
   }, [plotData, typeView]);
 
   const barConfig: BarConfig[] = [
-    { dataKey: 'Recurring', fill: colors.Chart[1] },
-    { dataKey: 'One-time', fill: colors.Chart[2] },
+    { dataKey: 'Recurring', fill: CHART_COLORS.RECURRING },
+    { dataKey: 'One-time', fill: CHART_COLORS.ONE_TIME },
   ];
 
   const plotName = (
