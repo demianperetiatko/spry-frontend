@@ -1,54 +1,7 @@
 @use 'styles/colors' as *;
 
-.container {
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.content {
-  flex: 1;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  padding: 16px 32px;
-  border-bottom: 1px solid $color-neutral-30;
-  justify-content: space-between;
-}
-
 .links {
   display: flex;
   align-items: center;
   gap: 16px;
-}
-
-.main {
-  overflow-y: auto;
-  height: calc(100% - 121px);
-  padding: 20px;
-}
-
-.meetingContent {
-  width: 333px;
-  overflow-y: auto;
-  background-color: $color-neutral-15;
-}
-
-.meetingHeader {
-  display: flex;
-  align-items: center;
-  padding: 16px 20px;
-  border-bottom: 1px solid $color-neutral-30;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  background-color: $color-neutral-15;
-  z-index: 100;
-  transition: background-color 0.3s;
-}
-
-.meetingMain {
-  padding: 20px;
 }
