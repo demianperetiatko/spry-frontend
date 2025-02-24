@@ -116,7 +116,7 @@ const Editor = ({
         })}
       >
         <EditorContent editor={editor} className={styles.editorContent} />
-        <div className={styles.editorToolbar}>
+        <div className={styles.editorToolbar} tabIndex={0} role="toolbar">
           <EditorToolbar editor={editor} onEditLink={handleEditLink} />
         </div>
       </div>

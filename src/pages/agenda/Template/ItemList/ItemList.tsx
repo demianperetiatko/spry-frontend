@@ -35,7 +35,7 @@ const ItemList = ({ onCreateClick }: ItemListProps): JSX.Element | null => {
             title="You don't have any agenda templates created"
             subtitle="[Additional description]"
             buttonTitle="Create template"
-            action={() => navigate(`/agenda/add`)}
+            action={onCreateClick}
           />
           <div className={styles.help}>
             You have 4 upcoming meetings without agenda
