@@ -1,5 +1,4 @@
-@import 'src/styles/colors';
-
+@use 'styles/colors' as *;
 .text {
   color: $color-neutral-60;
 }
