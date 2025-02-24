@@ -1,12 +1,13 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 
-$editor-max-height: 370px;
 $toolbar-height: 40px;
 
 .editorContainer {
   border: 1px solid $color-neutral-40;
   border-radius: 6px;
+  --editor-max-height: 370px;
+  --editor-min-height: 138px;
 
   &:focus-within {
     border-color: $color-neutral-80;
@@ -18,7 +19,9 @@ $toolbar-height: 40px;
     .editorContent {
       :global {
         .ProseMirror {
-          max-height: calc($editor-max-height - $toolbar-height - 16px);
+          max-height: calc(
+            var(--editor-max-height) - #{$toolbar-height} - 16px
+          );
         }
       }
     }
@@ -36,8 +39,8 @@ $toolbar-height: 40px;
 
 .editorContent {
   height: 100%;
-  min-height: 138px;
-  max-height: calc($editor-max-height - $toolbar-height);
+  min-height: var(--editor-min-height);
+  max-height: calc(var(--editor-max-height) - #{$toolbar-height});
   padding: 8px;
 
   :global {
@@ -47,7 +50,7 @@ $toolbar-height: 40px;
       flex-direction: column;
       height: inherit;
       min-height: inherit;
-      max-height: calc($editor-max-height - 16px);
+      max-height: calc(var(--editor-max-height) - 16px);
       overflow: auto;
 
       &[data-placeholder]:not(:focus):before {
