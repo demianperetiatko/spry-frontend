@@ -5,6 +5,8 @@ import Banner from './Banner/Banner';
 import useAgenda from 'globals/hooks/useAgenda';
 import { useAddEditTemplateDialog } from './AddEditTemplateDialog/AddEditTemplateDialog';
 import { toast } from 'react-toastify';
+import PageHeader from 'components/layout/PageHeader/PageHeader';
+import PageContainer from 'components/layout/PageContainer/PageContainer';
 
 import styles from './AgendaPage.module.scss';
 
@@ -28,31 +30,28 @@ const AgendaPage = (): JSX.Element => {
   };
 
   return (
-    <div className={styles.container}>
-      <Loading isLoading={templates.isLoading} overlay={true} />
-      <div className={styles.content}>
-        <div className={styles.header}>
-          <h2>Agenda</h2>
-          <div className={styles.links}>
-            <Button variant="tertiary" onClick={() => {}}>
-              How it works?
-            </Button>
-            <Button
-              icon="RiAddLine"
-              variant="primary"
-              onClick={handleCreateTemplate}
-            />
-          </div>
+    <>
+      <PageHeader title="Agenda">
+        <div className={styles.links}>
+          <Button variant="tertiary" onClick={() => {}}>
+            How it works?
+          </Button>
+          <Button
+            icon="RiAddLine"
+            variant="primary"
+            onClick={handleCreateTemplate}
+          />
         </div>
+      </PageHeader>
+      <Banner />
+      <PageContainer>
+        <Loading isLoading={templates.isLoading} overlay={true} />
         <div>
-          <Banner />
-          <div className={styles.main}>
-            <ItemList onCreateClick={handleCreateTemplate} />
-          </div>
+          <ItemList onCreateClick={handleCreateTemplate} />
         </div>
-      </div>
+      </PageContainer>
       {addTemplateDialog}
-    </div>
+    </>
   );
 };
 

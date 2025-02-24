@@ -21,6 +21,8 @@ type EditorProps = {
   onChange?: (content: string) => void;
   placeholder?: string;
   isError?: boolean;
+  maxHeight?: number;
+  minHeight?: number;
 };
 
 const Editor = ({
@@ -28,6 +30,8 @@ const Editor = ({
   onChange,
   placeholder = '',
   isError,
+  maxHeight = 370,
+  minHeight = 138,
 }: EditorProps): JSX.Element => {
   const { modal: editLinkDialog, invoke: openEditLinkDialog } =
     useEditLinkDialog();
@@ -59,7 +63,7 @@ const Editor = ({
     },
     editorProps: {
       attributes: {
-        'data-placeholder': placeholder,
+        'data-placeholder': value ? '' : placeholder,
       },
       handleClick: (view, pos, event) => {
         const hasLink = handleProseMirrorClick(view, pos, event);
@@ -114,9 +118,15 @@ const Editor = ({
         className={classNames(styles.editorContainer, {
           [styles.error]: isError,
         })}
+        style={
+          {
+            '--editor-max-height': `${maxHeight}px`,
+            '--editor-min-height': `${minHeight}px`,
+          } as React.CSSProperties
+        }
       >
         <EditorContent editor={editor} className={styles.editorContent} />
-        <div className={styles.editorToolbar}>
+        <div className={styles.editorToolbar} tabIndex={0} role="toolbar">
           <EditorToolbar editor={editor} onEditLink={handleEditLink} />
         </div>
       </div>
