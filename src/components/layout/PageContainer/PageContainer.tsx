@@ -1,10 +1,10 @@
 import styles from './PageContainer.module.scss';
 import React from 'react';
 
-export default function PageContainer({
+const PageContainer: React.FC<{ children: React.ReactNode }> = ({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}) => {
   return <div className={styles.pageContainer}>{children}</div>;
-}
+};
+
+export default PageContainer;

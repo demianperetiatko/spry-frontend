@@ -4,9 +4,9 @@ import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
 import { ReactComponent as LoadingRipples } from 'assets/images/loadingRipples.svg';
 
-type DefaulProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+type DefaultProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-type ButtonProps = Omit<DefaulProps, 'type'> & {
+type ButtonProps = DefaultProps & {
   onClick: MouseEventHandler<HTMLButtonElement>;
   icon?: string;
   disabled?: boolean;
@@ -24,6 +24,7 @@ const Button: FC<ButtonProps> = ({
   disabled = false,
   variant = 'primary',
   size = 'medium',
+  type = 'button',
   children,
   className,
   isLoading,

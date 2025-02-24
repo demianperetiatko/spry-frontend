@@ -1,15 +1,29 @@
 @use 'styles/colors' as *;
 @use 'styles/typography' as *;
 
+$toolbar-height: 40px;
+
 .editorContainer {
   border: 1px solid $color-neutral-40;
   border-radius: 6px;
+  --editor-max-height: 370px;
+  --editor-min-height: 138px;
 
   &:focus-within {
     border-color: $color-neutral-80;
 
     .editorToolbar {
-      display: flex;
+      visibility: visible;
+    }
+
+    .editorContent {
+      :global {
+        .ProseMirror {
+          max-height: calc(
+            var(--editor-max-height) - #{$toolbar-height} - 16px
+          );
+        }
+      }
     }
   }
 
@@ -19,14 +33,14 @@
 }
 
 .editorToolbar {
-  display: none;
   border-top: 1px solid $color-neutral-40;
+  visibility: hidden;
 }
 
 .editorContent {
   height: 100%;
-  min-height: 178px;
-  max-height: 386px;
+  min-height: var(--editor-min-height);
+  max-height: calc(var(--editor-max-height) - #{$toolbar-height});
   padding: 8px;
 
   :global {
@@ -36,7 +50,7 @@
       flex-direction: column;
       height: inherit;
       min-height: inherit;
-      max-height: 370px;
+      max-height: calc(var(--editor-max-height) - 16px);
       overflow: auto;
 
       &[data-placeholder]:not(:focus):before {
