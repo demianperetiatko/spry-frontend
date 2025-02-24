@@ -31,7 +31,7 @@ const Editor = ({
   placeholder = '',
   isError,
   maxHeight = 370,
-  minHeight = 150,
+  minHeight = 178,
 }: EditorProps): JSX.Element => {
   const { modal: editLinkDialog, invoke: openEditLinkDialog } =
     useEditLinkDialog();
