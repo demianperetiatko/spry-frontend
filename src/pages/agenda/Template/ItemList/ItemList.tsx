@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { NoContentPanel } from 'components/features';
 import Item from '../Item/Item';
 import ItemCreate from '../ItemCreate/ItemCreate';
@@ -12,7 +11,6 @@ type ItemListProps = {
 };
 
 const ItemList = ({ onCreateClick }: ItemListProps): JSX.Element | null => {
-  const navigate = useNavigate();
   const { templates } = useAgenda();
 
   if (templates.isPending) return null;
