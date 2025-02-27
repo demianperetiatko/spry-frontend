@@ -2,15 +2,26 @@ import { SideBarMenu } from 'components/navigation/Sidebar/types';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const sidebarMenuConfig: SideBarMenu = [
-  { icon: 'RiGroup3Line', label: 'Team view', path: 'team-view' },
+  {
+    icon: 'RiGitForkLine',
+    label: 'Organization',
+    path: 'organization',
+    separate: true,
+    separatorLabel: 'Meetings Analytics',
+  },
+  { icon: 'RiGroup3Line', label: 'Team', path: 'team-view' },
   {
     icon: 'RiAccountCircleLine',
-    label: 'Personal view',
+    label: 'Personal',
     path: 'personal-view',
-    separate: true,
   },
-  { icon: 'RiFileList2Line', label: 'Agenda', path: 'agenda' },
-  { icon: 'RiEmotionHappyLine', label: 'Feedback loop', path: 'feedback-loop' },
+  {
+    icon: 'RiFileList2Line',
+    label: 'Agenda',
+    path: 'agenda',
+    separate: true,
+    separatorLabel: 'Meetings Efficiency',
+  },
   {
     icon: 'RiSettingsLine',
     label: 'Settings',
@@ -22,10 +33,9 @@ const sidebarMenuConfig: SideBarMenu = [
       {
         label: 'Meetings costs',
         path: 'meetings-costs',
-        separate: true,
         allowedProfileTypes: [PROFILE_TYPES.owner],
       },
-      { label: 'Profile', path: 'profile' },
+      { label: 'Profile', path: 'profile', separate: true },
       { label: 'Notifications', path: 'notifications' },
       { label: 'Billing', path: 'billing' },
       { label: 'Plans', path: 'plans' },

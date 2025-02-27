@@ -33,6 +33,7 @@ import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
+import OrganizationPage from 'pages/organization/OrganizationPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -70,6 +71,10 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <Navigate to="team-view" replace />,
+          },
+          {
+            path: 'organization',
+            element: <OrganizationPage />,
           },
           {
             path: 'team-view',

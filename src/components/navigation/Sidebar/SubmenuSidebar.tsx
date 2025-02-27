@@ -30,6 +30,19 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
       <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (
           <Fragment key={item.path}>
+            {item.separate && (
+              <div
+                className={classNames(styles.separator, {
+                  [styles.withLabel]: item.separatorLabel,
+                })}
+              >
+                {item.separatorLabel && (
+                  <span className={styles.separatorLabel}>
+                    {item.separatorLabel}
+                  </span>
+                )}
+              </div>
+            )}
             <CheckAccess allowedProfileTypes={item.allowedProfileTypes}>
               <SidebarItem
                 icon={item.icon}
@@ -38,7 +51,6 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
                 expanded={true}
               />
             </CheckAccess>
-            {item.separate && <div className={styles.separator} />}
           </Fragment>
         ))}
       </div>

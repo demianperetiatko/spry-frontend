@@ -5,6 +5,7 @@ export type SideBarMenuItem = {
   icon?: string;
   path: string;
   separate?: boolean;
+  separatorLabel?: string;
   subMenu?: SideBarMenu;
   allowedProfileTypes?: ProfileType[];
 };
