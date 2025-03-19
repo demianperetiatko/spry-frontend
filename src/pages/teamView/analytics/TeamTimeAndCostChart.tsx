@@ -140,6 +140,7 @@ export const TeamTimeAndCostChart = ({
               onChange={setMainChartPeriod}
               menuPlacement="bottom"
               menuPosition="fixed"
+              isSearchable={false}
             />
           </div>
         </div>

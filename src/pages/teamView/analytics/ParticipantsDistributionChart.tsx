@@ -112,6 +112,7 @@ export const ParticipantsDistributionChart = ({
             onChange={setParticipantsPeriod}
             menuPlacement="bottom"
             menuPosition="fixed"
+            isSearchable={false}
           />
         </div>
       </div>

@@ -101,6 +101,7 @@ const AnalyticsPage = (): JSX.Element => {
               placeholder="[Team name]"
               menuPlacement="bottom"
               menuPosition="fixed"
+              isSearchable={false}
             />
           </div>
           <div className={styles.filterItem}>
@@ -111,6 +112,7 @@ const AnalyticsPage = (): JSX.Element => {
               menuPlacement="bottom"
               menuPosition="fixed"
               formatGroupLabel={() => null}
+              isSearchable={false}
             />
           </div>
         </div>

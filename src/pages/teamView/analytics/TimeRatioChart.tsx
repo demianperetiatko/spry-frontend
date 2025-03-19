@@ -87,6 +87,7 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
           onChange={setTimeRatioPeriod}
           menuPlacement="bottom"
           menuPosition="fixed"
+          isSearchable={false}
         />
       </div>
       <ResponsiveContainer width="100%" height={200}>
