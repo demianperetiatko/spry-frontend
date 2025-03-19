@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -10,14 +9,14 @@ import {
   ComposedChart,
   Bar,
   ReferenceLine,
+  Rectangle,
+  TooltipProps,
 } from 'recharts';
 import { Select } from 'components/forms';
 import { Tabs } from 'components/navigation';
 import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
-  formatChartDate,
-  getCurrentISODate,
   getCurrentPeriodDate,
   createCustomXAxisTick,
 } from './chartHelpers';
@@ -33,6 +32,7 @@ const chartColors = {
   oneTime: '#e9c469',
   average: '#f4a462',
   averageLight: '#f4a4621a',
+  cursorFill: 'rgba(0, 0, 0, 0.1)',
 };
 
 const periodOptions: {
@@ -89,8 +89,42 @@ export const TeamTimeAndCostChart = ({
     [mainChartPeriod.value],
   );
 
-  const formatXAxisDate = (dateStr: string) => {
-    return formatChartDate(dateStr, mainChartPeriod.value);
+  const TeamTimeAndCostCursor = (props: {
+    points?: Array<{ x: number; y: number }>;
+    width?: number;
+    height?: number;
+  }) => {
+    if (!props || !props.points || props.points.length === 0) return null;
+
+    const { points, width, height } = props;
+    const x = points[0].x;
+
+    if (!groupedData || groupedData.length === 0 || !width) return null;
+
+    const totalBars = groupedData.length;
+    const columnWidth = width / totalBars;
+
+    return (
+      <Rectangle
+        x={x - columnWidth / 2}
+        y={0}
+        width={columnWidth}
+        height={height}
+        fill={chartColors.cursorFill}
+      />
+    );
+  };
+
+  const TeamTimeAndCostTooltipContent = (
+    props: TooltipProps<number, string>,
+  ) => {
+    return (
+      <ChartTooltip
+        periodType={mainChartPeriod.value}
+        valueFormatter={(value) => `${value}`}
+        {...props}
+      />
+    );
   };
 
   return (
@@ -169,12 +203,8 @@ export const TeamTimeAndCostChart = ({
             width={54}
           />
           <Tooltip
-            content={
-              <ChartTooltip
-                periodType="daily"
-                valueFormatter={(value) => `${value}`}
-              />
-            }
+            content={<TeamTimeAndCostTooltipContent />}
+            cursor={<TeamTimeAndCostCursor />}
           />
           {currentPeriodDate && (
             <ReferenceLine
@@ -196,49 +226,25 @@ export const TeamTimeAndCostChart = ({
             radius={[2, 2, 0, 0]}
           />
           {activeChartTab === 'time' ? (
-            <>
-              <Line
-                type="linear"
-                dataKey="avgTimePerMember"
-                stroke={chartColors.average}
-                strokeWidth={2}
-                dot={false}
-                name="Avg. time per member"
-              />
-              <Area
-                type="linear"
-                dataKey="avgTimePerMember"
-                fill={chartColors.average}
-                fillOpacity={0.1}
-                stroke={chartColors.average}
-                strokeOpacity={0.3}
-                strokeWidth={1}
-                strokeDasharray="3 3"
-                hide={true}
-              />
-            </>
+            <Area
+              type="linear"
+              dataKey="avgTimePerMember"
+              name="Avg. time per member"
+              fill={chartColors.average}
+              fillOpacity={0.1}
+              stroke={chartColors.average}
+              strokeWidth={2}
+            />
           ) : (
-            <>
-              <Line
-                type="linear"
-                dataKey="avgCostPerMember"
-                stroke={chartColors.average}
-                strokeWidth={2}
-                dot={false}
-                name="Avg. cost per member"
-              />
-              <Area
-                type="linear"
-                dataKey="avgCostPerMember"
-                fill={chartColors.average}
-                fillOpacity={0.1}
-                stroke={chartColors.average}
-                strokeOpacity={0.3}
-                strokeWidth={1}
-                strokeDasharray="3 3"
-                hide={true}
-              />
-            </>
+            <Area
+              type="linear"
+              dataKey="avgCostPerMember"
+              name="Avg. cost per member"
+              fill={chartColors.average}
+              fillOpacity={0.1}
+              stroke={chartColors.average}
+              strokeWidth={2}
+            />
           )}
         </ComposedChart>
       </ResponsiveContainer>
