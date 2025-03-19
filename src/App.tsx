@@ -34,7 +34,7 @@ import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import OrganizationPage from 'pages/organization/OrganizationPage';
-import AnalyticsPage from 'pages/teamView/analytics/AnalyticsPage/AnalyticsPage';
+import AnalyticsPage from 'pages/teamView/analytics/AnalyticsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {

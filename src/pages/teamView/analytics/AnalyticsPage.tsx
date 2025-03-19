@@ -1,20 +1,23 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Select, Loading } from 'components/forms';
-import { Column, DataTable } from 'components/DataTable/DataTable';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
-import { UserChip } from 'components/features';
 import { Link } from 'react-router-dom';
 import { useTeamKPI } from 'globals/hooks/useTeamChart';
-import { KPICard } from '../KPICard/KPICard';
-import { TeamMemberStats } from 'globals/services/teamChartService';
-import { TeamTimeAndCostChart } from '../TeamTimeAndCostChart';
-import { TimeRatioChart } from '../TimeRatioChart';
-import { ParticipantsDistributionChart } from '../ParticipantsDistributionChart';
+import { KPICard } from './KPICard/KPICard';
+import {
+  InsightType,
+  SortType,
+  PeriodType,
+} from 'globals/services/teamChartService';
+import { TeamTimeAndCostChart } from './charts/TeamTimeAndCostChart';
+import { TimeRatioChart } from './charts/TimeRatioChart';
+import { ParticipantsDistributionChart } from './charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
-import { TeamInsights } from '../TeamInsights/TeamInsights';
+import { TeamInsights } from './TeamInsights/TeamInsights';
+import { periodOptions } from './charts/chartHelpers';
 
 import styles from './AnalyticsPage.module.scss';
-import kpiStyles from '../KPICard/KPICard.module.scss';
+import kpiStyles from './KPICard/KPICard.module.scss';
 
 const dateRangeOptions = [
   {
@@ -43,6 +46,23 @@ const AnalyticsPage = (): JSX.Element => {
     value: number;
   } | null>(null);
   const [dateRange, setDateRange] = useState(dateRangeOptions[0].options[2]);
+  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<{
+    label: string;
+    value: PeriodType;
+  }>(periodOptions[1]);
+
+  const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<{
+    label: string;
+    value: PeriodType;
+  }>(periodOptions[1]);
+
+  const [participantsChartPeriod, setParticipantsChartPeriod] = useState<{
+    label: string;
+    value: PeriodType;
+  }>(periodOptions[1]);
+
+  const [insightType, setInsightType] = useState<InsightType>('attendees');
+  const [sortType, setSortType] = useState<SortType>('mostActive');
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
@@ -149,21 +169,34 @@ const AnalyticsPage = (): JSX.Element => {
             <TeamTimeAndCostChart
               teamId={selectedTeam.value}
               dateParams={dateParams}
+              chartPeriod={timeAndCostChartPeriod}
+              setChartPeriod={setTimeAndCostChartPeriod}
             />
 
             <div className={styles.smallChartsRow}>
               <TimeRatioChart
                 teamId={selectedTeam.value}
                 dateParams={dateParams}
+                chartPeriod={timeRatioChartPeriod}
+                setChartPeriod={setTimeRatioChartPeriod}
               />
 
               <ParticipantsDistributionChart
                 teamId={selectedTeam.value}
                 dateParams={dateParams}
+                chartPeriod={participantsChartPeriod}
+                setChartPeriod={setParticipantsChartPeriod}
               />
             </div>
 
-            <TeamInsights teamId={selectedTeam.value} dateParams={dateParams} />
+            <TeamInsights
+              teamId={selectedTeam.value}
+              dateParams={dateParams}
+              insightType={insightType}
+              setInsightType={setInsightType}
+              sortType={sortType}
+              setSortType={setSortType}
+            />
           </>
         )}
       </PageContainer>

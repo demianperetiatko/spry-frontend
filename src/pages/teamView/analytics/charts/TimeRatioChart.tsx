@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
   AreaChart,
   Area,
@@ -15,10 +15,12 @@ import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   createCustomXAxisTick,
+  periodOptions,
 } from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip/ChartTooltip';
+import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
+import { PeriodType } from 'globals/services/teamChartService';
 
-import styles from './AnalyticsPage/AnalyticsPage.module.scss';
+import styles from '../AnalyticsPage.module.scss';
 
 const chartColors = {
   current: '#000000',
@@ -27,54 +29,50 @@ const chartColors = {
   lineColor: '#299d90',
 };
 
-const periodOptions: {
-  label: string;
-  value: 'daily' | 'weekly' | 'monthly';
-}[] = [
-  { label: 'Daily', value: 'daily' },
-  { label: 'Weekly', value: 'weekly' },
-  { label: 'Monthly', value: 'monthly' },
-];
-
 type TimeRatioChartProps = {
   teamId: number;
   dateParams: {
     start_date: string;
     end_date: string;
   };
+  chartPeriod: { label: string; value: PeriodType };
+  setChartPeriod: (period: { label: string; value: PeriodType }) => void;
 };
 
-export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
-  const [timeRatioPeriod, setTimeRatioPeriod] = useState(periodOptions[1]);
-
+export const TimeRatioChart = ({
+  teamId,
+  dateParams,
+  chartPeriod,
+  setChartPeriod,
+}: TimeRatioChartProps) => {
   const timeRatioQuery = useTeamTimeRatio({
     team_id: teamId,
     ...dateParams,
-    type: timeRatioPeriod.value,
+    type: chartPeriod.value,
   });
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
       timeRatioQuery.data || [],
-      timeRatioPeriod.value,
+      chartPeriod.value,
       ['ratio'],
       [],
     );
-  }, [timeRatioQuery.data, timeRatioPeriod.value]);
+  }, [timeRatioQuery.data, chartPeriod.value]);
 
   const currentPeriodDate = useMemo(
-    () => getCurrentPeriodDate(groupedData || [], timeRatioPeriod.value),
-    [groupedData, timeRatioPeriod.value],
+    () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
+    [groupedData, chartPeriod.value],
   );
 
   const CustomXAxisTick = useMemo(
     () =>
       createCustomXAxisTick(
-        timeRatioPeriod.value,
+        chartPeriod.value,
         chartColors.text,
         chartColors.current,
       ),
-    [timeRatioPeriod.value],
+    [chartPeriod.value],
   );
 
   return (
@@ -83,8 +81,8 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
         <h3>Avg. Meetings Time Ratio</h3>
         <Select
           options={periodOptions}
-          value={timeRatioPeriod}
-          onChange={setTimeRatioPeriod}
+          value={chartPeriod}
+          onChange={setChartPeriod}
           menuPlacement="bottom"
           menuPosition="fixed"
           isSearchable={false}
@@ -115,7 +113,7 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
           <Tooltip
             content={
               <ChartTooltip
-                periodType={timeRatioPeriod.value}
+                periodType={chartPeriod.value}
                 valueFormatter={(value) => `${value}%`}
               />
             }

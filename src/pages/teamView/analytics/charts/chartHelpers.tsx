@@ -1,5 +1,15 @@
 import React from 'react';
 import { format, parseISO } from 'date-fns';
+import { PeriodType } from 'globals/services/teamChartService';
+
+export const periodOptions: {
+  label: string;
+  value: PeriodType;
+}[] = [
+  { label: 'Daily', value: 'daily' },
+  { label: 'Weekly', value: 'weekly' },
+  { label: 'Monthly', value: 'monthly' },
+];
 
 export type GroupedDataItem = {
   date: string;
@@ -136,7 +146,7 @@ export const getCurrentISODate = (): string => {
 
 export const isCurrentPeriod = (
   dateStr: string,
-  periodType: 'daily' | 'weekly' | 'monthly',
+  periodType: PeriodType,
 ): boolean => {
   const currentDate = new Date();
   const dataDate = new Date(dateStr);
@@ -171,7 +181,7 @@ export const isCurrentPeriod = (
 
 export const getCurrentPeriodDate = (
   data: GroupedDataItem[],
-  periodType: 'daily' | 'weekly' | 'monthly',
+  periodType: PeriodType,
 ): string | null => {
   if (!data || data.length === 0) return null;
   const currentPeriodItem = data.find((item) =>
@@ -181,7 +191,7 @@ export const getCurrentPeriodDate = (
 };
 
 export const createCustomXAxisTick = (
-  periodType: 'daily' | 'weekly' | 'monthly',
+  periodType: PeriodType,
   textColor: string,
   currentColor: string,
 ) => {

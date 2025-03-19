@@ -54,22 +54,21 @@ type TeamInsightsProps = {
     start_date: string;
     end_date: string;
   };
+  insightType: InsightType;
+  setInsightType: (type: InsightType) => void;
+  sortType: SortType;
+  setSortType: (type: SortType) => void;
 };
 
 export const TeamInsights = ({
   teamId,
   dateParams,
+  insightType,
+  setInsightType,
+  sortType,
+  setSortType,
 }: TeamInsightsProps): JSX.Element => {
-  const [insightType, setInsightType] = useState<InsightType>('attendees');
-  const [sortType, setSortType] = useState<SortType>('mostActive');
-
   const sortOptions = useMemo(() => getSortOptions(insightType), [insightType]);
-
-  useEffect(() => {
-    const defaultSort: SortType =
-      insightType === 'recurring' ? 'mostTimeSpent' : 'mostActive';
-    setSortType(defaultSort);
-  }, [insightType]);
 
   const { start_date, end_date } = dateParams;
 
@@ -261,6 +260,9 @@ export const TeamInsights = ({
 
   const handleInsightTypeChange = (selected: { value: InsightType }) => {
     setInsightType(selected.value);
+    const defaultSort: SortType =
+      selected.value === 'recurring' ? 'mostTimeSpent' : 'mostActive';
+    setSortType(defaultSort);
   };
 
   const handleSortTypeChange = (selected: { value: SortType }) => {

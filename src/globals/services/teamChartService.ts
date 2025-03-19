@@ -84,6 +84,8 @@ export type TeamAnalyticsData = {
   member_activity: TeamMemberStats[];
 };
 
+export type PeriodType = 'daily' | 'weekly' | 'monthly';
+
 export type InsightType =
   | 'attendees'
   | 'organizers'

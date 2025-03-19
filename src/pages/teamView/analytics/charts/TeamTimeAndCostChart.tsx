@@ -19,10 +19,12 @@ import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   createCustomXAxisTick,
+  periodOptions,
 } from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip/ChartTooltip';
+import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
+import { PeriodType } from 'globals/services/teamChartService';
 
-import styles from './AnalyticsPage/AnalyticsPage.module.scss';
+import styles from '../AnalyticsPage.module.scss';
 
 const chartColors = {
   current: '#000000',
@@ -32,17 +34,8 @@ const chartColors = {
   oneTime: '#e9c469',
   average: '#f4a462',
   averageLight: '#f4a4621a',
-  cursorFill: 'rgba(0, 0, 0, 0.1)',
+  cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
-
-const periodOptions: {
-  label: string;
-  value: 'daily' | 'weekly' | 'monthly';
-}[] = [
-  { label: 'Daily', value: 'daily' },
-  { label: 'Weekly', value: 'weekly' },
-  { label: 'Monthly', value: 'monthly' },
-];
 
 type TeamTimeAndCostChartProps = {
   teamId: number;
@@ -50,43 +43,46 @@ type TeamTimeAndCostChartProps = {
     start_date: string;
     end_date: string;
   };
+  chartPeriod: { label: string; value: PeriodType };
+  setChartPeriod: (period: { label: string; value: PeriodType }) => void;
 };
 
 export const TeamTimeAndCostChart = ({
   teamId,
   dateParams,
+  chartPeriod,
+  setChartPeriod,
 }: TeamTimeAndCostChartProps) => {
-  const [mainChartPeriod, setMainChartPeriod] = useState(periodOptions[1]);
   const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
 
   const timeAndCostQuery = useTeamTimeAndCost({
     team_id: teamId,
     ...dateParams,
-    type: mainChartPeriod.value,
+    type: chartPeriod.value,
   });
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
       timeAndCostQuery.data || [],
-      mainChartPeriod.value,
+      chartPeriod.value,
       ['recurring', 'one-time'],
       ['avgTimePerMember', 'avgCostPerMember'],
     );
-  }, [timeAndCostQuery.data, mainChartPeriod.value]);
+  }, [timeAndCostQuery.data, chartPeriod.value]);
 
   const currentPeriodDate = useMemo(
-    () => getCurrentPeriodDate(groupedData || [], mainChartPeriod.value),
-    [groupedData, mainChartPeriod.value],
+    () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
+    [groupedData, chartPeriod.value],
   );
 
   const CustomXAxisTick = useMemo(
     () =>
       createCustomXAxisTick(
-        mainChartPeriod.value,
+        chartPeriod.value,
         chartColors.text,
         chartColors.current,
       ),
-    [mainChartPeriod.value],
+    [chartPeriod.value],
   );
 
   const TeamTimeAndCostCursor = (props: {
@@ -120,7 +116,7 @@ export const TeamTimeAndCostChart = ({
   ) => {
     return (
       <ChartTooltip
-        periodType={mainChartPeriod.value}
+        periodType={chartPeriod.value}
         valueFormatter={(value) => `${value}`}
         {...props}
       />
@@ -170,8 +166,8 @@ export const TeamTimeAndCostChart = ({
           <div className={styles.periodSelector}>
             <Select
               options={periodOptions}
-              value={mainChartPeriod}
-              onChange={setMainChartPeriod}
+              value={chartPeriod}
+              onChange={setChartPeriod}
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}

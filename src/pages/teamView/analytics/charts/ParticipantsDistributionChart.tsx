@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   BarChart,
   Bar,
@@ -15,10 +15,12 @@ import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   createCustomXAxisTick,
-} from 'pages/teamView/analytics/chartHelpers';
+  periodOptions,
+} from 'pages/teamView/analytics/charts/chartHelpers';
 import { ChartTooltip } from 'pages/teamView/analytics/ChartTooltip/ChartTooltip';
+import { PeriodType } from 'globals/services/teamChartService';
 
-import styles from './AnalyticsPage/AnalyticsPage.module.scss';
+import styles from '../AnalyticsPage.module.scss';
 
 const chartColors = {
   current: '#000000',
@@ -30,59 +32,50 @@ const chartColors = {
   cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
 
-const periodOptions: {
-  label: string;
-  value: 'daily' | 'weekly' | 'monthly';
-}[] = [
-  { label: 'Daily', value: 'daily' },
-  { label: 'Weekly', value: 'weekly' },
-  { label: 'Monthly', value: 'monthly' },
-];
-
 type ParticipantsDistributionChartProps = {
   teamId: number;
   dateParams: {
     start_date: string;
     end_date: string;
   };
+  chartPeriod: { label: string; value: PeriodType };
+  setChartPeriod: (period: { label: string; value: PeriodType }) => void;
 };
 
 export const ParticipantsDistributionChart = ({
   teamId,
   dateParams,
+  chartPeriod,
+  setChartPeriod,
 }: ParticipantsDistributionChartProps) => {
-  const [participantsPeriod, setParticipantsPeriod] = useState(
-    periodOptions[1],
-  );
-
   const participantsDistributionQuery = useTeamParticipantsDistribution({
     team_id: teamId,
     ...dateParams,
-    type: participantsPeriod.value,
+    type: chartPeriod.value,
   });
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
       participantsDistributionQuery.data || [],
-      participantsPeriod.value,
+      chartPeriod.value,
       ['1:1', '3-5', '6+'],
       [],
     );
-  }, [participantsDistributionQuery.data, participantsPeriod.value]);
+  }, [participantsDistributionQuery.data, chartPeriod.value]);
 
   const currentPeriodDate = useMemo(
-    () => getCurrentPeriodDate(groupedData || [], participantsPeriod.value),
-    [groupedData, participantsPeriod.value],
+    () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
+    [groupedData, chartPeriod.value],
   );
 
   const CustomXAxisTick = useMemo(
     () =>
       createCustomXAxisTick(
-        participantsPeriod.value,
+        chartPeriod.value,
         chartColors.text,
         chartColors.current,
       ),
-    [participantsPeriod.value],
+    [chartPeriod.value],
   );
 
   return (
@@ -108,8 +101,8 @@ export const ParticipantsDistributionChart = ({
           </div>
           <Select
             options={periodOptions}
-            value={participantsPeriod}
-            onChange={setParticipantsPeriod}
+            value={chartPeriod}
+            onChange={setChartPeriod}
             menuPlacement="bottom"
             menuPosition="fixed"
             isSearchable={false}
@@ -137,13 +130,7 @@ export const ParticipantsDistributionChart = ({
             width={42}
           />
           <Tooltip
-            content={
-              <ChartTooltip
-                periodType={
-                  participantsPeriod.value as 'daily' | 'weekly' | 'monthly'
-                }
-              />
-            }
+            content={<ChartTooltip periodType={chartPeriod.value} />}
             cursor={{ fill: chartColors.cursorFill }}
           />
           {currentPeriodDate && (
