@@ -7,18 +7,21 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  ReferenceLine,
 } from 'recharts';
 import { Select } from 'components/forms';
 import { useTeamParticipantsDistribution } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
-  formatChartDate,
+  getCurrentPeriodDate,
+  createCustomXAxisTick,
 } from 'pages/teamView/analytics/chartHelpers';
 import { ChartTooltip } from 'pages/teamView/analytics/ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 
 const chartColors = {
+  current: '#000000',
   text: '#919191',
   lines: '#cacacc',
   '1:1': '#264753',
@@ -67,6 +70,21 @@ export const ParticipantsDistributionChart = ({
     );
   }, [participantsDistributionQuery.data, participantsPeriod.value]);
 
+  const currentPeriodDate = useMemo(
+    () => getCurrentPeriodDate(groupedData || [], participantsPeriod.value),
+    [groupedData, participantsPeriod.value],
+  );
+
+  const CustomXAxisTick = useMemo(
+    () =>
+      createCustomXAxisTick(
+        participantsPeriod.value,
+        chartColors.text,
+        chartColors.current,
+      ),
+    [participantsPeriod.value],
+  );
+
   return (
     <div className={styles.smallChart}>
       <div className={styles.chartHeader}>
@@ -106,12 +124,9 @@ export const ParticipantsDistributionChart = ({
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 12, fill: chartColors.text }}
+            tick={<CustomXAxisTick />}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(date) =>
-              formatChartDate(date, participantsPeriod.value)
-            }
             height={28}
           />
           <YAxis
@@ -130,6 +145,13 @@ export const ParticipantsDistributionChart = ({
             }
             cursor={{ fill: chartColors.cursorFill }}
           />
+          {currentPeriodDate && (
+            <ReferenceLine
+              x={currentPeriodDate}
+              stroke={chartColors.lines}
+              strokeWidth={1}
+            />
+          )}
           <Bar
             dataKey="1:1"
             stackId="a"

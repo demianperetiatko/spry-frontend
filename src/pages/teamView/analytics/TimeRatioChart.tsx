@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   AreaChart,
   Area,
@@ -7,15 +7,21 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  ReferenceLine,
 } from 'recharts';
 import { Select } from 'components/forms';
 import { useTeamTimeRatio } from 'globals/hooks/useTeamChart';
-import { groupDataByPeriod, formatChartDate } from './chartHelpers';
+import {
+  groupDataByPeriod,
+  getCurrentPeriodDate,
+  createCustomXAxisTick,
+} from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 
 const chartColors = {
+  current: '#000000',
   text: '#919191',
   lines: '#cacacc',
   lineColor: '#299d90',
@@ -47,7 +53,7 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
     type: timeRatioPeriod.value,
   });
 
-  const groupedData = React.useMemo(() => {
+  const groupedData = useMemo(() => {
     return groupDataByPeriod(
       timeRatioQuery.data || [],
       timeRatioPeriod.value,
@@ -55,6 +61,21 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
       [],
     );
   }, [timeRatioQuery.data, timeRatioPeriod.value]);
+
+  const currentPeriodDate = useMemo(
+    () => getCurrentPeriodDate(groupedData || [], timeRatioPeriod.value),
+    [groupedData, timeRatioPeriod.value],
+  );
+
+  const CustomXAxisTick = useMemo(
+    () =>
+      createCustomXAxisTick(
+        timeRatioPeriod.value,
+        chartColors.text,
+        chartColors.current,
+      ),
+    [timeRatioPeriod.value],
+  );
 
   return (
     <div className={styles.smallChart}>
@@ -77,12 +98,9 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
           />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 12, fill: chartColors.text }}
+            tick={<CustomXAxisTick />}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(date) =>
-              formatChartDate(date, timeRatioPeriod.value)
-            }
             height={28}
           />
           <YAxis
@@ -101,6 +119,13 @@ export const TimeRatioChart = ({ teamId, dateParams }: TimeRatioChartProps) => {
               />
             }
           />
+          {currentPeriodDate && (
+            <ReferenceLine
+              x={currentPeriodDate}
+              stroke={chartColors.lines}
+              strokeWidth={1}
+            />
+          )}
           <Area
             type="linear"
             dataKey="ratio"

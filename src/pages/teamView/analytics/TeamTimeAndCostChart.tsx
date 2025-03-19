@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Line,
   XAxis,
@@ -9,16 +9,24 @@ import {
   Area,
   ComposedChart,
   Bar,
+  ReferenceLine,
 } from 'recharts';
 import { Select } from 'components/forms';
 import { Tabs } from 'components/navigation';
 import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
-import { groupDataByPeriod, formatChartDate } from './chartHelpers';
+import {
+  groupDataByPeriod,
+  formatChartDate,
+  getCurrentISODate,
+  getCurrentPeriodDate,
+  createCustomXAxisTick,
+} from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 
 const chartColors = {
+  current: '#000000',
   text: '#919191',
   lines: '#cacacc',
   recurring: '#264753',
@@ -58,7 +66,7 @@ export const TeamTimeAndCostChart = ({
     type: mainChartPeriod.value,
   });
 
-  const groupedData = React.useMemo(() => {
+  const groupedData = useMemo(() => {
     return groupDataByPeriod(
       timeAndCostQuery.data || [],
       mainChartPeriod.value,
@@ -66,6 +74,21 @@ export const TeamTimeAndCostChart = ({
       ['avgTimePerMember', 'avgCostPerMember'],
     );
   }, [timeAndCostQuery.data, mainChartPeriod.value]);
+
+  const currentPeriodDate = useMemo(
+    () => getCurrentPeriodDate(groupedData || [], mainChartPeriod.value),
+    [groupedData, mainChartPeriod.value],
+  );
+
+  const CustomXAxisTick = useMemo(
+    () =>
+      createCustomXAxisTick(
+        mainChartPeriod.value,
+        chartColors.text,
+        chartColors.current,
+      ),
+    [mainChartPeriod.value],
+  );
 
   const formatXAxisDate = (dateStr: string) => {
     return formatChartDate(dateStr, mainChartPeriod.value);
@@ -136,10 +159,9 @@ export const TeamTimeAndCostChart = ({
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 12, fill: chartColors.text }}
+            tick={<CustomXAxisTick />}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={formatXAxisDate}
             height={28}
           />
           <YAxis
@@ -158,6 +180,13 @@ export const TeamTimeAndCostChart = ({
               />
             }
           />
+          {currentPeriodDate && (
+            <ReferenceLine
+              x={currentPeriodDate}
+              stroke={chartColors.lines}
+              strokeWidth={1}
+            />
+          )}
           <Bar
             dataKey="recurring"
             stackId="a"

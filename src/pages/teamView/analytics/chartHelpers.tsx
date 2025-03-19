@@ -1,3 +1,4 @@
+import React from 'react';
 import { format, parseISO } from 'date-fns';
 
 export type GroupedDataItem = {
@@ -126,4 +127,82 @@ export const formatTooltipDate = (dateStr: string, period: string): string => {
     default:
       return dateStr;
   }
+};
+
+export const getCurrentISODate = (): string => {
+  const date = new Date();
+  return date.toISOString().split('T')[0];
+};
+
+export const isCurrentPeriod = (
+  dateStr: string,
+  periodType: 'daily' | 'weekly' | 'monthly',
+): boolean => {
+  const currentDate = new Date();
+  const dataDate = new Date(dateStr);
+  const today = getCurrentISODate();
+
+  switch (periodType) {
+    case 'daily':
+      return dateStr === today;
+    case 'weekly': {
+      const currentDay = currentDate.getDay() || 7;
+      const currentWeekStart = new Date(currentDate);
+      currentWeekStart.setDate(currentDate.getDate() - currentDay + 1);
+
+      const dataDay = dataDate.getDay() || 7;
+      const dataWeekStart = new Date(dataDate);
+      dataWeekStart.setDate(dataDate.getDate() - dataDay + 1);
+
+      return (
+        currentWeekStart.toISOString().split('T')[0] ===
+        dataWeekStart.toISOString().split('T')[0]
+      );
+    }
+    case 'monthly':
+      return (
+        dataDate.getFullYear() === currentDate.getFullYear() &&
+        dataDate.getMonth() === currentDate.getMonth()
+      );
+    default:
+      return false;
+  }
+};
+
+export const getCurrentPeriodDate = (
+  data: GroupedDataItem[],
+  periodType: 'daily' | 'weekly' | 'monthly',
+): string | null => {
+  if (!data || data.length === 0) return null;
+  const currentPeriodItem = data.find((item) =>
+    isCurrentPeriod(item.date, periodType),
+  );
+  return currentPeriodItem ? currentPeriodItem.date : null;
+};
+
+export const createCustomXAxisTick = (
+  periodType: 'daily' | 'weekly' | 'monthly',
+  textColor: string,
+  currentColor: string,
+) => {
+  return (props: any) => {
+    const { x, y, payload } = props;
+    const isCurrentTickPeriod = isCurrentPeriod(payload.value, periodType);
+
+    return (
+      <g transform={`translate(${x},${y})`}>
+        <text
+          x={0}
+          y={0}
+          dy={16}
+          textAnchor="middle"
+          fill={isCurrentTickPeriod ? currentColor : textColor}
+          fontSize={12}
+          fontWeight={isCurrentTickPeriod ? 500 : 400}
+        >
+          {formatChartDate(payload.value, periodType)}
+        </text>
+      </g>
+    );
+  };
 };
