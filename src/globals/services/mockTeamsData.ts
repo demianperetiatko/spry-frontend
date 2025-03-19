@@ -83,7 +83,7 @@ export const mockTopAttendees: TeamMemberStats[] = [
     photo_url: null,
     time_on_meetings: 123,
     meetings_cost: 550,
-    meetings_time_ratio: 35,
+    meetings_time_ratio: 0.35,
   },
   {
     id: 2,
@@ -92,7 +92,7 @@ export const mockTopAttendees: TeamMemberStats[] = [
     photo_url: null,
     time_on_meetings: 73,
     meetings_cost: 320,
-    meetings_time_ratio: 25,
+    meetings_time_ratio: 0.25,
   },
   {
     id: 3,
@@ -101,7 +101,7 @@ export const mockTopAttendees: TeamMemberStats[] = [
     photo_url: null,
     time_on_meetings: 63,
     meetings_cost: 280,
-    meetings_time_ratio: 22,
+    meetings_time_ratio: 0.22,
   },
   {
     id: 4,
@@ -110,7 +110,7 @@ export const mockTopAttendees: TeamMemberStats[] = [
     photo_url: null,
     time_on_meetings: 13,
     meetings_cost: 120,
-    meetings_time_ratio: 8,
+    meetings_time_ratio: 0.08,
   },
   {
     id: 5,
@@ -119,7 +119,7 @@ export const mockTopAttendees: TeamMemberStats[] = [
     photo_url: null,
     time_on_meetings: 123,
     meetings_cost: 550,
-    meetings_time_ratio: 35,
+    meetings_time_ratio: 0.35,
   },
 ];
 
