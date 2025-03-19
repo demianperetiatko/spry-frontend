@@ -14,7 +14,7 @@ import {
   groupDataByPeriod,
   formatChartDate,
 } from 'pages/teamView/analytics/chartHelpers';
-import { ChartTooltip } from 'pages/teamView/analytics/ChartTooltip';
+import { ChartTooltip } from 'pages/teamView/analytics/ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 

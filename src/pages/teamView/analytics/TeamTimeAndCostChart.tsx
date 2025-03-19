@@ -14,7 +14,7 @@ import { Select } from 'components/forms';
 import { Tabs } from 'components/navigation';
 import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
 import { groupDataByPeriod, formatChartDate } from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 
@@ -148,7 +148,7 @@ export const TeamTimeAndCostChart = ({
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={(value) => `${value}h`}
-            width={70}
+            width={54}
           />
           <Tooltip
             content={

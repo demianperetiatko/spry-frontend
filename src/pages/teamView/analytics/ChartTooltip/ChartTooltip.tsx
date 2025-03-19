@@ -1,7 +1,7 @@
 import React from 'react';
 import { TooltipProps } from 'recharts';
-import { formatTooltipDate } from './chartHelpers';
-import styles from './AnalyticsPage/AnalyticsPage.module.scss';
+import { formatTooltipDate } from '../chartHelpers';
+import styles from './ChartTooltip.module.scss';
 
 type ValueType = number | string | Array<number | string>;
 type NameType = string;

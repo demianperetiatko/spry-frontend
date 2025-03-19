@@ -29,7 +29,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
-    padding: 10px 10px 0 16px;
+    padding: 10px 10px 0 0;
     border-bottom: 1px solid $color-neutral-30;
     border-radius: 8px 8px 0 0;
 
@@ -166,73 +166,4 @@
       }
     }
   }
-}
-
-.insights {
-  background-color: $color-neutral-0;
-  border-radius: 8px;
-  border: 1px solid $color-neutral-30;
-
-  .insightsHeader {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    padding: 14px 16px 14px 14px;
-    background-color: $color-neutral-15;
-    gap: 12px;
-
-    h3 {
-      font-size: 16px;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    select {
-      width: 200px;
-    }
-  }
-
-  .attendeeTable {
-    width: 100%;
-    padding: 16px;
-    padding-top: 0;
-
-    .attendeeHeader {
-      display: flex;
-      padding: 8px 0;
-      border-bottom: 1px solid $color-neutral-30;
-      font-weight: 500;
-      color: $color-neutral-60;
-      font-size: 14px;
-    }
-
-    .attendeeRow {
-      display: flex;
-      padding: 12px 0;
-      border-bottom: 1px solid $color-neutral-30;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-
-    .attendeeName {
-      flex: 2;
-    }
-
-    .attendeeTime,
-    .attendeeRatio {
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-  }
-}
-
-.customTooltip {
-  background-color: $color-neutral-0;
-  border: 1px solid $color-neutral-30;
-  border-radius: 8px;
-  padding: 0 12px;
-  @extend .t-helper;
 }

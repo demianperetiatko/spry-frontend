@@ -3,6 +3,8 @@ import {
   teamChartService,
   TeamAnalyticsParams,
   TeamChartParams,
+  InsightType,
+  SortType,
 } from 'globals/services/teamChartService';
 
 export const TEAM_CHART_QUERY_KEYS = {
@@ -77,7 +79,10 @@ export const useTeamParticipantsDistribution = (
 };
 
 export const useTeamMemberActivity = (
-  params: Omit<TeamAnalyticsParams, 'type'>,
+  params: Omit<TeamAnalyticsParams, 'type'> & {
+    insight_type?: InsightType;
+    sort_type?: SortType;
+  },
 ) => {
   const isParamsValid = Boolean(
     params?.team_id && params?.start_date && params?.end_date,

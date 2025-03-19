@@ -11,7 +11,7 @@ import {
 import { Select } from 'components/forms';
 import { useTeamTimeRatio } from 'globals/hooks/useTeamChart';
 import { groupDataByPeriod, formatChartDate } from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 
 import styles from './AnalyticsPage/AnalyticsPage.module.scss';
 

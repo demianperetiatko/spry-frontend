@@ -5,6 +5,9 @@ import {
   mockMeetingsByParticipantsData,
   mockTopAttendees,
   mockSummary,
+  mockTopOrganizers,
+  mockTeamCollaboration,
+  mockRecurringMeetings,
 } from './mockTeamsData';
 
 export type TeamChartParams = {
@@ -56,8 +59,20 @@ export type TeamMemberStats = {
   name: string;
   email: string;
   photo_url: string | null;
-  time_on_meetings: string;
-  ratio: string;
+  time_on_meetings?: number;
+  ratio?: number;
+  meetings_cost?: number;
+  meetings_time_ratio?: number;
+  organized_meetings?: number;
+  team?: string;
+  collaboration_time?: number;
+  collaboration_cost?: number;
+  attendees?: number;
+  cancellation_rate?: number;
+  total_time?: number;
+  total_cost?: number;
+  meeting_name?: string;
+  meeting_duration?: number;
 };
 
 export type TeamAnalyticsData = {
@@ -68,9 +83,23 @@ export type TeamAnalyticsData = {
   member_activity: TeamMemberStats[];
 };
 
+export type InsightType =
+  | 'attendees'
+  | 'organizers'
+  | 'collaboration'
+  | 'recurring';
+
+export type SortType =
+  | 'mostActive'
+  | 'leastActive'
+  | 'mostTimeSpent'
+  | 'leastTimeSpent'
+  | 'mostCancelled';
+
 export type TeamAnalyticsParams = TeamChartParams & {
   team_id?: number;
-  insight_type?: 'mostActive' | 'leastActive';
+  insight_type?: InsightType;
+  sort_type?: SortType;
 };
 
 export type KPIData = {
@@ -126,13 +155,28 @@ export const teamChartService = {
   },
 
   getTeamMemberActivity: (
-    params: Omit<TeamAnalyticsParams, 'type'>,
+    params: Omit<TeamAnalyticsParams, 'type'> & {
+      insight_type?: InsightType;
+      sort_type?: SortType;
+    },
   ): Promise<TeamMemberStats[]> => {
-    return Promise.resolve(mockAnalyticsData.member_activity);
+    const { insight_type = 'attendees' } = params;
 
-    // const insightType = params.insight_type || 'mostActive';
+    if (insight_type === 'attendees') {
+      return Promise.resolve(mockTopAttendees);
+    } else if (insight_type === 'organizers') {
+      return Promise.resolve(mockTopOrganizers);
+    } else if (insight_type === 'collaboration') {
+      return Promise.resolve(mockTeamCollaboration);
+    } else if (insight_type === 'recurring') {
+      return Promise.resolve(mockRecurringMeetings);
+    }
+
+    return Promise.resolve(mockTopAttendees);
+
+    // const { insight_type = 'attendees', sort_type = 'mostActive', ...restParams } = params;
     // return apiClient
-    //   .get(`/analytic/team/member-activity/${insightType}`, { params })
+    //   .get(`/analytic/team/member-activity/${insight_type}/${sort_type}`, { params: restParams })
     //   .then(({ data }) => data.data);
   },
 };

@@ -4,40 +4,45 @@ import { Column, DataTable } from 'components/DataTable/DataTable';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { UserChip } from 'components/features';
 import { Link } from 'react-router-dom';
-import { useTeamMemberActivity, useTeamKPI } from 'globals/hooks/useTeamChart';
+import { useTeamKPI } from 'globals/hooks/useTeamChart';
 import { KPICard } from '../KPICard/KPICard';
 import { TeamMemberStats } from 'globals/services/teamChartService';
 import { TeamTimeAndCostChart } from '../TeamTimeAndCostChart';
 import { TimeRatioChart } from '../TimeRatioChart';
 import { ParticipantsDistributionChart } from '../ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
+import { TeamInsights } from '../TeamInsights/TeamInsights';
 
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from '../KPICard/KPICard.module.scss';
 
 const dateRangeOptions = [
-  { label: 'Last 7 days', value: 7 },
-  { label: 'Last 14 days', value: 14 },
-  { label: 'Last 30 days', value: 30 },
-  { label: 'Last 60 days', value: 60 },
-  { label: 'Last 90 days', value: 90 },
-  { label: 'Last 180 days', value: 180 },
-  { label: 'Last 365 days', value: 365 },
+  {
+    options: [
+      { label: 'Last 7 days', value: 7 },
+      { label: 'Last 14 days', value: 14 },
+      { label: 'Last 30 days', value: 30 },
+      { label: 'Last 60 days', value: 60 },
+      { label: 'Last 90 days', value: 90 },
+      { label: 'Last 180 days', value: 180 },
+      { label: 'Last 365 days', value: 365 },
+    ],
+  },
+  {
+    options: [
+      { label: 'Next 7 days', value: -7 },
+      { label: 'Next 14 days', value: -14 },
+      { label: 'Next 30 days', value: -30 },
+    ],
+  },
 ];
-
-const insightOptions: { label: string; value: 'mostActive' | 'leastActive' }[] =
-  [
-    { label: 'Most active attendees', value: 'mostActive' },
-    { label: 'Least active attendees', value: 'leastActive' },
-  ];
 
 const AnalyticsPage = (): JSX.Element => {
   const [selectedTeam, setSelectedTeam] = useState<{
     label: string;
     value: number;
   } | null>(null);
-  const [dateRange, setDateRange] = useState(dateRangeOptions[2]);
-  const [insightType, setInsightType] = useState(insightOptions[0]);
+  const [dateRange, setDateRange] = useState(dateRangeOptions[0].options[2]);
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
@@ -62,8 +67,13 @@ const AnalyticsPage = (): JSX.Element => {
     const endDate = new Date();
     const startDate = new Date();
 
-    const days = dateRange.value;
-    startDate.setDate(startDate.getDate() - days);
+    const days = Math.abs(dateRange.value);
+
+    if (dateRange.value >= 0) {
+      startDate.setDate(startDate.getDate() - days);
+    } else {
+      endDate.setDate(endDate.getDate() + days);
+    }
 
     return {
       start_date: startDate.toISOString().split('T')[0],
@@ -71,44 +81,12 @@ const AnalyticsPage = (): JSX.Element => {
     };
   }, [dateRange]);
 
-  const memberActivityQuery = useTeamMemberActivity({
-    team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
   const kpiQuery = useTeamKPI({
     team_id: selectedTeam?.value,
     ...dateParams,
   });
 
-  const isPending = [memberActivityQuery, kpiQuery].some((q) => {
-    return q.isPending;
-  });
-
-  const attendeeColumns: Column<TeamMemberStats>[] = [
-    {
-      key: 'name',
-      header: 'Name',
-      align: 'left',
-      render: (_, attendee) => (
-        <UserChip
-          userName={attendee.name}
-          userPic={attendee.photo_url}
-          email={attendee.email}
-        />
-      ),
-    },
-    {
-      key: 'time_on_meetings',
-      header: 'Time on meetings',
-      align: 'left',
-    },
-    {
-      key: 'ratio',
-      header: 'Meetings time ratio',
-      align: 'left',
-    },
-  ];
+  const isPending = kpiQuery.isPending;
 
   return (
     <>
@@ -132,6 +110,7 @@ const AnalyticsPage = (): JSX.Element => {
               onChange={setDateRange}
               menuPlacement="bottom"
               menuPosition="fixed"
+              formatGroupLabel={() => null}
             />
           </div>
         </div>
@@ -182,25 +161,7 @@ const AnalyticsPage = (): JSX.Element => {
               />
             </div>
 
-            <div className={styles.insights}>
-              <div className={styles.insightsHeader}>
-                <h3>Insights:</h3>
-                <Select
-                  options={insightOptions}
-                  value={insightType}
-                  onChange={setInsightType}
-                  menuPlacement="bottom"
-                  menuPosition="fixed"
-                />
-              </div>
-
-              <DataTable
-                data={memberActivityQuery.data || []}
-                columns={attendeeColumns}
-                isLoading={memberActivityQuery.isPending}
-                border={false}
-              />
-            </div>
+            <TeamInsights teamId={selectedTeam.value} dateParams={dateParams} />
           </>
         )}
       </PageContainer>
