@@ -86,6 +86,7 @@ export const TeamInsights = ({
 
   const memberActivityQuery = useTeamMemberActivity(queryParams);
 
+  //remove after sort on backend
   const sortedData = useMemo(() => {
     if (!memberActivityQuery.data) {
       return [];
@@ -142,19 +143,19 @@ export const TeamInsights = ({
     {
       key: 'time_on_meetings',
       header: 'Time on meetings',
-      align: 'left',
+      align: 'right',
       render: (_, attendee) => formatTimeAsMinutes(attendee.time_on_meetings),
     },
     {
       key: 'meetings_cost',
       header: 'Meetings cost',
-      align: 'left',
+      align: 'right',
       render: (_, attendee) => formatCurrency(attendee.meetings_cost),
     },
     {
       key: 'meetings_time_ratio',
       header: 'Meetings time ratio',
-      align: 'left',
+      align: 'right',
       render: (_, attendee) => formatPercentage(attendee.meetings_time_ratio),
     },
   ];
@@ -175,7 +176,7 @@ export const TeamInsights = ({
     {
       key: 'organized_meetings',
       header: 'Organized meetings',
-      align: 'left',
+      align: 'right',
     },
   ];
 
@@ -200,13 +201,13 @@ export const TeamInsights = ({
     {
       key: 'collaboration_time',
       header: 'Collaboration time',
-      align: 'left',
+      align: 'right',
       render: (_, attendee) => formatTimeAsMinutes(attendee.collaboration_time),
     },
     {
       key: 'collaboration_cost',
       header: 'Collaboration cost',
-      align: 'left',
+      align: 'right',
       render: (_, attendee) => formatCurrency(attendee.collaboration_cost),
     },
   ];
@@ -229,27 +230,34 @@ export const TeamInsights = ({
     {
       key: 'attendees',
       header: 'Attendees',
-      align: 'left',
+      align: 'right',
     },
     {
       key: 'cancellation_rate',
       header: 'Cancellation rate',
-      align: 'left',
+      align: 'right',
       render: (_, item) => formatPercentage(item.cancellation_rate),
     },
     {
       key: 'total_time',
       header: 'Total time',
-      align: 'left',
+      align: 'right',
       render: (_, item) => formatTimeAsMinutes(item.total_time),
     },
     {
       key: 'total_cost',
       header: 'Total cost',
-      align: 'left',
+      align: 'right',
       render: (_, item) => formatCurrency(item.total_cost),
     },
   ];
+
+  const columnsMap: Record<InsightType, Column<TeamMemberStats>[]> = {
+    attendees: attendeeColumns,
+    organizers: organizerColumns,
+    collaboration: collaborationColumns,
+    recurring: recurringColumns,
+  };
 
   const handleInsightTypeChange = (selected: { value: InsightType }) => {
     setInsightType(selected.value);
@@ -287,15 +295,7 @@ export const TeamInsights = ({
       <div className={styles.insightsTable}>
         <DataTable
           data={sortedData || []}
-          columns={
-            insightType === 'attendees'
-              ? attendeeColumns
-              : insightType === 'organizers'
-                ? organizerColumns
-                : insightType === 'collaboration'
-                  ? collaborationColumns
-                  : recurringColumns
-          }
+          columns={columnsMap[insightType]}
           isLoading={memberActivityQuery.isPending}
           border={false}
         />
