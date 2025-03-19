@@ -209,7 +209,7 @@ export const TeamTimeAndCostChart = ({
             tick={{ fontSize: 12, fill: chartColors.text }}
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(value) => 
+            tickFormatter={(value) =>
               activeChartTab === 'time' ? `${value}h` : `$${value}`
             }
             width={54}
