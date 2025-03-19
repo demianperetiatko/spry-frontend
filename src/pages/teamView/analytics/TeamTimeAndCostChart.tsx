@@ -30,8 +30,7 @@ const chartColors = {
   text: '#919191',
   lines: '#cacacc',
   recurring: '#264753',
-  oneTime: '#299d90',
-  external: '#e9c469',
+  oneTime: '#e9c469',
   average: '#f4a462',
   averageLight: '#f4a4621a',
 };
@@ -70,7 +69,7 @@ export const TeamTimeAndCostChart = ({
     return groupDataByPeriod(
       timeAndCostQuery.data || [],
       mainChartPeriod.value,
-      ['recurring', 'one-time', 'external'],
+      ['recurring', 'one-time'],
       ['avgTimePerMember', 'avgCostPerMember'],
     );
   }, [timeAndCostQuery.data, mainChartPeriod.value]);
@@ -122,10 +121,6 @@ export const TeamTimeAndCostChart = ({
             <div className={styles.legendItem}>
               <div className={`${styles.legendDot} ${styles.oneTime}`}></div>
               <span>One time</span>
-            </div>
-            <div className={styles.legendItem}>
-              <div className={`${styles.legendDot} ${styles.external}`}></div>
-              <span>External</span>
             </div>
             <div className={styles.legendItem}>
               <div
@@ -197,12 +192,6 @@ export const TeamTimeAndCostChart = ({
             dataKey="one-time"
             stackId="a"
             fill={chartColors.oneTime}
-            radius={[2, 2, 0, 0]}
-          />
-          <Bar
-            dataKey="external"
-            stackId="a"
-            fill={chartColors.external}
             radius={[2, 2, 0, 0]}
           />
           {activeChartTab === 'time' ? (
