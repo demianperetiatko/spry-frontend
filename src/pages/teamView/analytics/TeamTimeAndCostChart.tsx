@@ -196,10 +196,22 @@ export const TeamTimeAndCostChart = ({
           />
           <YAxis
             orientation="left"
+            yAxisId="barAxis"
             tick={{ fontSize: 12, fill: chartColors.text }}
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={(value) => `${value}h`}
+            width={54}
+          />
+          <YAxis
+            orientation="right"
+            yAxisId="averageAxis"
+            tick={{ fontSize: 12, fill: chartColors.text }}
+            axisLine={false}
+            tickLine={{ stroke: chartColors.lines }}
+            tickFormatter={(value) => 
+              activeChartTab === 'time' ? `${value}h` : `$${value}`
+            }
             width={54}
           />
           <Tooltip
@@ -216,12 +228,14 @@ export const TeamTimeAndCostChart = ({
           <Bar
             dataKey="recurring"
             stackId="a"
+            yAxisId="barAxis"
             fill={chartColors.recurring}
             radius={[2, 2, 0, 0]}
           />
           <Bar
             dataKey="one-time"
             stackId="a"
+            yAxisId="barAxis"
             fill={chartColors.oneTime}
             radius={[2, 2, 0, 0]}
           />
@@ -230,6 +244,7 @@ export const TeamTimeAndCostChart = ({
               type="linear"
               dataKey="avgTimePerMember"
               name="Avg. time per member"
+              yAxisId="averageAxis"
               fill={chartColors.average}
               fillOpacity={0.1}
               stroke={chartColors.average}
@@ -240,6 +255,7 @@ export const TeamTimeAndCostChart = ({
               type="linear"
               dataKey="avgCostPerMember"
               name="Avg. cost per member"
+              yAxisId="averageAxis"
               fill={chartColors.average}
               fillOpacity={0.1}
               stroke={chartColors.average}
