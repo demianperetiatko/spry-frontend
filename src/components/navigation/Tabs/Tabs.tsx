@@ -14,7 +14,12 @@ const Tabs = ({ tabs }: TabsProps): JSX.Element => {
     <div className={styles.tabsContainer}>
       {tabs.map((tab, index) => (
         <React.Fragment key={index}>
-          <Tab label={tab.label} linkTo={tab.linkTo} />
+          <Tab
+            label={tab.label}
+            linkTo={tab.linkTo}
+            onClick={tab.onClick}
+            isActive={tab.isActive}
+          />
         </React.Fragment>
       ))}
     </div>

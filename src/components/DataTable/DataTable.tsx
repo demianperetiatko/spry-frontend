@@ -19,12 +19,14 @@ type DataTableProps<TData> = {
   data: TData[];
   columns: Column<TData>[];
   isLoading?: boolean;
+  border?: boolean;
 };
 
 export const DataTable = <TData extends Record<string, any>>({
   data,
   columns,
   isLoading,
+  border = true,
 }: DataTableProps<TData>) => {
   const { sortedData, sortConfig, handleSort } = useSortedData(data);
 
@@ -34,7 +36,11 @@ export const DataTable = <TData extends Record<string, any>>({
       {isLoading && (
         <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
       )}
-      <table className={styles.dataTable}>
+      <table
+        className={classNames(styles.dataTable, {
+          [styles.border]: border,
+        })}
+      >
         <thead>
           <tr>
             {visibleColumns.map((column) => (

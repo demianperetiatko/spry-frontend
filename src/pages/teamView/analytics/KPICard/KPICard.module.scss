@@ -1,0 +1,60 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.kpiCard {
+  background-color: $color-neutral-15;
+  border-radius: 8px;
+  padding: 12px;
+  flex: 1;
+  min-width: 280px;
+  border: 1px solid $color-neutral-30;
+
+  &.kpiCardMoreKPI {
+    background-color: $color-neutral-0;
+  }
+
+  .kpiCardTitle {
+    color: $color-neutral-60;
+    margin-bottom: 16px;
+    @extend .t-body2;
+  }
+
+  .kpiCardTitleMoreKPI {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .kpiCardValueRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kpiCardValue {
+    color: $color-neutral-75;
+    @extend h2;
+    font-size: 20px;
+    line-height: 24px;
+    margin-bottom: 0;
+  }
+
+  .kpiCardChange {
+    font-weight: 500;
+    @extend .t-body2;
+
+    &.positive {
+      color: $color-green-70;
+    }
+
+    &.negative {
+      color: $color-red-60;
+    }
+  }
+
+  .kpiCardChangePercent {
+    text-align: right;
+  }
+}

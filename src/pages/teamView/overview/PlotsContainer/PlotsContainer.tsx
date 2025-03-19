@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { StackedBarChart, Icon } from 'components/forms';
 import { formatDate } from 'globals/utils/date';
 import { isWithinInterval, parse, endOfDay } from 'date-fns';
-import useTeamChart from 'globals/hooks/useTeamChart';
-import { PlotData } from 'globals/services/teamsService';
+import { useTeamChart } from 'globals/hooks/useTeamChart';
+import { PlotData } from 'globals/services/teamChartService';
 
 import styles from './PlotsContainer.module.scss';
 

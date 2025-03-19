@@ -34,6 +34,7 @@ import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import OrganizationPage from 'pages/organization/OrganizationPage';
+import AnalyticsPage from 'pages/teamView/analytics/AnalyticsPage/AnalyticsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,11 +79,14 @@ const router = createBrowserRouter([
           },
           {
             path: 'team-view',
-            element: <TeamLayout />,
             children: [
               {
                 index: true,
-                element: <Navigate to="overview" replace />,
+                element: <Navigate to="analytics" replace />,
+              },
+              {
+                path: 'analytics',
+                element: <AnalyticsPage />,
               },
               {
                 path: 'overview',
