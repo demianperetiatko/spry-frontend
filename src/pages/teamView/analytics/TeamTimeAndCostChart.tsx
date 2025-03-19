@@ -223,6 +223,7 @@ export const TeamTimeAndCostChart = ({
               x={currentPeriodDate}
               stroke={chartColors.lines}
               strokeWidth={1}
+              yAxisId="barAxis"
             />
           )}
           <Bar
