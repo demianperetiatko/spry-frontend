@@ -187,7 +187,7 @@ export const TeamInsights = ({
     },
     {
       key: 'name',
-      header: 'Name',
+      header: 'Manager',
       align: 'left',
       render: (_, attendee) => (
         <UserChip
@@ -216,11 +216,11 @@ export const TeamInsights = ({
       key: 'team',
       header: 'Team',
       align: 'left',
-      render: (_, { team, meeting_name, meeting_duration }) => (
+      render: (_, { meeting_name, meeting_recurring, meeting_duration }) => (
         <div className={styles.teamInfo}>
-          <span className={styles.teamName}>{team}</span>
+          <span className={styles.teamName}>{meeting_name}</span>
           <span className={styles.meetingDetails}>
-            {meeting_name} •{' '}
+            {meeting_recurring} •{' '}
             {meeting_duration ? formatTimeAsMinutes(meeting_duration) : '-'}
           </span>
         </div>

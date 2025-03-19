@@ -222,6 +222,7 @@ export const mockRecurringMeetings: TeamMemberStats[] = [
     total_cost: 2400,
     meeting_name: 'Engineering Weekly Sync',
     meeting_duration: 60,
+    meeting_recurring: 'Weekly',
   },
   {
     id: 2,
@@ -235,6 +236,7 @@ export const mockRecurringMeetings: TeamMemberStats[] = [
     total_cost: 1800,
     meeting_name: 'Sprint Planning',
     meeting_duration: 45,
+    meeting_recurring: 'Weekly',
   },
   {
     id: 3,
@@ -248,6 +250,7 @@ export const mockRecurringMeetings: TeamMemberStats[] = [
     total_cost: 1200,
     meeting_name: 'Design Review',
     meeting_duration: 30,
+    meeting_recurring: 'Daily',
   },
   {
     id: 4,
@@ -261,6 +264,7 @@ export const mockRecurringMeetings: TeamMemberStats[] = [
     total_cost: 900,
     meeting_name: 'Campaign Status Update',
     meeting_duration: 25,
+    meeting_recurring: 'Weekly',
   },
   {
     id: 5,
@@ -274,5 +278,6 @@ export const mockRecurringMeetings: TeamMemberStats[] = [
     total_cost: 750,
     meeting_name: 'Sales Pipeline Review',
     meeting_duration: 50,
+    meeting_recurring: 'Bi-weekly',
   },
 ];

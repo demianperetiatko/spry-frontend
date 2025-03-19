@@ -73,6 +73,7 @@ export type TeamMemberStats = {
   total_cost?: number;
   meeting_name?: string;
   meeting_duration?: number;
+  meeting_recurring?: string;
 };
 
 export type TeamAnalyticsData = {
