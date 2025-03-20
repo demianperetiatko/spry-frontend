@@ -80,8 +80,7 @@ export const TeamInsights = ({
     team_id: teamId,
     insight_type: insightType,
     sort_type: sortType,
-    start_date: dateParams.start_date,
-    end_date: dateParams.end_date,
+    ...dateParams,
   });
 
   //remove after sort on backend

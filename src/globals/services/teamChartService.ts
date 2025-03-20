@@ -131,7 +131,10 @@ export type KPIData = {
 };
 
 export const teamChartService = {
-  getTeamChartData: (params: TeamAnalyticsPeriodParams): Promise<PlotData[]> => {
+  delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
+  getTeamChartData: (
+    params: TeamAnalyticsPeriodParams,
+  ): Promise<PlotData[]> => {
     return apiClient
       .get('/team/chart/', { params })
       .then(({ data }) => data.data);
@@ -178,16 +181,29 @@ export const teamChartService = {
   > => {
     const { insight_type = 'attendees' } = params;
 
-    switch (insight_type) {
-      case 'attendees':
-        return Promise.resolve(mockTopAttendees);
-      case 'organizers':
-        return Promise.resolve(mockTopOrganizers);
-      case 'collaboration':
-        return Promise.resolve(mockTeamCollaboration);
-      case 'recurringMeetings':
-        return Promise.resolve(mockRecurringMeetings);
-    }
+    // switch (insight_type) {
+    //   case 'attendees':
+    //     return Promise.resolve(mockTopAttendees);
+    //   case 'organizers':
+    //     return Promise.resolve(mockTopOrganizers);
+    //   case 'collaboration':
+    //     return Promise.resolve(mockTeamCollaboration);
+    //   case 'recurringMeetings':
+    //     return Promise.resolve(mockRecurringMeetings);
+    // }
+
+    return teamChartService.delay(2500).then(() => {
+      switch (insight_type) {
+        case 'attendees':
+          return mockTopAttendees;
+        case 'organizers':
+          return mockTopOrganizers;
+        case 'collaboration':
+          return mockTeamCollaboration;
+        case 'recurringMeetings':
+          return mockRecurringMeetings;
+      }
+    });
 
     // const { insight_type = 'attendees', sort_type = 'mostActive', ...restParams } = params;
     // return apiClient

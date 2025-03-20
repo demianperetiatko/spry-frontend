@@ -4,13 +4,17 @@ import React from 'react';
 type PageHeaderProps = {
   title: string;
   children?: React.ReactNode;
+  actions?: React.ReactNode;
 };
 
-const PageHeader: React.FC<PageHeaderProps> = ({ title, children }) => {
+const PageHeader = ({ title, children, actions }: PageHeaderProps) => {
   return (
     <div className={styles.pageHeader}>
-      <h2 className={styles.pageTitle}>{title}</h2>
-      {children}
+      <div className={styles.headerMain}>
+        <h2 className={styles.pageTitle}>{title}</h2>
+        {children}
+      </div>
+      {actions && <div className={styles.headerActions}>{actions}</div>}
     </div>
   );
 };

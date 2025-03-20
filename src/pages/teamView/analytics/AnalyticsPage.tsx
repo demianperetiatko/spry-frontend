@@ -1,8 +1,15 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Select, Loading } from 'components/forms';
+import { Select, Loading, Button } from 'components/forms';
+import { Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
-import { useTeamKPI } from 'globals/hooks/useTeamChart';
+import {
+  useTeamKPI,
+  useTeamTimeAndCost,
+  useTeamTimeRatio,
+  useTeamParticipantsDistribution,
+  useTeamMemberActivity,
+} from 'globals/hooks/useTeamChart';
 import { KPICard } from './KPICard/KPICard';
 import {
   InsightType,
@@ -106,11 +113,61 @@ const AnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
-  const isPending = kpiQuery.isPending;
+  const timeAndCostQuery = useTeamTimeAndCost({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const timeRatioQuery = useTeamTimeRatio({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const participantsDistributionQuery = useTeamParticipantsDistribution({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const memberActivityQuery = useTeamMemberActivity({
+    team_id: selectedTeam?.value,
+    insight_type: insightType,
+    sort_type: sortType,
+    ...dateParams,
+  });
+
+  const isPending = [
+    teamsListQuery.isPending,
+    kpiQuery.isPending,
+    timeAndCostQuery.isPending,
+    timeRatioQuery.isPending,
+    participantsDistributionQuery.isPending,
+    memberActivityQuery.isPending,
+  ].some((isPending) => isPending);
+
+  const handleRefresh = () => {
+    teamsListQuery.refetch();
+    kpiQuery.refetch();
+    timeAndCostQuery.refetch();
+    timeRatioQuery.refetch();
+    participantsDistributionQuery.refetch();
+    memberActivityQuery.refetch();
+  };
 
   return (
     <>
-      <PageHeader title="Team" />
+      <PageHeader
+        title="Team"
+        actions={
+          <Tooltip overlay="Refresh data">
+            <Button
+              variant="secondary"
+              onClick={handleRefresh}
+              icon={'RiLoopRightLine'}
+              aria-label="Refresh data"
+            />
+          </Tooltip>
+        }
+      />
       <PageContainer>
         <div className={styles.filterRow}>
           <div className={styles.filterItem}>
