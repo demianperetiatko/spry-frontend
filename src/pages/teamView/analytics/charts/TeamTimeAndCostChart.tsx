@@ -58,7 +58,7 @@ export const TeamTimeAndCostChart = ({
   const timeAndCostQuery = useTeamTimeAndCost({
     team_id: teamId,
     ...dateParams,
-});
+  });
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
