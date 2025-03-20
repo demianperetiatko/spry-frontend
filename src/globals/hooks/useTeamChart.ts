@@ -2,9 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   teamChartService,
   TeamAnalyticsParams,
-  TeamChartParams,
-  InsightType,
-  SortType,
+  TeamAnalyticsPeriodParams,
 } from 'globals/services/teamChartService';
 
 export const TEAM_CHART_QUERY_KEYS = {
@@ -16,10 +14,10 @@ export const TEAM_CHART_QUERY_KEYS = {
   KPI: 'team-KPI',
 };
 
-export const useTeamChart = (params: TeamChartParams) => {
-  const isParamsValid = Boolean(
-    params?.start_date && params?.end_date && params?.type,
-  );
+export const useTeamChart = (
+  params: TeamAnalyticsPeriodParams & { type: string },
+) => {
+  const isParamsValid = Boolean(params.start_date && params.end_date);
 
   return useQuery({
     queryKey: [TEAM_CHART_QUERY_KEYS.teamChart, params],
@@ -28,9 +26,9 @@ export const useTeamChart = (params: TeamChartParams) => {
   });
 };
 
-export const useTeamKPI = (params: Omit<TeamAnalyticsParams, 'type'>) => {
+export const useTeamKPI = (params: TeamAnalyticsParams) => {
   const isParamsValid = Boolean(
-    params?.team_id && params?.start_date && params?.end_date,
+    params.team_id && params.start_date && params.end_date,
   );
 
   return useQuery({
@@ -42,7 +40,7 @@ export const useTeamKPI = (params: Omit<TeamAnalyticsParams, 'type'>) => {
 
 export const useTeamTimeAndCost = (params: TeamAnalyticsParams) => {
   const isParamsValid = Boolean(
-    params?.team_id && params?.start_date && params?.end_date && params?.type,
+    params.team_id && params.start_date && params.end_date,
   );
 
   return useQuery({
@@ -54,7 +52,7 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsParams) => {
 
 export const useTeamTimeRatio = (params: TeamAnalyticsParams) => {
   const isParamsValid = Boolean(
-    params?.team_id && params?.start_date && params?.end_date && params?.type,
+    params.team_id && params.start_date && params.end_date,
   );
 
   return useQuery({
@@ -68,7 +66,7 @@ export const useTeamParticipantsDistribution = (
   params: TeamAnalyticsParams,
 ) => {
   const isParamsValid = Boolean(
-    params?.team_id && params?.start_date && params?.end_date && params?.type,
+    params.team_id && params.start_date && params.end_date,
   );
 
   return useQuery({
@@ -78,14 +76,13 @@ export const useTeamParticipantsDistribution = (
   });
 };
 
-export const useTeamMemberActivity = (
-  params: Omit<TeamAnalyticsParams, 'type'> & {
-    insight_type?: InsightType;
-    sort_type?: SortType;
-  },
-) => {
+export const useTeamMemberActivity = (params: TeamAnalyticsParams) => {
   const isParamsValid = Boolean(
-    params?.team_id && params?.start_date && params?.end_date,
+    params.team_id &&
+      params.start_date &&
+      params.end_date &&
+      params.insight_type &&
+      params.sort_type,
   );
 
   return useQuery({

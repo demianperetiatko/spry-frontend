@@ -17,7 +17,7 @@ import {
   createCustomXAxisTick,
   periodOptions,
 } from './chartHelpers';
-import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
 
 import styles from '../AnalyticsPage.module.scss';
@@ -48,7 +48,6 @@ export const TimeRatioChart = ({
   const timeRatioQuery = useTeamTimeRatio({
     team_id: teamId,
     ...dateParams,
-    type: chartPeriod.value,
   });
 
   const groupedData = useMemo(() => {

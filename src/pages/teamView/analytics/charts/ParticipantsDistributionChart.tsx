@@ -17,7 +17,7 @@ import {
   createCustomXAxisTick,
   periodOptions,
 } from 'pages/teamView/analytics/charts/chartHelpers';
-import { ChartTooltip } from 'pages/teamView/analytics/ChartTooltip/ChartTooltip';
+import { ChartTooltip } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
 
 import styles from '../AnalyticsPage.module.scss';
@@ -51,7 +51,6 @@ export const ParticipantsDistributionChart = ({
   const participantsDistributionQuery = useTeamParticipantsDistribution({
     team_id: teamId,
     ...dateParams,
-    type: chartPeriod.value,
   });
 
   const groupedData = useMemo(() => {

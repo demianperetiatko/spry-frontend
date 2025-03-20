@@ -1,19 +1,14 @@
 import apiClient from 'globals/apiClient';
 import {
-  mockChartData,
-  mockMeetingsTimeRatioData,
-  mockMeetingsByParticipantsData,
   mockTopAttendees,
-  mockSummary,
   mockTopOrganizers,
   mockTeamCollaboration,
   mockRecurringMeetings,
 } from './mockTeamsData';
 
-export type TeamChartParams = {
+export type TeamAnalyticsPeriodParams = {
   start_date: string;
   end_date: string;
-  type: string;
 };
 
 export type PlotData = {
@@ -23,7 +18,7 @@ export type PlotData = {
   [key: string]: string | number;
 };
 
-export type ChartSummary = {
+export type TeamKPI = {
   total_time: { value: string; change: string };
   avg_time_per_member: { value: string; change: string };
   total_cost: { value: string; change: string };
@@ -54,34 +49,57 @@ export type ParticipantData = {
   '6+': number;
 };
 
-export type TeamMemberStats = {
+type TeamMember = {
   id: number;
   name: string;
   email: string;
   photo_url: string | null;
-  time_on_meetings?: number;
-  ratio?: number;
+};
+
+export type TeamInsightAttendees = {
+  member: TeamMember;
+  time_on_meetings: number;
   meetings_cost?: number;
-  meetings_time_ratio?: number;
+  meetings_time_ratio: number;
+};
+
+export type TeamInsightOrganizers = {
+  manager: TeamMember;
   organized_meetings?: number;
-  team?: string;
-  collaboration_time?: number;
+};
+
+export type TeamInsightCollaboration = {
+  team_name: string;
+  manager: TeamMember;
+  collaboration_time: number;
   collaboration_cost?: number;
-  attendees?: number;
-  cancellation_rate?: number;
-  total_time?: number;
+};
+
+type RecurringMeeting = {
+  name: string;
+  duration: number;
+  recurring: string;
+};
+
+export type TeamInsightRecurringMeetings = {
+  meeting: RecurringMeeting;
+  attendees: number;
+  cancellation_rate: number;
+  total_time: number;
   total_cost?: number;
-  meeting_name?: string;
-  meeting_duration?: number;
-  meeting_recurring?: string;
 };
 
 export type TeamAnalyticsData = {
-  summary: ChartSummary;
-  time_and_cost: TimeAndCostData[];
-  meetings_time_ratio: TimeRatioData[];
-  meetings_by_participants: ParticipantData[];
-  member_activity: TeamMemberStats[];
+  KPI: TeamKPI;
+  timeAndCost: TimeAndCostData[];
+  meetingsTimeRatio: TimeRatioData[];
+  meetingsByParticipants: ParticipantData[];
+  memberActivity: {
+    attendees: TeamInsightAttendees[];
+    organizers: TeamInsightOrganizers[];
+    collaboration: TeamInsightCollaboration[];
+    recurringMeetings: TeamInsightRecurringMeetings[];
+  };
 };
 
 export type PeriodType = 'daily' | 'weekly' | 'monthly';
@@ -90,7 +108,7 @@ export type InsightType =
   | 'attendees'
   | 'organizers'
   | 'collaboration'
-  | 'recurring';
+  | 'recurringMeetings';
 
 export type SortType =
   | 'mostActive'
@@ -99,7 +117,7 @@ export type SortType =
   | 'leastTimeSpent'
   | 'mostCancelled';
 
-export type TeamAnalyticsParams = TeamChartParams & {
+export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
   team_id?: number;
   insight_type?: InsightType;
   sort_type?: SortType;
@@ -112,24 +130,14 @@ export type KPIData = {
   change: string;
 };
 
-const mockAnalyticsData: TeamAnalyticsData = {
-  summary: mockSummary,
-  time_and_cost: mockChartData,
-  meetings_time_ratio: mockMeetingsTimeRatioData,
-  meetings_by_participants: mockMeetingsByParticipantsData,
-  member_activity: mockTopAttendees,
-};
-
 export const teamChartService = {
-  getTeamChartData: (params: TeamChartParams): Promise<PlotData[]> => {
+  getTeamChartData: (params: TeamAnalyticsPeriodParams): Promise<PlotData[]> => {
     return apiClient
       .get('/team/chart/', { params })
       .then(({ data }) => data.data);
   },
 
-  getTeamKPI: (
-    params: Omit<TeamAnalyticsParams, 'type'>,
-  ): Promise<KPIData[]> => {
+  getTeamKPI: (params: TeamAnalyticsParams): Promise<KPIData[]> => {
     return apiClient
       .get('/analytic/team/meeting/kpi', { params })
       .then(({ data }) => data.data);
@@ -158,24 +166,28 @@ export const teamChartService = {
   },
 
   getTeamMemberActivity: (
-    params: Omit<TeamAnalyticsParams, 'type'> & {
+    params: TeamAnalyticsParams & {
       insight_type?: InsightType;
       sort_type?: SortType;
     },
-  ): Promise<TeamMemberStats[]> => {
+  ): Promise<
+    | TeamInsightAttendees[]
+    | TeamInsightOrganizers[]
+    | TeamInsightCollaboration[]
+    | TeamInsightRecurringMeetings[]
+  > => {
     const { insight_type = 'attendees' } = params;
 
-    if (insight_type === 'attendees') {
-      return Promise.resolve(mockTopAttendees);
-    } else if (insight_type === 'organizers') {
-      return Promise.resolve(mockTopOrganizers);
-    } else if (insight_type === 'collaboration') {
-      return Promise.resolve(mockTeamCollaboration);
-    } else if (insight_type === 'recurring') {
-      return Promise.resolve(mockRecurringMeetings);
+    switch (insight_type) {
+      case 'attendees':
+        return Promise.resolve(mockTopAttendees);
+      case 'organizers':
+        return Promise.resolve(mockTopOrganizers);
+      case 'collaboration':
+        return Promise.resolve(mockTeamCollaboration);
+      case 'recurringMeetings':
+        return Promise.resolve(mockRecurringMeetings);
     }
-
-    return Promise.resolve(mockTopAttendees);
 
     // const { insight_type = 'attendees', sort_type = 'mostActive', ...restParams } = params;
     // return apiClient

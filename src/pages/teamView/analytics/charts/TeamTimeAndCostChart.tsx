@@ -21,7 +21,7 @@ import {
   createCustomXAxisTick,
   periodOptions,
 } from './chartHelpers';
-import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
 
 import styles from '../AnalyticsPage.module.scss';
@@ -58,8 +58,7 @@ export const TeamTimeAndCostChart = ({
   const timeAndCostQuery = useTeamTimeAndCost({
     team_id: teamId,
     ...dateParams,
-    type: chartPeriod.value,
-  });
+});
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(

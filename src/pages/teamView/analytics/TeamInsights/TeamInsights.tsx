@@ -1,22 +1,23 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Select } from 'components/forms';
 import { Column, DataTable } from 'components/DataTable/DataTable';
 import { UserChip } from 'components/features';
 import { useTeamMemberActivity } from 'globals/hooks/useTeamChart';
-import { TeamMemberStats } from 'globals/services/teamChartService';
+import {
+  InsightType,
+  SortType,
+  TeamInsightAttendees,
+  TeamInsightOrganizers,
+  TeamInsightCollaboration,
+  TeamInsightRecurringMeetings,
+} from 'globals/services/teamChartService';
+import { useOrganization } from 'globals/hooks';
 
 import styles from './TeamInsights.module.scss';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
-
-type InsightType = 'attendees' | 'organizers' | 'collaboration' | 'recurring';
-type SortType =
-  | 'mostActive'
-  | 'leastActive'
-  | 'mostTimeSpent'
-  | 'leastTimeSpent'
-  | 'mostCancelled';
+import { getCurrencySign } from 'globals/utils/getCurrencySign';
 
 const insightOptions = [
   {
@@ -29,12 +30,12 @@ const insightOptions = [
     options: [{ label: 'Teams collaboration', value: 'collaboration' }],
   },
   {
-    options: [{ label: 'Recurring meetings', value: 'recurring' }],
+    options: [{ label: 'Recurring meetings', value: 'recurringMeetings' }],
   },
 ];
 
 const getSortOptions = (insightType: InsightType) => {
-  if (insightType === 'recurring') {
+  if (insightType === 'recurringMeetings') {
     return [
       { label: 'Most time spent', value: 'mostTimeSpent' },
       { label: 'Least time spent', value: 'leastTimeSpent' },
@@ -68,22 +69,20 @@ export const TeamInsights = ({
   sortType,
   setSortType,
 }: TeamInsightsProps): JSX.Element => {
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
+  const isCostActive = costSettingsData?.cost_is_active;
+  const currencySign = getCurrencySign(costSettingsData?.currency || 'USD');
+
   const sortOptions = useMemo(() => getSortOptions(insightType), [insightType]);
 
-  const { start_date, end_date } = dateParams;
-
-  const queryParams = useMemo(
-    () => ({
-      team_id: teamId,
-      insight_type: insightType,
-      sort_type: sortType,
-      start_date,
-      end_date,
-    }),
-    [teamId, insightType, sortType, start_date, end_date],
-  );
-
-  const memberActivityQuery = useTeamMemberActivity(queryParams);
+  const memberActivityQuery = useTeamMemberActivity({
+    team_id: teamId,
+    insight_type: insightType,
+    sort_type: sortType,
+    start_date: dateParams.start_date,
+    end_date: dateParams.end_date,
+  });
 
   //remove after sort on backend
   const sortedData = useMemo(() => {
@@ -106,14 +105,18 @@ export const TeamInsights = ({
         mostActive: 'collaboration_time',
         leastActive: 'collaboration_time',
       },
-      recurring: {
+      recurringMeetings: {
         mostTimeSpent: 'total_time',
         leastTimeSpent: 'total_time',
         mostCancelled: 'cancellation_rate',
       },
     };
 
-    let sortField: keyof TeamMemberStats;
+    let sortField:
+      | keyof TeamInsightAttendees
+      | keyof TeamInsightOrganizers
+      | keyof TeamInsightCollaboration
+      | keyof TeamInsightRecurringMeetings;
     sortField = sortFieldMap[insightType][sortType];
 
     const isAscending = ['leastActive', 'leastTimeSpent'].includes(sortType);
@@ -126,16 +129,16 @@ export const TeamInsights = ({
     });
   }, [memberActivityQuery.data, sortType, insightType]);
 
-  const attendeeColumns: Column<TeamMemberStats>[] = [
+  const attendeeColumns: Column<TeamInsightAttendees>[] = [
     {
-      key: 'name',
+      key: 'member.name',
       header: 'Name',
       align: 'left',
       render: (_, attendee) => (
         <UserChip
-          userName={attendee.name}
-          userPic={attendee.photo_url}
-          email={attendee.email}
+          userName={attendee.member.name}
+          userPic={attendee.member.photo_url}
+          email={attendee.member.email}
         />
       ),
     },
@@ -146,12 +149,6 @@ export const TeamInsights = ({
       render: (_, attendee) => formatTimeAsMinutes(attendee.time_on_meetings),
     },
     {
-      key: 'meetings_cost',
-      header: 'Meetings cost',
-      align: 'right',
-      render: (_, attendee) => formatCurrency(attendee.meetings_cost),
-    },
-    {
       key: 'meetings_time_ratio',
       header: 'Meetings time ratio',
       align: 'right',
@@ -159,16 +156,26 @@ export const TeamInsights = ({
     },
   ];
 
-  const organizerColumns: Column<TeamMemberStats>[] = [
+  if (isCostActive) {
+    attendeeColumns.splice(2, 0, {
+      key: 'meetings_cost',
+      header: 'Meetings cost',
+      align: 'right',
+      render: (_, attendee) =>
+        formatCurrency(attendee.meetings_cost, currencySign),
+    });
+  }
+
+  const organizerColumns: Column<TeamInsightOrganizers>[] = [
     {
-      key: 'name',
+      key: 'manager.name',
       header: 'Name',
       align: 'left',
-      render: (_, attendee) => (
+      render: (_, organizer) => (
         <UserChip
-          userName={attendee.name}
-          userPic={attendee.photo_url}
-          email={attendee.email}
+          userName={organizer.manager.name}
+          userPic={organizer.manager.photo_url}
+          email={organizer.manager.email}
         />
       ),
     },
@@ -179,21 +186,21 @@ export const TeamInsights = ({
     },
   ];
 
-  const collaborationColumns: Column<TeamMemberStats>[] = [
+  const collaborationColumns: Column<TeamInsightCollaboration>[] = [
     {
-      key: 'team',
+      key: 'team_name',
       header: 'Team',
       align: 'left',
     },
     {
-      key: 'name',
+      key: 'manager.name',
       header: 'Manager',
       align: 'left',
-      render: (_, attendee) => (
+      render: (_, collaboration) => (
         <UserChip
-          userName={attendee.name}
-          userPic={attendee.photo_url}
-          email={attendee.email}
+          userName={collaboration.manager.name}
+          userPic={collaboration.manager.photo_url}
+          email={collaboration.manager.email}
         />
       ),
     },
@@ -201,27 +208,34 @@ export const TeamInsights = ({
       key: 'collaboration_time',
       header: 'Collaboration time',
       align: 'right',
-      render: (_, attendee) => formatTimeAsMinutes(attendee.collaboration_time),
-    },
-    {
-      key: 'collaboration_cost',
-      header: 'Collaboration cost',
-      align: 'right',
-      render: (_, attendee) => formatCurrency(attendee.collaboration_cost),
+      render: (_, collaboration) =>
+        formatTimeAsMinutes(collaboration.collaboration_time),
     },
   ];
 
-  const recurringColumns: Column<TeamMemberStats>[] = [
+  if (isCostActive) {
+    collaborationColumns.push({
+      key: 'collaboration_cost',
+      header: 'Collaboration cost',
+      align: 'right',
+      render: (_, collaboration) =>
+        formatCurrency(collaboration.collaboration_cost, currencySign),
+    });
+  }
+
+  const recurringColumns: Column<TeamInsightRecurringMeetings>[] = [
     {
-      key: 'team',
+      key: 'meeting.name',
       header: 'Team',
       align: 'left',
-      render: (_, { meeting_name, meeting_recurring, meeting_duration }) => (
+      render: (_, recurring) => (
         <div className={styles.teamInfo}>
-          <span className={styles.teamName}>{meeting_name}</span>
+          <span className={styles.teamName}>{recurring.meeting.name}</span>
           <span className={styles.meetingDetails}>
-            {meeting_recurring} •{' '}
-            {meeting_duration ? formatTimeAsMinutes(meeting_duration) : '-'}
+            {recurring.meeting.recurring} •{' '}
+            {recurring.meeting.duration
+              ? formatTimeAsMinutes(recurring.meeting.duration)
+              : '-'}
           </span>
         </div>
       ),
@@ -243,30 +257,69 @@ export const TeamInsights = ({
       align: 'right',
       render: (_, item) => formatTimeAsMinutes(item.total_time),
     },
-    {
+  ];
+
+  if (isCostActive) {
+    recurringColumns.push({
       key: 'total_cost',
       header: 'Total cost',
       align: 'right',
-      render: (_, item) => formatCurrency(item.total_cost),
-    },
-  ];
-
-  const columnsMap: Record<InsightType, Column<TeamMemberStats>[]> = {
-    attendees: attendeeColumns,
-    organizers: organizerColumns,
-    collaboration: collaborationColumns,
-    recurring: recurringColumns,
-  };
+      render: (_, item) => formatCurrency(item.total_cost, currencySign),
+    });
+  }
 
   const handleInsightTypeChange = (selected: { value: InsightType }) => {
     setInsightType(selected.value);
     const defaultSort: SortType =
-      selected.value === 'recurring' ? 'mostTimeSpent' : 'mostActive';
+      selected.value === 'recurringMeetings' ? 'mostTimeSpent' : 'mostActive';
     setSortType(defaultSort);
   };
 
   const handleSortTypeChange = (selected: { value: SortType }) => {
     setSortType(selected.value);
+  };
+
+  const renderDataTable = () => {
+    switch (insightType) {
+      case 'attendees':
+        return (
+          <DataTable<TeamInsightAttendees>
+            data={sortedData as TeamInsightAttendees[]}
+            columns={attendeeColumns}
+            isLoading={memberActivityQuery.isPending}
+            border={false}
+          />
+        );
+      case 'organizers':
+        return (
+          <DataTable<TeamInsightOrganizers>
+            data={sortedData as TeamInsightOrganizers[]}
+            columns={organizerColumns}
+            isLoading={memberActivityQuery.isPending}
+            border={false}
+          />
+        );
+      case 'collaboration':
+        return (
+          <DataTable<TeamInsightCollaboration>
+            data={sortedData as TeamInsightCollaboration[]}
+            columns={collaborationColumns}
+            isLoading={memberActivityQuery.isPending}
+            border={false}
+          />
+        );
+      case 'recurringMeetings':
+        return (
+          <DataTable<TeamInsightRecurringMeetings>
+            data={sortedData as TeamInsightRecurringMeetings[]}
+            columns={recurringColumns}
+            isLoading={memberActivityQuery.isPending}
+            border={false}
+          />
+        );
+      default:
+        return null;
+    }
   };
 
   return (
@@ -294,14 +347,7 @@ export const TeamInsights = ({
         </div>
       </div>
 
-      <div className={styles.insightsTable}>
-        <DataTable
-          data={sortedData || []}
-          columns={columnsMap[insightType]}
-          isLoading={memberActivityQuery.isPending}
-          border={false}
-        />
-      </div>
+      <div className={styles.insightsTable}>{renderDataTable()}</div>
     </div>
   );
 };
