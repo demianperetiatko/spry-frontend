@@ -277,27 +277,32 @@ const AnalyticsPage = (): JSX.Element => {
               </div>
             </div>
 
-            <TeamTimeAndCostChart
-              teamId={selectedTeam.value}
-              dateParams={dateParams}
-              chartPeriod={timeAndCostChartPeriod}
-              setChartPeriod={setTimeAndCostChartPeriod}
-            />
+            <div className={styles.mainChart}>
+              <TeamTimeAndCostChart
+                teamId={selectedTeam.value}
+                dateParams={dateParams}
+                chartPeriod={timeAndCostChartPeriod}
+                setChartPeriod={setTimeAndCostChartPeriod}
+              />
+            </div>
 
             <div className={styles.smallChartsRow}>
-              <TimeRatioChart
-                teamId={selectedTeam.value}
-                dateParams={dateParams}
-                chartPeriod={timeRatioChartPeriod}
-                setChartPeriod={setTimeRatioChartPeriod}
-              />
-
-              <ParticipantsDistributionChart
-                teamId={selectedTeam.value}
-                dateParams={dateParams}
-                chartPeriod={participantsChartPeriod}
-                setChartPeriod={setParticipantsChartPeriod}
-              />
+              <div className={styles.smallChart}>
+                <TimeRatioChart
+                  teamId={selectedTeam.value}
+                  dateParams={dateParams}
+                  chartPeriod={timeRatioChartPeriod}
+                  setChartPeriod={setTimeRatioChartPeriod}
+                />
+              </div>
+              <div className={styles.smallChart}>
+                <ParticipantsDistributionChart
+                  teamId={selectedTeam.value}
+                  dateParams={dateParams}
+                  chartPeriod={participantsChartPeriod}
+                  setChartPeriod={setParticipantsChartPeriod}
+                />
+              </div>
             </div>
 
             <TeamInsights

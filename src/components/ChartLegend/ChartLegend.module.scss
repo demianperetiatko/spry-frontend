@@ -1,0 +1,27 @@
+@use 'styles/colors' as *;
+
+.chartLegend {
+  display: flex;
+  align-items: center;
+
+  .legendItem {
+    display: flex;
+    align-items: center;
+
+    &:not(:last-child) {
+      margin-right: 24px;
+    }
+
+    .legendDot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    span {
+      font-size: 12px;
+      color: $color-neutral-60;
+    }
+  }
+}

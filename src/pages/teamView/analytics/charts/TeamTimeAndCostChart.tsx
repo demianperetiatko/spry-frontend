@@ -23,6 +23,12 @@ import {
 } from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
+import { ChartCard } from 'components/ChartCard/ChartCard';
+import { ChartHeader } from 'components/ChartHeader/ChartHeader';
+import {
+  ChartLegend,
+  ChartLegendItem,
+} from 'components/ChartLegend/ChartLegend';
 
 import styles from '../AnalyticsPage.module.scss';
 
@@ -122,10 +128,21 @@ export const TeamTimeAndCostChart = ({
     );
   };
 
+  const legendItems: ChartLegendItem[] = [
+    { label: 'Recurring', color: chartColors.recurring },
+    { label: 'One time', color: chartColors.oneTime },
+    {
+      label: 'Avg. per member',
+      color: chartColors.averageLight,
+      borderColor: chartColors.average,
+    },
+  ];
+
   return (
-    <div className={styles.mainChart}>
-      <div className={styles.chartHeader}>
-        <div className={styles.chartTabs}>
+    <ChartCard>
+      <ChartHeader
+        className={styles.timeAndCostChartHeader}
+        title={
           <Tabs
             tabs={[
               {
@@ -140,45 +157,30 @@ export const TeamTimeAndCostChart = ({
               },
             ]}
           />
-        </div>
-        <div className={styles.chartLegendContainer}>
-          <div className={styles.chartLegend}>
-            <div className={styles.legendItem}>
-              <div className={`${styles.legendDot} ${styles.recurring}`}></div>
-              <span>Recurring</span>
-            </div>
-            <div className={styles.legendItem}>
-              <div className={`${styles.legendDot} ${styles.oneTime}`}></div>
-              <span>One time</span>
-            </div>
-            <div className={styles.legendItem}>
-              <div
-                className={`${styles.legendDot} ${styles.average}`}
-                style={{
-                  backgroundColor: chartColors.averageLight,
-                  border: `2px solid ${chartColors.average}`,
-                }}
-              ></div>
-              <span>Avg. per member</span>
-            </div>
-          </div>
-          <div className={styles.periodSelector}>
-            <Select
-              options={periodOptions}
-              value={chartPeriod}
-              onChange={setChartPeriod}
-              menuPlacement="bottom"
-              menuPosition="fixed"
-              isSearchable={false}
+        }
+        actions={
+          <>
+            <ChartLegend
+              items={legendItems}
+              className={styles.timeAndCostChartLegend}
             />
-          </div>
-        </div>
-      </div>
-
-      <ResponsiveContainer width="100%" height={300}>
+            <div className={styles.timeAndCostPeriodSelector}>
+              <Select
+                options={periodOptions}
+                value={chartPeriod}
+                onChange={setChartPeriod}
+                menuPlacement="bottom"
+                menuPosition="fixed"
+                isSearchable={false}
+              />
+            </div>
+          </>
+        }
+      />
+      <ResponsiveContainer width="100%" height={270}>
         <ComposedChart
           data={groupedData || []}
-          margin={{ right: 10, bottom: 10 }}
+          margin={{ top: 26, right: 20, bottom: 20, left: 4 }}
           barSize={17}
         >
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -196,7 +198,7 @@ export const TeamTimeAndCostChart = ({
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={(value) => `${value}h`}
-            width={54}
+            width={60}
           />
           <YAxis
             orientation="right"
@@ -207,7 +209,7 @@ export const TeamTimeAndCostChart = ({
             tickFormatter={(value) =>
               activeChartTab === 'time' ? `${value}h` : `$${value}`
             }
-            width={54}
+            width={30}
           />
           <Tooltip
             content={<TeamTimeAndCostTooltipContent />}
@@ -260,6 +262,6 @@ export const TeamTimeAndCostChart = ({
           )}
         </ComposedChart>
       </ResponsiveContainer>
-    </div>
+    </ChartCard>
   );
 };

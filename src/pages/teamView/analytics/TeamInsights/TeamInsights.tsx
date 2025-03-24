@@ -18,6 +18,8 @@ import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
+import { ChartCard } from '../../../../components/ChartCard/ChartCard';
+import { ChartHeader } from '../../../../components/ChartHeader/ChartHeader';
 
 const insightOptions = [
   {
@@ -321,32 +323,32 @@ export const TeamInsights = ({
     }
   };
 
-  return (
-    <div className={styles.insights}>
-      <div className={styles.insightsHeader}>
-        <h3>Insights:</h3>
-        <div className={styles.insightsParams}>
-          <Select
-            options={insightOptions}
-            value={insightOptions
-              .flatMap((group) => group.options)
-              .find((option) => option.value === insightType)}
-            onChange={handleInsightTypeChange}
-            menuPlacement="bottom"
-            menuPosition="fixed"
-            formatGroupLabel={() => null}
-          />
-          <Select
-            options={sortOptions}
-            value={sortOptions.find((opt) => opt.value === sortType)}
-            onChange={handleSortTypeChange}
-            menuPlacement="bottom"
-            menuPosition="fixed"
-          />
-        </div>
-      </div>
+  const insightActions = (
+    <>
+      <Select
+        options={insightOptions}
+        value={insightOptions
+          .flatMap((group) => group.options)
+          .find((option) => option.value === insightType)}
+        onChange={handleInsightTypeChange}
+        menuPlacement="bottom"
+        menuPosition="fixed"
+        formatGroupLabel={() => null}
+      />
+      <Select
+        options={sortOptions}
+        value={sortOptions.find((opt) => opt.value === sortType)}
+        onChange={handleSortTypeChange}
+        menuPlacement="bottom"
+        menuPosition="fixed"
+      />
+    </>
+  );
 
+  return (
+    <ChartCard>
+      <ChartHeader title="Insights:" actions={insightActions} />
       <div className={styles.insightsTable}>{renderDataTable()}</div>
-    </div>
+    </ChartCard>
   );
 };

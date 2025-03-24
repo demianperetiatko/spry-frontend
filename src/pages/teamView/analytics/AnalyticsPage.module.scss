@@ -19,71 +19,15 @@
 }
 
 .mainChart {
-  background-color: $color-neutral-0;
-  border-radius: 8px;
   margin-bottom: 24px;
-  border: 1px solid $color-neutral-30;
 
-  .chartHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 10px 10px 0 0;
-    border-bottom: 1px solid $color-neutral-30;
-    border-radius: 8px 8px 0 0;
-
-    background-color: $color-neutral-15;
-
-    .chartTabs {
-      display: flex;
-    }
-
-    .periodSelector {
-      width: 120px;
-      margin-bottom: 10px;
-    }
+  .timeAndCostChartHeader {
+    padding-bottom: 0;
   }
 
-  .chartLegendContainer {
-    display: flex;
-    gap: 24px;
-  }
-
-  .chartLegend {
-    display: flex;
-    justify-content: flex-end;
+  .timeAndCostChartLegend,
+  .timeAndCostPeriodSelector {
     margin-bottom: 10px;
-
-    .legendItem {
-      display: flex;
-      align-items: center;
-      margin-left: 24px;
-
-      .legendDot {
-        width: 12px;
-        height: 12px;
-        border-radius: 100px;
-        margin-right: 8px;
-
-        &.recurring {
-          background-color: #264753;
-        }
-
-        &.oneTime {
-          background-color: #e9c469;
-        }
-
-        &.average {
-          background-color: #f4a462;
-        }
-      }
-
-      span {
-        font-size: 12px;
-        color: $color-neutral-60;
-      }
-    }
   }
 }
 
@@ -94,72 +38,5 @@
 
   .smallChart {
     flex: 1;
-    background-color: $color-neutral-0;
-    border-radius: 8px;
-    border: 1px solid $color-neutral-30;
-
-    .chartHeader {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding: 10px 10px 10px 16px;
-      background-color: $color-neutral-15;
-      border-bottom: 1px solid $color-neutral-30;
-      border-radius: 8px 8px 0 0;
-
-      h3 {
-        @extend .t-body1;
-
-        font-weight: 500;
-        margin: 0;
-      }
-
-      .periodSelector {
-        width: 120px;
-      }
-    }
-
-    .chartLegendContainer {
-      display: flex;
-      gap: 24px;
-    }
-
-    .chartLegend {
-      display: flex;
-      align-items: center;
-
-      .legendItem {
-        display: flex;
-        align-items: center;
-        &:not(:last-child) {
-          margin-right: 20px;
-        }
-
-        .legendDot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          margin-right: 4px;
-
-          &.oneToOne {
-            background-color: #264753;
-          }
-
-          &.threeToFive {
-            background-color: #299d90;
-          }
-
-          &.sixPlus {
-            background-color: #e9c469;
-          }
-        }
-
-        span {
-          font-size: 12px;
-          color: $color-neutral-60;
-        }
-      }
-    }
   }
 }

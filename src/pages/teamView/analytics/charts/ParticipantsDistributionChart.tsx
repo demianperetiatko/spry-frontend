@@ -19,6 +19,12 @@ import {
 } from 'pages/teamView/analytics/charts/chartHelpers';
 import { ChartTooltip } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
+import { ChartHeader } from 'components/ChartHeader/ChartHeader';
+import { ChartCard } from 'components/ChartCard/ChartCard';
+import {
+  ChartLegend,
+  ChartLegendItem,
+} from 'components/ChartLegend/ChartLegend';
 
 import styles from '../AnalyticsPage.module.scss';
 
@@ -77,41 +83,34 @@ export const ParticipantsDistributionChart = ({
     [chartPeriod.value],
   );
 
+  const legendItems: ChartLegendItem[] = [
+    { label: '1:1', color: chartColors['1:1'] },
+    { label: '3-5', color: chartColors['3-5'] },
+    { label: '6+', color: chartColors['6+'] },
+  ];
+
   return (
-    <div className={styles.smallChart}>
-      <div className={styles.chartHeader}>
-        <h3>Meetings by Participants</h3>
-        <div className={styles.chartLegendContainer}>
-          <div className={styles.chartLegend}>
-            <div className={styles.legendItem}>
-              <div className={`${styles.legendDot} ${styles.oneToOne}`}></div>
-              <span>1:1</span>
-            </div>
-            <div className={styles.legendItem}>
-              <div
-                className={`${styles.legendDot} ${styles.threeToFive}`}
-              ></div>
-              <span>3-5</span>
-            </div>
-            <div className={styles.legendItem}>
-              <div className={`${styles.legendDot} ${styles.sixPlus}`}></div>
-              <span>6+</span>
-            </div>
-          </div>
-          <Select
-            options={periodOptions}
-            value={chartPeriod}
-            onChange={setChartPeriod}
-            menuPlacement="bottom"
-            menuPosition="fixed"
-            isSearchable={false}
-          />
-        </div>
-      </div>
-      <ResponsiveContainer width="100%" height={200}>
+    <ChartCard>
+      <ChartHeader
+        title="Meetings by Participants"
+        actions={
+          <>
+            <ChartLegend items={legendItems} />
+            <Select
+              options={periodOptions}
+              value={chartPeriod}
+              onChange={setChartPeriod}
+              menuPlacement="bottom"
+              menuPosition="fixed"
+              isSearchable={false}
+            />
+          </>
+        }
+      />
+      <ResponsiveContainer width="100%" height={270}>
         <BarChart
           data={groupedData || []}
-          margin={{ right: 10, bottom: 10 }}
+          margin={{ top: 26, right: 20, bottom: 20, left: 4 }}
           barSize={17}
         >
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -159,6 +158,6 @@ export const ParticipantsDistributionChart = ({
           />
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </ChartCard>
   );
 };

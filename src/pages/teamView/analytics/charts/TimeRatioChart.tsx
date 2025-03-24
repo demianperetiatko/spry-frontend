@@ -19,8 +19,8 @@ import {
 } from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
-
-import styles from '../AnalyticsPage.module.scss';
+import { ChartCard } from 'components/ChartCard/ChartCard';
+import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 
 const chartColors = {
   current: '#000000',
@@ -75,20 +75,25 @@ export const TimeRatioChart = ({
   );
 
   return (
-    <div className={styles.smallChart}>
-      <div className={styles.chartHeader}>
-        <h3>Avg. Meetings Time Ratio</h3>
-        <Select
-          options={periodOptions}
-          value={chartPeriod}
-          onChange={setChartPeriod}
-          menuPlacement="bottom"
-          menuPosition="fixed"
-          isSearchable={false}
-        />
-      </div>
-      <ResponsiveContainer width="100%" height={200}>
-        <AreaChart data={groupedData || []} margin={{ right: 10, bottom: 10 }}>
+    <ChartCard>
+      <ChartHeader
+        title="Avg. Meetings Time Ratio"
+        actions={
+          <Select
+            options={periodOptions}
+            value={chartPeriod}
+            onChange={setChartPeriod}
+            menuPlacement="bottom"
+            menuPosition="fixed"
+            isSearchable={false}
+          />
+        }
+      />
+      <ResponsiveContainer width="100%" height={270}>
+        <AreaChart
+          data={groupedData || []}
+          margin={{ top: 26, right: 20, bottom: 20, left: 4 }}
+        >
           <CartesianGrid
             strokeDasharray="3 3"
             horizontal={true}
@@ -134,6 +139,6 @@ export const TimeRatioChart = ({
           />
         </AreaChart>
       </ResponsiveContainer>
-    </div>
+    </ChartCard>
   );
 };
