@@ -22,6 +22,7 @@ import { ParticipantsDistributionChart } from './charts/ParticipantsDistribution
 import { PageContainer, PageHeader } from 'components';
 import { TeamInsights } from './TeamInsights/TeamInsights';
 import { periodOptions } from './charts/chartHelpers';
+import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from './KPICard/KPICard.module.scss';
@@ -144,6 +145,27 @@ const AnalyticsPage = (): JSX.Element => {
     memberActivityQuery.isPending,
   ].some((isPending) => isPending);
 
+  const { showToasts } = useUpdatingToastSequentially(
+    [
+      {
+        text: 'Refreshing data... This may take a few seconds.',
+        type: 'info',
+        delay: 0,
+      },
+      {
+        text: 'Updating insights… Please wait.',
+        type: 'info',
+        delay: 1500,
+      },
+      {
+        text: 'Data refreshed',
+        type: 'success',
+        delay: 3000,
+      },
+    ],
+    { autoClose: 1500 },
+  );
+
   const handleRefresh = () => {
     teamsListQuery.refetch();
     kpiQuery.refetch();
@@ -151,6 +173,7 @@ const AnalyticsPage = (): JSX.Element => {
     timeRatioQuery.refetch();
     participantsDistributionQuery.refetch();
     memberActivityQuery.refetch();
+    showToasts();
   };
 
   return (
