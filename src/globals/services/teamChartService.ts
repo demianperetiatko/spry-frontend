@@ -192,7 +192,7 @@ export const teamChartService = {
     //     return Promise.resolve(mockRecurringMeetings);
     // }
 
-    return teamChartService.delay(2500).then(() => {
+    return teamChartService.delay(4500).then(() => {
       switch (insight_type) {
         case 'attendees':
           return mockTopAttendees;

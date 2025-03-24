@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { Select, Loading, Button } from 'components/forms';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { Select, Button } from 'components/forms';
 import { Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
@@ -74,6 +74,8 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
+
+  const isInitialLoadRef = useRef(true);
 
   useEffect(() => {
     if (teamsList?.[0] && !selectedTeam) {
@@ -163,8 +165,38 @@ const AnalyticsPage = (): JSX.Element => {
         delay: 3000,
       },
     ],
-    { autoClose: 1500 },
+    {
+      autoClose: 1500,
+      isCompleted: !isPending,
+    },
   );
+
+  useEffect(() => {
+    if (isPending && isInitialLoadRef.current) {
+      showToasts();
+      isInitialLoadRef.current = false;
+    }
+  }, [isPending, showToasts]);
+
+  const handleTeamChange = (
+    newTeam: {
+      label: string;
+      value: number;
+    } | null,
+  ) => {
+    setSelectedTeam(newTeam);
+    if (newTeam) {
+      showToasts();
+    }
+  };
+
+  const handleDateRangeChange = (newDateRange: {
+    label: string;
+    value: number;
+  }) => {
+    setDateRange(newDateRange);
+    showToasts();
+  };
 
   const handleRefresh = () => {
     teamsListQuery.refetch();
@@ -187,6 +219,7 @@ const AnalyticsPage = (): JSX.Element => {
               onClick={handleRefresh}
               icon={'RiLoopRightLine'}
               aria-label="Refresh data"
+              disabled={isPending}
             />
           </Tooltip>
         }
@@ -197,7 +230,7 @@ const AnalyticsPage = (): JSX.Element => {
             <Select
               options={teamOptions}
               value={selectedTeam}
-              onChange={setSelectedTeam}
+              onChange={handleTeamChange}
               placeholder="[Team name]"
               menuPlacement="bottom"
               menuPosition="fixed"
@@ -208,7 +241,7 @@ const AnalyticsPage = (): JSX.Element => {
             <Select
               options={dateRangeOptions}
               value={dateRange}
-              onChange={setDateRange}
+              onChange={handleDateRangeChange}
               menuPlacement="bottom"
               menuPosition="fixed"
               formatGroupLabel={() => null}
@@ -221,8 +254,6 @@ const AnalyticsPage = (): JSX.Element => {
           <div className={styles.emptyState}>
             <p>No team to view analytics</p>
           </div>
-        ) : isPending ? (
-          <Loading isLoading overlay={false} />
         ) : (
           <>
             <div className={styles.kpiGrid}>
