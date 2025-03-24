@@ -16,7 +16,7 @@ import {
   SortType,
   PeriodType,
 } from 'globals/services/teamChartService';
-import { TeamTimeAndCostChart } from './charts/TeamTimeAndCostChart';
+import { TeamTimeAndCostChart } from './charts/TimeAndCostChart/TimeAndCostChart';
 import { TimeRatioChart } from './charts/TimeRatioChart';
 import { ParticipantsDistributionChart } from './charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';

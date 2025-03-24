@@ -1,4 +1,3 @@
-import React from 'react';
 import { format, parseISO } from 'date-fns';
 import { PeriodType } from 'globals/services/teamChartService';
 
@@ -17,6 +16,17 @@ export type GroupedDataItem = {
 };
 
 type GroupedItemWithCount = GroupedDataItem & { count: number };
+
+export const getMondayOfWeek = (date: Date): string => {
+  const result = new Date(date);
+  const day = date.getDay();
+
+  const daysToMonday = day === 0 ? 1 : 1 - day;
+
+  result.setDate(date.getDate() + daysToMonday);
+
+  return result.toISOString().split('T')[0];
+};
 
 export const groupDataByPeriod = <T extends { date: string }>(
   data: T[],
@@ -44,11 +54,7 @@ export const groupDataByPeriod = <T extends { date: string }>(
           periodKey = format(date, 'yyyy-MM-dd');
           break;
         case 'weekly':
-          const weekStart = new Date(date);
-          weekStart.setDate(
-            date.getDate() - date.getDay() + (date.getDay() === 0 ? -6 : 1),
-          );
-          periodKey = format(weekStart, 'yyyy-MM-dd');
+          periodKey = getMondayOfWeek(date);
           break;
         case 'monthly':
           periodKey = format(date, 'yyyy-MM');
@@ -155,20 +161,9 @@ export const isCurrentPeriod = (
   switch (periodType) {
     case 'daily':
       return dateStr === today;
-    case 'weekly': {
-      const currentDay = currentDate.getDay() || 7;
-      const currentWeekStart = new Date(currentDate);
-      currentWeekStart.setDate(currentDate.getDate() - currentDay + 1);
-
-      const dataDay = dataDate.getDay() || 7;
-      const dataWeekStart = new Date(dataDate);
-      dataWeekStart.setDate(dataDate.getDate() - dataDay + 1);
-
-      return (
-        currentWeekStart.toISOString().split('T')[0] ===
-        dataWeekStart.toISOString().split('T')[0]
-      );
-    }
+    case 'weekly':
+      const mondayOfCurrentWeek = getMondayOfWeek(currentDate);
+      return mondayOfCurrentWeek === dateStr;
     case 'monthly':
       return (
         dataDate.getFullYear() === currentDate.getFullYear() &&
@@ -184,35 +179,19 @@ export const getCurrentPeriodDate = (
   periodType: PeriodType,
 ): string | null => {
   if (!data || data.length === 0) return null;
+
+  if (periodType === 'weekly') {
+    const mondayOfCurrentWeek = getMondayOfWeek(new Date());
+    const mondayItem = data.find((item) => item.date === mondayOfCurrentWeek);
+
+    if (mondayItem) {
+      return mondayItem.date;
+    }
+  }
+
   const currentPeriodItem = data.find((item) =>
     isCurrentPeriod(item.date, periodType),
   );
+
   return currentPeriodItem ? currentPeriodItem.date : null;
-};
-
-export const createCustomXAxisTick = (
-  periodType: PeriodType,
-  textColor: string,
-  currentColor: string,
-) => {
-  return (props: any) => {
-    const { x, y, payload } = props;
-    const isCurrentTickPeriod = isCurrentPeriod(payload.value, periodType);
-
-    return (
-      <g transform={`translate(${x},${y})`}>
-        <text
-          x={0}
-          y={0}
-          dy={16}
-          textAnchor="middle"
-          fill={isCurrentTickPeriod ? currentColor : textColor}
-          fontSize={12}
-          fontWeight={isCurrentTickPeriod ? 500 : 400}
-        >
-          {formatChartDate(payload.value, periodType)}
-        </text>
-      </g>
-    );
-  };
 };

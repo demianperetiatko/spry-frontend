@@ -14,7 +14,6 @@ import { useTeamParticipantsDistribution } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
-  createCustomXAxisTick,
   periodOptions,
 } from 'pages/teamView/analytics/charts/chartHelpers';
 import { ChartTooltip } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
@@ -25,8 +24,7 @@ import {
   ChartLegend,
   ChartLegendItem,
 } from 'components/ChartLegend/ChartLegend';
-
-import styles from '../AnalyticsPage.module.scss';
+import { ChartXAxisTick, CustomXAxisTickProps } from './ChartXAxisTick';
 
 const chartColors = {
   current: '#000000',
@@ -73,16 +71,6 @@ export const ParticipantsDistributionChart = ({
     [groupedData, chartPeriod.value],
   );
 
-  const CustomXAxisTick = useMemo(
-    () =>
-      createCustomXAxisTick(
-        chartPeriod.value,
-        chartColors.text,
-        chartColors.current,
-      ),
-    [chartPeriod.value],
-  );
-
   const legendItems: ChartLegendItem[] = [
     { label: '1:1', color: chartColors['1:1'] },
     { label: '3-5', color: chartColors['3-5'] },
@@ -116,7 +104,14 @@ export const ParticipantsDistributionChart = ({
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={<CustomXAxisTick />}
+            tick={(props: CustomXAxisTickProps) => (
+              <ChartXAxisTick
+                {...props}
+                periodType={chartPeriod.value}
+                textColor={chartColors.text}
+                currentColor={chartColors.current}
+              />
+            )}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
             height={28}

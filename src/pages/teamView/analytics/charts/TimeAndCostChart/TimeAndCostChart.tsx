@@ -18,10 +18,9 @@ import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
-  createCustomXAxisTick,
   periodOptions,
-} from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip/ChartTooltip';
+} from '../chartHelpers';
+import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
@@ -29,8 +28,9 @@ import {
   ChartLegend,
   ChartLegendItem,
 } from 'components/ChartLegend/ChartLegend';
+import { ChartXAxisTick, CustomXAxisTickProps } from '../ChartXAxisTick';
 
-import styles from '../AnalyticsPage.module.scss';
+import styles from './TimeAndCostChart.module.scss';
 
 const chartColors = {
   current: '#000000',
@@ -78,16 +78,6 @@ export const TeamTimeAndCostChart = ({
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
     [groupedData, chartPeriod.value],
-  );
-
-  const CustomXAxisTick = useMemo(
-    () =>
-      createCustomXAxisTick(
-        chartPeriod.value,
-        chartColors.text,
-        chartColors.current,
-      ),
-    [chartPeriod.value],
   );
 
   const TeamTimeAndCostCursor = (props: {
@@ -186,7 +176,14 @@ export const TeamTimeAndCostChart = ({
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={<CustomXAxisTick />}
+            tick={(props: CustomXAxisTickProps) => (
+              <ChartXAxisTick
+                {...props}
+                periodType={chartPeriod.value}
+                textColor={chartColors.text}
+                currentColor={chartColors.current}
+              />
+            )}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
             height={28}

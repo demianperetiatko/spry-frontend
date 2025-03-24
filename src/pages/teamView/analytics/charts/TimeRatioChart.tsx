@@ -14,13 +14,14 @@ import { useTeamTimeRatio } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
-  createCustomXAxisTick,
   periodOptions,
 } from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
 import { PeriodType } from 'globals/services/teamChartService';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
+import { ChartXAxisTick } from './ChartXAxisTick';
+import { CustomXAxisTickProps } from './ChartXAxisTick';
 
 const chartColors = {
   current: '#000000',
@@ -64,16 +65,6 @@ export const TimeRatioChart = ({
     [groupedData, chartPeriod.value],
   );
 
-  const CustomXAxisTick = useMemo(
-    () =>
-      createCustomXAxisTick(
-        chartPeriod.value,
-        chartColors.text,
-        chartColors.current,
-      ),
-    [chartPeriod.value],
-  );
-
   return (
     <ChartCard>
       <ChartHeader
@@ -101,7 +92,14 @@ export const TimeRatioChart = ({
           />
           <XAxis
             dataKey="date"
-            tick={<CustomXAxisTick />}
+            tick={(props: CustomXAxisTickProps) => (
+              <ChartXAxisTick
+                {...props}
+                periodType={chartPeriod.value}
+                textColor={chartColors.text}
+                currentColor={chartColors.current}
+              />
+            )}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
             height={28}
