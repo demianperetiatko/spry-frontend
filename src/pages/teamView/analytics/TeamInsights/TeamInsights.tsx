@@ -346,8 +346,12 @@ export const TeamInsights = ({
   );
 
   return (
-    <ChartCard>
-      <ChartHeader title="Insights:" actions={insightActions} />
+    <ChartCard className={styles.insights}>
+      <ChartHeader
+        title="Insights:"
+        actions={insightActions}
+        className={styles.insightsHeader}
+      />
       <div className={styles.insightsTable}>{renderDataTable()}</div>
     </ChartCard>
   );
