@@ -1,10 +1,12 @@
 import axios from 'axios';
 
 const getBaseUrl = () => {
-  if (import.meta.env.REACT_APP_ENV === 'production') {
-    return 'https://api.spryplan.com';
-  }
-  return 'http://localhost:8000';
+  console.log(import.meta.env.REACT_APP_ENV);
+  // if (import.meta.env.REACT_APP_ENV === 'production') {
+  //   return 'https://api.spryplan.com';
+  // }
+  // return 'http://localhost:8000';
+  return 'https://api.spryplan.com';
 };
 
 const apiClient = axios.create({

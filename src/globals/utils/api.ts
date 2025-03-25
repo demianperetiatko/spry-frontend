@@ -1,8 +1,9 @@
 const BACKEND_URL = (() => {
-  if (import.meta.env.REACT_APP_ENV === 'production') {
-    return 'https://api.spryplan.com';
-  }
-  return 'http://localhost:8000';
+  // if (import.meta.env.REACT_APP_ENV === 'production') {
+  //   return 'https://api.spryplan.com';
+  // }
+  // return 'http://localhost:8000';
+  return 'https://api.spryplan.com';
 })();
 
 const getHeaders = (): HeadersInit => {
