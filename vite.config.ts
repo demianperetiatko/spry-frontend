@@ -19,4 +19,7 @@ export default defineConfig({
       localsConvention: 'camelCase', // if you use camelCase in scss modules
     },
   },
+  build: {
+    outDir: 'build',
+  },
 });
