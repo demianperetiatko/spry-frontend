@@ -7,7 +7,6 @@ import {
 } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import LogInPage from 'pages/login/LogInPage';
 import SingUpPage from 'pages/login/SignUpPage';
 
@@ -33,6 +32,7 @@ import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
+import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,6 +1,5 @@
-@import 'src/styles/colors';
-@import 'src/styles/typography';
-// override toastify styles
+@use 'styles/colors' as *;
+@use 'styles/typography';
 
 .Toastify {
   .Toastify__toast-container {

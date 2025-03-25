@@ -1,5 +1,4 @@
-@import 'src/styles/colors';
-
+@use 'styles/colors' as *;
 .pageContainer {
   display: flex;
   flex-direction: column;

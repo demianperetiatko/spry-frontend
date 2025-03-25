@@ -1,5 +1,5 @@
-@import 'src/styles/colors';
-@import 'src/styles/typography';
+@use 'styles/colors' as *;
+@use 'styles/typography';
 
 .tooltip {
   background: none;
