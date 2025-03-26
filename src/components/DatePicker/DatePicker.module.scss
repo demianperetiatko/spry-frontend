@@ -233,8 +233,24 @@
       }
 
       &--today {
-        border: 1.5px solid $color-neutral-70;
-        border-radius: 6px;
+        position: relative;
+
+        &:before {
+          content: '';
+          z-index: 0;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 32px;
+          height: 30px;
+          border: 1px solid $color-neutral-70;
+          border-radius: 6px;
+        }
+
+        span {
+          z-index: 1;
+          position: relative;
+        }
       }
 
       &--outside-month {
