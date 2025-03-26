@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const getBaseUrl = () => {
-  if (process.env.REACT_APP_ENV === 'production') {
+  if (import.meta.env.VITE_APP_ENV === 'production') {
     return 'https://api.spryplan.com';
   }
   return 'http://localhost:8000';

@@ -7,12 +7,11 @@ import {
 } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import LogInPage from 'pages/login/LogInPage';
 import SingUpPage from 'pages/login/SignUpPage';
 
+import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
-import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
 import OverviewPage from 'pages/teamView/overview/OverviewPage';

@@ -1,4 +1,4 @@
-@import 'src/styles/colors';
+@use 'styles/colors' as *;
 
 $contentWidth: min(90%, 560px);
 

@@ -2,7 +2,7 @@ import React, { FC, MouseEventHandler, ReactNode } from 'react';
 import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
-import { ReactComponent as LoadingRipples } from 'assets/images/loadingRipples.svg';
+import LoadingRipples from 'assets/images/loadingRipples.svg?react';
 
 type DefaultProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 

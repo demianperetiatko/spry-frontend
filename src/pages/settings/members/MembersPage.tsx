@@ -157,7 +157,13 @@ export default function MembersPage() {
     inviteMembers,
     resendInvitation,
     costSettings,
-  ].some((q) => q.isPending);
+    editMember,
+  ].some((q) => {
+    if ('isRefetching' in q) {
+      return q.isRefetching || q.isPending;
+    }
+    return q.isPending;
+  });
 
   const costHeader = useMemo(() => {
     if (!costSettingsData?.cost_is_active) {
