@@ -1,5 +1,6 @@
 @use 'styles/colors' as *;
-@use 'styles/typography' as *;
+@use 'styles/typography';
+
 .customTooltip {
   background-color: $color-neutral-0;
   border: 1px solid $color-neutral-30;
