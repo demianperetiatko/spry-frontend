@@ -51,6 +51,13 @@ const dateRangeOptions: {
     ],
   },
   {
+    options: [
+      { label: 'Next 7 days', value: -7 },
+      { label: 'Next 14 days', value: -14 },
+      { label: 'Next 30 days', value: -30 },
+    ],
+  },
+  {
     options: [{ label: 'Custom period', value: 'custom' }],
   },
 ];
@@ -91,7 +98,7 @@ const getDateParams = (
       };
 
     default:
-      if (typeof dateRange.value === 'number' && dateRange.value > 0) {
+      if (typeof dateRange.value === 'number') {
         const startDate = subDays(today, dateRange.value);
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
@@ -311,6 +318,10 @@ const AnalyticsPage = (): JSX.Element => {
                   ...base,
                   width: '226px',
                 }),
+                menuList: (base) => ({
+                  ...base,
+                  maxHeight: '386px',
+                }),
               }}
             />
             {showDatePicker && (
@@ -318,8 +329,8 @@ const AnalyticsPage = (): JSX.Element => {
                 <DatePicker
                   onApply={handleCustomDateApply}
                   onCancel={() => setShowDatePicker(false)}
-                  initialStartDate={startDate || new Date()}
-                  initialEndDate={endDate || new Date()}
+                  initialStartDate={startDate ?? new Date()}
+                  initialEndDate={endDate ?? new Date()}
                 />
               </div>
             )}

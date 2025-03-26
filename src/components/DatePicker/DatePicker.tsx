@@ -1,7 +1,8 @@
-// DatePicker.jsx
 import React, { useState } from 'react';
 import { format, isSameDay } from 'date-fns';
-import ReactDatePicker from 'react-datepicker';
+import ReactDatePicker, {
+  DatePickerProps as ReactDatePickerProps,
+} from 'react-datepicker';
 import {
   RiCloseLine,
   RiArrowLeftSLine,
@@ -11,7 +12,7 @@ import { Button } from 'components/forms';
 
 import styles from './DatePicker.module.scss';
 
-type DatePickerProps = {
+type DatePickerProps = ReactDatePickerProps & {
   onApply: (startDate: Date, endDate: Date) => void;
   onCancel: () => void;
   initialStartDate?: Date;
@@ -23,6 +24,9 @@ const DatePicker = ({
   onCancel,
   initialStartDate = new Date(),
   initialEndDate = new Date(),
+  selectsMultiple,
+  selectsRange = true,
+  ...datePickerProps
 }: DatePickerProps) => {
   const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
@@ -36,6 +40,12 @@ const DatePicker = ({
     if (startDate) {
       onApply(startDate, endDate || startDate);
     }
+  };
+
+  const handleDateChange = (dates: [Date | null, Date | null]) => {
+    const [start, end] = dates;
+    setStartDate(start);
+    setEndDate(end);
   };
 
   return (
@@ -54,15 +64,12 @@ const DatePicker = ({
 
       <div className={styles.datePickerCalendarContainer}>
         <ReactDatePicker
+          {...datePickerProps}
           selected={startDate}
-          onChange={(dates) => {
-            const [start, end] = dates;
-            setStartDate(start);
-            setEndDate(end);
-          }}
+          onChange={handleDateChange}
           startDate={startDate}
           endDate={endDate}
-          selectsRange
+          selectsRange={selectsRange}
           inline
           monthsShown={2}
           renderDayContents={(day: number, date: Date): JSX.Element => {
