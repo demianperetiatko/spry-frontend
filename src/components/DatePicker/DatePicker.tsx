@@ -1,0 +1,110 @@
+// DatePicker.jsx
+import React, { useState } from 'react';
+import { format, isSameDay } from 'date-fns';
+import ReactDatePicker from 'react-datepicker';
+import {
+  RiCloseLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+} from '@remixicon/react';
+import { Button } from 'components/forms';
+
+import styles from './DatePicker.module.scss';
+
+type DatePickerProps = {
+  onApply: (startDate: Date, endDate: Date) => void;
+  onCancel: () => void;
+  initialStartDate?: Date;
+  initialEndDate?: Date;
+};
+
+const DatePicker = ({
+  onApply,
+  onCancel,
+  initialStartDate = new Date(),
+  initialEndDate = new Date(),
+}: DatePickerProps) => {
+  const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
+  const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
+
+  const formatDate = (date: Date | null) => {
+    if (!date) return '';
+    return format(date, 'MMM dd, yyyy');
+  };
+
+  const handleApply = () => {
+    if (startDate) {
+      onApply(startDate, endDate || startDate);
+    }
+  };
+
+  return (
+    <div className={styles.datePickerContainer}>
+      <div className={styles.datePickerHeader}>
+        <div className={styles.datePickerTitle}>Select custom period</div>
+        <Button
+          onClick={onCancel}
+          variant="tertiary"
+          size="small"
+          className={styles.datePickerCloseButton}
+        >
+          <RiCloseLine size={16} />
+        </Button>
+      </div>
+
+      <div className={styles.datePickerCalendarContainer}>
+        <ReactDatePicker
+          selected={startDate}
+          onChange={(dates) => {
+            const [start, end] = dates;
+            setStartDate(start);
+            setEndDate(end);
+          }}
+          startDate={startDate}
+          endDate={endDate}
+          selectsRange
+          inline
+          monthsShown={2}
+          renderDayContents={(day: number, date: Date): JSX.Element => {
+            return <span>{date.getDate()}</span>;
+          }}
+          formatWeekDay={(day) => day.slice(0, 2).toUpperCase()}
+          previousMonthButtonLabel={<RiArrowLeftSLine size={18} />}
+          nextMonthButtonLabel={<RiArrowRightSLine size={18} />}
+        />
+      </div>
+
+      <div className={styles.datePickerFooter}>
+        <div className={styles.selectedDateLabel}>
+          Selected period:{' '}
+          <span className={styles.selectedDateValue}>
+            {formatDate(startDate)}
+            {endDate && startDate && !isSameDay(startDate, endDate)
+              ? ` - ${formatDate(endDate)}`
+              : ''}
+          </span>
+        </div>
+        <div className={styles.buttonGroup}>
+          <Button
+            onClick={onCancel}
+            variant="secondary"
+            size="medium"
+            className={styles.cancelButton}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={handleApply}
+            variant="primary"
+            size="medium"
+            className={styles.applyButton}
+          >
+            Apply
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DatePicker;

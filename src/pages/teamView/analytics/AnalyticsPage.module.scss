@@ -6,8 +6,20 @@
   gap: 16px;
   margin-bottom: 24px;
 
-  .filterItem {
-    width: 200px;
+  .teamSelect {
+    width: 256px;
+  }
+
+  .datePickerSelect {
+    width: auto;
+    position: relative;
+  }
+
+  .datePickerWrapper {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
   }
 }
 

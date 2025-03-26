@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Select, Button } from 'components/forms';
-import { Tooltip } from 'components';
+import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
+import { format, startOfWeek, startOfMonth, subDays } from 'date-fns';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -27,47 +28,110 @@ import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequ
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from './KPICard/KPICard.module.scss';
 
-const dateRangeOptions = [
+type SelectOption<T> = {
+  label: string;
+  value: T;
+};
+
+const dateRangeOptions: {
+  label?: string;
+  options: SelectOption<number | string>[];
+}[] = [
+  {
+    options: [
+      { label: 'Current week', value: 'current_week' },
+      { label: 'Current month', value: 'current_month' },
+    ],
+  },
   {
     options: [
       { label: 'Last 7 days', value: 7 },
       { label: 'Last 14 days', value: 14 },
       { label: 'Last 30 days', value: 30 },
-      { label: 'Last 60 days', value: 60 },
-      { label: 'Last 90 days', value: 90 },
-      { label: 'Last 180 days', value: 180 },
-      { label: 'Last 365 days', value: 365 },
     ],
   },
   {
-    options: [
-      { label: 'Next 7 days', value: -7 },
-      { label: 'Next 14 days', value: -14 },
-      { label: 'Next 30 days', value: -30 },
-    ],
+    options: [{ label: 'Custom period', value: 'custom' }],
   },
 ];
 
+const getDateParams = (
+  dateRange: { label: string; value: number | string },
+  startDate?: Date | null,
+  endDate?: Date | null,
+) => {
+  const today = new Date();
+
+  switch (dateRange.value) {
+    case 'custom':
+      if (startDate && endDate) {
+        return {
+          start_date: format(startDate, 'yyyy-MM-dd'),
+          end_date: format(endDate, 'yyyy-MM-dd'),
+        };
+      } else {
+        return {
+          start_date: format(today, 'yyyy-MM-dd'),
+          end_date: format(today, 'yyyy-MM-dd'),
+        };
+      }
+
+    case 'current_week':
+      const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+      return {
+        start_date: format(weekStart, 'yyyy-MM-dd'),
+        end_date: format(today, 'yyyy-MM-dd'),
+      };
+
+    case 'current_month':
+      const monthStart = startOfMonth(today);
+      return {
+        start_date: format(monthStart, 'yyyy-MM-dd'),
+        end_date: format(today, 'yyyy-MM-dd'),
+      };
+
+    default:
+      if (typeof dateRange.value === 'number' && dateRange.value > 0) {
+        const startDate = subDays(today, dateRange.value);
+        return {
+          start_date: format(startDate, 'yyyy-MM-dd'),
+          end_date: format(today, 'yyyy-MM-dd'),
+        };
+      }
+
+      return {
+        start_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(today, 'yyyy-MM-dd'),
+      };
+  }
+};
+
+const formatDate = (date: Date | null) => {
+  if (!date) return '';
+  return format(date, 'MMM dd, yyyy');
+};
+
 const AnalyticsPage = (): JSX.Element => {
-  const [selectedTeam, setSelectedTeam] = useState<{
-    label: string;
-    value: number;
-  } | null>(null);
-  const [dateRange, setDateRange] = useState(dateRangeOptions[0].options[2]);
-  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<{
-    label: string;
-    value: PeriodType;
-  }>(periodOptions[1]);
+  const [selectedTeam, setSelectedTeam] = useState<SelectOption<number> | null>(
+    null,
+  );
+  const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
+    dateRangeOptions[0].options[0],
+  );
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
+    SelectOption<PeriodType>
+  >(periodOptions[1]);
 
-  const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<{
-    label: string;
-    value: PeriodType;
-  }>(periodOptions[1]);
+  const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
+    SelectOption<PeriodType>
+  >(periodOptions[1]);
 
-  const [participantsChartPeriod, setParticipantsChartPeriod] = useState<{
-    label: string;
-    value: PeriodType;
-  }>(periodOptions[1]);
+  const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
+    SelectOption<PeriodType>
+  >(periodOptions[1]);
 
   const [insightType, setInsightType] = useState<InsightType>('attendees');
   const [sortType, setSortType] = useState<SortType>('mostActive');
@@ -94,22 +158,8 @@ const AnalyticsPage = (): JSX.Element => {
   }, [teamsList]);
 
   const dateParams = useMemo(() => {
-    const endDate = new Date();
-    const startDate = new Date();
-
-    const days = Math.abs(dateRange.value);
-
-    if (dateRange.value >= 0) {
-      startDate.setDate(startDate.getDate() - days);
-    } else {
-      endDate.setDate(endDate.getDate() + days);
-    }
-
-    return {
-      start_date: startDate.toISOString().split('T')[0],
-      end_date: endDate.toISOString().split('T')[0],
-    };
-  }, [dateRange]);
+    return getDateParams(dateRange, startDate, endDate);
+  }, [dateRange, startDate, endDate]);
 
   const kpiQuery = useTeamKPI({
     team_id: selectedTeam?.value,
@@ -178,23 +228,33 @@ const AnalyticsPage = (): JSX.Element => {
     }
   }, [isPending, showToasts]);
 
-  const handleTeamChange = (
-    newTeam: {
-      label: string;
-      value: number;
-    } | null,
-  ) => {
+  const handleTeamChange = (newTeam: SelectOption<number> | null) => {
     setSelectedTeam(newTeam);
     if (newTeam) {
       showToasts();
     }
   };
 
-  const handleDateRangeChange = (newDateRange: {
-    label: string;
-    value: number;
-  }) => {
+  const handleDateRangeChange = (
+    newDateRange: SelectOption<number | string>,
+  ) => {
+    if (newDateRange.value === 'custom') {
+      setShowDatePicker(true);
+      return;
+    }
+
     setDateRange(newDateRange);
+    showToasts();
+  };
+
+  const handleCustomDateApply = (start: Date, end: Date) => {
+    setStartDate(start);
+    setEndDate(end);
+    setShowDatePicker(false);
+    setDateRange({
+      label: `${formatDate(start)} - ${formatDate(end)}`,
+      value: 'custom',
+    });
     showToasts();
   };
 
@@ -226,7 +286,7 @@ const AnalyticsPage = (): JSX.Element => {
       />
       <PageContainer>
         <div className={styles.filterRow}>
-          <div className={styles.filterItem}>
+          <div className={styles.teamSelect}>
             <Select
               options={teamOptions}
               value={selectedTeam}
@@ -237,7 +297,7 @@ const AnalyticsPage = (): JSX.Element => {
               isSearchable={false}
             />
           </div>
-          <div className={styles.filterItem}>
+          <div className={styles.datePickerSelect}>
             <Select
               options={dateRangeOptions}
               value={dateRange}
@@ -246,7 +306,23 @@ const AnalyticsPage = (): JSX.Element => {
               menuPosition="fixed"
               formatGroupLabel={() => null}
               isSearchable={false}
+              styles={{
+                menu: (base) => ({
+                  ...base,
+                  width: '226px',
+                }),
+              }}
             />
+            {showDatePicker && (
+              <div className={styles.datePickerWrapper}>
+                <DatePicker
+                  onApply={handleCustomDateApply}
+                  onCancel={() => setShowDatePicker(false)}
+                  initialStartDate={startDate || new Date()}
+                  initialEndDate={endDate || new Date()}
+                />
+              </div>
+            )}
           </div>
         </div>
 
