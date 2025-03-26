@@ -1,6 +1,6 @@
 import React from 'react';
 import { TooltipProps } from 'recharts';
-import { formatTooltipDate } from '../chartHelpers';
+import { formatChartDate } from '../chartHelpers';
 import styles from './ChartTooltip.module.scss';
 
 type ValueType = number | string | Array<number | string>;
@@ -22,7 +22,7 @@ export const ChartTooltip = ({
   valueFormatter = (value) => `${value}`,
 }: ChartTooltipProps) => {
   if (active && payload && payload.length) {
-    const dateLabel = formatTooltipDate(label || '', periodType);
+    const dateLabel = formatChartDate(label || '', periodType);
 
     return (
       <div className={styles.customTooltip}>

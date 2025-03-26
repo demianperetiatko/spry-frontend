@@ -83,7 +83,7 @@ export const TimeRatioChart = ({
       <ResponsiveContainer width="100%" height={270}>
         <AreaChart
           data={groupedData || []}
-          margin={{ top: 26, right: 20, bottom: 20, left: 4 }}
+          margin={{ top: 26, right: 20, bottom: 20, left: 0 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"

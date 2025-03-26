@@ -1,4 +1,11 @@
-import { format, parseISO } from 'date-fns';
+import {
+  format,
+  parseISO,
+  startOfWeek,
+  isSameDay,
+  isSameMonth,
+  isSameWeek,
+} from 'date-fns';
 import { PeriodType } from 'globals/services/teamChartService';
 
 export const periodOptions: {
@@ -18,14 +25,8 @@ export type GroupedDataItem = {
 type GroupedItemWithCount = GroupedDataItem & { count: number };
 
 export const getMondayOfWeek = (date: Date): string => {
-  const result = new Date(date);
-  const day = date.getDay();
-
-  const daysToMonday = day === 0 ? 1 : 1 - day;
-
-  result.setDate(date.getDate() + daysToMonday);
-
-  return result.toISOString().split('T')[0];
+  const monday = startOfWeek(date, { weekStartsOn: 1 });
+  return format(monday, 'yyyy-MM-dd');
 };
 
 export const groupDataByPeriod = <T extends { date: string }>(
@@ -126,49 +127,20 @@ export const formatChartDate = (dateStr: string, period: string): string => {
   }
 };
 
-export const formatTooltipDate = (dateStr: string, period: string): string => {
-  if (!dateStr) {
-    return '';
-  }
-  const date = parseISO(dateStr);
-  switch (period) {
-    case 'daily':
-      return format(date, 'MMM d, yyyy');
-    case 'weekly':
-      const weekEnd = new Date(date);
-      weekEnd.setDate(date.getDate() + 6);
-      return `${format(date, 'MMM d')} - ${format(weekEnd, 'MMM d, yyyy')}`;
-    case 'monthly':
-      return format(date, 'MMM yyyy');
-    default:
-      return dateStr;
-  }
-};
-
-export const getCurrentISODate = (): string => {
-  const date = new Date();
-  return date.toISOString().split('T')[0];
-};
-
 export const isCurrentPeriod = (
   dateStr: string,
   periodType: PeriodType,
 ): boolean => {
   const currentDate = new Date();
-  const dataDate = new Date(dateStr);
-  const today = getCurrentISODate();
+  const dataDate = parseISO(dateStr);
 
   switch (periodType) {
     case 'daily':
-      return dateStr === today;
+      return isSameDay(dataDate, currentDate);
     case 'weekly':
-      const mondayOfCurrentWeek = getMondayOfWeek(currentDate);
-      return mondayOfCurrentWeek === dateStr;
+      return isSameWeek(dataDate, currentDate, { weekStartsOn: 1 });
     case 'monthly':
-      return (
-        dataDate.getFullYear() === currentDate.getFullYear() &&
-        dataDate.getMonth() === currentDate.getMonth()
-      );
+      return isSameMonth(dataDate, currentDate);
     default:
       return false;
   }

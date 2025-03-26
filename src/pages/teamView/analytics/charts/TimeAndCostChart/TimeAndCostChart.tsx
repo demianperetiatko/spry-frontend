@@ -98,7 +98,7 @@ export const TeamTimeAndCostChart = ({
     return (
       <Rectangle
         x={x - columnWidth / 2}
-        y={0}
+        y={26}
         width={columnWidth}
         height={height}
         fill={chartColors.cursorFill}
