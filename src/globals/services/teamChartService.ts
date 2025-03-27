@@ -44,9 +44,7 @@ export type TimeRatioData = {
 
 export type ParticipantData = {
   date: string;
-  '1:1': number;
-  '3-5': number;
-  '6+': number;
+  [key: string]: string | number;
 };
 
 type TeamMember = {
