@@ -6,7 +6,8 @@ import {
   isSameMonth,
   isSameWeek,
 } from 'date-fns';
-import { PeriodType } from 'globals/services/teamChartService';
+
+export type PeriodType = 'daily' | 'weekly' | 'monthly';
 
 export const periodOptions: {
   label: string;

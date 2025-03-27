@@ -34,6 +34,7 @@ import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import OrganizationPage from 'pages/organization/OrganizationPage';
 import AnalyticsPage from 'pages/teamView/analytics/AnalyticsPage';
+import PersonalAnalyticsPage from 'pages/teamView/analytics/personal/PersonalAnalyticsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -106,8 +107,8 @@ const router = createBrowserRouter([
             element: <FeedbackLoop />,
           },
           {
-            path: 'personal-view',
-            element: <PersonalView />,
+            path: 'personal-analytics',
+            element: <PersonalAnalyticsPage />,
           },
           {
             path: 'settings',

@@ -10,14 +10,13 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { Select } from 'components/forms';
-import { useTeamParticipantsDistribution } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   periodOptions,
+  PeriodType,
 } from 'pages/teamView/analytics/charts/chartHelpers';
 import { ChartTooltip } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
-import { PeriodType } from 'globals/services/teamChartService';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import {
@@ -40,51 +39,36 @@ const chartColors = {
 
 const DEFAULT_PARTICIPANT_CATEGORIES = ['1:1', '3-5', '>5'];
 
-type ParticipantsDistributionChartProps = {
-  teamId: number;
-  dateParams: {
-    start_date: string;
-    end_date: string;
-  };
+type ParticipantsDistributionChartProps<T extends { date: string }> = {
+  data: T[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
+  title?: React.ReactNode;
 };
 
-export const ParticipantsDistributionChart = ({
-  teamId,
-  dateParams,
+export const ParticipantsDistributionChart = <T extends { date: string }>({
+  data,
   chartPeriod,
   setChartPeriod,
-}: ParticipantsDistributionChartProps) => {
-  const participantsDistributionQuery = useTeamParticipantsDistribution({
-    team_id: teamId,
-    ...dateParams,
-  });
-
+  title,
+}: ParticipantsDistributionChartProps<T>) => {
   const participantCategories = useMemo(() => {
-    if (
-      !participantsDistributionQuery.data ||
-      participantsDistributionQuery.data.length === 0
-    ) {
+    if (!data || data.length === 0) {
       return DEFAULT_PARTICIPANT_CATEGORIES;
     }
 
-    const firstItem = participantsDistributionQuery.data[0];
+    const firstItem = data[0];
     return Object.keys(firstItem).filter((key) => key !== 'date');
-  }, [participantsDistributionQuery.data]);
+  }, [data]);
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
-      participantsDistributionQuery.data || [],
+      data || [],
       chartPeriod.value,
       participantCategories,
       [],
     );
-  }, [
-    participantsDistributionQuery.data,
-    chartPeriod.value,
-    participantCategories,
-  ]);
+  }, [data, chartPeriod.value, participantCategories]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -103,7 +87,7 @@ export const ParticipantsDistributionChart = ({
   return (
     <ChartCard>
       <ChartHeader
-        title="Meetings by Participants"
+        title={title}
         actions={
           <>
             <ChartLegend items={legendItems} />

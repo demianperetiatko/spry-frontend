@@ -1,0 +1,13 @@
+@use 'styles/colors' as *;
+
+.insights {
+  .insightsHeader {
+    justify-content: space-between;
+  }
+
+  .insightsTable {
+    min-height: 270px;
+    max-height: 270px;
+    overflow-y: scroll;
+  }
+}

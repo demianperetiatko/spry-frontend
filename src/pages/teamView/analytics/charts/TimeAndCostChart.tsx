@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   XAxis,
   YAxis,
@@ -13,24 +13,22 @@ import {
   TooltipProps,
 } from 'recharts';
 import { Select } from 'components/forms';
-import { Tabs } from 'components/navigation';
-import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   periodOptions,
-} from '../chartHelpers';
-import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
-import { PeriodType } from 'globals/services/teamChartService';
+  PeriodType,
+} from './chartHelpers';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
+import { TimeAndCostData } from 'globals/services/teamChartService';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import {
   ChartLegend,
   ChartLegendItem,
 } from 'components/ChartLegend/ChartLegend';
-import { ChartXAxisTick, CustomXAxisTickProps } from '../ChartXAxisTick';
-
-import styles from './TimeAndCostChart.module.scss';
+import { ChartXAxisTick, CustomXAxisTickProps } from './ChartXAxisTick';
+import { PersonalTimeAndCostData } from 'globals/services/personalChartService';
 
 const chartColors = {
   current: '#000000',
@@ -44,36 +42,28 @@ const chartColors = {
 };
 
 type TeamTimeAndCostChartProps = {
-  teamId: number;
-  dateParams: {
-    start_date: string;
-    end_date: string;
-  };
+  data: TimeAndCostData[] | PersonalTimeAndCostData[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
+  title?: React.ReactNode;
+  mode: 'time' | 'cost';
 };
 
 export const TeamTimeAndCostChart = ({
-  teamId,
-  dateParams,
+  data,
   chartPeriod,
   setChartPeriod,
+  title,
+  mode,
 }: TeamTimeAndCostChartProps) => {
-  const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
-
-  const timeAndCostQuery = useTeamTimeAndCost({
-    team_id: teamId,
-    ...dateParams,
-  });
-
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
-      timeAndCostQuery.data || [],
+      data || [],
       chartPeriod.value,
       ['recurring', 'one-time'],
       ['avgTimePerMember', 'avgCostPerMember'],
     );
-  }, [timeAndCostQuery.data, chartPeriod.value]);
+  }, [data, chartPeriod.value]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -131,39 +121,18 @@ export const TeamTimeAndCostChart = ({
   return (
     <ChartCard>
       <ChartHeader
-        className={styles.timeAndCostChartHeader}
-        title={
-          <Tabs
-            tabs={[
-              {
-                label: 'Time',
-                onClick: () => setActiveChartTab('time'),
-                isActive: activeChartTab === 'time',
-              },
-              {
-                label: 'Cost',
-                onClick: () => setActiveChartTab('cost'),
-                isActive: activeChartTab === 'cost',
-              },
-            ]}
-          />
-        }
+        title={title}
         actions={
           <>
-            <ChartLegend
-              items={legendItems}
-              className={styles.timeAndCostChartLegend}
+            <ChartLegend items={legendItems} />
+            <Select
+              options={periodOptions}
+              value={chartPeriod}
+              onChange={setChartPeriod}
+              menuPlacement="bottom"
+              menuPosition="fixed"
+              isSearchable={false}
             />
-            <div className={styles.timeAndCostPeriodSelector}>
-              <Select
-                options={periodOptions}
-                value={chartPeriod}
-                onChange={setChartPeriod}
-                menuPlacement="bottom"
-                menuPosition="fixed"
-                isSearchable={false}
-              />
-            </div>
           </>
         }
       />
@@ -204,7 +173,7 @@ export const TeamTimeAndCostChart = ({
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={(value) =>
-              activeChartTab === 'time' ? `${value}h` : `$${value}`
+              mode === 'time' ? `${value}h` : `$${value}`
             }
             width={30}
           />
@@ -234,7 +203,7 @@ export const TeamTimeAndCostChart = ({
             fill={chartColors.oneTime}
             radius={[2, 2, 0, 0]}
           />
-          {activeChartTab === 'time' ? (
+          {mode === 'time' ? (
             <Area
               type="linear"
               dataKey="avgTimePerMember"

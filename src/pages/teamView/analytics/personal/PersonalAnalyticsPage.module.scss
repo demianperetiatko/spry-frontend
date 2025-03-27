@@ -1,0 +1,45 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.filterRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .memberSelect {
+    width: 256px;
+  }
+
+  .datePickerSelect {
+    width: auto;
+    position: relative;
+  }
+
+  .datePickerWrapper {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
+  }
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(224px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .kpiCard {
+    min-width: 224px;
+  }
+}
+
+.smallChartsRow {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  .smallChart {
+    flex: 1;
+  }
+}

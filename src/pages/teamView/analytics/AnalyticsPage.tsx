@@ -3,7 +3,14 @@ import { Select, Button } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
-import { format, startOfWeek, startOfMonth, subDays } from 'date-fns';
+import {
+  format,
+  startOfWeek,
+  startOfMonth,
+  subDays,
+  endOfMonth,
+  endOfWeek,
+} from 'date-fns';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -13,11 +20,12 @@ import {
 } from 'globals/hooks/useTeamChart';
 import { KPICard } from './KPICard/KPICard';
 import {
-  InsightType,
-  SortType,
-  PeriodType,
+  TeamInsightType,
+  TeamSortType,
+  TeamPeriodType,
+  TeamParticipantDistributionData,
 } from 'globals/services/teamChartService';
-import { TeamTimeAndCostChart } from './charts/TimeAndCostChart/TimeAndCostChart';
+import { TeamTimeAndCostChart } from './charts/TimeAndCostChart';
 import { TimeRatioChart } from './charts/TimeRatioChart';
 import { ParticipantsDistributionChart } from './charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
@@ -27,6 +35,7 @@ import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequ
 
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from './KPICard/KPICard.module.scss';
+import { Tabs } from 'components/navigation';
 
 type SelectOption<T> = {
   label: string;
@@ -85,16 +94,18 @@ const getDateParams = (
 
     case 'current_week':
       const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+      const weekEnd = endOfWeek(weekStart, { weekStartsOn: 1 });
       return {
         start_date: format(weekStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(weekEnd, 'yyyy-MM-dd'),
       };
 
     case 'current_month':
       const monthStart = startOfMonth(today);
+      const monthEnd = endOfMonth(today);
       return {
         start_date: format(monthStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(monthEnd, 'yyyy-MM-dd'),
       };
 
     default:
@@ -123,25 +134,26 @@ const AnalyticsPage = (): JSX.Element => {
     null,
   );
   const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
-    dateRangeOptions[0].options[0],
+    dateRangeOptions[0].options[1],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
-    SelectOption<PeriodType>
-  >(periodOptions[1]);
+    SelectOption<TeamPeriodType>
+  >(periodOptions[0]);
 
   const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
-    SelectOption<PeriodType>
-  >(periodOptions[1]);
+    SelectOption<TeamPeriodType>
+  >(periodOptions[0]);
 
   const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
-    SelectOption<PeriodType>
-  >(periodOptions[1]);
+    SelectOption<TeamPeriodType>
+  >(periodOptions[0]);
 
-  const [insightType, setInsightType] = useState<InsightType>('attendees');
-  const [sortType, setSortType] = useState<SortType>('mostActive');
+  const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
+  const [sortType, setSortType] = useState<TeamSortType>('mostActive');
+  const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
@@ -168,7 +180,7 @@ const AnalyticsPage = (): JSX.Element => {
     return getDateParams(dateRange, startDate, endDate);
   }, [dateRange, startDate, endDate]);
 
-  const kpiQuery = useTeamKPI({
+  const teamKpiQuery = useTeamKPI({
     team_id: selectedTeam?.value,
     ...dateParams,
   });
@@ -178,17 +190,17 @@ const AnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
-  const timeRatioQuery = useTeamTimeRatio({
+  const teamTimeRatioQuery = useTeamTimeRatio({
     team_id: selectedTeam?.value,
     ...dateParams,
   });
 
-  const participantsDistributionQuery = useTeamParticipantsDistribution({
+  const teamParticipantsDistributionQuery = useTeamParticipantsDistribution({
     team_id: selectedTeam?.value,
     ...dateParams,
   });
 
-  const memberActivityQuery = useTeamMemberActivity({
+  const teamMemberActivityQuery = useTeamMemberActivity({
     team_id: selectedTeam?.value,
     insight_type: insightType,
     sort_type: sortType,
@@ -197,11 +209,11 @@ const AnalyticsPage = (): JSX.Element => {
 
   const isPending = [
     teamsListQuery.isPending,
-    kpiQuery.isPending,
+    teamKpiQuery.isPending,
     timeAndCostQuery.isPending,
-    timeRatioQuery.isPending,
-    participantsDistributionQuery.isPending,
-    memberActivityQuery.isPending,
+    teamTimeRatioQuery.isPending,
+    teamParticipantsDistributionQuery.isPending,
+    teamMemberActivityQuery.isPending,
   ].some((isPending) => isPending);
 
   const { showToasts } = useUpdatingToastSequentially(
@@ -267,11 +279,11 @@ const AnalyticsPage = (): JSX.Element => {
 
   const handleRefresh = () => {
     teamsListQuery.refetch();
-    kpiQuery.refetch();
+    teamKpiQuery.refetch();
     timeAndCostQuery.refetch();
-    timeRatioQuery.refetch();
-    participantsDistributionQuery.refetch();
-    memberActivityQuery.refetch();
+    teamTimeRatioQuery.refetch();
+    teamParticipantsDistributionQuery.refetch();
+    teamMemberActivityQuery.refetch();
     showToasts();
   };
 
@@ -344,7 +356,7 @@ const AnalyticsPage = (): JSX.Element => {
         ) : (
           <>
             <div className={styles.kpiGrid}>
-              {(kpiQuery.data || []).map((kpi) => (
+              {(teamKpiQuery.data || []).map((kpi) => (
                 <KPICard
                   key={kpi.name}
                   title={kpi.title}
@@ -366,26 +378,43 @@ const AnalyticsPage = (): JSX.Element => {
 
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
-                teamId={selectedTeam.value}
-                dateParams={dateParams}
+                data={timeAndCostQuery.data || []}
+                mode={activeChartTab}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
+                title={
+                  <Tabs
+                    className={styles.timeCostTabs}
+                    tabs={[
+                      {
+                        label: 'Time',
+                        onClick: () => setActiveChartTab('time'),
+                        isActive: activeChartTab === 'time',
+                      },
+                      {
+                        label: 'Cost',
+                        onClick: () => setActiveChartTab('cost'),
+                        isActive: activeChartTab === 'cost',
+                      },
+                    ]}
+                  />
+                }
               />
             </div>
 
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
                 <TimeRatioChart
-                  teamId={selectedTeam.value}
-                  dateParams={dateParams}
+                  data={teamTimeRatioQuery.data || []}
+                  title="Avg. Meetings Time Ratio"
                   chartPeriod={timeRatioChartPeriod}
                   setChartPeriod={setTimeRatioChartPeriod}
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionChart
-                  teamId={selectedTeam.value}
-                  dateParams={dateParams}
+                <ParticipantsDistributionChart<TeamParticipantDistributionData>
+                  data={teamParticipantsDistributionQuery.data || []}
+                  title="Meetings by Participants"
                   chartPeriod={participantsChartPeriod}
                   setChartPeriod={setParticipantsChartPeriod}
                 />
@@ -393,12 +422,13 @@ const AnalyticsPage = (): JSX.Element => {
             </div>
 
             <TeamInsights
-              teamId={selectedTeam.value}
-              dateParams={dateParams}
+              data={teamMemberActivityQuery.data || []}
+              title="Insights:"
               insightType={insightType}
               setInsightType={setInsightType}
               sortType={sortType}
               setSortType={setSortType}
+              isLoading={teamMemberActivityQuery.isPending}
             />
           </>
         )}

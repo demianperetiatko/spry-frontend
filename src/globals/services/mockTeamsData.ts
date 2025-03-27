@@ -1,7 +1,7 @@
 import {
   TeamKPI,
-  TimeRatioData,
-  ParticipantData,
+  TeamTimeRatioData,
+  TeamParticipantDistributionData,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightCollaboration,
@@ -62,7 +62,7 @@ export const mockChartData: TimeAndCostData[] = [
   },
 ];
 
-export const mockMeetingsTimeRatioData: TimeRatioData[] = [
+export const mockMeetingsTimeRatioData: TeamTimeRatioData[] = [
   { date: 'Jun 17 - Jun 23', ratio: 10 },
   { date: 'Jun 24 - Jun 30', ratio: 30 },
   { date: 'Jul 1 - Jul 7', ratio: 15 },
@@ -70,7 +70,7 @@ export const mockMeetingsTimeRatioData: TimeRatioData[] = [
   { date: 'Jul 15 - Jul 16', ratio: 27 },
 ];
 
-export const mockMeetingsByParticipantsData: ParticipantData[] = [
+export const mockMeetingsByParticipantsData: TeamParticipantDistributionData[] = [
   { date: 'Jun 17 - Jun 23', '1:1': 2, '3-5': 3, '6+': 1 },
   { date: 'Jun 24 - Jun 30', '1:1': 3, '3-5': 2, '6+': 1 },
   { date: 'Jul 1 - Jul 7', '1:1': 2, '3-5': 3, '6+': 1 },
@@ -86,7 +86,7 @@ export const mockTopAttendees: TeamInsightAttendees[] = [
       email: 'demian1@gmail.com',
       photo_url: null,
     },
-    time_on_meetings: 123,
+    time_on_meetings: 125,
     meetings_cost: 550,
     meetings_time_ratio: 0.35,
   },
@@ -97,7 +97,7 @@ export const mockTopAttendees: TeamInsightAttendees[] = [
       email: 'demian2@gmail.com',
       photo_url: null,
     },
-    time_on_meetings: 73,
+    time_on_meetings: 85,
     meetings_cost: 320,
     meetings_time_ratio: 0.25,
   },
@@ -108,7 +108,7 @@ export const mockTopAttendees: TeamInsightAttendees[] = [
       email: 'demian3@gmail.com',
       photo_url: null,
     },
-    time_on_meetings: 63,
+    time_on_meetings: 65,
     meetings_cost: 280,
     meetings_time_ratio: 0.22,
   },
@@ -119,7 +119,7 @@ export const mockTopAttendees: TeamInsightAttendees[] = [
       email: 'demian4@gmail.com',
       photo_url: null,
     },
-    time_on_meetings: 13,
+    time_on_meetings: 15,
     meetings_cost: 120,
     meetings_time_ratio: 0.08,
   },
@@ -130,7 +130,7 @@ export const mockTopAttendees: TeamInsightAttendees[] = [
       email: 'demian5@gmail.com',
       photo_url: null,
     },
-    time_on_meetings: 123,
+    time_on_meetings: 125,
     meetings_cost: 550,
     meetings_time_ratio: 0.35,
   },
