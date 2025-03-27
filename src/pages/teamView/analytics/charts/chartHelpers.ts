@@ -2,6 +2,7 @@ import {
   format,
   parseISO,
   startOfWeek,
+  endOfWeek,
   isSameDay,
   isSameMonth,
   isSameWeek,
@@ -29,7 +30,9 @@ export const getMondayOfWeek = (date: Date): string => {
   return format(monday, 'yyyy-MM-dd');
 };
 
-export const groupDataByPeriod = <T extends { date: string }>(
+export const groupDataByPeriod = <
+  T extends { date: string; [key: string]: any },
+>(
   data: T[],
   period: 'daily' | 'weekly' | 'monthly',
   aggregateFields: string[],
@@ -46,55 +49,47 @@ export const groupDataByPeriod = <T extends { date: string }>(
   const grouped: Record<string, GroupedItemWithCount> = {};
 
   data.forEach((item) => {
-    try {
-      const date = parseISO(item.date);
-      let periodKey = '';
+    if (!item.date) return;
 
-      switch (period) {
-        case 'daily':
-          periodKey = format(date, 'yyyy-MM-dd');
-          break;
-        case 'weekly':
-          periodKey = getMondayOfWeek(date);
-          break;
-        case 'monthly':
-          periodKey = format(date, 'yyyy-MM');
-          break;
-        default:
-          periodKey = item.date;
-      }
+    const date = parseISO(item.date);
+    if (isNaN(date.getTime())) return;
 
-      if (!grouped[periodKey]) {
-        const newItem: GroupedItemWithCount = { date: periodKey, count: 0 };
+    let periodKey = '';
 
-        aggregateFields.forEach((field) => {
-          newItem[field] = 0;
-        });
-
-        averageFields.forEach((field) => {
-          newItem[field] = 0;
-        });
-
-        grouped[periodKey] = newItem;
-      }
-
-      const current = grouped[periodKey];
-
-      aggregateFields.forEach((field) => {
-        current[field] += item[field] || 0;
-      });
-
-      averageFields.forEach((field) => {
-        current[field] += item[field] || 0;
-      });
-
-      current.count += 1;
-    } catch (error) {
-      console.error('Error grouping data:', error);
+    switch (period) {
+      case 'daily':
+        periodKey = format(date, 'yyyy-MM-dd');
+        break;
+      case 'weekly':
+        periodKey = getMondayOfWeek(date);
+        break;
+      case 'monthly':
+        periodKey = format(date, 'yyyy-MM');
+        break;
+      default:
+        periodKey = item.date;
     }
+
+    if (!grouped[periodKey]) {
+      const newItem: GroupedItemWithCount = { date: periodKey, count: 0 };
+
+      [...aggregateFields, ...averageFields].forEach((field) => {
+        newItem[field] = 0;
+      });
+
+      grouped[periodKey] = newItem;
+    }
+
+    const current = grouped[periodKey];
+    current.count += 1;
+
+    [...aggregateFields, ...averageFields].forEach((field) => {
+      const value = Number(item[field]) || 0;
+      current[field] = Number(current[field]) + value;
+    });
   });
 
-  return Array.from(Object.values(grouped))
+  return Object.values(grouped)
     .map((item) => {
       if (item.count > 1) {
         averageFields.forEach((field) => {
@@ -117,8 +112,7 @@ export const formatChartDate = (dateStr: string, period: string): string => {
     case 'daily':
       return format(date, 'MMM d, yyyy');
     case 'weekly':
-      const weekEnd = new Date(date);
-      weekEnd.setDate(date.getDate() + 6);
+      const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
       return `${format(date, 'MMM d')} - ${format(weekEnd, 'MMM d')}`;
     case 'monthly':
       return format(date, 'MMM yyyy');
@@ -131,8 +125,12 @@ export const isCurrentPeriod = (
   dateStr: string,
   periodType: PeriodType,
 ): boolean => {
-  const currentDate = new Date();
+  if (!dateStr) return false;
+
   const dataDate = parseISO(dateStr);
+  if (isNaN(dataDate.getTime())) return false;
+
+  const currentDate = new Date();
 
   switch (periodType) {
     case 'daily':
