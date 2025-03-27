@@ -50,14 +50,14 @@ const DatePicker = ({
     setEndDate(end);
   };
 
-  const nextMonth = () => {
+  const handleNextMonth = () => {
     if (datePickerRef.current && datePickerRef.current.calendar) {
       datePickerRef.current.calendar.increaseMonth();
       datePickerRef.current.calendar.increaseMonth();
     }
   };
 
-  const prevMonth = () => {
+  const handlePrevMonth = () => {
     if (datePickerRef.current && datePickerRef.current.calendar) {
       datePickerRef.current.calendar.decreaseMonth();
       datePickerRef.current.calendar.decreaseMonth();
@@ -92,7 +92,7 @@ const DatePicker = ({
         <div className={styles.datePickerNavigation} ref={navigationRef}>
           <Button
             className={styles.datePickerNavigationPrev}
-            onClick={prevMonth}
+            onClick={handlePrevMonth}
             variant="tertiary"
             size="small"
           >
@@ -100,7 +100,7 @@ const DatePicker = ({
           </Button>
           <Button
             className={styles.datePickerNavigationNext}
-            onClick={nextMonth}
+            onClick={handleNextMonth}
             variant="tertiary"
             size="small"
           >

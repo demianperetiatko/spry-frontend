@@ -3,7 +3,14 @@ import { Select, Button } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
-import { format, startOfWeek, startOfMonth, subDays } from 'date-fns';
+import {
+  format,
+  startOfWeek,
+  startOfMonth,
+  subDays,
+  endOfWeek,
+  endOfMonth,
+} from 'date-fns';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -85,16 +92,18 @@ const getDateParams = (
 
     case 'current_week':
       const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+      const weekEnd = endOfWeek(weekStart, { weekStartsOn: 1 });
       return {
         start_date: format(weekStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(weekEnd, 'yyyy-MM-dd'),
       };
 
     case 'current_month':
       const monthStart = startOfMonth(today);
+      const monthEnd = endOfMonth(today);
       return {
         start_date: format(monthStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(monthEnd, 'yyyy-MM-dd'),
       };
 
     default:
