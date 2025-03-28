@@ -26,7 +26,7 @@ import { periodOptions } from '../charts/chartHelpers';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 
 import styles from './AnalyticsPage.module.scss';
-import kpiStyles from './KPICard/KPICard.module.scss';
+import kpiStyles from '../KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
 import {
   dateRangeOptions,

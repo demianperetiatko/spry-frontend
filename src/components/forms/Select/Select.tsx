@@ -42,6 +42,7 @@ const Select = <T extends string | number>({
           classNames(styles.option, isSelected && styles.selected),
       }}
       {...props}
+      options={options}
       components={{
         IndicatorSeparator: null,
         Option: DefaultOption,
