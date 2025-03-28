@@ -5,11 +5,20 @@ import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption, { DefaultOptionProps } from './DefaultOption';
 
-type SelectProps = React.ComponentProps<typeof ReactSelect> & {
+type SelectProps<T> = React.ComponentProps<typeof ReactSelect> & {
   isError?: boolean;
+  options: SelectOption<T>[] | { label?: string; options: SelectOption<T>[] }[];
 };
 
-const Select = (props: SelectProps) => {
+export type SelectOption<T> = {
+  label: string;
+  value: T;
+};
+
+const Select = <T extends string | number>({
+  options,
+  ...props
+}: SelectProps<T>) => {
   return (
     <ReactSelect
       classNames={{

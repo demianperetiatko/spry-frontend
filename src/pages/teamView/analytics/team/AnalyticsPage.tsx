@@ -1,16 +1,8 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Select, Button } from 'components/forms';
+import { Select, Button, type SelectOption } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
-import {
-  format,
-  startOfWeek,
-  startOfMonth,
-  subDays,
-  endOfMonth,
-  endOfWeek,
-} from 'date-fns';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -18,116 +10,29 @@ import {
   useTeamParticipantsDistribution,
   useTeamMemberActivity,
 } from 'globals/hooks/useTeamChart';
-import { KPICard } from './KPICard/KPICard';
+import { KPICard } from '../KPICard/KPICard';
 import {
   TeamInsightType,
   TeamSortType,
   TeamPeriodType,
   TeamParticipantDistributionData,
 } from 'globals/services/teamChartService';
-import { TeamTimeAndCostChart } from './charts/TimeAndCostChart';
-import { TimeRatioChart } from './charts/TimeRatioChart';
-import { ParticipantsDistributionChart } from './charts/ParticipantsDistributionChart';
+import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
+import { TimeRatioChart } from '../charts/TimeRatioChart';
+import { ParticipantsDistributionChart } from '../charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
 import { TeamInsights } from './TeamInsights/TeamInsights';
-import { periodOptions } from './charts/chartHelpers';
+import { periodOptions } from '../charts/chartHelpers';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from './KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
-
-type SelectOption<T> = {
-  label: string;
-  value: T;
-};
-
-const dateRangeOptions: {
-  label?: string;
-  options: SelectOption<number | string>[];
-}[] = [
-  {
-    options: [
-      { label: 'Current week', value: 'current_week' },
-      { label: 'Current month', value: 'current_month' },
-    ],
-  },
-  {
-    options: [
-      { label: 'Last 7 days', value: 7 },
-      { label: 'Last 14 days', value: 14 },
-      { label: 'Last 30 days', value: 30 },
-    ],
-  },
-  {
-    options: [
-      { label: 'Next 7 days', value: -7 },
-      { label: 'Next 14 days', value: -14 },
-      { label: 'Next 30 days', value: -30 },
-    ],
-  },
-  {
-    options: [{ label: 'Custom period', value: 'custom' }],
-  },
-];
-
-const getDateParams = (
-  dateRange: { label: string; value: number | string },
-  startDate?: Date | null,
-  endDate?: Date | null,
-) => {
-  const today = new Date();
-
-  switch (dateRange.value) {
-    case 'custom':
-      if (startDate && endDate) {
-        return {
-          start_date: format(startDate, 'yyyy-MM-dd'),
-          end_date: format(endDate, 'yyyy-MM-dd'),
-        };
-      } else {
-        return {
-          start_date: format(today, 'yyyy-MM-dd'),
-          end_date: format(today, 'yyyy-MM-dd'),
-        };
-      }
-
-    case 'current_week':
-      const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-      const weekEnd = endOfWeek(weekStart, { weekStartsOn: 1 });
-      return {
-        start_date: format(weekStart, 'yyyy-MM-dd'),
-        end_date: format(weekEnd, 'yyyy-MM-dd'),
-      };
-
-    case 'current_month':
-      const monthStart = startOfMonth(today);
-      const monthEnd = endOfMonth(today);
-      return {
-        start_date: format(monthStart, 'yyyy-MM-dd'),
-        end_date: format(monthEnd, 'yyyy-MM-dd'),
-      };
-
-    default:
-      if (typeof dateRange.value === 'number') {
-        const startDate = subDays(today, dateRange.value);
-        return {
-          start_date: format(startDate, 'yyyy-MM-dd'),
-          end_date: format(today, 'yyyy-MM-dd'),
-        };
-      }
-
-      return {
-        start_date: format(today, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
-      };
-  }
-};
-
-const formatDate = (date: Date | null) => {
-  if (!date) return '';
-  return format(date, 'MMM dd, yyyy');
-};
+import {
+  dateRangeOptions,
+  formatDate,
+  getDateParams,
+} from '../dateRangeHelpers';
 
 const AnalyticsPage = (): JSX.Element => {
   const [selectedTeam, setSelectedTeam] = useState<SelectOption<number> | null>(
@@ -161,7 +66,7 @@ const AnalyticsPage = (): JSX.Element => {
   const isInitialLoadRef = useRef(true);
 
   useEffect(() => {
-    if (teamsList?.[0] && !selectedTeam) {
+    if (teamsList[0] && !selectedTeam) {
       setSelectedTeam({
         label: teamsList[0].name,
         value: teamsList[0].id,

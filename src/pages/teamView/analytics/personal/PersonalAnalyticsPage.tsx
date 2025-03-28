@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Select, Button } from 'components/forms';
+import { Select, Button, type SelectOption } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
-import { format, startOfWeek, startOfMonth, subDays } from 'date-fns';
 import { KPICard } from '../KPICard/KPICard';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TimeRatioChart } from '../charts/TimeRatioChart';
@@ -16,7 +15,7 @@ import {
   PersonalPeriodType,
   PersonalParticipantDistributionData,
 } from 'globals/services/personalChartService';
-import { PersonalInsights } from '../PersonalInsights/PersonalInsights';
+import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
   usePersonalKPI,
   usePersonalTimeAndCost,
@@ -24,98 +23,14 @@ import {
   usePersonalParticipantsDistribution,
   usePersonalActivity,
 } from 'globals/hooks/usePersonalChart';
+import { useProfile } from 'globals/hooks';
+import {
+  dateRangeOptions,
+  getDateParams,
+  formatDate,
+} from '../dateRangeHelpers';
 
 import styles from './PersonalAnalyticsPage.module.scss';
-
-type SelectOption<T> = {
-  label: string;
-  value: T;
-};
-
-const dateRangeOptions: {
-  label?: string;
-  options: SelectOption<number | string>[];
-}[] = [
-  {
-    options: [
-      { label: 'Current week', value: 'current_week' },
-      { label: 'Current month', value: 'current_month' },
-    ],
-  },
-  {
-    options: [
-      { label: 'Last 7 days', value: 7 },
-      { label: 'Last 14 days', value: 14 },
-      { label: 'Last 30 days', value: 30 },
-    ],
-  },
-  {
-    options: [
-      { label: 'Next 7 days', value: -7 },
-      { label: 'Next 14 days', value: -14 },
-      { label: 'Next 30 days', value: -30 },
-    ],
-  },
-  {
-    options: [{ label: 'Custom period', value: 'custom' }],
-  },
-];
-
-const getDateParams = (
-  dateRange: { label: string; value: number | string },
-  startDate?: Date | null,
-  endDate?: Date | null,
-) => {
-  const today = new Date();
-
-  switch (dateRange.value) {
-    case 'custom':
-      if (startDate && endDate) {
-        return {
-          start_date: format(startDate, 'yyyy-MM-dd'),
-          end_date: format(endDate, 'yyyy-MM-dd'),
-        };
-      } else {
-        return {
-          start_date: format(today, 'yyyy-MM-dd'),
-          end_date: format(today, 'yyyy-MM-dd'),
-        };
-      }
-
-    case 'current_week':
-      const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-      return {
-        start_date: format(weekStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
-      };
-
-    case 'current_month':
-      const monthStart = startOfMonth(today);
-      return {
-        start_date: format(monthStart, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
-      };
-
-    default:
-      if (typeof dateRange.value === 'number') {
-        const startDate = subDays(today, dateRange.value);
-        return {
-          start_date: format(startDate, 'yyyy-MM-dd'),
-          end_date: format(today, 'yyyy-MM-dd'),
-        };
-      }
-
-      return {
-        start_date: format(today, 'yyyy-MM-dd'),
-        end_date: format(today, 'yyyy-MM-dd'),
-      };
-  }
-};
-
-const formatDate = (date: Date | null) => {
-  if (!date) return '';
-  return format(date, 'MMM dd, yyyy');
-};
 
 const PersonalAnalyticsPage = (): JSX.Element => {
   const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
@@ -142,6 +57,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const isInitialLoadRef = useRef(true);
 
+  const { profile } = useProfile();
+
   const [selectedMember, setSelectedMember] =
     useState<SelectOption<number> | null>(null);
   const { membersList } = useMembers();
@@ -149,10 +66,16 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     return membersList?.data
       ?.filter((member) => member.status !== 'pending')
       .map((member) => ({
-        label: member.name,
+        label: `${member.name}${member.id === profile?.id && ' (You)'}`,
         value: member.id,
       }));
-  }, [membersList]);
+  }, [membersList, profile]);
+
+  useEffect(() => {
+    if (memberOptions[0] && !selectedMember) {
+      setSelectedMember(memberOptions[0]);
+    }
+  }, [memberOptions, selectedMember]);
 
   const dateParams = useMemo(() => {
     return getDateParams(dateRange, startDate, endDate);
