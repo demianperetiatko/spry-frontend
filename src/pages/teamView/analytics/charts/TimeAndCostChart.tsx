@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   XAxis,
   YAxis,
@@ -34,11 +34,19 @@ const chartColors = {
   current: '#000000',
   text: '#919191',
   lines: '#cacacc',
-  recurring: '#264753',
-  oneTime: '#e9c469',
+  dataColors: {
+    0: '#264753',
+    1: '#e9c469',
+  },
   average: '#f4a462',
   averageLight: '#f4a4621a',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
+};
+
+type ChartCategory = {
+  label: string;
+  value: string;
+  shouldShow: () => boolean;
 };
 
 type TeamTimeAndCostChartProps = {
@@ -46,7 +54,10 @@ type TeamTimeAndCostChartProps = {
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
   title?: React.ReactNode;
-  mode: 'time' | 'cost';
+  barChartCategories?: ChartCategory[];
+  lineChartCategories?: (ChartCategory & {
+    formatter: (value: number) => string;
+  })[];
 };
 
 export const TeamTimeAndCostChart = ({
@@ -54,16 +65,31 @@ export const TeamTimeAndCostChart = ({
   chartPeriod,
   setChartPeriod,
   title,
-  mode,
+  barChartCategories = [],
+  lineChartCategories = [],
 }: TeamTimeAndCostChartProps) => {
+  const [barChartValues, lineChartValues] = useMemo(() => {
+    const getVisibleValues = (categories: ChartCategory[]) =>
+      categories.reduce<string[]>(
+        (values, category) =>
+          category.shouldShow() ? [...values, category.value] : values,
+        [],
+      );
+
+    return [
+      getVisibleValues(barChartCategories),
+      getVisibleValues(lineChartCategories),
+    ];
+  }, [barChartCategories, lineChartCategories]);
+
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
       data || [],
       chartPeriod.value,
-      ['recurring', 'one-time'],
-      ['avgTimePerMember', 'avgCostPerMember'],
+      barChartValues,
+      lineChartValues,
     );
-  }, [data, chartPeriod.value]);
+  }, [data, chartPeriod.value, barChartValues, lineChartValues]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -108,15 +134,48 @@ export const TeamTimeAndCostChart = ({
     );
   };
 
-  const legendItems: ChartLegendItem[] = [
-    { label: 'Recurring', color: chartColors.recurring },
-    { label: 'One time', color: chartColors.oneTime },
-    {
-      label: 'Avg. per member',
-      color: chartColors.averageLight,
-      borderColor: chartColors.average,
+  const legendItems: ChartLegendItem[] = useMemo(() => {
+    const barChartLegendItems = barChartCategories.reduce<ChartLegendItem[]>(
+      (items, category, index) =>
+        category.shouldShow()
+          ? [
+              ...items,
+              {
+                label: category.label,
+                color: chartColors.dataColors[index],
+              },
+            ]
+          : items,
+      [],
+    );
+
+    const lineChartLegendItems = lineChartCategories.reduce<ChartLegendItem[]>(
+      (items, category) =>
+        category.shouldShow()
+          ? [
+              ...items,
+              {
+                label: category.label,
+                color: chartColors.averageLight,
+                borderColor: chartColors.average,
+              },
+            ]
+          : items,
+      [],
+    );
+
+    return [...barChartLegendItems, ...lineChartLegendItems];
+  }, [barChartCategories, lineChartCategories]);
+
+  const handleTickFormat = useCallback(
+    (value: number) => {
+      const visibleCategory = lineChartCategories.find((category) =>
+        category.shouldShow(),
+      );
+      return visibleCategory ? visibleCategory.formatter(value) : String(value);
     },
-  ];
+    [lineChartCategories],
+  );
 
   return (
     <ChartCard>
@@ -172,9 +231,7 @@ export const TeamTimeAndCostChart = ({
             tick={{ fontSize: 12, fill: chartColors.text }}
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(value) =>
-              mode === 'time' ? `${value}h` : `$${value}`
-            }
+            tickFormatter={handleTickFormat}
             width={30}
           />
           <Tooltip
@@ -189,43 +246,33 @@ export const TeamTimeAndCostChart = ({
               yAxisId="barAxis"
             />
           )}
-          <Bar
-            dataKey="recurring"
-            stackId="a"
-            yAxisId="barAxis"
-            fill={chartColors.recurring}
-            radius={[2, 2, 0, 0]}
-          />
-          <Bar
-            dataKey="one-time"
-            stackId="a"
-            yAxisId="barAxis"
-            fill={chartColors.oneTime}
-            radius={[2, 2, 0, 0]}
-          />
-          {mode === 'time' ? (
-            <Area
-              type="linear"
-              dataKey="avgTimePerMember"
-              name="Avg. time per member"
-              yAxisId="averageAxis"
-              fill={chartColors.average}
-              fillOpacity={0.1}
-              stroke={chartColors.average}
-              strokeWidth={2}
-            />
-          ) : (
-            <Area
-              type="linear"
-              dataKey="avgCostPerMember"
-              name="Avg. cost per member"
-              yAxisId="averageAxis"
-              fill={chartColors.average}
-              fillOpacity={0.1}
-              stroke={chartColors.average}
-              strokeWidth={2}
-            />
-          )}
+          {barChartCategories
+            .filter((category) => category.shouldShow())
+            .map((category, index) => (
+              <Bar
+                key={category.value}
+                dataKey={category.value}
+                stackId="a"
+                yAxisId="barAxis"
+                fill={chartColors.dataColors[index]}
+                radius={[2, 2, 0, 0]}
+              />
+            ))}
+          {lineChartCategories
+            .filter((category) => category.shouldShow())
+            .map((category) => (
+              <Area
+                key={category.value}
+                type="linear"
+                dataKey={category.value}
+                name={category.label}
+                yAxisId="averageAxis"
+                fill={chartColors.average}
+                fillOpacity={0.1}
+                stroke={chartColors.average}
+                strokeWidth={2}
+              />
+            ))}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

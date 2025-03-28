@@ -274,7 +274,18 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 <TeamTimeAndCostChart
                   data={personalTimeAndCostQuery.data || []}
                   title="Meetings time"
-                  mode="time"
+                  barChartCategories={[
+                    {
+                      label: 'Recurring',
+                      value: 'recurring',
+                      shouldShow: () => true,
+                    },
+                    {
+                      label: 'One time',
+                      value: 'one-time',
+                      shouldShow: () => true,
+                    },
+                  ]}
                   chartPeriod={timeAndCostChartPeriod}
                   setChartPeriod={setTimeAndCostChartPeriod}
                 />

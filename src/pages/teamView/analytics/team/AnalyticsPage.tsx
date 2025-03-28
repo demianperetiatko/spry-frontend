@@ -284,7 +284,32 @@ const AnalyticsPage = (): JSX.Element => {
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
                 data={timeAndCostQuery.data || []}
-                mode={activeChartTab}
+                barChartCategories={[
+                  {
+                    label: 'Recurring',
+                    value: 'recurring',
+                    shouldShow: () => true,
+                  },
+                  {
+                    label: 'One time',
+                    value: 'one-time',
+                    shouldShow: () => true,
+                  },
+                ]}
+                lineChartCategories={[
+                  {
+                    label: 'Avg. time per member',
+                    value: 'avgTimePerMember',
+                    shouldShow: () => activeChartTab === 'time',
+                    formatter: (value: number) => `${value}h`,
+                  },
+                  {
+                    label: 'Avg. cost per member',
+                    value: 'avgCostPerMember',
+                    shouldShow: () => activeChartTab === 'cost',
+                    formatter: (value: number) => `$${value}`,
+                  },
+                ]}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
                 title={
