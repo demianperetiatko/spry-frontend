@@ -286,6 +286,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                       shouldShow: () => true,
                     },
                   ]}
+                  leftAxisFormatter={(value: number) => `${value}h`}
                   chartPeriod={timeAndCostChartPeriod}
                   setChartPeriod={setTimeAndCostChartPeriod}
                 />

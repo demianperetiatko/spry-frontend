@@ -55,9 +55,9 @@ type TeamTimeAndCostChartProps = {
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
   title?: React.ReactNode;
   barChartCategories?: ChartCategory[];
-  lineChartCategories?: (ChartCategory & {
-    formatter: (value: number) => string;
-  })[];
+  lineChartCategories?: ChartCategory[];
+  leftAxisFormatter?: (value: number) => string;
+  rightAxisFormatter?: (value: number) => string;
 };
 
 export const TeamTimeAndCostChart = ({
@@ -67,20 +67,24 @@ export const TeamTimeAndCostChart = ({
   title,
   barChartCategories = [],
   lineChartCategories = [],
+  leftAxisFormatter,
+  rightAxisFormatter,
 }: TeamTimeAndCostChartProps) => {
-  const [barChartValues, lineChartValues] = useMemo(() => {
-    const getVisibleValues = (categories: ChartCategory[]) =>
-      categories.reduce<string[]>(
-        (values, category) =>
-          category.shouldShow() ? [...values, category.value] : values,
-        [],
-      );
+  const [visibleBarCategories, visibleLineCategories] = useMemo(
+    () => [
+      barChartCategories.filter((category) => category.shouldShow()),
+      lineChartCategories.filter((category) => category.shouldShow()),
+    ],
+    [barChartCategories, lineChartCategories],
+  );
 
-    return [
-      getVisibleValues(barChartCategories),
-      getVisibleValues(lineChartCategories),
-    ];
-  }, [barChartCategories, lineChartCategories]);
+  const [barChartValues, lineChartValues] = useMemo(
+    () => [
+      visibleBarCategories.map((category) => category.value),
+      visibleLineCategories.map((category) => category.value),
+    ],
+    [visibleBarCategories, visibleLineCategories],
+  );
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
@@ -135,46 +139,36 @@ export const TeamTimeAndCostChart = ({
   };
 
   const legendItems: ChartLegendItem[] = useMemo(() => {
-    const barChartLegendItems = barChartCategories.reduce<ChartLegendItem[]>(
-      (items, category, index) =>
-        category.shouldShow()
-          ? [
-              ...items,
-              {
-                label: category.label,
-                color: chartColors.dataColors[index],
-              },
-            ]
-          : items,
-      [],
+    const barChartLegendItems = visibleBarCategories.map<ChartLegendItem>(
+      (category, index) => ({
+        label: category.label,
+        color: chartColors.dataColors[index],
+      }),
     );
 
-    const lineChartLegendItems = lineChartCategories.reduce<ChartLegendItem[]>(
-      (items, category) =>
-        category.shouldShow()
-          ? [
-              ...items,
-              {
-                label: category.label,
-                color: chartColors.averageLight,
-                borderColor: chartColors.average,
-              },
-            ]
-          : items,
-      [],
+    const lineChartLegendItems = visibleLineCategories.map<ChartLegendItem>(
+      (category) => ({
+        label: category.label,
+        color: chartColors.averageLight,
+        borderColor: chartColors.average,
+      }),
     );
 
     return [...barChartLegendItems, ...lineChartLegendItems];
-  }, [barChartCategories, lineChartCategories]);
+  }, [visibleBarCategories, visibleLineCategories]);
 
-  const handleTickFormat = useCallback(
+  const handleLineChartTickFormat = useCallback(
     (value: number) => {
-      const visibleCategory = lineChartCategories.find((category) =>
-        category.shouldShow(),
-      );
-      return visibleCategory ? visibleCategory.formatter(value) : String(value);
+      return rightAxisFormatter ? rightAxisFormatter(value) : String(value);
     },
-    [lineChartCategories],
+    [rightAxisFormatter],
+  );
+
+  const handleBarChartTickFormat = useCallback(
+    (value: number) => {
+      return leftAxisFormatter ? leftAxisFormatter(value) : String(value);
+    },
+    [leftAxisFormatter],
   );
 
   return (
@@ -222,18 +216,20 @@ export const TeamTimeAndCostChart = ({
             tick={{ fontSize: 12, fill: chartColors.text }}
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(value) => `${value}h`}
+            tickFormatter={handleBarChartTickFormat}
             width={60}
           />
-          <YAxis
-            orientation="right"
-            yAxisId="averageAxis"
-            tick={{ fontSize: 12, fill: chartColors.text }}
-            axisLine={false}
-            tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={handleTickFormat}
-            width={30}
-          />
+          {rightAxisFormatter && (
+            <YAxis
+              orientation="right"
+              yAxisId="averageAxis"
+              tick={{ fontSize: 12, fill: chartColors.text }}
+              axisLine={false}
+              tickLine={{ stroke: chartColors.lines }}
+              tickFormatter={handleLineChartTickFormat}
+              width={30}
+            />
+          )}
           <Tooltip
             content={<TeamTimeAndCostTooltipContent />}
             cursor={<TeamTimeAndCostCursor />}
@@ -246,33 +242,29 @@ export const TeamTimeAndCostChart = ({
               yAxisId="barAxis"
             />
           )}
-          {barChartCategories
-            .filter((category) => category.shouldShow())
-            .map((category, index) => (
-              <Bar
-                key={category.value}
-                dataKey={category.value}
-                stackId="a"
-                yAxisId="barAxis"
-                fill={chartColors.dataColors[index]}
-                radius={[2, 2, 0, 0]}
-              />
-            ))}
-          {lineChartCategories
-            .filter((category) => category.shouldShow())
-            .map((category) => (
-              <Area
-                key={category.value}
-                type="linear"
-                dataKey={category.value}
-                name={category.label}
-                yAxisId="averageAxis"
-                fill={chartColors.average}
-                fillOpacity={0.1}
-                stroke={chartColors.average}
-                strokeWidth={2}
-              />
-            ))}
+          {visibleBarCategories.map((category, index) => (
+            <Bar
+              key={category.value}
+              dataKey={category.value}
+              stackId="a"
+              yAxisId="barAxis"
+              fill={chartColors.dataColors[index]}
+              radius={[2, 2, 0, 0]}
+            />
+          ))}
+          {visibleLineCategories.map((category) => (
+            <Area
+              key={category.value}
+              type="linear"
+              dataKey={category.value}
+              name={category.label}
+              yAxisId="averageAxis"
+              fill={chartColors.average}
+              fillOpacity={0.1}
+              stroke={chartColors.average}
+              strokeWidth={2}
+            />
+          ))}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

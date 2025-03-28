@@ -301,15 +301,17 @@ const AnalyticsPage = (): JSX.Element => {
                     label: 'Avg. time per member',
                     value: 'avgTimePerMember',
                     shouldShow: () => activeChartTab === 'time',
-                    formatter: (value: number) => `${value}h`,
                   },
                   {
                     label: 'Avg. cost per member',
                     value: 'avgCostPerMember',
                     shouldShow: () => activeChartTab === 'cost',
-                    formatter: (value: number) => `$${value}`,
                   },
                 ]}
+                leftAxisFormatter={(value: number) =>
+                  `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
+                }
+                rightAxisFormatter={(value: number) => `${value}h`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
                 title={
