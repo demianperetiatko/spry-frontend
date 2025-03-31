@@ -30,11 +30,15 @@ const chartColors = {
   current: '#000000',
   text: '#919191',
   lines: '#cacacc',
-  '1:1': '#264753',
-  '3-5': '#299d90',
-  '6+': '#e9c469',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
+  dataColors: {
+    0: '#264753',
+    1: '#299d90',
+    2: '#e9c469',
+  },
 };
+
+const DEFAULT_PARTICIPANT_CATEGORIES = ['1:1', '3-5', '>5'];
 
 type ParticipantsDistributionChartProps = {
   teamId: number;
@@ -57,25 +61,44 @@ export const ParticipantsDistributionChart = ({
     ...dateParams,
   });
 
+  const participantCategories = useMemo(() => {
+    if (
+      !participantsDistributionQuery.data ||
+      participantsDistributionQuery.data.length === 0
+    ) {
+      return DEFAULT_PARTICIPANT_CATEGORIES;
+    }
+
+    const firstItem = participantsDistributionQuery.data[0];
+    return Object.keys(firstItem).filter((key) => key !== 'date');
+  }, [participantsDistributionQuery.data]);
+
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
       participantsDistributionQuery.data || [],
       chartPeriod.value,
-      ['1:1', '3-5', '6+'],
+      participantCategories,
       [],
     );
-  }, [participantsDistributionQuery.data, chartPeriod.value]);
+  }, [
+    participantsDistributionQuery.data,
+    chartPeriod.value,
+    participantCategories,
+  ]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
     [groupedData, chartPeriod.value],
   );
 
-  const legendItems: ChartLegendItem[] = [
-    { label: '1:1', color: chartColors['1:1'] },
-    { label: '3-5', color: chartColors['3-5'] },
-    { label: '6+', color: chartColors['6+'] },
-  ];
+  const legendItems: ChartLegendItem[] = useMemo(
+    () =>
+      participantCategories.map((category, index) => ({
+        label: category,
+        color: chartColors.dataColors[index],
+      })),
+    [participantCategories],
+  );
 
   return (
     <ChartCard>
@@ -133,24 +156,15 @@ export const ParticipantsDistributionChart = ({
               strokeWidth={1}
             />
           )}
-          <Bar
-            dataKey="1:1"
-            stackId="a"
-            fill={chartColors['1:1']}
-            radius={[2, 2, 0, 0]}
-          />
-          <Bar
-            dataKey="3-5"
-            stackId="a"
-            fill={chartColors['3-5']}
-            radius={[2, 2, 0, 0]}
-          />
-          <Bar
-            dataKey="6+"
-            stackId="a"
-            fill={chartColors['6+']}
-            radius={[2, 2, 0, 0]}
-          />
+          {participantCategories.map((category, index) => (
+            <Bar
+              key={category}
+              dataKey={category}
+              stackId="a"
+              fill={chartColors.dataColors[index]}
+              radius={[2, 2, 0, 0]}
+            />
+          ))}
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

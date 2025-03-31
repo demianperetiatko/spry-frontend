@@ -6,129 +6,21 @@ import {
   mockRecurringMeetings,
 } from './mockTeamsData';
 
-export type TeamAnalyticsPeriodParams = {
-  start_date: string;
-  end_date: string;
-};
-
-export type PlotData = {
-  Date: string;
-  Recurring: number;
-  'One-time': number;
-  [key: string]: string | number;
-};
-
-export type TeamKPI = {
-  total_time: { value: string; change: string };
-  avg_time_per_member: { value: string; change: string };
-  total_cost: { value: string; change: string };
-  avg_cost_per_member: { value: string; change: string };
-  meetings_count: { value: string; change: string };
-  meetings_ratio: { value: string; change: string };
-  meetings_with_agenda: { value: string; change: string };
-};
-
-export type TimeAndCostData = {
-  date: string;
-  recurring: number;
-  'one-time': number;
-  external: number;
-  avgTimePerMember: number;
-  avgCostPerMember: number;
-};
-
-export type TimeRatioData = {
-  date: string;
-  ratio: number;
-};
-
-export type ParticipantData = {
-  date: string;
-  '1:1': number;
-  '3-5': number;
-  '6+': number;
-};
-
-type TeamMember = {
-  id: number;
-  name: string;
-  email: string;
-  photo_url: string | null;
-};
-
-export type TeamInsightAttendees = {
-  member: TeamMember;
-  time_on_meetings: number;
-  meetings_cost?: number;
-  meetings_time_ratio: number;
-};
-
-export type TeamInsightOrganizers = {
-  manager: TeamMember;
-  organized_meetings?: number;
-};
-
-export type TeamInsightCollaboration = {
-  team_name: string;
-  manager: TeamMember;
-  collaboration_time: number;
-  collaboration_cost?: number;
-};
-
-type RecurringMeeting = {
-  name: string;
-  duration: number;
-  recurring: string;
-};
-
-export type TeamInsightRecurringMeetings = {
-  meeting: RecurringMeeting;
-  attendees: number;
-  cancellation_rate: number;
-  total_time: number;
-  total_cost?: number;
-};
-
-export type TeamAnalyticsData = {
-  KPI: TeamKPI;
-  timeAndCost: TimeAndCostData[];
-  meetingsTimeRatio: TimeRatioData[];
-  meetingsByParticipants: ParticipantData[];
-  memberActivity: {
-    attendees: TeamInsightAttendees[];
-    organizers: TeamInsightOrganizers[];
-    collaboration: TeamInsightCollaboration[];
-    recurringMeetings: TeamInsightRecurringMeetings[];
-  };
-};
-
-export type PeriodType = 'daily' | 'weekly' | 'monthly';
-
-export type InsightType =
-  | 'attendees'
-  | 'organizers'
-  | 'collaboration'
-  | 'recurringMeetings';
-
-export type SortType =
-  | 'mostActive'
-  | 'leastActive'
-  | 'mostTimeSpent'
-  | 'leastTimeSpent'
-  | 'mostCancelled';
-
-export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
-  team_id?: number;
-  insight_type?: InsightType;
-  sort_type?: SortType;
-};
-
-export type KPIData = {
-  name: string;
-  title: string;
-  value: string;
-  change: string;
-};
+import {
+  TeamAnalyticsPeriodParams,
+  PlotData,
+  TeamAnalyticsParams,
+  TeamKPI,
+  TeamTimeAndCost,
+  TeamInsightCollaboration,
+  TeamTimeRatio,
+  SortType,
+  TeamParticipants,
+  InsightType,
+  TeamInsightAttendees,
+  TeamInsightOrganizers,
+  TeamInsightRecurringMeetings,
+} from './teamChartServiceTypes';
 
 export const teamChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
@@ -140,7 +32,7 @@ export const teamChartService = {
       .then(({ data }) => data.data);
   },
 
-  getTeamKPI: (params: TeamAnalyticsParams): Promise<KPIData[]> => {
+  getTeamKPI: (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
     return apiClient
       .get('/analytic/team/meeting/kpi', { params })
       .then(({ data }) => data.data);
@@ -148,13 +40,13 @@ export const teamChartService = {
 
   getTeamTimeAndCost: (
     params: TeamAnalyticsParams,
-  ): Promise<TimeAndCostData[]> => {
+  ): Promise<TeamTimeAndCost[]> => {
     return apiClient
       .get('/analytic/team/meeting', { params })
       .then(({ data }) => data.data);
   },
 
-  getTeamTimeRatio: (params: TeamAnalyticsParams): Promise<TimeRatioData[]> => {
+  getTeamTimeRatio: (params: TeamAnalyticsParams): Promise<TeamTimeRatio[]> => {
     return apiClient
       .get('/analytic/team/meeting/time', { params })
       .then(({ data }) => data.data);
@@ -162,7 +54,7 @@ export const teamChartService = {
 
   getTeamParticipantsDistribution: (
     params: TeamAnalyticsParams,
-  ): Promise<ParticipantData[]> => {
+  ): Promise<TeamParticipants[]> => {
     return apiClient
       .get('/analytic/team/meeting/participants', { params })
       .then(({ data }) => data.data);

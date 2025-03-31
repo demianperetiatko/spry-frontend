@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Select, Button } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
@@ -17,20 +17,24 @@ import {
   useTeamTimeRatio,
   useTeamParticipantsDistribution,
   useTeamMemberActivity,
+  useTeamChartsRefresh,
 } from 'globals/hooks/useTeamChart';
 import { KPICard } from './KPICard/KPICard';
 import {
   InsightType,
   SortType,
   PeriodType,
-} from 'globals/services/teamChartService';
+} from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from './charts/TimeAndCostChart/TimeAndCostChart';
 import { TimeRatioChart } from './charts/TimeRatioChart';
 import { ParticipantsDistributionChart } from './charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
 import { TeamInsights } from './TeamInsights/TeamInsights';
 import { periodOptions } from './charts/chartHelpers';
-import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
+import {
+  ToastConfig,
+  useUpdatingToastSequentially,
+} from 'globals/hooks/useUpdatingToastSequentially';
 
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from './KPICard/KPICard.module.scss';
@@ -126,6 +130,23 @@ const formatDate = (date: Date | null) => {
   if (!date) return '';
   return format(date, 'MMM dd, yyyy');
 };
+const toastSequence: ToastConfig[] = [
+  {
+    text: 'Refreshing data... This may take a few seconds.',
+    type: 'info',
+    delay: 0,
+  },
+  {
+    text: 'Updating insights… Please wait.',
+    type: 'info',
+    delay: 1500,
+  },
+  {
+    text: 'Data refreshed',
+    type: 'success',
+    delay: 3000,
+  },
+];
 
 const AnalyticsPage = (): JSX.Element => {
   const [selectedTeam, setSelectedTeam] = useState<SelectOption<number> | null>(
@@ -154,8 +175,6 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
-
-  const isInitialLoadRef = useRef(true);
 
   useEffect(() => {
     if (teamsList?.[0] && !selectedTeam) {
@@ -204,51 +223,45 @@ const AnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
-  const isPending = [
-    teamsListQuery.isPending,
-    kpiQuery.isPending,
-    timeAndCostQuery.isPending,
-    timeRatioQuery.isPending,
-    participantsDistributionQuery.isPending,
-    memberActivityQuery.isPending,
-  ].some((isPending) => isPending);
+  const isFetching = [
+    teamsListQuery.isFetching,
+    kpiQuery.isFetching,
+    timeAndCostQuery.isFetching,
+    timeRatioQuery.isFetching,
+    participantsDistributionQuery.isFetching,
+    memberActivityQuery.isFetching,
+  ].some((isFetching) => isFetching);
 
-  const { showToasts } = useUpdatingToastSequentially(
-    [
-      {
-        text: 'Refreshing data... This may take a few seconds.',
-        type: 'info',
-        delay: 0,
-      },
-      {
-        text: 'Updating insights… Please wait.',
-        type: 'info',
-        delay: 1500,
-      },
-      {
-        text: 'Data refreshed',
-        type: 'success',
-        delay: 3000,
-      },
-    ],
-    {
+  const toastConfig = useMemo(
+    () => ({
       autoClose: 1500,
-      isCompleted: !isPending,
-    },
+      isCompleted: !isFetching,
+    }),
+    [isFetching],
   );
 
+  const { showToasts } = useUpdatingToastSequentially(
+    toastSequence,
+    toastConfig,
+  );
+
+  const shouldShowToast = [
+    teamsListQuery.isFetching && !teamsListQuery.isLoading,
+    kpiQuery.isFetching,
+    timeAndCostQuery.isFetching,
+    timeRatioQuery.isFetching,
+    participantsDistributionQuery.isFetching,
+    memberActivityQuery.isFetching,
+  ].some((isFetching) => isFetching);
+
   useEffect(() => {
-    if (isPending && isInitialLoadRef.current) {
+    if (shouldShowToast) {
       showToasts();
-      isInitialLoadRef.current = false;
     }
-  }, [isPending, showToasts]);
+  }, [shouldShowToast, showToasts]);
 
   const handleTeamChange = (newTeam: SelectOption<number> | null) => {
     setSelectedTeam(newTeam);
-    if (newTeam) {
-      showToasts();
-    }
   };
 
   const handleDateRangeChange = (
@@ -260,7 +273,6 @@ const AnalyticsPage = (): JSX.Element => {
     }
 
     setDateRange(newDateRange);
-    showToasts();
   };
 
   const handleCustomDateApply = (start: Date, end: Date) => {
@@ -273,15 +285,11 @@ const AnalyticsPage = (): JSX.Element => {
     });
     showToasts();
   };
+  const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
   const handleRefresh = () => {
     teamsListQuery.refetch();
-    kpiQuery.refetch();
-    timeAndCostQuery.refetch();
-    timeRatioQuery.refetch();
-    participantsDistributionQuery.refetch();
-    memberActivityQuery.refetch();
-    showToasts();
+    refreshAllTeamCharts();
   };
 
   return (
@@ -295,7 +303,7 @@ const AnalyticsPage = (): JSX.Element => {
               onClick={handleRefresh}
               icon={'RiLoopRightLine'}
               aria-label="Refresh data"
-              disabled={isPending}
+              disabled={isFetching}
             />
           </Tooltip>
         }

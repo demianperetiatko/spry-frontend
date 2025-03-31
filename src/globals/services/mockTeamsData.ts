@@ -1,25 +1,50 @@
 import {
   TeamKPI,
-  TimeRatioData,
-  ParticipantData,
+  TeamTimeAndCost,
+  TeamTimeRatio,
+  TeamParticipants,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
-  TimeAndCostData,
-} from 'globals/services/teamChartService';
+} from 'globals/services/teamChartServiceTypes';
 
-export const mockSummary: TeamKPI = {
-  total_time: { value: '4,034 h', change: '+12%' },
-  avg_time_per_member: { value: '40 h', change: '+12%' },
-  total_cost: { value: '$1,234', change: '+12%' },
-  avg_cost_per_member: { value: '$2,400', change: '+12%' },
-  meetings_count: { value: '123', change: '+12%' },
-  meetings_ratio: { value: '55%', change: '+12%' },
-  meetings_with_agenda: { value: '55%', change: '+12%' },
-};
+export const mockSummary: TeamKPI[] = [
+  { name: 'total_time', title: 'Total time', value: '4,034 h', change: '+12%' },
+  {
+    name: 'avg_time_per_member',
+    title: 'Avg. time per member',
+    value: '40 h',
+    change: '+12%',
+  },
+  { name: 'total_cost', title: 'Total cost', value: '$1,234', change: '+12%' },
+  {
+    name: 'avg_cost_per_member',
+    title: 'Avg. cost per member',
+    value: '$2,400',
+    change: '+12%',
+  },
+  {
+    name: 'meetings_count',
+    title: 'Meetings count',
+    value: '123',
+    change: '+12%',
+  },
+  {
+    name: 'meetings_ratio',
+    title: 'Meetings ratio',
+    value: '55%',
+    change: '+12%',
+  },
+  {
+    name: 'meetings_with_agenda',
+    title: 'Meetings with agenda',
+    value: '55%',
+    change: '+12%',
+  },
+];
 
-export const mockChartData: TimeAndCostData[] = [
+export const mockChartData: TeamTimeAndCost[] = [
   {
     date: 'Jun 17 - Jun 23',
     recurring: 50,
@@ -62,7 +87,7 @@ export const mockChartData: TimeAndCostData[] = [
   },
 ];
 
-export const mockMeetingsTimeRatioData: TimeRatioData[] = [
+export const mockMeetingsTimeRatioData: TeamTimeRatio[] = [
   { date: 'Jun 17 - Jun 23', ratio: 10 },
   { date: 'Jun 24 - Jun 30', ratio: 30 },
   { date: 'Jul 1 - Jul 7', ratio: 15 },
@@ -70,7 +95,7 @@ export const mockMeetingsTimeRatioData: TimeRatioData[] = [
   { date: 'Jul 15 - Jul 16', ratio: 27 },
 ];
 
-export const mockMeetingsByParticipantsData: ParticipantData[] = [
+export const mockMeetingsByParticipantsData: TeamParticipants[] = [
   { date: 'Jun 17 - Jun 23', '1:1': 2, '3-5': 3, '6+': 1 },
   { date: 'Jun 24 - Jun 30', '1:1': 3, '3-5': 2, '6+': 1 },
   { date: 'Jul 1 - Jul 7', '1:1': 2, '3-5': 3, '6+': 1 },
