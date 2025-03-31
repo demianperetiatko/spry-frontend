@@ -92,10 +92,13 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   }, [membersList, profile]);
 
   useEffect(() => {
-    if (memberOptions[0] && !selectedMember) {
-      setSelectedMember(memberOptions[0]);
+    const currentMember =
+      memberOptions.find((member) => member.value === profile?.id) ??
+      memberOptions[0];
+    if (currentMember && !selectedMember) {
+      setSelectedMember(currentMember);
     }
-  }, [memberOptions, selectedMember]);
+  }, [memberOptions, selectedMember, profile]);
 
   const dateParams = useMemo(() => {
     return getDateParams(dateRange, startDate, endDate);
