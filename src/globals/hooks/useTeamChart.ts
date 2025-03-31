@@ -10,11 +10,14 @@ const TEAM_ANALYTICS_CHART_KEY = 'teamAnalyticsChart';
 
 export const TEAM_CHART_QUERY_KEYS = {
   teamChart: ['deprecatedTeamChart'],
-  timeAndCost: [TEAM_ANALYTICS_CHART_KEY, 'timeAndCost'],
-  timeRatio: [TEAM_ANALYTICS_CHART_KEY, 'timeRatio'],
-  participants: [TEAM_ANALYTICS_CHART_KEY, 'participants'],
-  memberStats: [TEAM_ANALYTICS_CHART_KEY, 'memberStats'],
-  KPI: [TEAM_ANALYTICS_CHART_KEY, 'KPI'],
+  timeAndCost: [TEAM_ANALYTICS_CHART_KEY, 'teamTimeAndCost'],
+  timeRatio: [TEAM_ANALYTICS_CHART_KEY, 'teamTimeRatio'],
+  participantsDistribution: [
+    TEAM_ANALYTICS_CHART_KEY,
+    'teamParticipantsDistribution',
+  ],
+  memberActivity: [TEAM_ANALYTICS_CHART_KEY, 'teamMemberActivity'],
+  KPI: [TEAM_ANALYTICS_CHART_KEY, 'teamKPI'],
 } as const;
 
 export const useTeamChart = (
@@ -98,7 +101,7 @@ export const useTeamParticipantsDistribution = (
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.participants, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.participantsDistribution, params],
     queryFn: () => teamChartService.getTeamParticipantsDistribution(params),
     enabled: isParamsValid,
   });
@@ -115,7 +118,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.memberStats, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params],
     queryFn: () => teamChartService.getTeamMemberActivity(params),
     enabled: isParamsValid,
   });
