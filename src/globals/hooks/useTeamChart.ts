@@ -5,14 +5,16 @@ import {
   TeamAnalyticsPeriodParams,
 } from 'globals/services/teamChartServiceTypes';
 
+const TEAM_ANALYTICS_CHART_KEY = 'teamAnalyticsChart';
+
 export const TEAM_CHART_QUERY_KEYS = {
-  teamChart: 'team-chart', // TODO: remove this, its old charts
-  timeAndCost: 'team-time-and-cost',
-  timeRatio: 'team-time-ratio',
-  participants: 'team-participants',
-  memberStats: 'team-member-stats',
-  KPI: 'team-KPI',
-};
+  teamChart: ['deprecatedTeamChart'],
+  timeAndCost: [TEAM_ANALYTICS_CHART_KEY, 'timeAndCost'],
+  timeRatio: [TEAM_ANALYTICS_CHART_KEY, 'timeRatio'],
+  participants: [TEAM_ANALYTICS_CHART_KEY, 'participants'],
+  memberStats: [TEAM_ANALYTICS_CHART_KEY, 'memberStats'],
+  KPI: [TEAM_ANALYTICS_CHART_KEY, 'KPI'],
+} as const;
 
 export const useTeamChart = (
   params: TeamAnalyticsPeriodParams & { type: string },
@@ -30,15 +32,9 @@ export const useTeamChartsRefresh = () => {
   const queryClient = useQueryClient();
 
   const refreshAllTeamCharts = () => {
-    Object.values(TEAM_CHART_QUERY_KEYS).forEach((key) => {
-      queryClient.invalidateQueries({ queryKey: [key] });
-    });
-
-    Object.values(TEAM_CHART_QUERY_KEYS).forEach((key) => {
-      queryClient.refetchQueries({
-        queryKey: [key],
-        force: true,
-      });
+    queryClient.refetchQueries({
+      queryKey: [TEAM_ANALYTICS_CHART_KEY],
+      force: true,
     });
   };
 
@@ -54,7 +50,7 @@ export const useTeamKPI = (params: TeamAnalyticsParams) => {
   );
 
   return useQuery({
-    queryKey: [TEAM_CHART_QUERY_KEYS.KPI, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.KPI, params],
     queryFn: () => teamChartService.getTeamKPI(params),
     enabled: isParamsValid,
   });
@@ -69,7 +65,7 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsParams) => {
   );
 
   return useQuery({
-    queryKey: [TEAM_CHART_QUERY_KEYS.timeAndCost, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.timeAndCost, params],
     queryFn: () => teamChartService.getTeamTimeAndCost(params),
     enabled: isParamsValid,
   });
@@ -84,7 +80,7 @@ export const useTeamTimeRatio = (params: TeamAnalyticsParams) => {
   );
 
   return useQuery({
-    queryKey: [TEAM_CHART_QUERY_KEYS.timeRatio, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.timeRatio, params],
     queryFn: () => teamChartService.getTeamTimeRatio(params),
     enabled: isParamsValid,
   });
@@ -101,7 +97,7 @@ export const useTeamParticipantsDistribution = (
   );
 
   return useQuery({
-    queryKey: [TEAM_CHART_QUERY_KEYS.participants, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.participants, params],
     queryFn: () => teamChartService.getTeamParticipantsDistribution(params),
     enabled: isParamsValid,
   });
@@ -118,7 +114,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsParams) => {
   );
 
   return useQuery({
-    queryKey: [TEAM_CHART_QUERY_KEYS.memberStats, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.memberStats, params],
     queryFn: () => teamChartService.getTeamMemberActivity(params),
     enabled: isParamsValid,
   });

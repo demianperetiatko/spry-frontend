@@ -40,7 +40,8 @@ const getAttendeeColumns = (
       key: 'meetings_time_ratio',
       header: 'Meetings time ratio',
       align: 'right',
-      render: (_, attendee) => formatPercentage(attendee.meetings_time_ratio),
+      render: (meetings_time_ratio) =>
+        formatPercentage(Number(meetings_time_ratio)),
     },
   ];
 
@@ -49,8 +50,8 @@ const getAttendeeColumns = (
       key: 'meetings_cost',
       header: 'Meetings cost',
       align: 'right',
-      render: (_, attendee) =>
-        formatCurrency(attendee.meetings_cost, currencySign),
+      render: (meetings_cost) =>
+        formatCurrency(Number(meetings_cost), currencySign),
     });
   }
 
@@ -103,8 +104,8 @@ const getCollaborationColumns = (
       key: 'collaboration_time',
       header: 'Collaboration time',
       align: 'right',
-      render: (_, collaboration) =>
-        formatTimeAsMinutes(collaboration.collaboration_time),
+      render: (collaboration_time) =>
+        formatTimeAsMinutes(Number(collaboration_time)),
     },
   ];
 
@@ -113,8 +114,8 @@ const getCollaborationColumns = (
       key: 'collaboration_cost',
       header: 'Collaboration cost',
       align: 'right',
-      render: (_, collaboration) =>
-        formatCurrency(collaboration.collaboration_cost, currencySign),
+      render: (collaboration_cost) =>
+        formatCurrency(Number(collaboration_cost), currencySign),
     });
   }
 
@@ -151,13 +152,14 @@ const getRecurringColumns = (
       key: 'cancellation_rate',
       header: 'Cancellation rate',
       align: 'right',
-      render: (_, item) => formatPercentage(item.cancellation_rate),
+      render: (cancellation_rate) =>
+        formatPercentage(Number(cancellation_rate)),
     },
     {
       key: 'total_time',
       header: 'Total time',
       align: 'right',
-      render: (_, item) => formatTimeAsMinutes(item.total_time),
+      render: (total_time) => formatTimeAsMinutes(Number(total_time)),
     },
   ];
 
@@ -166,7 +168,7 @@ const getRecurringColumns = (
       key: 'total_cost',
       header: 'Total cost',
       align: 'right',
-      render: (_, item) => formatCurrency(item.total_cost, currencySign),
+      render: (total_cost) => formatCurrency(Number(total_cost), currencySign),
     });
   }
 
