@@ -14,7 +14,10 @@ export const PERSONAL_CHART_QUERY_KEYS = {
 
 export const usePersonalKPI = (params: PersonalAnalyticsInsightsParams) => {
   const isParamsValid = Boolean(
-    params.member_id && params.start_date && params.end_date,
+    params.member_id !== null &&
+      params.member_id !== undefined &&
+      params.start_date &&
+      params.end_date,
   );
 
   return useQuery({
@@ -28,7 +31,10 @@ export const usePersonalTimeAndCost = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
   const isParamsValid = Boolean(
-    params.member_id && params.start_date && params.end_date,
+    params.member_id !== null &&
+      params.member_id !== undefined &&
+      params.start_date &&
+      params.end_date,
   );
 
   return useQuery({
@@ -42,7 +48,10 @@ export const usePersonalTimeRatio = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
   const isParamsValid = Boolean(
-    params.member_id && params.start_date && params.end_date,
+    params.member_id !== null &&
+      params.member_id !== undefined &&
+      params.start_date &&
+      params.end_date,
   );
 
   return useQuery({
@@ -56,7 +65,10 @@ export const usePersonalParticipantsDistribution = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
   const isParamsValid = Boolean(
-    params.member_id && params.start_date && params.end_date,
+    params.member_id !== null &&
+      params.member_id !== undefined &&
+      params.start_date &&
+      params.end_date,
   );
 
   return useQuery({
@@ -71,7 +83,8 @@ export const usePersonalActivity = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
   const isParamsValid = Boolean(
-    params.member_id &&
+    params.member_id !== null &&
+      params.member_id !== undefined &&
       params.start_date &&
       params.end_date &&
       params.insight_type &&
