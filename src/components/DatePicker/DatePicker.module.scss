@@ -35,6 +35,25 @@
   align-items: center;
   justify-content: center;
   padding: 8px 12px;
+  position: relative;
+}
+
+.datePickerNavigation {
+  .datePickerNavigationNext,
+  .datePickerNavigationPrev {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    right: 12px;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .datePickerNavigationPrev {
+    left: 12px;
+  }
 }
 
 .datePickerCloseButton {
@@ -67,37 +86,7 @@
 
   .react-datepicker {
     &__navigation {
-      position: absolute;
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      border: none;
-      border-radius: 6px;
-      top: 8px;
-      background-color: transparent;
-
-      &-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      &--previous {
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-
-      &--next {
-        position: absolute;
-        top: 0;
-        right: 0;
-      }
-
-      &:hover {
-        background-color: $color-neutral-25;
-        cursor: pointer;
-      }
+      display: none;
     }
 
     &__month-container:not(:last-child) {
@@ -163,8 +152,7 @@
         cursor: pointer;
       }
 
-      &--selected,
-      &--keyboard-selected {
+      &--selected {
         background-color: $color-yellow-50;
         color: $color-neutral-80;
         font-weight: 500;

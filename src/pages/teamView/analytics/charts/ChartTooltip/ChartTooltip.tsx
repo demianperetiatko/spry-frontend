@@ -22,7 +22,7 @@ export const ChartTooltip = ({
   valueFormatter = (value) => `${value}`,
 }: ChartTooltipProps) => {
   if (active && payload && payload.length) {
-    const dateLabel = formatChartDate(label || '', periodType);
+    const dateLabel = formatChartDate(label ?? '', periodType);
 
     return (
       <div className={styles.customTooltip}>
@@ -33,7 +33,7 @@ export const ChartTooltip = ({
             className={styles.tooltipItem}
             style={{ color: entry.color }}
           >
-            {entry.name}: {valueFormatter(entry.value || '')}
+            {entry.name}: {valueFormatter(entry.value ?? 0)}
           </div>
         ))}
       </div>

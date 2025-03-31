@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { format, isSameDay } from 'date-fns';
 import ReactDatePicker, {
   DatePickerProps as ReactDatePickerProps,
@@ -30,6 +30,8 @@ const DatePicker = ({
 }: DatePickerProps) => {
   const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
+  const datePickerRef = useRef<ReactDatePicker>(null);
+  const navigationRef = useRef<HTMLDivElement>(null);
 
   const formatDate = (date: Date | null) => {
     if (!date) return '';
@@ -48,6 +50,30 @@ const DatePicker = ({
     setEndDate(end);
   };
 
+  const handleNextMonth = () => {
+    if (datePickerRef.current && datePickerRef.current.calendar) {
+      datePickerRef.current.calendar.increaseMonth();
+      datePickerRef.current.calendar.increaseMonth();
+    }
+  };
+
+  const handlePrevMonth = () => {
+    if (datePickerRef.current && datePickerRef.current.calendar) {
+      datePickerRef.current.calendar.decreaseMonth();
+      datePickerRef.current.calendar.decreaseMonth();
+    }
+  };
+
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      navigationRef.current &&
+      navigationRef.current.contains(event.target as Node | null)
+    ) {
+      return;
+    }
+    onCancel();
+  };
+
   return (
     <div className={styles.datePickerContainer}>
       <div className={styles.datePickerHeader}>
@@ -63,8 +89,27 @@ const DatePicker = ({
       </div>
 
       <div className={styles.datePickerCalendarContainer}>
+        <div className={styles.datePickerNavigation} ref={navigationRef}>
+          <Button
+            className={styles.datePickerNavigationPrev}
+            onClick={handlePrevMonth}
+            variant="tertiary"
+            size="small"
+          >
+            <RiArrowLeftSLine size={18} />
+          </Button>
+          <Button
+            className={styles.datePickerNavigationNext}
+            onClick={handleNextMonth}
+            variant="tertiary"
+            size="small"
+          >
+            <RiArrowRightSLine size={18} />
+          </Button>
+        </div>
         <ReactDatePicker
           {...datePickerProps}
+          ref={datePickerRef}
           selected={startDate}
           onChange={handleDateChange}
           startDate={startDate}
@@ -76,8 +121,7 @@ const DatePicker = ({
             return <span>{date.getDate()}</span>;
           }}
           formatWeekDay={(day) => day.slice(0, 2).toUpperCase()}
-          previousMonthButtonLabel={<RiArrowLeftSLine size={18} />}
-          nextMonthButtonLabel={<RiArrowRightSLine size={18} />}
+          onClickOutside={handleClickOutside}
         />
       </div>
 

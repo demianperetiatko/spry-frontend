@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { Select } from 'components/forms';
-import { Column, DataTable } from 'components/DataTable/DataTable';
-import { UserChip } from 'components/features';
+import { DataTable, Column } from 'components/DataTable/DataTable';
 import {
   TeamInsightType,
   TeamSortType,
@@ -9,15 +8,13 @@ import {
   TeamInsightOrganizers,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
-} from 'globals/services/teamChartService';
+} from 'globals/services/teamChartServiceTypes';
 import { useOrganization } from 'globals/hooks';
 
 import styles from './TeamInsights.module.scss';
-import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
-import { formatCurrency } from 'globals/utils/formatCurrency';
-import { formatPercentage } from 'globals/utils/formatPercentage';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
 import { ChartCard, ChartHeader } from 'components';
+import { columnsMap } from './TeamInsightsColumns';
 
 const insightOptions = [
   {
@@ -87,8 +84,8 @@ export const TeamInsights = ({
 }: TeamInsightsProps): JSX.Element => {
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
-  const isCostActive = costSettingsData?.cost_is_active;
-  const currencySign = getCurrencySign(costSettingsData?.currency || 'USD');
+  const isCostActive = costSettingsData?.cost_is_active ?? false;
+  const currencySign = getCurrencySign(costSettingsData?.currency ?? 'USD');
 
   const sortOptions = useMemo(() => getSortOptions(insightType), [insightType]);
 
@@ -132,144 +129,9 @@ export const TeamInsights = ({
     });
   }, [data, insightType, sortType]);
 
-  const attendeeColumns: Column<TeamInsightAttendees>[] = [
-    {
-      key: 'member.name',
-      header: 'Name',
-      align: 'left',
-      render: (_, attendee) => (
-        <UserChip
-          userName={attendee.member.name}
-          userPic={attendee.member.photo_url}
-          email={attendee.member.email}
-        />
-      ),
-    },
-    {
-      key: 'time_on_meetings',
-      header: 'Time on meetings',
-      align: 'right',
-      render: (_, attendee) => formatTimeAsMinutes(attendee.time_on_meetings),
-    },
-    {
-      key: 'meetings_time_ratio',
-      header: 'Meetings time ratio',
-      align: 'right',
-      render: (_, attendee) => formatPercentage(attendee.meetings_time_ratio),
-    },
-  ];
-
-  if (isCostActive) {
-    attendeeColumns.splice(2, 0, {
-      key: 'meetings_cost',
-      header: 'Meetings cost',
-      align: 'right',
-      render: (_, attendee) =>
-        formatCurrency(attendee.meetings_cost, currencySign),
-    });
-  }
-
-  const organizerColumns: Column<TeamInsightOrganizers>[] = [
-    {
-      key: 'manager.name',
-      header: 'Name',
-      align: 'left',
-      render: (_, organizer) => (
-        <UserChip
-          userName={organizer.manager.name}
-          userPic={organizer.manager.photo_url}
-          email={organizer.manager.email}
-        />
-      ),
-    },
-    {
-      key: 'organized_meetings',
-      header: 'Organized meetings',
-      align: 'right',
-    },
-  ];
-
-  const collaborationColumns: Column<TeamInsightCollaboration>[] = [
-    {
-      key: 'team_name',
-      header: 'Team',
-      align: 'left',
-    },
-    {
-      key: 'manager.name',
-      header: 'Manager',
-      align: 'left',
-      render: (_, collaboration) => (
-        <UserChip
-          userName={collaboration.manager.name}
-          userPic={collaboration.manager.photo_url}
-          email={collaboration.manager.email}
-        />
-      ),
-    },
-    {
-      key: 'collaboration_time',
-      header: 'Collaboration time',
-      align: 'right',
-      render: (_, collaboration) =>
-        formatTimeAsMinutes(collaboration.collaboration_time),
-    },
-  ];
-
-  if (isCostActive) {
-    collaborationColumns.push({
-      key: 'collaboration_cost',
-      header: 'Collaboration cost',
-      align: 'right',
-      render: (_, collaboration) =>
-        formatCurrency(collaboration.collaboration_cost, currencySign),
-    });
-  }
-
-  const recurringColumns: Column<TeamInsightRecurringMeetings>[] = [
-    {
-      key: 'meeting.name',
-      header: 'Team',
-      align: 'left',
-      render: (_, recurring) => (
-        <div className={styles.teamInfo}>
-          <span className={styles.teamName}>{recurring.meeting.name}</span>
-          <span className={styles.meetingDetails}>
-            {recurring.meeting.recurring} •{' '}
-            {recurring.meeting.duration
-              ? formatTimeAsMinutes(recurring.meeting.duration)
-              : '-'}
-          </span>
-        </div>
-      ),
-    },
-    {
-      key: 'attendees',
-      header: 'Attendees',
-      align: 'right',
-    },
-    {
-      key: 'cancellation_rate',
-      header: 'Cancellation rate',
-      align: 'right',
-      render: (_, item) => formatPercentage(item.cancellation_rate),
-    },
-    {
-      key: 'total_time',
-      header: 'Total time',
-      align: 'right',
-      render: (_, item) => formatTimeAsMinutes(item.total_time),
-    },
-  ];
-
-  if (isCostActive) {
-    recurringColumns.push({
-      key: 'total_cost',
-      header: 'Total cost',
-      align: 'right',
-      render: (_, item) => formatCurrency(item.total_cost, currencySign),
-    });
-  }
+  const columns = useMemo(() => {
+    return columnsMap[insightType](isCostActive, currencySign);
+  }, [insightType, isCostActive, currencySign]);
 
   const handleInsightTypeChange = (selected: { value: TeamInsightType }) => {
     setInsightType(selected.value);
@@ -288,7 +150,7 @@ export const TeamInsights = ({
         return (
           <DataTable<TeamInsightAttendees>
             data={sortedData as TeamInsightAttendees[]}
-            columns={attendeeColumns}
+            columns={columns as Column<TeamInsightAttendees>[]}
             isLoading={isLoading}
             border={false}
           />
@@ -297,7 +159,7 @@ export const TeamInsights = ({
         return (
           <DataTable<TeamInsightOrganizers>
             data={sortedData as TeamInsightOrganizers[]}
-            columns={organizerColumns}
+            columns={columns as Column<TeamInsightOrganizers>[]}
             isLoading={isLoading}
             border={false}
           />
@@ -306,7 +168,7 @@ export const TeamInsights = ({
         return (
           <DataTable<TeamInsightCollaboration>
             data={sortedData as TeamInsightCollaboration[]}
-            columns={collaborationColumns}
+            columns={columns as Column<TeamInsightCollaboration>[]}
             isLoading={isLoading}
             border={false}
           />
@@ -315,7 +177,7 @@ export const TeamInsights = ({
         return (
           <DataTable<TeamInsightRecurringMeetings>
             data={sortedData as TeamInsightRecurringMeetings[]}
-            columns={recurringColumns}
+            columns={columns as Column<TeamInsightRecurringMeetings>[]}
             isLoading={isLoading}
             border={false}
           />

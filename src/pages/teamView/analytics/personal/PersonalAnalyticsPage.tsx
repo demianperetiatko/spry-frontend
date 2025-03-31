@@ -66,7 +66,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     return membersList?.data
       ?.filter((member) => member.status !== 'pending')
       .map((member) => ({
-        label: `${member.name}${member.id === profile?.id && ' (You)'}`,
+        label: `${member.name}${member.id === profile?.id ? ' (You)' : ''}`,
         value: member.id,
       }));
   }, [membersList, profile]);

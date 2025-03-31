@@ -88,7 +88,8 @@ export const PersonalInsights = ({
       key: 'collaboration_time',
       header: 'Collaboration time',
       align: 'right',
-      render: (_, attendee) => formatTimeAsMinutes(attendee.collaboration_time),
+      render: (collaboration_time, attendee) =>
+        formatTimeAsMinutes(Number(collaboration_time)),
     },
   ];
 
