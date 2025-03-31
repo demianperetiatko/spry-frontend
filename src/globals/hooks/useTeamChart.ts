@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { teamChartService } from 'globals/services/teamChartService';
 import {
+  TeamAnalyticsInsightsParams,
   TeamAnalyticsParams,
   TeamAnalyticsPeriodParams,
 } from 'globals/services/teamChartServiceTypes';
@@ -103,7 +104,7 @@ export const useTeamParticipantsDistribution = (
   });
 };
 
-export const useTeamMemberActivity = (params: TeamAnalyticsParams) => {
+export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   const isParamsValid = Boolean(
     params.team_id !== undefined &&
       params.team_id !== null &&

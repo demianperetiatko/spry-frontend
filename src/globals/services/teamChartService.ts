@@ -14,12 +14,11 @@ import {
   TeamTimeAndCost,
   TeamInsightCollaboration,
   TeamTimeRatio,
-  TeamSortType,
-  TeamParticipants,
-  TeamInsightType,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightRecurringMeetings,
+  TeamAnalyticsInsightsParams,
+  TeamParticipantDistribution,
 } from './teamChartServiceTypes';
 
 export const teamChartService = {
@@ -54,17 +53,14 @@ export const teamChartService = {
 
   getTeamParticipantsDistribution: (
     params: TeamAnalyticsParams,
-  ): Promise<TeamParticipants[]> => {
+  ): Promise<TeamParticipantDistribution[]> => {
     return apiClient
       .get('/analytic/team/meeting/participants', { params })
       .then(({ data }) => data.data);
   },
 
   getTeamMemberActivity: (
-    params: TeamAnalyticsParams & {
-      insight_type?: TeamInsightType;
-      sort_type?: TeamSortType;
-    },
+    params: TeamAnalyticsInsightsParams,
   ): Promise<
     | TeamInsightAttendees[]
     | TeamInsightOrganizers[]

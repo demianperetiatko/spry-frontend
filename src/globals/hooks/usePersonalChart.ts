@@ -1,37 +1,34 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { personalChartService } from 'globals/services/personalChartService';
 import {
   PersonalAnalyticsInsightsParams,
-  personalChartService,
-} from 'globals/services/personalChartService';
+  PersonalAnalyticsParams,
+} from 'globals/services/personalChartServiceTypes';
+
+const PERSONAL_ANALYTICS_CHART_KEY = 'personalAnalyticsChart';
 
 export const PERSONAL_CHART_QUERY_KEYS = {
-  timeAndCost: 'personal-time-and-cost',
-  timeRatio: 'personal-time-ratio',
-  participants: 'personal-participants',
-  memberStats: 'personal-member-stats',
-  KPI: 'personal-KPI',
-};
+  personalTimeAndCost: [PERSONAL_ANALYTICS_CHART_KEY, 'personalTimeAndCost'],
+  personalTimeRatio: [PERSONAL_ANALYTICS_CHART_KEY, 'personalTimeRatio'],
+  personalParticipants: [PERSONAL_ANALYTICS_CHART_KEY, 'personalParticipants'],
+  personalMemberStats: [PERSONAL_ANALYTICS_CHART_KEY, 'personalMemberStats'],
+  personalKPI: [PERSONAL_ANALYTICS_CHART_KEY, 'personalKPI'],
+} as const;
 
 export const usePersonalChartsRefresh = () => {
   const queryClient = useQueryClient();
 
   const refreshAllPersonalCharts = () => {
-    Object.values(PERSONAL_CHART_QUERY_KEYS).forEach((key) => {
-      queryClient.invalidateQueries({ queryKey: [key] });
-    });
-
-    Object.values(PERSONAL_CHART_QUERY_KEYS).forEach((key) => {
-      queryClient.refetchQueries({
-        queryKey: [key],
-        force: true,
-      });
+    queryClient.refetchQueries({
+      queryKey: [PERSONAL_ANALYTICS_CHART_KEY],
+      force: true,
     });
   };
 
   return { refreshAllPersonalCharts };
 };
 
-export const usePersonalKPI = (params: PersonalAnalyticsInsightsParams) => {
+export const usePersonalKPI = (params: PersonalAnalyticsParams) => {
   const isParamsValid = Boolean(
     params.member_id !== null &&
       params.member_id !== undefined &&
@@ -40,7 +37,7 @@ export const usePersonalKPI = (params: PersonalAnalyticsInsightsParams) => {
   );
 
   return useQuery({
-    queryKey: [PERSONAL_CHART_QUERY_KEYS.KPI, params],
+    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalKPI, params],
     queryFn: () => personalChartService.getPersonalKPI(params),
     enabled: isParamsValid,
   });
@@ -57,7 +54,7 @@ export const usePersonalTimeAndCost = (
   );
 
   return useQuery({
-    queryKey: [PERSONAL_CHART_QUERY_KEYS.timeAndCost, params],
+    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalTimeAndCost, params],
     queryFn: () => personalChartService.getPersonalTimeAndCost(params),
     enabled: isParamsValid,
   });
@@ -74,7 +71,7 @@ export const usePersonalTimeRatio = (
   );
 
   return useQuery({
-    queryKey: [PERSONAL_CHART_QUERY_KEYS.timeRatio, params],
+    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalTimeRatio, params],
     queryFn: () => personalChartService.getPersonalTimeRatio(params),
     enabled: isParamsValid,
   });
@@ -91,14 +88,14 @@ export const usePersonalParticipantsDistribution = (
   );
 
   return useQuery({
-    queryKey: [PERSONAL_CHART_QUERY_KEYS.participants, params],
+    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalParticipants, params],
     queryFn: () =>
       personalChartService.getPersonalParticipantsDistribution(params),
     enabled: isParamsValid,
   });
 };
 
-export const usePersonalActivity = (
+export const usePersonalMemberActivity = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
   const isParamsValid = Boolean(
@@ -111,7 +108,7 @@ export const usePersonalActivity = (
   );
 
   return useQuery({
-    queryKey: [PERSONAL_CHART_QUERY_KEYS.memberStats, params],
+    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalMemberStats, params],
     queryFn: () => personalChartService.getPersonalActivity(params),
     enabled: isParamsValid,
   });

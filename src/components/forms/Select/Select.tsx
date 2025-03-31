@@ -1,24 +1,29 @@
-import React from 'react';
 import styles from './Select.module.scss';
-import { default as ReactSelect } from 'react-select';
+import { default as ReactSelect, Props, SingleValue } from 'react-select';
 import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption, { DefaultOptionProps } from './DefaultOption';
+import { GroupBase } from 'react-select';
 
-type SelectProps<T> = React.ComponentProps<typeof ReactSelect> & {
+type SelectProps<
+  Option = unknown,
+  IsMulti extends boolean = false,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+> = Props<Option, IsMulti, Group> & {
   isError?: boolean;
-  options: SelectOption<T>[] | { label?: string; options: SelectOption<T>[] }[];
 };
 
-export type SelectOption<T> = {
-  label: string;
+export type SelectOptionProps<T> = DefaultOptionProps & {
   value: T;
 };
 
-const Select = <T extends string | number>({
-  options,
-  ...props
-}: SelectProps<T>) => {
+export type SelectSingleValue<T> = SingleValue<SelectOptionProps<T>>;
+
+function Select<
+  Option extends DefaultOptionProps = DefaultOptionProps,
+  IsMulti extends boolean = false,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+>(props: SelectProps<Option, IsMulti, Group>) {
   return (
     <ReactSelect
       classNames={{
@@ -42,7 +47,6 @@ const Select = <T extends string | number>({
           classNames(styles.option, isSelected && styles.selected),
       }}
       {...props}
-      options={options}
       components={{
         IndicatorSeparator: null,
         Option: DefaultOption,
@@ -63,6 +67,6 @@ const Select = <T extends string | number>({
       }}
     />
   );
-};
+}
 
 export default Select;

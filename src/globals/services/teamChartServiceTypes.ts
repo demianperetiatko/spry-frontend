@@ -3,6 +3,15 @@ export type TeamAnalyticsPeriodParams = {
   end_date: string;
 };
 
+export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
+  team_id?: number;
+};
+
+export type TeamAnalyticsInsightsParams = TeamAnalyticsParams & {
+  insight_type?: TeamInsightType;
+  sort_type?: TeamSortType;
+};
+
 export type PlotData = {
   date: string;
   recurring: number;
@@ -103,16 +112,3 @@ export type TeamSortType =
   | 'mostTimeSpent'
   | 'leastTimeSpent'
   | 'mostCancelled';
-
-export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
-  team_id?: number;
-  insight_type?: TeamInsightType;
-  sort_type?: TeamSortType;
-};
-
-export type KPIData = {
-  name: string;
-  title: string;
-  value: string;
-  change: string;
-};

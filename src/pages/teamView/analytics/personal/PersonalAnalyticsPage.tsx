@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Select, Button, type SelectOption } from 'components/forms';
+import { Select, Button, SelectOptionProps } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { KPICard } from '../KPICard/KPICard';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
@@ -17,14 +17,14 @@ import {
   PersonalSortType,
   PersonalPeriodType,
   PersonalParticipantDistributionData,
-} from 'globals/services/personalChartService';
+} from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
   usePersonalKPI,
   usePersonalTimeAndCost,
   usePersonalTimeRatio,
   usePersonalParticipantsDistribution,
-  usePersonalActivity,
+  usePersonalMemberActivity,
   usePersonalChartsRefresh,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
@@ -55,22 +55,22 @@ const toastSequence: ToastConfig[] = [
 ];
 
 const PersonalAnalyticsPage = (): JSX.Element => {
-  const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
-    dateRangeOptions[0].options[1],
-  );
+  const [dateRange, setDateRange] = useState<
+    SelectOptionProps<number | string>
+  >(dateRangeOptions[0].options[1]);
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
-    SelectOption<PersonalPeriodType>
+    SelectOptionProps<PersonalPeriodType>
   >(periodOptions[0]);
 
   const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
-    SelectOption<PersonalPeriodType>
+    SelectOptionProps<PersonalPeriodType>
   >(periodOptions[0]);
 
   const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
-    SelectOption<PersonalPeriodType>
+    SelectOptionProps<PersonalPeriodType>
   >(periodOptions[0]);
 
   const [insightType, setInsightType] =
@@ -80,7 +80,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const { profile } = useProfile();
 
   const [selectedMember, setSelectedMember] =
-    useState<SelectOption<number> | null>(null);
+    useState<SelectOptionProps<number> | null>(null);
   const { membersList } = useMembers();
   const memberOptions = useMemo(() => {
     return membersList?.data
@@ -125,7 +125,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       ...dateParams,
     });
 
-  const personalActivityQuery = usePersonalActivity({
+  const personalActivityQuery = usePersonalMemberActivity({
     member_id: selectedMember?.value,
     insight_type: insightType,
     sort_type: sortType,
@@ -170,7 +170,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   }, [shouldShowToast, showToasts]);
 
   const handleDateRangeChange = (
-    newDateRange: SelectOption<number | string>,
+    newDateRange: SelectOptionProps<number | string>,
   ) => {
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);
@@ -197,7 +197,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     refreshAllPersonalCharts();
   };
 
-  const handleMemberChange = (newMember: SelectOption<number> | null) => {
+  const handleMemberChange = (newMember: SelectOptionProps<number> | null) => {
     setSelectedMember(newMember);
   };
 

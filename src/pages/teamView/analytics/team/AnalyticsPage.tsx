@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Select, Button, type SelectOption } from 'components/forms';
+import { Select, Button, type SelectOptionProps } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
@@ -57,25 +57,24 @@ const toastSequence: ToastConfig[] = [
 ];
 
 const AnalyticsPage = (): JSX.Element => {
-  const [selectedTeam, setSelectedTeam] = useState<SelectOption<number> | null>(
-    null,
-  );
-  const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
-    dateRangeOptions[0].options[1],
-  );
+  const [selectedTeam, setSelectedTeam] =
+    useState<SelectOptionProps<number> | null>(null);
+  const [dateRange, setDateRange] = useState<
+    SelectOptionProps<number | string>
+  >(dateRangeOptions[0].options[1]);
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
-    SelectOption<PeriodType>
+    SelectOptionProps<PeriodType>
   >(periodOptions[0]);
 
   const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
-    SelectOption<PeriodType>
+    SelectOptionProps<PeriodType>
   >(periodOptions[0]);
 
   const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
-    SelectOption<PeriodType>
+    SelectOptionProps<PeriodType>
   >(periodOptions[0]);
 
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
@@ -169,12 +168,12 @@ const AnalyticsPage = (): JSX.Element => {
     }
   }, [shouldShowToast, showToasts]);
 
-  const handleTeamChange = (newTeam: SelectOption<number> | null) => {
+  const handleTeamChange = (newTeam: SelectOptionProps<number> | null) => {
     setSelectedTeam(newTeam);
   };
 
   const handleDateRangeChange = (
-    newDateRange: SelectOption<number | string>,
+    newDateRange: SelectOptionProps<number | string>,
   ) => {
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Select } from 'components/forms';
+import { Select, SelectSingleValue } from 'components/forms';
 import { Column, DataTable } from 'components/DataTable/DataTable';
 import { UserChip } from 'components/features';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
@@ -8,7 +8,7 @@ import {
   PersonalInsightCollaboration,
   PersonalSortType,
   PersonalInsightType,
-} from 'globals/services/personalChartService';
+} from 'globals/services/personalChartServiceTypes';
 
 import styles from './PersonalInsights.module.scss';
 
@@ -88,13 +88,17 @@ export const PersonalInsights = ({
       key: 'collaboration_time',
       header: 'Collaboration time',
       align: 'right',
-      render: (collaboration_time, attendee) =>
+      render: (collaboration_time) =>
         formatTimeAsMinutes(Number(collaboration_time)),
     },
   ];
 
-  const handleSortTypeChange = (selected: { value: PersonalSortType }) => {
-    setSortType(selected.value);
+  const handleSortTypeChange = (
+    selected: SelectSingleValue<PersonalSortType>,
+  ) => {
+    if (selected) {
+      setSortType(selected.value);
+    }
   };
 
   return (
