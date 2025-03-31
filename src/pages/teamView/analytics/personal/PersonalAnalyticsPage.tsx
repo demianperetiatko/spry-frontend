@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Select, Button, type SelectOption } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { KPICard } from '../KPICard/KPICard';
@@ -7,7 +7,10 @@ import { TimeRatioChart } from '../charts/TimeRatioChart';
 import { ParticipantsDistributionChart } from '../charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
 import { periodOptions } from '../charts/chartHelpers';
-import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
+import {
+  ToastConfig,
+  useUpdatingToastSequentially,
+} from 'globals/hooks/useUpdatingToastSequentially';
 import { useMembers } from 'globals/hooks/useMembers';
 import {
   PersonalInsightType,
@@ -32,6 +35,24 @@ import {
 
 import styles from './PersonalAnalyticsPage.module.scss';
 
+const toastSequence: ToastConfig[] = [
+  {
+    text: 'Refreshing data... This may take a few seconds.',
+    type: 'info',
+    delay: 0,
+  },
+  {
+    text: 'Updating insights… Please wait.',
+    type: 'info',
+    delay: 1500,
+  },
+  {
+    text: 'Data refreshed',
+    type: 'success',
+    delay: 3000,
+  },
+];
+
 const PersonalAnalyticsPage = (): JSX.Element => {
   const [dateRange, setDateRange] = useState<SelectOption<number | string>>(
     dateRangeOptions[0].options[1],
@@ -54,8 +75,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const [insightType, setInsightType] =
     useState<PersonalInsightType>('collaboration');
   const [sortType, setSortType] = useState<PersonalSortType>('mostActive');
-
-  const isInitialLoadRef = useRef(true);
 
   const { profile } = useProfile();
 
@@ -109,45 +128,42 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
-  const isPending = [
-    membersList.isPending,
-    personalKpiQuery.isPending,
-    personalTimeAndCostQuery.isPending,
-    personalTimeRatioQuery.isPending,
-    personalParticipantsDistributionQuery.isPending,
-    personalActivityQuery.isPending,
-  ].some((isPending) => isPending);
+  const isFetching = [
+    membersList.isFetching,
+    personalKpiQuery.isFetching,
+    personalTimeAndCostQuery.isFetching,
+    personalTimeRatioQuery.isFetching,
+    personalParticipantsDistributionQuery.isFetching,
+    personalActivityQuery.isFetching,
+  ].some((isFetching) => isFetching);
 
-  const { showToasts } = useUpdatingToastSequentially(
-    [
-      {
-        text: 'Refreshing data... This may take a few seconds.',
-        type: 'info',
-        delay: 0,
-      },
-      {
-        text: 'Updating insights… Please wait.',
-        type: 'info',
-        delay: 1500,
-      },
-      {
-        text: 'Data refreshed',
-        type: 'success',
-        delay: 3000,
-      },
-    ],
-    {
+  const toastConfig = useMemo(
+    () => ({
       autoClose: 1500,
-      isCompleted: !isPending,
-    },
+      isCompleted: !isFetching,
+    }),
+    [isFetching],
   );
 
+  const { showToasts } = useUpdatingToastSequentially(
+    toastSequence,
+    toastConfig,
+  );
+
+  const shouldShowToast = [
+    membersList.isFetching && !membersList.isLoading,
+    personalKpiQuery.isFetching,
+    personalTimeAndCostQuery.isFetching,
+    personalTimeRatioQuery.isFetching,
+    personalParticipantsDistributionQuery.isFetching,
+    personalActivityQuery.isFetching,
+  ].some((isFetching) => isFetching);
+
   useEffect(() => {
-    if (isPending && isInitialLoadRef.current) {
+    if (shouldShowToast) {
       showToasts();
-      isInitialLoadRef.current = false;
     }
-  }, [isPending, showToasts]);
+  }, [shouldShowToast, showToasts]);
 
   const handleDateRangeChange = (
     newDateRange: SelectOption<number | string>,
@@ -200,7 +216,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               onClick={handleRefresh}
               icon={'RiLoopRightLine'}
               aria-label="Refresh data"
-              disabled={isPending}
+              disabled={isFetching}
             />
           </Tooltip>
         }
@@ -318,7 +334,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   setInsightType={setInsightType}
                   sortType={sortType}
                   setSortType={setSortType}
-                  isLoading={personalActivityQuery.isPending}
+                  isLoading={personalActivityQuery.isFetching}
                 />
               </div>
             </div>
