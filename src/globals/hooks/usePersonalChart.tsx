@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   PersonalAnalyticsInsightsParams,
   personalChartService,
@@ -10,6 +10,25 @@ export const PERSONAL_CHART_QUERY_KEYS = {
   participants: 'personal-participants',
   memberStats: 'personal-member-stats',
   KPI: 'personal-KPI',
+};
+
+export const usePersonalChartsRefresh = () => {
+  const queryClient = useQueryClient();
+
+  const refreshAllPersonalCharts = () => {
+    Object.values(PERSONAL_CHART_QUERY_KEYS).forEach((key) => {
+      queryClient.invalidateQueries({ queryKey: [key] });
+    });
+
+    Object.values(PERSONAL_CHART_QUERY_KEYS).forEach((key) => {
+      queryClient.refetchQueries({
+        queryKey: [key],
+        force: true,
+      });
+    });
+  };
+
+  return { refreshAllPersonalCharts };
 };
 
 export const usePersonalKPI = (params: PersonalAnalyticsInsightsParams) => {

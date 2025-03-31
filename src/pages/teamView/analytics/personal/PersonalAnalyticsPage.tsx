@@ -25,6 +25,7 @@ import {
   usePersonalTimeRatio,
   usePersonalParticipantsDistribution,
   usePersonalActivity,
+  usePersonalChartsRefresh,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
 import {
@@ -174,7 +175,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     }
 
     setDateRange(newDateRange);
-    showToasts();
   };
 
   const handleCustomDateApply = (start: Date, end: Date) => {
@@ -185,24 +185,17 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       label: `${formatDate(start)} - ${formatDate(end)}`,
       value: 'custom',
     });
-    showToasts();
   };
+
+  const { refreshAllPersonalCharts } = usePersonalChartsRefresh();
 
   const handleRefresh = () => {
     membersList.refetch();
-    personalKpiQuery.refetch();
-    personalTimeAndCostQuery.refetch();
-    personalTimeRatioQuery.refetch();
-    personalParticipantsDistributionQuery.refetch();
-    personalActivityQuery.refetch();
-    showToasts();
+    refreshAllPersonalCharts();
   };
 
   const handleMemberChange = (newMember: SelectOption<number> | null) => {
     setSelectedMember(newMember);
-    if (newMember) {
-      showToasts();
-    }
   };
 
   return (
