@@ -1,6 +1,10 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
 
+.headerActions {
+  margin-right: 16px;
+}
+
 .filterRow {
   display: flex;
   gap: 16px;
