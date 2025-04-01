@@ -1,4 +1,4 @@
-import { SelectOption } from 'components/forms';
+import { SelectOptionProps } from 'components/forms';
 import {
   format,
   startOfWeek,
@@ -10,7 +10,7 @@ import {
 
 export const dateRangeOptions: {
   label?: string;
-  options: SelectOption<number | string>[];
+  options: SelectOptionProps<number | string>[];
 }[] = [
   {
     options: [
@@ -76,10 +76,13 @@ export const getDateParams = (
 
     default:
       if (typeof dateRange.value === 'number') {
-        const startDate = subDays(today, dateRange.value);
+        const startDate =
+          dateRange.value <= 0 ? today : subDays(today, dateRange.value);
+        const endDate =
+          dateRange.value <= 0 ? subDays(today, dateRange.value) : today;
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
-          end_date: format(today, 'yyyy-MM-dd'),
+          end_date: format(endDate, 'yyyy-MM-dd'),
         };
       }
 
