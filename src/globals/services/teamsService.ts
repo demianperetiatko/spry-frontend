@@ -21,19 +21,6 @@ type UpdateTeamValues = CreateTeamValues & {
   team_id: number;
 };
 
-export type TeamChartParams = {
-  start_date: string;
-  end_date: string;
-  type: string;
-};
-
-export type PlotData = {
-  Date: string;
-  Recurring: number;
-  'One-time': number;
-  [key: string]: string | number;
-};
-
 export const teamsService = {
   _handleErrors: (error) => {
     if ('errors' in error) {
@@ -58,13 +45,6 @@ export const teamsService = {
     return apiClient
       .get(`/team/${teamId}`)
       .then(({ data }) => data)
-      .catch(teamsService._handleErrors);
-  },
-
-  getTeamChartData: (params: TeamChartParams): Promise<PlotData[]> => {
-    return apiClient
-      .get(`/team/chart/`, { params })
-      .then(({ data }) => data.data)
       .catch(teamsService._handleErrors);
   },
 

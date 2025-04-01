@@ -1,0 +1,7 @@
+@use 'styles/colors' as *;
+
+.chartCard {
+  background-color: $color-neutral-0;
+  border-radius: 8px;
+  border: 1px solid $color-neutral-30;
+}

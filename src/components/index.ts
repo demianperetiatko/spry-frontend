@@ -12,3 +12,8 @@ export { default as Avatar } from './Avatar/Avatar';
 export { default as Tooltip } from './Tooltip/Tooltip';
 export { default as Dialog } from './Dialog/Dialog';
 export { ConfirmDialog, useConfirmDialog } from './Dialog/ConfirmDialog';
+
+// Chart components
+export { ChartHeader } from './ChartHeader/ChartHeader';
+export { ChartCard } from './ChartCard/ChartCard';
+export { ChartLegend } from './ChartLegend/ChartLegend';

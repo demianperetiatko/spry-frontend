@@ -10,8 +10,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LogInPage from 'pages/login/LogInPage';
 import SingUpPage from 'pages/login/SignUpPage';
 
+import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
-import TeamLayout from 'components/layout/TeamLayout/TeamLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
 import OverviewPage from 'pages/teamView/overview/OverviewPage';
@@ -32,7 +32,8 @@ import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
 import { PROFILE_TYPES } from 'globals/constants/profile';
-import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
+import OrganizationPage from 'pages/organization/OrganizationPage';
+import AnalyticsPage from 'pages/teamView/analytics/AnalyticsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,12 +73,19 @@ const router = createBrowserRouter([
             element: <Navigate to="team-view" replace />,
           },
           {
+            path: 'organization',
+            element: <OrganizationPage />,
+          },
+          {
             path: 'team-view',
-            element: <TeamLayout />,
             children: [
               {
                 index: true,
-                element: <Navigate to="overview" replace />,
+                element: <Navigate to="analytics" replace />,
+              },
+              {
+                path: 'analytics',
+                element: <AnalyticsPage />,
               },
               {
                 path: 'overview',

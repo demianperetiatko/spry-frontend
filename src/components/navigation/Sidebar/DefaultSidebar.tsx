@@ -42,13 +42,25 @@ const DefaultSidebar = (): JSX.Element => {
       >
         {mainMenu.map((item) => (
           <Fragment key={item.path}>
+            {item.separate && (
+              <div
+                className={classNames(styles.separator, {
+                  [styles.withLabel]: item.separatorLabel,
+                })}
+              >
+                {item.separatorLabel && isExpanded && (
+                  <span className={styles.separatorLabel}>
+                    {item.separatorLabel}
+                  </span>
+                )}
+              </div>
+            )}
             <SidebarItem
               icon={item.icon}
               linkTo={item.path}
               label={item.label}
               expanded={isExpanded}
             />
-            {item.separate && <div className={styles.separator} />}
           </Fragment>
         ))}
       </div>

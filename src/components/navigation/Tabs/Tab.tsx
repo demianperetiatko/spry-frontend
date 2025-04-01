@@ -6,26 +6,41 @@ import styles from './Tabs.module.scss';
 
 export type TabProps = {
   label: string;
-  linkTo: string;
+  linkTo?: string;
+  onClick?: () => void;
+  isActive?: boolean;
 };
 
-const Tab = ({ label, linkTo }: TabProps): JSX.Element => {
+const Tab = ({
+  label,
+  linkTo,
+  onClick,
+  isActive = false,
+}: TabProps): JSX.Element => {
   const navigate = useNavigate();
   const location = useLocation();
   const normalizePath = (path: string): string => path.replace(/\/+$/, '');
-  const isActive = normalizePath(location.pathname) === normalizePath(linkTo);
+  const isTabActive =
+    isActive ||
+    (linkTo && normalizePath(location.pathname) === normalizePath(linkTo));
 
   return (
     <div
       className={classNames(styles.tabContainer, {
-        [styles.selected]: isActive,
+        [styles.selected]: isTabActive,
       })}
-      onClick={() => navigate(linkTo)}
+      onClick={() => {
+        if (onClick) {
+          onClick();
+        } else if (linkTo) {
+          navigate(linkTo);
+        }
+      }}
     >
       <div className={styles.textContainer}>
         <span className="t-body1">{label}</span>
       </div>
-      {isActive && <div className={styles.border} />}
+      {isTabActive && <div className={styles.border} />}
     </div>
   );
 };

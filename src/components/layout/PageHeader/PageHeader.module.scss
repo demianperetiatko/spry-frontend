@@ -8,6 +8,19 @@
   border-bottom: 1px solid $color-neutral-30;
 }
 
+.headerMain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .pageTitle {
   margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-right: 16px;
 }

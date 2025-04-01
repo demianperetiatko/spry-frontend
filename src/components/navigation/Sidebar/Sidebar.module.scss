@@ -1,5 +1,5 @@
 @use 'styles/colors' as *;
-
+@use 'styles/typography';
 .container {
   height: 100%;
   position: relative;
@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: space-between;
   margin: 16px 16px 0 16px;
-  padding-bottom: 20px;
+  padding-bottom: 10px;
 }
 
 .submenuHeader {
@@ -53,4 +53,22 @@
   align-items: center;
   width: 100%;
   margin: 16px 0;
+  position: relative;
+
+  &.withLabel {
+    margin: 7px 10px 19px;
+    width: calc(100% - 20px);
+    &:not(:first-child) {
+      padding-top: 16px;
+    }
+  }
+}
+
+.separatorLabel {
+  position: absolute;
+  padding-right: 10px;
+  background-color: $color-neutral-10;
+  color: $color-neutral-50;
+  @extend .t-helper;
+  line-height: 15px;
 }

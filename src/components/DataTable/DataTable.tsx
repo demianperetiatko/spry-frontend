@@ -5,8 +5,16 @@ import classNames from 'classnames';
 import { useSortedData } from './useSortedData';
 import { Loading } from 'components/forms';
 
+type NestedPaths<T> = {
+  [K in keyof T & string]: T[K] extends Record<string, any>
+    ? K | `${K}.${keyof T[K] & string}`
+    : K;
+}[keyof T & string];
+
+export type KeyPath<T> = keyof T | NestedPaths<T> | 'actions';
+
 export type Column<TData> = {
-  key: keyof TData | 'actions';
+  key: KeyPath<TData>;
   header: React.ReactNode;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
@@ -19,12 +27,32 @@ type DataTableProps<TData> = {
   data: TData[];
   columns: Column<TData>[];
   isLoading?: boolean;
+  border?: boolean;
 };
+
+function getNestedValue<T extends Record<string, any>>(
+  obj: T,
+  path: KeyPath<T>,
+): any {
+  if (typeof path !== 'string' || !path.includes('.')) {
+    return path === 'actions' ? undefined : obj[path as keyof T];
+  }
+
+  return path.split('.').reduce(
+    (prev, curr) => {
+      return prev && typeof prev === 'object' && curr in prev
+        ? prev[curr]
+        : undefined;
+    },
+    obj as Record<string, any>,
+  );
+}
 
 export const DataTable = <TData extends Record<string, any>>({
   data,
   columns,
   isLoading,
+  border = true,
 }: DataTableProps<TData>) => {
   const { sortedData, sortConfig, handleSort } = useSortedData(data);
 
@@ -34,7 +62,11 @@ export const DataTable = <TData extends Record<string, any>>({
       {isLoading && (
         <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
       )}
-      <table className={styles.dataTable}>
+      <table
+        className={classNames(styles.dataTable, {
+          [styles.border]: border,
+        })}
+      >
         <thead>
           <tr>
             {visibleColumns.map((column) => (
@@ -94,8 +126,8 @@ export const DataTable = <TData extends Record<string, any>>({
                       className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
                     >
                       {column.render
-                        ? column.render(item[column.key], item)
-                        : item[column.key]}
+                        ? column.render(getNestedValue(item, column.key), item)
+                        : getNestedValue(item, column.key)}
                     </div>
                   </td>
                 ))}

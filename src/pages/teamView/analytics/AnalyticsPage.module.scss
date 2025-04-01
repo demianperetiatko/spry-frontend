@@ -1,0 +1,33 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.filterRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .filterItem {
+    width: 200px;
+  }
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mainChart {
+  margin-bottom: 24px;
+}
+
+.smallChartsRow {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  .smallChart {
+    flex: 1;
+  }
+}
