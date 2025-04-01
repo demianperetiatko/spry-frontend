@@ -71,7 +71,10 @@ const toastSequence: ToastConfig[] = [
 ];
 
 const AnalyticsPage = (): JSX.Element => {
-  const [selectedTeamId, setSelectedTeamId] = useState<number | null>(null);
+  const [selectedTeam, setSelectedTeam] = useState<{
+    label: string;
+    value: number;
+  } | null>(null);
   const [dateRange, setDateRange] = useState(dateRangeOptions[0].options[2]);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<{
     label: string;
@@ -94,31 +97,21 @@ const AnalyticsPage = (): JSX.Element => {
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
 
-  const { selectedTeam, teamOptions } = useMemo(() => {
-    if (teamsList[0] && !selectedTeamId) {
-      setSelectedTeamId(teamsList[0].id);
+  useEffect(() => {
+    if (teamsList?.[0] && !selectedTeam) {
+      setSelectedTeam({
+        label: teamsList[0].name,
+        value: teamsList[0].id,
+      });
     }
+  }, [teamsList, selectedTeam]);
 
-    const selectedTeam = selectedTeamId
-      ? teamsList.find((team) => team.id === selectedTeamId)
-      : teamsList[0];
-
-    const teamOptions = teamsList.map((team) => ({
+  const teamOptions = useMemo(() => {
+    return teamsList.map((team) => ({
       label: team.name,
       value: team.id,
     }));
-
-    return {
-      selectedTeamId,
-      selectedTeam: selectedTeam
-        ? {
-            label: selectedTeam.name,
-            value: selectedTeam.id,
-          }
-        : null,
-      teamOptions,
-    };
-  }, [teamsList, selectedTeamId]);
+  }, [teamsList]);
 
   const dateParams = useMemo(() => {
     const endDate = new Date();
@@ -187,11 +180,20 @@ const AnalyticsPage = (): JSX.Element => {
     toastConfig,
   );
 
+  const shouldShowToast = [
+    teamsListQuery.isFetching && !teamsListQuery.isLoading,
+    kpiQuery.isFetching,
+    timeAndCostQuery.isFetching,
+    timeRatioQuery.isFetching,
+    participantsDistributionQuery.isFetching,
+    memberActivityQuery.isFetching,
+  ].some((isFetching) => isFetching);
+
   useEffect(() => {
-    if (isFetching) {
+    if (shouldShowToast) {
       showToasts();
     }
-  }, [isFetching, showToasts]);
+  }, [shouldShowToast, showToasts]);
 
   const handleTeamChange = (
     newTeam: {
@@ -199,7 +201,7 @@ const AnalyticsPage = (): JSX.Element => {
       value: number;
     } | null,
   ) => {
-    setSelectedTeamId(newTeam?.value ?? null);
+    setSelectedTeam(newTeam);
   };
 
   const handleDateRangeChange = (newDateRange: {
