@@ -9,6 +9,7 @@ import {
   RiArrowRightSLine,
 } from '@remixicon/react';
 import { Button } from 'components/forms';
+import useOnClickOutside from 'globals/hooks/useOnClickOutside';
 
 import styles from './DatePicker.module.scss';
 
@@ -32,6 +33,8 @@ const DatePicker = ({
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
   const datePickerRef = useRef<ReactDatePicker>(null);
   const datePickerContainerRef = useRef<HTMLDivElement>(null);
+
+  useOnClickOutside(datePickerContainerRef, onCancel);
 
   const formatDate = (date: Date | null) => {
     if (!date) return '';
@@ -62,16 +65,6 @@ const DatePicker = ({
       datePickerRef.current.calendar.decreaseMonth();
       datePickerRef.current.calendar.decreaseMonth();
     }
-  };
-
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      datePickerContainerRef.current &&
-      datePickerContainerRef.current.contains(event.target as Node | null)
-    ) {
-      return;
-    }
-    onCancel();
   };
 
   return (
@@ -121,7 +114,6 @@ const DatePicker = ({
             return <span>{date.getDate()}</span>;
           }}
           formatWeekDay={(day) => day.slice(0, 2).toUpperCase()}
-          onClickOutside={handleClickOutside}
         />
       </div>
 

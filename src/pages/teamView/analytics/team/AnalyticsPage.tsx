@@ -117,7 +117,7 @@ const AnalyticsPage = (): JSX.Element => {
 
   const isFetching = [
     teamsListQuery.isFetching && !teamsListQuery.isLoading,
-    teamAnalytics.isFetching
+    teamAnalytics.isFetching,
   ].some(Boolean);
 
   const toastConfig = useMemo(
