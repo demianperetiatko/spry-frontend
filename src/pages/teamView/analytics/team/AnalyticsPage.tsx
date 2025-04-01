@@ -115,9 +115,10 @@ const AnalyticsPage = (): JSX.Element => {
     memberActivityQuery: teamMemberActivityQuery,
   } = teamAnalytics;
 
-  const isFetching = [teamsListQuery.isFetching, teamAnalytics.isFetching].some(
-    Boolean,
-  );
+  const isFetching = [
+    teamsListQuery.isFetching && !teamsListQuery.isLoading,
+    teamAnalytics.isFetching
+  ].some(Boolean);
 
   const toastConfig = useMemo(
     () => ({
@@ -132,16 +133,11 @@ const AnalyticsPage = (): JSX.Element => {
     toastConfig,
   );
 
-  const shouldShowToast = [
-    teamsListQuery.isFetching && !teamsListQuery.isLoading,
-    teamAnalytics.isFetching,
-  ].some(Boolean);
-
   useEffect(() => {
-    if (shouldShowToast) {
+    if (isFetching) {
       showToasts();
     }
-  }, [shouldShowToast, showToasts]);
+  }, [isFetching, showToasts]);
 
   const handleTeamChange = (newTeam: SelectOptionProps<number> | null) => {
     setSelectedTeam(newTeam);
