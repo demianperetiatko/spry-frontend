@@ -123,26 +123,3 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
     enabled: isParamsValid,
   });
 };
-
-export const useTeamAnalytics = (params: TeamAnalyticsInsightsParams) => {
-  const kpiQuery = useTeamKPI(params);
-  const timeAndCostQuery = useTeamTimeAndCost(params);
-  const timeRatioQuery = useTeamTimeRatio(params);
-  const participantsDistributionQuery = useTeamParticipantsDistribution(params);
-  const memberActivityQuery = useTeamMemberActivity(params);
-
-  return {
-    kpiQuery,
-    timeAndCostQuery,
-    timeRatioQuery,
-    participantsDistributionQuery,
-    memberActivityQuery,
-    isFetching: [
-      kpiQuery.isFetching,
-      timeAndCostQuery.isFetching,
-      timeRatioQuery.isFetching,
-      participantsDistributionQuery.isFetching,
-      memberActivityQuery.isFetching,
-    ].some(Boolean),
-  };
-};
