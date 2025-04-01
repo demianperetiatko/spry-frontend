@@ -195,15 +195,17 @@ const AnalyticsPage = (): JSX.Element => {
       <PageHeader
         title="Team"
         actions={
-          <Tooltip overlay="Refresh data">
-            <Button
-              variant="secondary"
-              onClick={handleRefresh}
-              icon={'RiLoopRightLine'}
-              aria-label="Refresh data"
-              disabled={isFetching}
-            />
-          </Tooltip>
+          <div className={styles.headerActions}>
+            <Tooltip overlay="Refresh data">
+              <Button
+                variant="secondary"
+                onClick={handleRefresh}
+                icon={'RiLoopRightLine'}
+                aria-label="Refresh data"
+                disabled={isFetching}
+              />
+            </Tooltip>
+          </div>
         }
       />
       <PageContainer>

@@ -31,18 +31,21 @@ const AgendaPage = (): JSX.Element => {
 
   return (
     <>
-      <PageHeader title="Agenda">
-        <div className={styles.links}>
-          <Button variant="tertiary" onClick={() => {}}>
-            How it works?
-          </Button>
-          <Button
-            icon="RiAddLine"
-            variant="primary"
-            onClick={handleCreateTemplate}
-          />
-        </div>
-      </PageHeader>
+      <PageHeader
+        title="Agenda"
+        actions={
+          <>
+            <Button variant="tertiary" onClick={() => {}}>
+              How it works?
+            </Button>
+            <Button
+              icon="RiAddLine"
+              variant="primary"
+              onClick={handleCreateTemplate}
+            />
+          </>
+        }
+      ></PageHeader>
       <Banner />
       <PageContainer>
         <Loading isLoading={templates.isLoading} overlay={true} />
