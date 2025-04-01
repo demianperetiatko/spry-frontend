@@ -31,7 +31,7 @@ const DatePicker = ({
   const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
   const datePickerRef = useRef<ReactDatePicker>(null);
-  const navigationRef = useRef<HTMLDivElement>(null);
+  const datePickerContainerRef = useRef<HTMLDivElement>(null);
 
   const formatDate = (date: Date | null) => {
     if (!date) return '';
@@ -66,8 +66,8 @@ const DatePicker = ({
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
-      navigationRef.current &&
-      navigationRef.current.contains(event.target as Node | null)
+      datePickerContainerRef.current &&
+      datePickerContainerRef.current.contains(event.target as Node | null)
     ) {
       return;
     }
@@ -75,7 +75,7 @@ const DatePicker = ({
   };
 
   return (
-    <div className={styles.datePickerContainer}>
+    <div className={styles.datePickerContainer} ref={datePickerContainerRef}>
       <div className={styles.datePickerHeader}>
         <div className={styles.datePickerTitle}>Select custom period</div>
         <Button
@@ -89,7 +89,7 @@ const DatePicker = ({
       </div>
 
       <div className={styles.datePickerCalendarContainer}>
-        <div className={styles.datePickerNavigation} ref={navigationRef}>
+        <div className={styles.datePickerNavigation}>
           <Button
             className={styles.datePickerNavigationPrev}
             onClick={handlePrevMonth}
