@@ -17,3 +17,6 @@ export { ConfirmDialog, useConfirmDialog } from './Dialog/ConfirmDialog';
 export { ChartHeader } from './ChartHeader/ChartHeader';
 export { ChartCard } from './ChartCard/ChartCard';
 export { ChartLegend } from './ChartLegend/ChartLegend';
+
+// DatePicker component
+export { default as DatePicker } from './DatePicker/DatePicker';
