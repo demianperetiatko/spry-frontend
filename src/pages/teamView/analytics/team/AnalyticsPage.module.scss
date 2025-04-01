@@ -1,0 +1,49 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.filterRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .teamSelect {
+    width: 256px;
+  }
+
+  .datePickerSelect {
+    width: auto;
+    position: relative;
+  }
+
+  .datePickerWrapper {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
+  }
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mainChart {
+  margin-bottom: 24px;
+
+  .timeCostTabs {
+    margin-bottom: -10px;
+  }
+}
+
+.smallChartsRow {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  .smallChart {
+    flex: 1;
+  }
+}

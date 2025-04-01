@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { teamChartService } from 'globals/services/teamChartService';
 import {
+  TeamAnalyticsInsightsParams,
   TeamAnalyticsParams,
   TeamAnalyticsPeriodParams,
 } from 'globals/services/teamChartServiceTypes';
@@ -106,7 +107,7 @@ export const useTeamParticipantsDistribution = (
   });
 };
 
-export const useTeamMemberActivity = (params: TeamAnalyticsParams) => {
+export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   const isParamsValid = Boolean(
     params.team_id !== undefined &&
       params.team_id !== null &&
@@ -121,4 +122,27 @@ export const useTeamMemberActivity = (params: TeamAnalyticsParams) => {
     queryFn: () => teamChartService.getTeamMemberActivity(params),
     enabled: isParamsValid,
   });
+};
+
+export const useTeamAnalytics = (params: TeamAnalyticsInsightsParams) => {
+  const kpiQuery = useTeamKPI(params);
+  const timeAndCostQuery = useTeamTimeAndCost(params);
+  const timeRatioQuery = useTeamTimeRatio(params);
+  const participantsDistributionQuery = useTeamParticipantsDistribution(params);
+  const memberActivityQuery = useTeamMemberActivity(params);
+
+  return {
+    kpiQuery,
+    timeAndCostQuery,
+    timeRatioQuery,
+    participantsDistributionQuery,
+    memberActivityQuery,
+    isFetching: [
+      kpiQuery.isFetching,
+      timeAndCostQuery.isFetching,
+      timeRatioQuery.isFetching,
+      participantsDistributionQuery.isFetching,
+      memberActivityQuery.isFetching,
+    ].some(Boolean),
+  };
 };

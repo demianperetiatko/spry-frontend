@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
 import { Select } from 'components/forms';
 import { DataTable, Column } from 'components/DataTable/DataTable';
-import { useTeamMemberActivity } from 'globals/hooks/useTeamChart';
 import {
-  InsightType,
-  SortType,
+  TeamInsightType,
+  TeamSortType,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightCollaboration,
@@ -14,8 +13,7 @@ import { useOrganization } from 'globals/hooks';
 
 import styles from './TeamInsights.module.scss';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
-import { ChartCard } from 'components/ChartCard/ChartCard';
-import { ChartHeader } from 'components/ChartHeader/ChartHeader';
+import { ChartCard, ChartHeader } from 'components';
 import { columnsMap } from './TeamInsightsColumns';
 
 const insightOptions = [
@@ -33,7 +31,7 @@ const insightOptions = [
   },
 ];
 
-const getSortOptions = (insightType: InsightType) => {
+const getSortOptions = (insightType: TeamInsightType) => {
   if (insightType === 'recurringMeetings') {
     return [
       { label: 'Most time spent', value: 'mostTimeSpent' },
@@ -48,25 +46,41 @@ const getSortOptions = (insightType: InsightType) => {
   ];
 };
 
+type SortFieldMap = {
+  attendees: Record<'mostActive' | 'leastActive', keyof TeamInsightAttendees>;
+  organizers: Record<'mostActive' | 'leastActive', keyof TeamInsightOrganizers>;
+  collaboration: Record<
+    'mostActive' | 'leastActive',
+    keyof TeamInsightCollaboration
+  >;
+  recurringMeetings: Record<
+    'mostTimeSpent' | 'leastTimeSpent' | 'mostCancelled',
+    keyof TeamInsightRecurringMeetings
+  >;
+};
+
 type TeamInsightsProps = {
-  teamId: number;
-  dateParams: {
-    start_date: string;
-    end_date: string;
-  };
-  insightType: InsightType;
-  setInsightType: (type: InsightType) => void;
-  sortType: SortType;
-  setSortType: (type: SortType) => void;
+  data:
+    | TeamInsightAttendees[]
+    | TeamInsightOrganizers[]
+    | TeamInsightCollaboration[]
+    | TeamInsightRecurringMeetings[];
+  insightType: TeamInsightType;
+  setInsightType: (type: TeamInsightType) => void;
+  sortType: TeamSortType;
+  setSortType: (type: TeamSortType) => void;
+  title?: string;
+  isLoading: boolean;
 };
 
 export const TeamInsights = ({
-  teamId,
-  dateParams,
+  title,
+  data,
   insightType,
   setInsightType,
   sortType,
   setSortType,
+  isLoading,
 }: TeamInsightsProps): JSX.Element => {
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
@@ -75,22 +89,15 @@ export const TeamInsights = ({
 
   const sortOptions = useMemo(() => getSortOptions(insightType), [insightType]);
 
-  const memberActivityQuery = useTeamMemberActivity({
-    team_id: teamId,
-    insight_type: insightType,
-    sort_type: sortType,
-    ...dateParams,
-  });
-
   //remove after sort on backend
   const sortedData = useMemo(() => {
-    if (!memberActivityQuery.data) {
+    if (!data) {
       return [];
     }
 
-    const data = [...memberActivityQuery.data];
+    const sortedData = [...data];
 
-    const sortFieldMap = {
+    const sortFieldMap: SortFieldMap = {
       attendees: {
         mostActive: 'time_on_meetings',
         leastActive: 'time_on_meetings',
@@ -110,35 +117,30 @@ export const TeamInsights = ({
       },
     };
 
-    let sortField:
-      | keyof TeamInsightAttendees
-      | keyof TeamInsightOrganizers
-      | keyof TeamInsightCollaboration
-      | keyof TeamInsightRecurringMeetings;
-    sortField = sortFieldMap[insightType][sortType];
+    let sortField = sortFieldMap[insightType][sortType];
 
     const isAscending = ['leastActive', 'leastTimeSpent'].includes(sortType);
 
-    return data.sort((a, b) => {
+    return sortedData.sort((a, b) => {
       const valueA = Number(a[sortField]) || 0;
       const valueB = Number(b[sortField]) || 0;
 
       return isAscending ? valueA - valueB : valueB - valueA;
     });
-  }, [memberActivityQuery.data, sortType, insightType]);
+  }, [data, insightType, sortType]);
 
   const columns = useMemo(() => {
     return columnsMap[insightType](isCostActive, currencySign);
   }, [insightType, isCostActive, currencySign]);
 
-  const handleInsightTypeChange = (selected: { value: InsightType }) => {
+  const handleInsightTypeChange = (selected: { value: TeamInsightType }) => {
     setInsightType(selected.value);
-    const defaultSort: SortType =
+    const defaultSort: TeamSortType =
       selected.value === 'recurringMeetings' ? 'mostTimeSpent' : 'mostActive';
     setSortType(defaultSort);
   };
 
-  const handleSortTypeChange = (selected: { value: SortType }) => {
+  const handleSortTypeChange = (selected: { value: TeamSortType }) => {
     setSortType(selected.value);
   };
 
@@ -149,7 +151,7 @@ export const TeamInsights = ({
           <DataTable<TeamInsightAttendees>
             data={sortedData as TeamInsightAttendees[]}
             columns={columns as Column<TeamInsightAttendees>[]}
-            isLoading={memberActivityQuery.isPending}
+            isLoading={isLoading}
             border={false}
           />
         );
@@ -158,7 +160,7 @@ export const TeamInsights = ({
           <DataTable<TeamInsightOrganizers>
             data={sortedData as TeamInsightOrganizers[]}
             columns={columns as Column<TeamInsightOrganizers>[]}
-            isLoading={memberActivityQuery.isPending}
+            isLoading={isLoading}
             border={false}
           />
         );
@@ -167,7 +169,7 @@ export const TeamInsights = ({
           <DataTable<TeamInsightCollaboration>
             data={sortedData as TeamInsightCollaboration[]}
             columns={columns as Column<TeamInsightCollaboration>[]}
-            isLoading={memberActivityQuery.isPending}
+            isLoading={isLoading}
             border={false}
           />
         );
@@ -176,7 +178,7 @@ export const TeamInsights = ({
           <DataTable<TeamInsightRecurringMeetings>
             data={sortedData as TeamInsightRecurringMeetings[]}
             columns={columns as Column<TeamInsightRecurringMeetings>[]}
-            isLoading={memberActivityQuery.isPending}
+            isLoading={isLoading}
             border={false}
           />
         );
@@ -210,7 +212,7 @@ export const TeamInsights = ({
   return (
     <ChartCard className={styles.insights}>
       <ChartHeader
-        title="Insights:"
+        title={title}
         actions={insightActions}
         className={styles.insightsHeader}
       />

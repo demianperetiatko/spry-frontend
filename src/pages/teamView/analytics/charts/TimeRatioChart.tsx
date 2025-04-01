@@ -10,18 +10,19 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { Select } from 'components/forms';
-import { useTeamTimeRatio } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   periodOptions,
+  PeriodType,
 } from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
-import { PeriodType } from 'globals/services/teamChartService';
+import { TeamTimeRatioData } from 'globals/services/teamChartService';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import { ChartXAxisTick } from './ChartXAxisTick';
 import { CustomXAxisTickProps } from './ChartXAxisTick';
+import { PersonalTimeRatioData } from 'globals/services/personalChartService';
 
 const chartColors = {
   current: '#000000',
@@ -31,34 +32,21 @@ const chartColors = {
 };
 
 type TimeRatioChartProps = {
-  teamId: number;
-  dateParams: {
-    start_date: string;
-    end_date: string;
-  };
+  data: TeamTimeRatioData[] | PersonalTimeRatioData[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
+  title?: React.ReactNode;
 };
 
 export const TimeRatioChart = ({
-  teamId,
-  dateParams,
+  data,
   chartPeriod,
   setChartPeriod,
+  title,
 }: TimeRatioChartProps) => {
-  const timeRatioQuery = useTeamTimeRatio({
-    team_id: teamId,
-    ...dateParams,
-  });
-
   const groupedData = useMemo(() => {
-    return groupDataByPeriod(
-      timeRatioQuery.data || [],
-      chartPeriod.value,
-      ['ratio'],
-      [],
-    );
-  }, [timeRatioQuery.data, chartPeriod.value]);
+    return groupDataByPeriod(data || [], chartPeriod.value, ['ratio'], []);
+  }, [data, chartPeriod.value]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -68,7 +56,7 @@ export const TimeRatioChart = ({
   return (
     <ChartCard>
       <ChartHeader
-        title="Avg. Meetings Time Ratio"
+        title={title}
         actions={
           <Select
             options={periodOptions}

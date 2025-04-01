@@ -3,6 +3,15 @@ export type TeamAnalyticsPeriodParams = {
   end_date: string;
 };
 
+export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
+  team_id?: number;
+};
+
+export type TeamAnalyticsInsightsParams = TeamAnalyticsParams & {
+  insight_type?: TeamInsightType;
+  sort_type?: TeamSortType;
+};
+
 export type PlotData = {
   date: string;
   recurring: number;
@@ -31,7 +40,7 @@ export type TeamTimeRatio = {
   ratio: number;
 };
 
-export type TeamParticipants = {
+export type TeamParticipantDistribution = {
   date: string;
   [key: string]: string | number;
 };
@@ -80,7 +89,7 @@ export type TeamAnalyticsData = {
   KPI: TeamKPI;
   timeAndCost: TeamTimeAndCost[];
   meetingsTimeRatio: TeamTimeRatio[];
-  meetingsByParticipants: TeamParticipants[];
+  meetingsByParticipants: TeamParticipantDistribution[];
   memberActivity: {
     attendees: TeamInsightAttendees[];
     organizers: TeamInsightOrganizers[];
@@ -91,28 +100,15 @@ export type TeamAnalyticsData = {
 
 export type PeriodType = 'daily' | 'weekly' | 'monthly';
 
-export type InsightType =
+export type TeamInsightType =
   | 'attendees'
   | 'organizers'
   | 'collaboration'
   | 'recurringMeetings';
 
-export type SortType =
+export type TeamSortType =
   | 'mostActive'
   | 'leastActive'
   | 'mostTimeSpent'
   | 'leastTimeSpent'
   | 'mostCancelled';
-
-export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
-  team_id?: number;
-  insight_type?: InsightType;
-  sort_type?: SortType;
-};
-
-export type KPIData = {
-  name: string;
-  title: string;
-  value: string;
-  change: string;
-};

@@ -13,7 +13,7 @@ const sidebarMenuConfig: SideBarMenu = [
   {
     icon: 'RiAccountCircleLine',
     label: 'Personal',
-    path: 'personal-view',
+    path: 'personal-analytics',
   },
   {
     icon: 'RiFileList2Line',

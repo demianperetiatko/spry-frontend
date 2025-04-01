@@ -1,6 +1,5 @@
 import React from 'react';
-import { PeriodType } from 'globals/services/teamChartService';
-import { formatChartDate, isCurrentPeriod } from './chartHelpers';
+import { formatChartDate, isCurrentPeriod, PeriodType } from './chartHelpers';
 
 export type CustomXAxisTickProps = {
   x: number;

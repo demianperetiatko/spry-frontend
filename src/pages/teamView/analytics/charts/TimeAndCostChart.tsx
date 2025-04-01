@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   XAxis,
   YAxis,
@@ -13,67 +13,87 @@ import {
   TooltipProps,
 } from 'recharts';
 import { Select } from 'components/forms';
-import { Tabs } from 'components/navigation';
-import { useTeamTimeAndCost } from 'globals/hooks/useTeamChart';
 import {
   groupDataByPeriod,
   getCurrentPeriodDate,
   periodOptions,
-} from '../chartHelpers';
-import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
-import { PeriodType } from 'globals/services/teamChartService';
+  PeriodType,
+} from './chartHelpers';
+import { ChartTooltip } from './ChartTooltip/ChartTooltip';
+import { TimeAndCostData } from 'globals/services/teamChartService';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import {
   ChartLegend,
   ChartLegendItem,
 } from 'components/ChartLegend/ChartLegend';
-import { ChartXAxisTick, CustomXAxisTickProps } from '../ChartXAxisTick';
-
-import styles from './TimeAndCostChart.module.scss';
+import { ChartXAxisTick, CustomXAxisTickProps } from './ChartXAxisTick';
+import { PersonalTimeAndCostData } from 'globals/services/personalChartService';
 
 const chartColors = {
   current: '#000000',
   text: '#919191',
   lines: '#cacacc',
-  recurring: '#264753',
-  oneTime: '#e9c469',
+  dataColors: {
+    0: '#264753',
+    1: '#e9c469',
+  },
   average: '#f4a462',
   averageLight: '#f4a4621a',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
 
+type ChartCategory = {
+  label: string;
+  value: string;
+  shouldShow: () => boolean;
+};
+
 type TeamTimeAndCostChartProps = {
-  teamId: number;
-  dateParams: {
-    start_date: string;
-    end_date: string;
-  };
+  data: TimeAndCostData[] | PersonalTimeAndCostData[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
+  title?: React.ReactNode;
+  barChartCategories?: ChartCategory[];
+  lineChartCategories?: ChartCategory[];
+  leftAxisFormatter?: (value: number) => string;
+  rightAxisFormatter?: (value: number) => string;
 };
 
 export const TeamTimeAndCostChart = ({
-  teamId,
-  dateParams,
+  data,
   chartPeriod,
   setChartPeriod,
+  title,
+  barChartCategories = [],
+  lineChartCategories = [],
+  leftAxisFormatter,
+  rightAxisFormatter,
 }: TeamTimeAndCostChartProps) => {
-  const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
+  const [visibleBarCategories, visibleLineCategories] = useMemo(
+    () => [
+      barChartCategories.filter((category) => category.shouldShow()),
+      lineChartCategories.filter((category) => category.shouldShow()),
+    ],
+    [barChartCategories, lineChartCategories],
+  );
 
-  const timeAndCostQuery = useTeamTimeAndCost({
-    team_id: teamId,
-    ...dateParams,
-  });
+  const [barChartValues, lineChartValues] = useMemo(
+    () => [
+      visibleBarCategories.map((category) => category.value),
+      visibleLineCategories.map((category) => category.value),
+    ],
+    [visibleBarCategories, visibleLineCategories],
+  );
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
-      timeAndCostQuery.data || [],
+      data || [],
       chartPeriod.value,
-      ['recurring', 'one-time'],
-      ['avgTimePerMember', 'avgCostPerMember'],
+      barChartValues,
+      lineChartValues,
     );
-  }, [timeAndCostQuery.data, chartPeriod.value]);
+  }, [data, chartPeriod.value, barChartValues, lineChartValues]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -118,52 +138,54 @@ export const TeamTimeAndCostChart = ({
     );
   };
 
-  const legendItems: ChartLegendItem[] = [
-    { label: 'Recurring', color: chartColors.recurring },
-    { label: 'One time', color: chartColors.oneTime },
-    {
-      label: 'Avg. per member',
-      color: chartColors.averageLight,
-      borderColor: chartColors.average,
+  const legendItems: ChartLegendItem[] = useMemo(() => {
+    const barChartLegendItems = visibleBarCategories.map<ChartLegendItem>(
+      (category, index) => ({
+        label: category.label,
+        color: chartColors.dataColors[index],
+      }),
+    );
+
+    const lineChartLegendItems = visibleLineCategories.map<ChartLegendItem>(
+      (category) => ({
+        label: category.label,
+        color: chartColors.averageLight,
+        borderColor: chartColors.average,
+      }),
+    );
+
+    return [...barChartLegendItems, ...lineChartLegendItems];
+  }, [visibleBarCategories, visibleLineCategories]);
+
+  const handleLineChartTickFormat = useCallback(
+    (value: number) => {
+      return rightAxisFormatter ? rightAxisFormatter(value) : String(value);
     },
-  ];
+    [rightAxisFormatter],
+  );
+
+  const handleBarChartTickFormat = useCallback(
+    (value: number) => {
+      return leftAxisFormatter ? leftAxisFormatter(value) : String(value);
+    },
+    [leftAxisFormatter],
+  );
 
   return (
     <ChartCard>
       <ChartHeader
-        className={styles.timeAndCostChartHeader}
-        title={
-          <Tabs
-            tabs={[
-              {
-                label: 'Time',
-                onClick: () => setActiveChartTab('time'),
-                isActive: activeChartTab === 'time',
-              },
-              {
-                label: 'Cost',
-                onClick: () => setActiveChartTab('cost'),
-                isActive: activeChartTab === 'cost',
-              },
-            ]}
-          />
-        }
+        title={title}
         actions={
           <>
-            <ChartLegend
-              items={legendItems}
-              className={styles.timeAndCostChartLegend}
+            <ChartLegend items={legendItems} />
+            <Select
+              options={periodOptions}
+              value={chartPeriod}
+              onChange={setChartPeriod}
+              menuPlacement="bottom"
+              menuPosition="fixed"
+              isSearchable={false}
             />
-            <div className={styles.timeAndCostPeriodSelector}>
-              <Select
-                options={periodOptions}
-                value={chartPeriod}
-                onChange={setChartPeriod}
-                menuPlacement="bottom"
-                menuPosition="fixed"
-                isSearchable={false}
-              />
-            </div>
           </>
         }
       />
@@ -194,20 +216,20 @@ export const TeamTimeAndCostChart = ({
             tick={{ fontSize: 12, fill: chartColors.text }}
             axisLine={false}
             tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(value) => `${value}h`}
+            tickFormatter={handleBarChartTickFormat}
             width={60}
           />
-          <YAxis
-            orientation="right"
-            yAxisId="averageAxis"
-            tick={{ fontSize: 12, fill: chartColors.text }}
-            axisLine={false}
-            tickLine={{ stroke: chartColors.lines }}
-            tickFormatter={(value) =>
-              activeChartTab === 'time' ? `${value}h` : `$${value}`
-            }
-            width={30}
-          />
+          {rightAxisFormatter && (
+            <YAxis
+              orientation="right"
+              yAxisId="averageAxis"
+              tick={{ fontSize: 12, fill: chartColors.text }}
+              axisLine={false}
+              tickLine={{ stroke: chartColors.lines }}
+              tickFormatter={handleLineChartTickFormat}
+              width={30}
+            />
+          )}
           <Tooltip
             content={<TeamTimeAndCostTooltipContent />}
             cursor={<TeamTimeAndCostCursor />}
@@ -220,43 +242,29 @@ export const TeamTimeAndCostChart = ({
               yAxisId="barAxis"
             />
           )}
-          <Bar
-            dataKey="recurring"
-            stackId="a"
-            yAxisId="barAxis"
-            fill={chartColors.recurring}
-            radius={[2, 2, 0, 0]}
-          />
-          <Bar
-            dataKey="one-time"
-            stackId="a"
-            yAxisId="barAxis"
-            fill={chartColors.oneTime}
-            radius={[2, 2, 0, 0]}
-          />
-          {activeChartTab === 'time' ? (
+          {visibleBarCategories.map((category, index) => (
+            <Bar
+              key={category.value}
+              dataKey={category.value}
+              stackId="a"
+              yAxisId="barAxis"
+              fill={chartColors.dataColors[index]}
+              radius={[2, 2, 0, 0]}
+            />
+          ))}
+          {visibleLineCategories.map((category) => (
             <Area
+              key={category.value}
               type="linear"
-              dataKey="avgTimePerMember"
-              name="Avg. time per member"
+              dataKey={category.value}
+              name={category.label}
               yAxisId="averageAxis"
               fill={chartColors.average}
               fillOpacity={0.1}
               stroke={chartColors.average}
               strokeWidth={2}
             />
-          ) : (
-            <Area
-              type="linear"
-              dataKey="avgCostPerMember"
-              name="Avg. cost per member"
-              yAxisId="averageAxis"
-              fill={chartColors.average}
-              fillOpacity={0.1}
-              stroke={chartColors.average}
-              strokeWidth={2}
-            />
-          )}
+          ))}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

@@ -3,8 +3,9 @@ import apiClient from 'globals/apiClient';
 import { ProfileType } from 'globals/constants/profile';
 
 export type Profile = {
-  name: string;
   email: string;
+  id: number;
+  name: string;
   photo_url?: string;
   type: ProfileType;
 };

@@ -1,6 +1,5 @@
 import { RiCheckLine } from '@remixicon/react';
-import React from 'react';
-import { components, OptionProps } from 'react-select';
+import { components, OptionProps, GroupBase } from 'react-select';
 import styles from './Select.module.scss';
 import Icon from '../Icon';
 import Avatar from 'components/Avatar/Avatar';
@@ -15,10 +14,16 @@ export type DefaultOptionProps = {
   [x: string]: any;
 };
 
-const DefaultOption = (props: OptionProps<DefaultOptionProps, false>) => {
-  const icon = (props.data as any).icon;
-  const showAvatar = (props.data as any).showAvatar;
-  const avatar = (props.data as any).avatar;
+function DefaultOption<
+  Option extends DefaultOptionProps = DefaultOptionProps,
+  IsMulti extends boolean = false,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+>(props: OptionProps<Option, IsMulti, Group>) {
+  const { data } = props;
+  const icon = data.icon;
+  const showAvatar = data.showAvatar;
+  const avatar = data.avatar;
+
   return (
     <components.Option {...props}>
       <div className={styles.defaultOption}>
@@ -38,6 +43,6 @@ const DefaultOption = (props: OptionProps<DefaultOptionProps, false>) => {
       </div>
     </components.Option>
   );
-};
+}
 
 export default DefaultOption;
