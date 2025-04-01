@@ -162,7 +162,6 @@ const AnalyticsPage = (): JSX.Element => {
       label: `${formatDate(start)} - ${formatDate(end)}`,
       value: 'custom',
     });
-    showToasts();
   };
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
