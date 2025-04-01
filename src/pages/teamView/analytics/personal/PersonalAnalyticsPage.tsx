@@ -116,7 +116,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   } = personalAnalytics;
 
   const isFetching = [
-    membersList.isFetching,
+    membersList.isFetching && !membersList.isLoading,
     personalAnalytics.isFetching,
   ].some(Boolean);
 
@@ -133,16 +133,11 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     toastConfig,
   );
 
-  const shouldShowToast = [
-    membersList.isFetching && !membersList.isLoading,
-    personalAnalytics.isFetching,
-  ].some(Boolean);
-
   useEffect(() => {
-    if (shouldShowToast) {
+    if (isFetching) {
       showToasts();
     }
-  }, [shouldShowToast, showToasts]);
+  }, [isFetching, showToasts]);
 
   const handleDateRangeChange = (
     newDateRange: SelectOptionProps<number | string>,
