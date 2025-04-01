@@ -4,11 +4,7 @@ import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
 import {
-  useTeamKPI,
-  useTeamTimeAndCost,
-  useTeamTimeRatio,
-  useTeamParticipantsDistribution,
-  useTeamMemberActivity,
+  useTeamAnalytics,
   useTeamChartsRefresh,
 } from 'globals/hooks/useTeamChart';
 import { KPICard } from '../KPICard/KPICard';
@@ -104,41 +100,24 @@ const AnalyticsPage = (): JSX.Element => {
     return getDateParams(dateRange, startDate, endDate);
   }, [dateRange, startDate, endDate]);
 
-  const teamKpiQuery = useTeamKPI({
-    team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
-  const timeAndCostQuery = useTeamTimeAndCost({
-    team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
-  const teamTimeRatioQuery = useTeamTimeRatio({
-    team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
-  const teamParticipantsDistributionQuery = useTeamParticipantsDistribution({
-    team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
-  const teamMemberActivityQuery = useTeamMemberActivity({
+  const teamAnalytics = useTeamAnalytics({
     team_id: selectedTeam?.value,
     insight_type: insightType,
     sort_type: sortType,
     ...dateParams,
   });
 
-  const isFetching = [
-    teamsListQuery.isFetching,
-    teamKpiQuery.isFetching,
-    timeAndCostQuery.isFetching,
-    teamTimeRatioQuery.isFetching,
-    teamParticipantsDistributionQuery.isFetching,
-    teamMemberActivityQuery.isFetching,
-  ].some((isFetching) => isFetching);
+  const {
+    kpiQuery: teamKpiQuery,
+    timeAndCostQuery,
+    timeRatioQuery: teamTimeRatioQuery,
+    participantsDistributionQuery: teamParticipantsDistributionQuery,
+    memberActivityQuery: teamMemberActivityQuery,
+  } = teamAnalytics;
+
+  const isFetching = [teamsListQuery.isFetching, teamAnalytics.isFetching].some(
+    Boolean,
+  );
 
   const toastConfig = useMemo(
     () => ({
@@ -155,12 +134,8 @@ const AnalyticsPage = (): JSX.Element => {
 
   const shouldShowToast = [
     teamsListQuery.isFetching && !teamsListQuery.isLoading,
-    teamKpiQuery.isFetching,
-    timeAndCostQuery.isFetching,
-    teamTimeRatioQuery.isFetching,
-    teamParticipantsDistributionQuery.isFetching,
-    teamMemberActivityQuery.isFetching,
-  ].some((isFetching) => isFetching);
+    teamAnalytics.isFetching,
+  ].some(Boolean);
 
   useEffect(() => {
     if (shouldShowToast) {

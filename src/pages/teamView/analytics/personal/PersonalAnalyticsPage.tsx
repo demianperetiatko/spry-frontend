@@ -20,11 +20,7 @@ import {
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
-  usePersonalKPI,
-  usePersonalTimeAndCost,
-  usePersonalTimeRatio,
-  usePersonalParticipantsDistribution,
-  usePersonalMemberActivity,
+  usePersonalAnalytics,
   usePersonalChartsRefresh,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
@@ -104,42 +100,25 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     return getDateParams(dateRange, startDate, endDate);
   }, [dateRange, startDate, endDate]);
 
-  const personalKpiQuery = usePersonalKPI({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
-
-  const personalTimeAndCostQuery = usePersonalTimeAndCost({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
-
-  const personalTimeRatioQuery = usePersonalTimeRatio({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
-
-  const personalParticipantsDistributionQuery =
-    usePersonalParticipantsDistribution({
-      member_id: selectedMember?.value,
-      ...dateParams,
-    });
-
-  const personalActivityQuery = usePersonalMemberActivity({
+  const personalAnalytics = usePersonalAnalytics({
     member_id: selectedMember?.value,
     insight_type: insightType,
     sort_type: sortType,
     ...dateParams,
   });
 
+  const {
+    kpiQuery: personalKpiQuery,
+    timeAndCostQuery: personalTimeAndCostQuery,
+    timeRatioQuery: personalTimeRatioQuery,
+    participantsDistributionQuery: personalParticipantsDistributionQuery,
+    memberActivityQuery: personalActivityQuery,
+  } = personalAnalytics;
+
   const isFetching = [
     membersList.isFetching,
-    personalKpiQuery.isFetching,
-    personalTimeAndCostQuery.isFetching,
-    personalTimeRatioQuery.isFetching,
-    personalParticipantsDistributionQuery.isFetching,
-    personalActivityQuery.isFetching,
-  ].some((isFetching) => isFetching);
+    personalAnalytics.isFetching,
+  ].some(Boolean);
 
   const toastConfig = useMemo(
     () => ({
@@ -156,12 +135,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const shouldShowToast = [
     membersList.isFetching && !membersList.isLoading,
-    personalKpiQuery.isFetching,
-    personalTimeAndCostQuery.isFetching,
-    personalTimeRatioQuery.isFetching,
-    personalParticipantsDistributionQuery.isFetching,
-    personalActivityQuery.isFetching,
-  ].some((isFetching) => isFetching);
+    personalAnalytics.isFetching,
+  ].some(Boolean);
 
   useEffect(() => {
     if (shouldShowToast) {
