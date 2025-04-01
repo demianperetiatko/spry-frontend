@@ -98,7 +98,7 @@ const AnalyticsPage = (): JSX.Element => {
   const { data: teamsList = [] } = teamsListQuery;
 
   useEffect(() => {
-    if (teamsList?.[0] && !selectedTeam) {
+    if (teamsList[0] && !selectedTeam) {
       setSelectedTeam({
         label: teamsList[0].name,
         value: teamsList[0].id,
@@ -159,7 +159,7 @@ const AnalyticsPage = (): JSX.Element => {
   });
 
   const isFetching = [
-    teamsListQuery.isFetching,
+    teamsListQuery.isFetching && !teamsListQuery.isLoading,
     kpiQuery.isFetching,
     timeAndCostQuery.isFetching,
     timeRatioQuery.isFetching,
@@ -180,20 +180,11 @@ const AnalyticsPage = (): JSX.Element => {
     toastConfig,
   );
 
-  const shouldShowToast = [
-    teamsListQuery.isFetching && !teamsListQuery.isLoading,
-    kpiQuery.isFetching,
-    timeAndCostQuery.isFetching,
-    timeRatioQuery.isFetching,
-    participantsDistributionQuery.isFetching,
-    memberActivityQuery.isFetching,
-  ].some((isFetching) => isFetching);
-
   useEffect(() => {
-    if (shouldShowToast) {
+    if (isFetching) {
       showToasts();
     }
-  }, [shouldShowToast, showToasts]);
+  }, [isFetching, showToasts]);
 
   const handleTeamChange = (
     newTeam: {
