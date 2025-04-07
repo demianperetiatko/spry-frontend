@@ -19,7 +19,6 @@ import Insights from 'pages/teamView/Insights';
 
 import AgendaPage from 'pages/agenda/AgendaPage';
 import FeedbackLoop from 'pages/FeedbackLoop';
-import PersonalView from 'pages/PersonalView';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';

@@ -113,29 +113,3 @@ export const usePersonalMemberActivity = (
     enabled: isParamsValid,
   });
 };
-
-export const usePersonalAnalytics = (
-  params: PersonalAnalyticsInsightsParams,
-) => {
-  const kpiQuery = usePersonalKPI(params);
-  const timeAndCostQuery = usePersonalTimeAndCost(params);
-  const timeRatioQuery = usePersonalTimeRatio(params);
-  const participantsDistributionQuery =
-    usePersonalParticipantsDistribution(params);
-  const memberActivityQuery = usePersonalMemberActivity(params);
-
-  return {
-    kpiQuery,
-    timeAndCostQuery,
-    timeRatioQuery,
-    participantsDistributionQuery,
-    memberActivityQuery,
-    isFetching: [
-      kpiQuery.isFetching,
-      timeAndCostQuery.isFetching,
-      timeRatioQuery.isFetching,
-      participantsDistributionQuery.isFetching,
-      memberActivityQuery.isFetching,
-    ].some(Boolean),
-  };
-};

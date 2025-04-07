@@ -4,7 +4,11 @@ import { DatePicker, Tooltip } from 'components';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
 import {
-  useTeamAnalytics,
+  useTeamKPI,
+  useTeamTimeAndCost,
+  useTeamTimeRatio,
+  useTeamParticipantsDistribution,
+  useTeamMemberActivity,
   useTeamChartsRefresh,
 } from 'globals/hooks/useTeamChart';
 import { KPICard } from '../KPICard/KPICard';
@@ -100,24 +104,40 @@ const AnalyticsPage = (): JSX.Element => {
     return getDateParams(dateRange, startDate, endDate);
   }, [dateRange, startDate, endDate]);
 
-  const teamAnalytics = useTeamAnalytics({
+  const teamKpiQuery = useTeamKPI({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const timeAndCostQuery = useTeamTimeAndCost({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const teamTimeRatioQuery = useTeamTimeRatio({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const teamParticipantsDistributionQuery = useTeamParticipantsDistribution({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
+  const teamActivityQuery = useTeamMemberActivity({
     team_id: selectedTeam?.value,
     insight_type: insightType,
     sort_type: sortType,
     ...dateParams,
   });
 
-  const {
-    kpiQuery: teamKpiQuery,
-    timeAndCostQuery,
-    timeRatioQuery: teamTimeRatioQuery,
-    participantsDistributionQuery: teamParticipantsDistributionQuery,
-    memberActivityQuery: teamMemberActivityQuery,
-  } = teamAnalytics;
-
   const isFetching = [
     teamsListQuery.isFetching && !teamsListQuery.isLoading,
-    teamAnalytics.isFetching,
+    teamKpiQuery.isFetching,
+    timeAndCostQuery.isFetching,
+    teamTimeRatioQuery.isFetching,
+    teamParticipantsDistributionQuery.isFetching,
+    teamActivityQuery.isFetching,
   ].some(Boolean);
 
   const toastConfig = useMemo(
@@ -175,15 +195,17 @@ const AnalyticsPage = (): JSX.Element => {
       <PageHeader
         title="Team"
         actions={
-          <Tooltip overlay="Refresh data">
-            <Button
-              variant="secondary"
-              onClick={handleRefresh}
-              icon={'RiLoopRightLine'}
-              aria-label="Refresh data"
-              disabled={isFetching}
-            />
-          </Tooltip>
+          <div className={styles.headerActions}>
+            <Tooltip overlay="Refresh data">
+              <Button
+                variant="secondary"
+                onClick={handleRefresh}
+                icon={'RiLoopRightLine'}
+                aria-label="Refresh data"
+                disabled={isFetching}
+              />
+            </Tooltip>
+          </div>
         }
       />
       <PageContainer>
@@ -332,13 +354,13 @@ const AnalyticsPage = (): JSX.Element => {
             </div>
 
             <TeamInsights
-              data={teamMemberActivityQuery.data || []}
+              data={teamActivityQuery.data || []}
               title="Insights:"
               insightType={insightType}
               setInsightType={setInsightType}
               sortType={sortType}
               setSortType={setSortType}
-              isLoading={teamMemberActivityQuery.isPending}
+              isLoading={teamActivityQuery.isPending}
             />
           </>
         )}

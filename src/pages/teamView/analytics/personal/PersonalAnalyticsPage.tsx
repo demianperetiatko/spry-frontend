@@ -20,7 +20,11 @@ import {
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
-  usePersonalAnalytics,
+  usePersonalKPI,
+  usePersonalTimeAndCost,
+  usePersonalTimeRatio,
+  usePersonalParticipantsDistribution,
+  usePersonalMemberActivity,
   usePersonalChartsRefresh,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
@@ -100,24 +104,41 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     return getDateParams(dateRange, startDate, endDate);
   }, [dateRange, startDate, endDate]);
 
-  const personalAnalytics = usePersonalAnalytics({
+  const personalKpiQuery = usePersonalKPI({
+    member_id: selectedMember?.value,
+    ...dateParams,
+  });
+
+  const personalTimeAndCostQuery = usePersonalTimeAndCost({
+    member_id: selectedMember?.value,
+    ...dateParams,
+  });
+
+  const personalTimeRatioQuery = usePersonalTimeRatio({
+    member_id: selectedMember?.value,
+    ...dateParams,
+  });
+
+  const personalParticipantsDistributionQuery =
+    usePersonalParticipantsDistribution({
+      member_id: selectedMember?.value,
+      ...dateParams,
+    });
+
+  const personalActivityQuery = usePersonalMemberActivity({
     member_id: selectedMember?.value,
     insight_type: insightType,
     sort_type: sortType,
     ...dateParams,
   });
 
-  const {
-    kpiQuery: personalKpiQuery,
-    timeAndCostQuery: personalTimeAndCostQuery,
-    timeRatioQuery: personalTimeRatioQuery,
-    participantsDistributionQuery: personalParticipantsDistributionQuery,
-    memberActivityQuery: personalActivityQuery,
-  } = personalAnalytics;
-
   const isFetching = [
     membersList.isFetching && !membersList.isLoading,
-    personalAnalytics.isFetching,
+    personalKpiQuery.isFetching,
+    personalTimeAndCostQuery.isFetching,
+    personalTimeRatioQuery.isFetching,
+    personalParticipantsDistributionQuery.isFetching,
+    personalActivityQuery.isFetching,
   ].some(Boolean);
 
   const toastConfig = useMemo(
@@ -176,15 +197,17 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       <PageHeader
         title="Personal"
         actions={
-          <Tooltip overlay="Refresh data">
-            <Button
-              variant="secondary"
-              onClick={handleRefresh}
-              icon={'RiLoopRightLine'}
-              aria-label="Refresh data"
-              disabled={isFetching}
-            />
-          </Tooltip>
+          <div className={styles.headerActions}>
+            <Tooltip overlay="Refresh data">
+              <Button
+                variant="secondary"
+                onClick={handleRefresh}
+                icon={'RiLoopRightLine'}
+                aria-label="Refresh data"
+                disabled={isFetching}
+              />
+            </Tooltip>
+          </div>
         }
       />
       <PageContainer>
