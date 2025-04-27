@@ -1,6 +1,12 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
 
+.pageHeader,
+.pageContainer {
+  padding-right: 32px;
+  padding-left: 32px;
+}
+
 .headerActions {
   margin-right: 16px;
 }
@@ -29,8 +35,8 @@
 
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
   margin-bottom: 24px;
 }
 
@@ -45,7 +51,6 @@
 .smallChartsRow {
   display: flex;
   gap: 24px;
-  margin-bottom: 24px;
 
   .smallChart {
     flex: 1;

@@ -1,16 +1,33 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
 
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
 .kpiCard {
-  background-color: $color-neutral-15;
   border-radius: 8px;
   padding: 12px;
   flex: 1;
-  min-width: 280px;
+  min-height: 88px;
   border: 1px solid $color-neutral-30;
 
   &.kpiCardMoreKPI {
+    width: 457px;
+    margin: 24px auto 0;
     background-color: $color-neutral-0;
+
+    .kpiCardTitle {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+      margin: 20px 0;
+    }
   }
 
   .kpiCardTitle {
@@ -42,19 +59,52 @@
   }
 
   .kpiCardChange {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px 0 2px;
+    border-radius: 4px;
     font-weight: 500;
     @extend .t-body2;
 
     &.positive {
       color: $color-green-70;
+      background-color: #b7eb8f66;
     }
 
     &.negative {
-      color: $color-red-60;
+      color: $color-red-70;
+      background-color: rgba(255, 77, 79, 0.1);
     }
+  }
+
+  .arrow {
+    display: flex;
   }
 
   .kpiCardChangePercent {
     text-align: right;
+  }
+
+  .skeleton {
+    background: linear-gradient(to right, $color-neutral-15 4%, $color-neutral-20 25%, $color-neutral-15 36%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: 4px;
+  }
+
+  .kpiCardTitle.skeleton {
+    width: 60%;
+    height: 16px;
+  }
+
+  .kpiCardValue.skeleton {
+    width: 40%;
+    height: 24px;
+  }
+
+  .kpiCardChange.skeleton {
+    width: 20%;
+    height: 20px;
   }
 }

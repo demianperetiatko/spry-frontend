@@ -10,17 +10,18 @@ import {
   useTeamParticipantsDistribution,
   useTeamMemberActivity,
   useTeamChartsRefresh,
+  useTeamMeetingsByParticipants,
 } from 'globals/hooks/useTeamChart';
 import { KPICard } from '../KPICard/KPICard';
 import {
   PeriodType,
   TeamInsightType,
-  TeamSortType,
-  TeamParticipantDistribution,
+  TeamInsightAttendees,
+  TeamInsightOrganizers,
+  TeamInsightCollaboration,
+  TeamInsightRecurringMeetings,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
-import { TimeRatioChart } from '../charts/TimeRatioChart';
-import { ParticipantsDistributionChart } from '../charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
 import { TeamInsights } from './TeamInsights/TeamInsights';
 import { periodOptions } from '../charts/chartHelpers';
@@ -37,6 +38,10 @@ import {
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from '../KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
+import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
+import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
+import { SortDirection } from 'components/DataTable/useSortedData';
+import { KeyPath } from 'components/DataTable/DataTable';
 
 const toastSequence: ToastConfig[] = [
   {
@@ -69,16 +74,18 @@ const AnalyticsPage = (): JSX.Element => {
     SelectOptionProps<PeriodType>
   >(periodOptions[0]);
 
-  const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
-    SelectOptionProps<PeriodType>
-  >(periodOptions[0]);
-
-  const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
-    SelectOptionProps<PeriodType>
-  >(periodOptions[0]);
-
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
-  const [sortType, setSortType] = useState<TeamSortType>('mostActive');
+  const [sortConfig, setSortConfig] = useState<{
+    key:
+      | KeyPath<TeamInsightAttendees>
+      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightCollaboration>
+      | KeyPath<TeamInsightRecurringMeetings>;
+    direction: SortDirection;
+  }>({
+    key: 'time',
+    direction: 'desc',
+  });
   const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
 
   const { teamsListQuery } = useTeamsList();
@@ -111,11 +118,7 @@ const AnalyticsPage = (): JSX.Element => {
 
   const timeAndCostQuery = useTeamTimeAndCost({
     team_id: selectedTeam?.value,
-    ...dateParams,
-  });
-
-  const teamTimeRatioQuery = useTeamTimeRatio({
-    team_id: selectedTeam?.value,
+    type: activeChartTab === 'time' ? 'time' : 'cost',
     ...dateParams,
   });
 
@@ -124,10 +127,16 @@ const AnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
+  const teamMeetingsByParticipantsQuery = useTeamMeetingsByParticipants({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
   const teamActivityQuery = useTeamMemberActivity({
     team_id: selectedTeam?.value,
-    insight_type: insightType,
-    sort_type: sortType,
+    type: insightType,
+    sort_by: sortConfig.key,
+    sort_order: sortConfig.direction || 'desc',
     ...dateParams,
   });
 
@@ -135,7 +144,6 @@ const AnalyticsPage = (): JSX.Element => {
     teamsListQuery.isFetching && !teamsListQuery.isLoading,
     teamKpiQuery.isFetching,
     timeAndCostQuery.isFetching,
-    teamTimeRatioQuery.isFetching,
     teamParticipantsDistributionQuery.isFetching,
     teamActivityQuery.isFetching,
   ].some(Boolean);
@@ -190,6 +198,48 @@ const AnalyticsPage = (): JSX.Element => {
     refreshAllTeamCharts();
   };
 
+  const handleTypeChange = (type: TeamInsightType) => {
+    setInsightType(type);
+    // Set default sort key based on insight type
+    switch (type) {
+      case 'attendees':
+        setSortConfig({ key: 'time', direction: 'desc' });
+        break;
+      case 'organizers':
+        setSortConfig({ key: 'count', direction: 'desc' });
+        break;
+      case 'teams_collab':
+        setSortConfig({ key: 'collab_time', direction: 'desc' });
+        break;
+      case 'recurring_meetings':
+        setSortConfig({ key: 'total_time', direction: 'desc' });
+        break;
+    }
+  };
+
+  const handleSortChange = (
+    key:
+      | KeyPath<TeamInsightAttendees>
+      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightCollaboration>
+      | KeyPath<TeamInsightRecurringMeetings>,
+    direction: SortDirection,
+  ) => {
+    setSortConfig((current) => {
+      // If clicking on a different column, start with ascending sort
+      if (current.key !== key) {
+        return { key, direction: 'asc' };
+      }
+
+      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
+
+      return {
+        key,
+        direction: nextDirection,
+      };
+    });
+  };
+
   return (
     <>
       <PageHeader
@@ -207,8 +257,9 @@ const AnalyticsPage = (): JSX.Element => {
             </Tooltip>
           </div>
         }
+        className={styles.pageHeader}
       />
-      <PageContainer>
+      <PageContainer className={styles.pageContainer}>
         <div className={styles.filterRow}>
           <div className={styles.teamSelect}>
             <Select
@@ -261,24 +312,23 @@ const AnalyticsPage = (): JSX.Element => {
         ) : (
           <>
             <div className={styles.kpiGrid}>
-              {(teamKpiQuery.data || []).map((kpi) => (
-                <KPICard
-                  key={kpi.name}
-                  title={kpi.title}
-                  value={kpi.value}
-                  change={kpi.change}
-                />
-              ))}
-              <div
-                className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
-              >
-                <div
-                  className={`${kpiStyles.kpiCardTitle} ${kpiStyles.kpiCardTitleMoreKPI}`}
-                >
-                  Need more KPI? Contact us by{' '}
-                  <Link to="mailto:email@email.com">email@email.com</Link>
-                </div>
-              </div>
+              {teamKpiQuery.isFetching
+                ? Array(5)
+                    .fill({})
+                    .map((_, index) => (
+                      <KPICard key={`skeleton-${index}`} isLoading={true} />
+                    ))
+                : (teamKpiQuery.data || [])
+                    .slice(0, 5)
+                    .map((kpi) => (
+                      <KPICard
+                        key={kpi.name}
+                        title={kpi.title}
+                        value={kpi.value}
+                        change={kpi.change}
+                        isLoading={false}
+                      />
+                    ))}
             </div>
 
             <div className={styles.mainChart}>
@@ -292,26 +342,26 @@ const AnalyticsPage = (): JSX.Element => {
                   },
                   {
                     label: 'One time',
-                    value: 'one-time',
+                    value: 'one_time',
                     shouldShow: () => true,
                   },
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Avg. time per member',
-                    value: 'avgTimePerMember',
+                    label: 'Meeting time ratio',
+                    value: 'ratio',
                     shouldShow: () => activeChartTab === 'time',
                   },
                   {
-                    label: 'Avg. cost per member',
-                    value: 'avgCostPerMember',
+                    label: 'Meeting cost ratio',
+                    value: 'ratio',
                     shouldShow: () => activeChartTab === 'cost',
                   },
                 ]}
                 leftAxisFormatter={(value: number) =>
                   `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
                 }
-                rightAxisFormatter={(value: number) => `${value}h`}
+                rightAxisFormatter={(value: number) => `${value}%`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
                 title={
@@ -336,32 +386,63 @@ const AnalyticsPage = (): JSX.Element => {
 
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
-                <TimeRatioChart
-                  data={teamTimeRatioQuery.data || []}
-                  title="Avg. Meetings Time Ratio"
-                  chartPeriod={timeRatioChartPeriod}
-                  setChartPeriod={setTimeRatioChartPeriod}
+                <div className={styles.kpiGrid}>
+                  {teamKpiQuery.isFetching
+                    ? Array(2)
+                        .fill(0)
+                        .map((_, index) => (
+                          <KPICard
+                            key={`skeleton-small-${index}`}
+                            title=""
+                            value=""
+                            isLoading={true}
+                          />
+                        ))
+                    : (teamKpiQuery.data || [])
+                        .slice(-2)
+                        .map((kpi) => (
+                          <KPICard
+                            key={kpi.name}
+                            title={kpi.title}
+                            value={kpi.value}
+                            change={kpi.change}
+                            isLoading={false}
+                          />
+                        ))}
+                </div>
+              </div>
+              <div className={styles.smallChart}>
+                <MeetingsByParticipantsPieChart
+                  data={(teamMeetingsByParticipantsQuery.data as any) || []}
+                  title="Meetings by Participants"
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionChart<TeamParticipantDistribution>
-                  data={teamParticipantsDistributionQuery.data || []}
-                  title="Meetings by Participants"
-                  chartPeriod={participantsChartPeriod}
-                  setChartPeriod={setParticipantsChartPeriod}
+                <ParticipantsDistributionPieChart
+                  data={(teamParticipantsDistributionQuery.data as any) || []}
+                  title="Meetings Distribution"
                 />
               </div>
             </div>
 
             <TeamInsights
               data={teamActivityQuery.data || []}
-              title="Insights:"
               insightType={insightType}
-              setInsightType={setInsightType}
-              sortType={sortType}
-              setSortType={setSortType}
+              setInsightType={handleTypeChange}
+              sortConfig={sortConfig}
+              onSort={handleSortChange}
               isLoading={teamActivityQuery.isPending}
             />
+            <div
+              className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
+            >
+              <div
+                className={`${kpiStyles.kpiCardTitle} ${kpiStyles.kpiCardTitleMoreKPI}`}
+              >
+                Need more analytics? Contact us by{' '}
+                <Link to="mailto:email@email.com">email@email.com</Link>
+              </div>
+            </div>
           </>
         )}
       </PageContainer>

@@ -1,0 +1,30 @@
+@use 'styles/colors' as *;
+.chartContainer {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  height: 154px;
+}
+
+.pieContainer {
+  flex: 1;
+  height: 124px;
+  width: 124px;
+  max-width: 124px;
+}
+
+.legendContainer {
+  margin-left: 20px;
+}
+
+.legend {
+  margin: 24px 16px;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+}
+
+.chartHeader {
+  background-color: $color-neutral-0;
+  border-bottom: 1px solid $color-neutral-0;
+}

@@ -1,10 +1,4 @@
 import apiClient from 'globals/apiClient';
-import {
-  mockTopAttendees,
-  mockTopOrganizers,
-  mockTeamCollaboration,
-  mockRecurringMeetings,
-} from './mockTeamsData';
 
 import {
   TeamAnalyticsPeriodParams,
@@ -19,6 +13,7 @@ import {
   TeamInsightRecurringMeetings,
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
+  TeamMeetingsByParticipants,
 } from './teamChartServiceTypes';
 
 export const teamChartService = {
@@ -59,6 +54,14 @@ export const teamChartService = {
       .then(({ data }) => data.data);
   },
 
+  getTeamMeetingsByParticipants: (
+    params: TeamAnalyticsParams,
+  ): Promise<TeamMeetingsByParticipants[]> => {
+    return apiClient
+      .get('/analytic/team/meeting/distribution', { params })
+      .then(({ data }) => data.data);
+  },
+
   getTeamMemberActivity: (
     params: TeamAnalyticsInsightsParams,
   ): Promise<
@@ -67,35 +70,15 @@ export const teamChartService = {
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[]
   > => {
-    const { insight_type = 'attendees' } = params;
-
-    // switch (insight_type) {
-    //   case 'attendees':
-    //     return Promise.resolve(mockTopAttendees);
-    //   case 'organizers':
-    //     return Promise.resolve(mockTopOrganizers);
-    //   case 'collaboration':
-    //     return Promise.resolve(mockTeamCollaboration);
-    //   case 'recurringMeetings':
-    //     return Promise.resolve(mockRecurringMeetings);
-    // }
-
-    return teamChartService.delay(4500).then(() => {
-      switch (insight_type) {
-        case 'attendees':
-          return mockTopAttendees;
-        case 'organizers':
-          return mockTopOrganizers;
-        case 'collaboration':
-          return mockTeamCollaboration;
-        case 'recurringMeetings':
-          return mockRecurringMeetings;
-      }
-    });
-
-    // const { insight_type = 'attendees', sort_type = 'mostActive', ...restParams } = params;
-    // return apiClient
-    //   .get(`/analytic/team/member-activity/${insight_type}/${sort_type}`, { params: restParams })
-    //   .then(({ data }) => data.data);
+    return apiClient
+      .get(`/analytic/team/meeting/table`, {
+        params: {
+          ...params,
+          sort_by: params.sort_by || 'member_name',
+          sort_order: params.sort_order || 'desc',
+          type: params.type || 'attendees',
+        },
+      })
+      .then(({ data }) => data.data);
   },
 };

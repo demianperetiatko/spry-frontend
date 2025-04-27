@@ -4,6 +4,7 @@ import {
   TeamAnalyticsInsightsParams,
   TeamAnalyticsParams,
   TeamAnalyticsPeriodParams,
+  TeamAnalyticsTimeAndCostParams,
 } from 'globals/services/teamChartServiceTypes';
 
 const TEAM_ANALYTICS_CHART_KEY = 'teamAnalyticsChart';
@@ -12,9 +13,10 @@ export const TEAM_CHART_QUERY_KEYS = {
   teamChart: ['deprecatedTeamChart'],
   timeAndCost: [TEAM_ANALYTICS_CHART_KEY, 'teamTimeAndCost'],
   timeRatio: [TEAM_ANALYTICS_CHART_KEY, 'teamTimeRatio'],
-  participantsDistribution: [
+  teamParticipants: [TEAM_ANALYTICS_CHART_KEY, 'teamParticipants'],
+  teamMeetingsByParticipants: [
     TEAM_ANALYTICS_CHART_KEY,
-    'teamParticipantsDistribution',
+    'teamMeetingsByParticipants',
   ],
   memberActivity: [TEAM_ANALYTICS_CHART_KEY, 'teamMemberActivity'],
   KPI: [TEAM_ANALYTICS_CHART_KEY, 'teamKPI'],
@@ -60,12 +62,13 @@ export const useTeamKPI = (params: TeamAnalyticsParams) => {
   });
 };
 
-export const useTeamTimeAndCost = (params: TeamAnalyticsParams) => {
+export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
   const isParamsValid = Boolean(
     params.team_id !== undefined &&
       params.team_id !== null &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      params.type,
   );
 
   return useQuery({
@@ -101,8 +104,23 @@ export const useTeamParticipantsDistribution = (
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.participantsDistribution, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.teamParticipants, params],
     queryFn: () => teamChartService.getTeamParticipantsDistribution(params),
+    enabled: isParamsValid,
+  });
+};
+
+export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
+  const isParamsValid = Boolean(
+    params.team_id !== null &&
+      params.team_id !== undefined &&
+      params.start_date &&
+      params.end_date,
+  );
+
+  return useQuery({
+    queryKey: [...TEAM_CHART_QUERY_KEYS.teamMeetingsByParticipants, params],
+    queryFn: () => teamChartService.getTeamMeetingsByParticipants(params),
     enabled: isParamsValid,
   });
 };
@@ -113,8 +131,9 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
       params.team_id !== null &&
       params.start_date &&
       params.end_date &&
-      params.insight_type &&
-      params.sort_type,
+      params.type &&
+      params.sort_by &&
+      params.sort_order,
   );
 
   return useQuery({

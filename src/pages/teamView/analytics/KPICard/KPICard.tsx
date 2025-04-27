@@ -1,14 +1,48 @@
 import React from 'react';
 import styles from './KPICard.module.scss';
 import classNames from 'classnames';
+import { RiArrowRightUpLine, RiArrowRightDownLine } from '@remixicon/react';
+
 type KPICardProps = {
-  title: string;
-  value: string;
+  title?: string;
+  value?: string;
   change?: string;
   className?: string;
+  isLoading?: boolean;
 };
 
-export function KPICard({ title, value, change, className }: KPICardProps) {
+export function KPICard({
+  title,
+  value,
+  change,
+  className,
+  isLoading = false,
+}: KPICardProps) {
+  if (isLoading) {
+    return (
+      <div className={classNames(`${styles.kpiCard}`, className)}>
+        <div className={classNames(styles.kpiCardTitle, styles.skeleton)}></div>
+        <div className={styles.kpiCardValueRow}>
+          <div
+            className={classNames(styles.kpiCardValue, styles.skeleton)}
+          ></div>
+          <div
+            className={classNames(styles.kpiCardChange, styles.skeleton)}
+          ></div>
+        </div>
+      </div>
+    );
+  }
+
+  const isNegative = change?.includes('-');
+  const arrow = isNegative ? (
+    <RiArrowRightDownLine size={14} />
+  ) : (
+    <RiArrowRightUpLine size={14} />
+  );
+
+  const formattedChange = change?.replace('+', '').replace('-', '') || '';
+
   return (
     <div className={classNames(`${styles.kpiCard}`, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
@@ -16,11 +50,13 @@ export function KPICard({ title, value, change, className }: KPICardProps) {
         <div className={styles.kpiCardValue}>{value}</div>
         {change && (
           <div
-            className={`${styles.kpiCardChange} ${
-              change.includes('-') ? styles.negative : styles.positive
-            }`}
+            className={classNames(styles.kpiCardChange, {
+              [styles.negative]: isNegative,
+              [styles.positive]: !isNegative,
+            })}
           >
-            {change}
+            <span className={styles.arrow}>{arrow}</span>
+            {formattedChange}
           </div>
         )}
       </div>

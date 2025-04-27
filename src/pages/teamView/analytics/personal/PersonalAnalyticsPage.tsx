@@ -3,8 +3,6 @@ import { Select, Button, SelectOptionProps } from 'components/forms';
 import { DatePicker, Tooltip } from 'components';
 import { KPICard } from '../KPICard/KPICard';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
-import { TimeRatioChart } from '../charts/TimeRatioChart';
-import { ParticipantsDistributionChart } from '../charts/ParticipantsDistributionChart';
 import { PageContainer, PageHeader } from 'components';
 import { periodOptions } from '../charts/chartHelpers';
 import {
@@ -14,18 +12,18 @@ import {
 import { useMembers } from 'globals/hooks/useMembers';
 import {
   PersonalInsightType,
-  PersonalSortType,
   PersonalPeriodType,
-  PersonalParticipantDistributionData,
+  PersonalInsightCollaboration,
+  PersonalInsightRecurringMeetings,
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
   usePersonalKPI,
   usePersonalTimeAndCost,
-  usePersonalTimeRatio,
   usePersonalParticipantsDistribution,
   usePersonalMemberActivity,
   usePersonalChartsRefresh,
+  usePersonalMeetingsByParticipants,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
 import {
@@ -35,7 +33,10 @@ import {
 } from '../dateRangeHelpers';
 
 import styles from './PersonalAnalyticsPage.module.scss';
-
+import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
+import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
+import { SortDirection } from 'components/DataTable/useSortedData';
+import { KeyPath } from 'components/DataTable/DataTable';
 const toastSequence: ToastConfig[] = [
   {
     text: 'Refreshing data... This may take a few seconds.',
@@ -65,17 +66,26 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     SelectOptionProps<PersonalPeriodType>
   >(periodOptions[0]);
 
-  const [timeRatioChartPeriod, setTimeRatioChartPeriod] = useState<
-    SelectOptionProps<PersonalPeriodType>
-  >(periodOptions[0]);
-
-  const [participantsChartPeriod, setParticipantsChartPeriod] = useState<
-    SelectOptionProps<PersonalPeriodType>
-  >(periodOptions[0]);
-
   const [insightType, setInsightType] =
     useState<PersonalInsightType>('collaboration');
-  const [sortType, setSortType] = useState<PersonalSortType>('mostActive');
+  const [sortConfig, setSortConfig] = useState<{
+    key:
+      | KeyPath<PersonalInsightCollaboration>
+      | KeyPath<PersonalInsightRecurringMeetings>;
+    direction: SortDirection;
+  }>({
+    key: 'collab_time',
+    direction: 'desc',
+  });
+
+  const handleTypeChange = (type: PersonalInsightType) => {
+    setInsightType(type);
+    if (type === 'collaboration') {
+      setSortConfig({ key: 'collab_time', direction: 'desc' });
+    } else {
+      setSortConfig({ key: 'total_time', direction: 'desc' });
+    }
+  };
 
   const { profile } = useProfile();
 
@@ -114,21 +124,24 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
-  const personalTimeRatioQuery = usePersonalTimeRatio({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
-
   const personalParticipantsDistributionQuery =
     usePersonalParticipantsDistribution({
       member_id: selectedMember?.value,
       ...dateParams,
     });
 
+  const personalMeetingsByParticipantsQuery = usePersonalMeetingsByParticipants(
+    {
+      member_id: selectedMember?.value,
+      ...dateParams,
+    },
+  );
+
   const personalActivityQuery = usePersonalMemberActivity({
     member_id: selectedMember?.value,
-    insight_type: insightType,
-    sort_type: sortType,
+    type: insightType,
+    sort_by: sortConfig.key,
+    sort_order: sortConfig.direction || 'desc',
     ...dateParams,
   });
 
@@ -136,7 +149,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     membersList.isFetching && !membersList.isLoading,
     personalKpiQuery.isFetching,
     personalTimeAndCostQuery.isFetching,
-    personalTimeRatioQuery.isFetching,
     personalParticipantsDistributionQuery.isFetching,
     personalActivityQuery.isFetching,
   ].some(Boolean);
@@ -192,10 +204,31 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     setSelectedMember(newMember);
   };
 
+  const handleSortChange = (
+    key: KeyPath<
+      PersonalInsightCollaboration | PersonalInsightRecurringMeetings
+    >,
+    direction: SortDirection,
+  ) => {
+    setSortConfig((current) => {
+      // If clicking on a different column, start with ascending sort
+      if (current.key !== key) {
+        return { key, direction: 'asc' };
+      }
+
+      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
+
+      return {
+        key,
+        direction: nextDirection,
+      };
+    });
+  };
+
   return (
     <>
       <PageHeader
-        title="Personal"
+        title="Member"
         actions={
           <div className={styles.headerActions}>
             <Tooltip overlay="Refresh data">
@@ -209,8 +242,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             </Tooltip>
           </div>
         }
+        className={styles.pageHeader}
       />
-      <PageContainer>
+      <PageContainer className={styles.pageContainer}>
         <div className={styles.filterRow}>
           <div className={styles.memberSelect}>
             <Select
@@ -263,66 +297,79 @@ const PersonalAnalyticsPage = (): JSX.Element => {
         ) : (
           <>
             <div className={styles.kpiGrid}>
-              {(personalKpiQuery.data || []).slice(0, 5).map((kpi) => (
-                <KPICard
-                  key={kpi.name}
-                  title={kpi.title}
-                  value={kpi.value}
-                  change={kpi.change}
-                  className={styles.kpiCard}
-                />
-              ))}
+              {personalKpiQuery.isFetching
+                ? Array(5)
+                    .fill(0)
+                    .map((_, index) => (
+                      <KPICard
+                        key={`skeleton-${index}`}
+                        title=""
+                        value=""
+                        className={styles.kpiCard}
+                        isLoading={true}
+                      />
+                    ))
+                : (personalKpiQuery.data || [])
+                    .slice(0, 5)
+                    .map((kpi) => (
+                      <KPICard
+                        key={kpi.name}
+                        title={kpi.title}
+                        value={kpi.value}
+                        change={kpi.change}
+                        className={styles.kpiCard}
+                        isLoading={false}
+                      />
+                    ))}
+            </div>
+            <div className={styles.mainChart}>
+              <TeamTimeAndCostChart
+                data={personalTimeAndCostQuery.data || []}
+                title="Meetings time"
+                barChartCategories={[
+                  {
+                    label: 'Recurring',
+                    value: 'recurring',
+                    shouldShow: () => true,
+                  },
+                  {
+                    label: 'One time',
+                    value: 'one_time',
+                    shouldShow: () => true,
+                  },
+                ]}
+                lineChartCategories={[
+                  {
+                    label: 'Meeting time ratio',
+                    value: 'ratio',
+                    shouldShow: () => true,
+                  },
+                ]}
+                rightAxisFormatter={(value: number) => `${value}%`}
+                leftAxisFormatter={(value: number) => `${value}h`}
+                chartPeriod={timeAndCostChartPeriod}
+                setChartPeriod={setTimeAndCostChartPeriod}
+              />
             </div>
 
             <div className={styles.smallChartsRow}>
-              <div className={styles.smallChart}>
-                <TeamTimeAndCostChart
-                  data={personalTimeAndCostQuery.data || []}
-                  title="Meetings time"
-                  barChartCategories={[
-                    {
-                      label: 'Recurring',
-                      value: 'recurring',
-                      shouldShow: () => true,
-                    },
-                    {
-                      label: 'One time',
-                      value: 'one-time',
-                      shouldShow: () => true,
-                    },
-                  ]}
-                  leftAxisFormatter={(value: number) => `${value}h`}
-                  chartPeriod={timeAndCostChartPeriod}
-                  setChartPeriod={setTimeAndCostChartPeriod}
+              <div className={styles.firstColumn}>
+                <ParticipantsDistributionPieChart
+                  data={personalParticipantsDistributionQuery.data as any}
+                  title="Meetings Distribution"
                 />
-              </div>
-              <div className={styles.smallChart}>
-                <ParticipantsDistributionChart<PersonalParticipantDistributionData>
-                  data={personalParticipantsDistributionQuery.data || []}
+                <MeetingsByParticipantsPieChart
+                  data={personalMeetingsByParticipantsQuery.data as any}
                   title="Meetings by Participants"
-                  chartPeriod={participantsChartPeriod}
-                  setChartPeriod={setParticipantsChartPeriod}
                 />
               </div>
-            </div>
-
-            <div className={styles.smallChartsRow}>
-              <div className={styles.smallChart}>
-                <TimeRatioChart
-                  data={personalTimeRatioQuery.data || []}
-                  title="Meetings Time Ratio"
-                  chartPeriod={timeRatioChartPeriod}
-                  setChartPeriod={setTimeRatioChartPeriod}
-                />
-              </div>
-              <div className={styles.smallChart}>
+              <div className={styles.secondColumn}>
                 <PersonalInsights
                   data={personalActivityQuery.data || []}
-                  title="People collaboration"
-                  insightType={insightType}
-                  setInsightType={setInsightType}
-                  sortType={sortType}
-                  setSortType={setSortType}
+                  type={insightType}
+                  onTypeChange={handleTypeChange}
+                  sortConfig={sortConfig}
+                  onSort={handleSortChange}
                   isLoading={personalActivityQuery.isFetching}
                 />
               </div>

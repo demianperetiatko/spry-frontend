@@ -31,10 +31,8 @@
   }
 }
 
-.headerCell,
 .cell {
-  padding: 12px 16px;
-  min-width: 0;
+  padding: 12px 36px 12px 28px;
 }
 
 .headerCell {
@@ -43,9 +41,31 @@
   user-select: none;
   @extend .t-subheader2;
   color: $color-neutral-60;
+  padding: 6px 8px 6px 22px;
+  min-width: 0;
 
   &.sortable {
     cursor: pointer;
+  }
+}
+
+.headerCellContent {
+  background-color: $color-neutral-0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+
+  &.active,
+  &:hover {
+    background-color: $color-neutral-15;
+  }
+
+  &:hover {
+    .sortButton {
+      color: $color-neutral-60;
+    }
   }
 }
 
@@ -69,19 +89,23 @@
 
 .sortIndicator {
   display: flex;
-  flex-direction: column;
-  margin-left: 4px;
+  margin-left: 6px;
+  width: 16px;
 }
 
-.sortIcon {
-  color: $color-neutral-40;
+.sortButton {
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+
+  color: $color-neutral-15;
 
   &.active {
-    color: var(--active-icon-color, #000);
-  }
-
-  &:last-child {
-    margin-top: -10px;
+    color: $color-neutral-70;
   }
 }
 

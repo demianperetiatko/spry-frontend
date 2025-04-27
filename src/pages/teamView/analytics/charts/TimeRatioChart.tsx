@@ -17,12 +17,12 @@ import {
   PeriodType,
 } from './chartHelpers';
 import { ChartTooltip } from './ChartTooltip/ChartTooltip';
-import { TeamTimeRatioData } from 'globals/services/teamChartService';
+import { TeamTimeRatio } from 'globals/services/teamChartServiceTypes';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import { ChartXAxisTick } from './ChartXAxisTick';
 import { CustomXAxisTickProps } from './ChartXAxisTick';
-import { PersonalTimeRatioData } from 'globals/services/personalChartService';
+import { PersonalTimeRatio } from 'globals/services/personalChartServiceTypes';
 
 const chartColors = {
   current: '#000000',
@@ -32,7 +32,7 @@ const chartColors = {
 };
 
 type TimeRatioChartProps = {
-  data: TeamTimeRatioData[] | PersonalTimeRatioData[];
+  data: TeamTimeRatio[] | PersonalTimeRatio[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
   title?: React.ReactNode;
@@ -100,14 +100,7 @@ export const TimeRatioChart = ({
             tickFormatter={(value) => `${value}%`}
             width={52}
           />
-          <Tooltip
-            content={
-              <ChartTooltip
-                periodType={chartPeriod.value}
-                valueFormatter={(value) => `${value}%`}
-              />
-            }
-          />
+          <Tooltip content={<ChartTooltip />} />
           {currentPeriodDate && (
             <ReferenceLine
               x={currentPeriodDate}

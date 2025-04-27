@@ -12,7 +12,7 @@ const sidebarMenuConfig: SideBarMenu = [
   { icon: 'RiGroup3Line', label: 'Team', path: 'team-view' },
   {
     icon: 'RiAccountCircleLine',
-    label: 'Personal',
+    label: 'Member',
     path: 'personal-analytics',
   },
   {
