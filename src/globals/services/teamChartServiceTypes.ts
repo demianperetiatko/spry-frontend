@@ -1,4 +1,4 @@
-import { KeyPath } from "components/DataTable/DataTable";
+import { KeyPath } from 'components/DataTable/DataTable';
 
 export type TeamAnalyticsPeriodParams = {
   start_date: string;
