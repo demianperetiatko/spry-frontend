@@ -78,21 +78,6 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
   });
 };
 
-export const useTeamTimeRatio = (params: TeamAnalyticsParams) => {
-  const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
-      params.end_date,
-  );
-
-  return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.timeRatio, params],
-    queryFn: () => teamChartService.getTeamTimeRatio(params),
-    enabled: isParamsValid,
-  });
-};
-
 export const useTeamParticipantsDistribution = (
   params: TeamAnalyticsParams,
 ) => {

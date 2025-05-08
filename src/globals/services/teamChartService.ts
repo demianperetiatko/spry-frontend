@@ -7,7 +7,6 @@ import {
   TeamKPI,
   TeamTimeAndCost,
   TeamInsightCollaboration,
-  TeamTimeRatio,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightRecurringMeetings,
@@ -28,7 +27,7 @@ export const teamChartService = {
 
   getTeamKPI: (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
     return apiClient
-      .get('/analytic/team/meeting/kpi', { params })
+      .get('/analytic/organization/meeting/kpi', { params })
       .then(({ data }) => data.data);
   },
 
@@ -36,13 +35,7 @@ export const teamChartService = {
     params: TeamAnalyticsParams,
   ): Promise<TeamTimeAndCost[]> => {
     return apiClient
-      .get('/analytic/team/meeting', { params })
-      .then(({ data }) => data.data);
-  },
-
-  getTeamTimeRatio: (params: TeamAnalyticsParams): Promise<TeamTimeRatio[]> => {
-    return apiClient
-      .get('/analytic/team/meeting/time', { params })
+      .get('/analytic/organization/meeting', { params })
       .then(({ data }) => data.data);
   },
 
@@ -50,7 +43,7 @@ export const teamChartService = {
     params: TeamAnalyticsParams,
   ): Promise<TeamParticipantDistribution[]> => {
     return apiClient
-      .get('/analytic/team/meeting/participants', { params })
+      .get('/analytic/organization/meeting/participants', { params })
       .then(({ data }) => data.data);
   },
 
@@ -58,7 +51,7 @@ export const teamChartService = {
     params: TeamAnalyticsParams,
   ): Promise<TeamMeetingsByParticipants[]> => {
     return apiClient
-      .get('/analytic/team/meeting/distribution', { params })
+      .get('/analytic/organization/meeting/distribution', { params })
       .then(({ data }) => data.data);
   },
 
@@ -71,7 +64,7 @@ export const teamChartService = {
     | TeamInsightRecurringMeetings[]
   > => {
     return apiClient
-      .get(`/analytic/team/meeting/table`, {
+      .get(`/analytic/organization/meeting/table`, {
         params: {
           ...params,
           sort_by: params.sort_by || 'member_name',
