@@ -1,9 +1,10 @@
 import React from 'react';
 import styles from './DataTable.module.scss';
-import { RiArrowDropDownFill, RiArrowDropUpFill } from '@remixicon/react';
+import { RiArrowDownLine, RiArrowUpLine } from '@remixicon/react';
 import classNames from 'classnames';
-import { useSortedData } from './useSortedData';
+import { SortDirection, useSortedData } from './useSortedData';
 import { Loading } from 'components/forms';
+import TransparentButton from 'components/TransparentButton/TransparentButton';
 
 type NestedPaths<T> = {
   [K in keyof T & string]: T[K] extends Record<string, any>
@@ -11,10 +12,10 @@ type NestedPaths<T> = {
     : K;
 }[keyof T & string];
 
-export type KeyPath<T> = keyof T | NestedPaths<T> | 'actions';
+export type KeyPath<T> = keyof T | NestedPaths<T>;
 
 export type Column<TData> = {
-  key: KeyPath<TData>;
+  key: KeyPath<TData> | 'actions';
   header: React.ReactNode;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
@@ -28,6 +29,12 @@ type DataTableProps<TData> = {
   columns: Column<TData>[];
   isLoading?: boolean;
   border?: boolean;
+  defaultSortConfig?: {
+    key: KeyPath<TData>;
+    direction: SortDirection;
+  };
+  useLocalSort?: boolean;
+  onSort?: (key: KeyPath<TData>, direction?: SortDirection) => void;
 };
 
 function getNestedValue<T extends Record<string, any>>(
@@ -53,8 +60,24 @@ export const DataTable = <TData extends Record<string, any>>({
   columns,
   isLoading,
   border = true,
+  defaultSortConfig,
+  useLocalSort = true,
+  onSort,
 }: DataTableProps<TData>) => {
-  const { sortedData, sortConfig, handleSort } = useSortedData(data);
+  const sortResult = useSortedData(
+    data,
+    defaultSortConfig?.key,
+    defaultSortConfig?.direction,
+  );
+  const { sortedData, sortConfig, handleSort } = useLocalSort
+    ? sortResult
+    : {
+        sortedData: data,
+        sortConfig: defaultSortConfig,
+        handleSort: (key: KeyPath<TData>, direction?: SortDirection) => {
+          onSort?.(key, direction);
+        },
+      };
 
   const visibleColumns = columns.filter((column) => !column.hidden);
   return (
@@ -73,7 +96,10 @@ export const DataTable = <TData extends Record<string, any>>({
               <th
                 key={String(column.key)}
                 style={{ width: column.width }}
-                onClick={() => column.sortable && handleSort(column.key)}
+                onClick={() =>
+                  column.sortable &&
+                  handleSort?.(column.key, sortConfig?.direction || 'asc')
+                }
               >
                 <div
                   className={classNames(
@@ -84,27 +110,59 @@ export const DataTable = <TData extends Record<string, any>>({
                     styles[`align-${column.align || 'left'}`],
                   )}
                 >
-                  <span>{column.header}</span>
-                  {column.sortable && (
-                    <div className={styles.sortIndicator}>
-                      <RiArrowDropUpFill
-                        className={classNames(styles.sortIcon, {
-                          [styles.active]:
-                            sortConfig.key === column.key &&
-                            sortConfig.direction === 'asc',
-                        })}
-                        size={20}
-                      />
-                      <RiArrowDropDownFill
-                        className={classNames(styles.sortIcon, {
-                          [styles.active]:
-                            sortConfig.key === column.key &&
-                            sortConfig.direction === 'desc',
-                        })}
-                        size={20}
-                      />
-                    </div>
-                  )}
+                  <div
+                    className={classNames(styles.headerCellContent, {
+                      [styles.active]:
+                        sortConfig?.key === column.key &&
+                        (sortConfig?.direction === 'asc' ||
+                          sortConfig?.direction === 'desc'),
+                    })}
+                  >
+                    <span>{column.header}</span>
+                    {column.sortable && (
+                      <div className={styles.sortIndicator}>
+                        {(sortConfig?.direction === 'asc' ||
+                          sortConfig?.direction === null) && (
+                          <TransparentButton
+                            className={classNames(styles.sortButton, {
+                              [styles.active]:
+                                sortConfig?.key === column.key &&
+                                (sortConfig?.direction === 'asc' ||
+                                  sortConfig?.direction === null),
+                            })}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSort?.(column.key);
+                            }}
+                            aria-label="Sort ascending"
+                          >
+                            {(sortConfig?.direction === 'asc' ||
+                              sortConfig?.direction === null) && (
+                              <RiArrowDownLine size={16} />
+                            )}
+                          </TransparentButton>
+                        )}
+                        {sortConfig?.direction === 'desc' && (
+                          <TransparentButton
+                            className={classNames(styles.sortButton, {
+                              [styles.active]:
+                                sortConfig?.key === column.key &&
+                                sortConfig?.direction === 'desc',
+                            })}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSort?.(column.key, 'desc');
+                            }}
+                            aria-label="Sort descending"
+                          >
+                            {sortConfig?.direction === 'desc' && (
+                              <RiArrowUpLine size={16} />
+                            )}
+                          </TransparentButton>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </th>
             ))}

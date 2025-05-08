@@ -18,9 +18,9 @@ import {
   getCurrentPeriodDate,
   periodOptions,
   PeriodType,
+  formatChartDate,
 } from './chartHelpers';
-import { ChartTooltip } from './ChartTooltip/ChartTooltip';
-import { TimeAndCostData } from 'globals/services/teamChartService';
+import { ChartTooltip, ChartTooltipPayload } from './ChartTooltip/ChartTooltip';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
 import {
@@ -28,7 +28,9 @@ import {
   ChartLegendItem,
 } from 'components/ChartLegend/ChartLegend';
 import { ChartXAxisTick, CustomXAxisTickProps } from './ChartXAxisTick';
-import { PersonalTimeAndCostData } from 'globals/services/personalChartService';
+import { PersonalTimeAndCost } from 'globals/services/personalChartServiceTypes';
+import { TeamTimeAndCost } from 'globals/services/teamChartServiceTypes';
+import styles from './TimeAndCostChart.module.scss';
 
 const chartColors = {
   current: '#000000',
@@ -38,8 +40,8 @@ const chartColors = {
     0: '#264753',
     1: '#e9c469',
   },
-  average: '#f4a462',
-  averageLight: '#f4a4621a',
+  average: '#27C2B1',
+  averageLight: '#27C2B11a',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
 
@@ -50,7 +52,7 @@ type ChartCategory = {
 };
 
 type TeamTimeAndCostChartProps = {
-  data: TimeAndCostData[] | PersonalTimeAndCostData[];
+  data: TeamTimeAndCost[] | PersonalTimeAndCost[];
   chartPeriod: { label: string; value: PeriodType };
   setChartPeriod: (period: { label: string; value: PeriodType }) => void;
   title?: React.ReactNode;
@@ -61,7 +63,7 @@ type TeamTimeAndCostChartProps = {
 };
 
 export const TeamTimeAndCostChart = ({
-  data,
+  data = [],
   chartPeriod,
   setChartPeriod,
   title,
@@ -88,7 +90,7 @@ export const TeamTimeAndCostChart = ({
 
   const groupedData = useMemo(() => {
     return groupDataByPeriod(
-      data || [],
+      data,
       chartPeriod.value,
       barChartValues,
       lineChartValues,
@@ -127,13 +129,65 @@ export const TeamTimeAndCostChart = ({
   };
 
   const TeamTimeAndCostTooltipContent = (
-    props: TooltipProps<number, string>,
+    props: TooltipProps<number, string> & {
+      payload?: ChartTooltipPayload[];
+    },
   ) => {
+    const legendNamesMap = useMemo(() => {
+      const barNames = visibleBarCategories.reduce(
+        (acc, category, index) => ({
+          ...acc,
+          [category.value]: {
+            name: category.label,
+            color: chartColors.dataColors[index],
+            type: 'bar',
+            formatter: handleBarChartTickFormat,
+          },
+        }),
+        {},
+      );
+
+      const lineNames = visibleLineCategories.reduce(
+        (acc, category) => ({
+          ...acc,
+          [category.value]: {
+            name: category.label,
+            color: chartColors.averageLight,
+            stroke: chartColors.average,
+            type: 'line',
+            formatter: handleLineChartTickFormat,
+          },
+        }),
+        {},
+      );
+
+      return {
+        ...barNames,
+        ...lineNames,
+      };
+    }, []);
+
+    const mappedPayload =
+      props.payload?.map((item: ChartTooltipPayload) => {
+        return {
+          ...item,
+          ...(item.dataKey ? legendNamesMap[item.dataKey] : {}),
+        };
+      }) || [];
+
     return (
       <ChartTooltip
-        periodType={chartPeriod.value}
-        valueFormatter={(value) => `${value}`}
         {...props}
+        payload={mappedPayload}
+        header={formatChartDate(props.label ?? '', chartPeriod.value)}
+        total={handleBarChartTickFormat(
+          mappedPayload.reduce((acc, entry) => {
+            if (entry.type === 'bar') {
+              acc += Number(entry.value);
+            }
+            return acc;
+          }, 0),
+        )}
       />
     );
   };
@@ -176,19 +230,23 @@ export const TeamTimeAndCostChart = ({
       <ChartHeader
         title={title}
         actions={
-          <>
-            <ChartLegend items={legendItems} />
-            <Select
-              options={periodOptions}
-              value={chartPeriod}
-              onChange={setChartPeriod}
-              menuPlacement="bottom"
-              menuPosition="fixed"
-              isSearchable={false}
-            />
-          </>
+          <Select
+            options={periodOptions}
+            value={chartPeriod}
+            onChange={setChartPeriod}
+            menuPlacement="bottom"
+            menuPosition="fixed"
+            isSearchable={false}
+            styles={{
+              container: (base) => ({
+                ...base,
+                width: '105px',
+              }),
+            }}
+          />
         }
       />
+      <ChartLegend items={legendItems} className={styles.chartLegend} />
       <ResponsiveContainer width="100%" height={270}>
         <ComposedChart
           data={groupedData || []}
@@ -242,16 +300,6 @@ export const TeamTimeAndCostChart = ({
               yAxisId="barAxis"
             />
           )}
-          {visibleBarCategories.map((category, index) => (
-            <Bar
-              key={category.value}
-              dataKey={category.value}
-              stackId="a"
-              yAxisId="barAxis"
-              fill={chartColors.dataColors[index]}
-              radius={[2, 2, 0, 0]}
-            />
-          ))}
           {visibleLineCategories.map((category) => (
             <Area
               key={category.value}
@@ -263,6 +311,16 @@ export const TeamTimeAndCostChart = ({
               fillOpacity={0.1}
               stroke={chartColors.average}
               strokeWidth={2}
+            />
+          ))}
+          {visibleBarCategories.map((category, index) => (
+            <Bar
+              key={category.value}
+              dataKey={category.value}
+              stackId="a"
+              yAxisId="barAxis"
+              fill={chartColors.dataColors[index]}
+              radius={[2, 2, 0, 0]}
             />
           ))}
         </ComposedChart>

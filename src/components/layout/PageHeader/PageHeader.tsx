@@ -5,11 +5,17 @@ type PageHeaderProps = {
   title: string;
   children?: React.ReactNode;
   actions?: React.ReactNode;
+  className?: string;
 };
 
-const PageHeader = ({ title, children, actions }: PageHeaderProps) => {
+const PageHeader = ({
+  title,
+  children,
+  actions,
+  className,
+}: PageHeaderProps) => {
   return (
-    <div className={styles.pageHeader}>
+    <div className={`${styles.pageHeader} ${className}`}>
       <div className={styles.headerMain}>
         <h2 className={styles.pageTitle}>{title}</h2>
         {children}

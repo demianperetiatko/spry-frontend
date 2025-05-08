@@ -4,7 +4,45 @@
 .customTooltip {
   background-color: $color-neutral-0;
   border: 1px solid $color-neutral-30;
+  box-shadow: 0px 3px 14px 0px #0000001f;
   border-radius: 8px;
-  padding: 0 12px;
+  min-width: 190px;
   @extend .t-helper;
+}
+
+.tooltipHeader {
+  padding: 10px 12px;
+  font-weight: 500;
+  @extend .t-helper;
+}
+
+.tooltipItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid $color-neutral-30;
+}
+
+.tooltipItem {
+  display: flex;
+  justify-content: space-between;
+  height: 18px;
+  @extend .t-helper;
+}
+
+.tooltipItemLegend {
+  display: flex;
+  align-items: center;
+}
+
+.tooltipItemLegendDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.tooltipItemValue {
+  margin-left: 16px;
 }

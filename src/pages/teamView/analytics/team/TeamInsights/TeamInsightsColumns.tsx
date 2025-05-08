@@ -18,40 +18,41 @@ const getAttendeeColumns = (
 ): Column<TeamInsightAttendees>[] => {
   const baseColumns: Column<TeamInsightAttendees>[] = [
     {
-      key: 'member.name',
+      key: 'member_profile.email',
       header: 'Name',
       align: 'left',
+      sortable: true,
       render: (_, attendee) => (
         <UserChip
-          userName={attendee.member.name}
-          userPic={attendee.member.photo_url}
-          email={attendee.member.email}
+          userName={attendee.member_profile.name}
+          userPic={attendee.member_profile.photo_url}
+          email={attendee.member_profile.email}
         />
       ),
     },
     {
-      key: 'time_on_meetings',
+      key: 'time',
       header: 'Time on meetings',
       align: 'right',
-      render: (time_on_meetings) =>
-        formatTimeAsMinutes(Number(time_on_meetings)),
+      sortable: true,
+      render: (time) => formatTimeAsMinutes(Number(time) * 60),
     },
     {
-      key: 'meetings_time_ratio',
+      key: 'ratio',
       header: 'Meetings time ratio',
       align: 'right',
-      render: (meetings_time_ratio) =>
-        formatPercentage(Number(meetings_time_ratio)),
+      sortable: true,
+      render: (ratio) => `${Number(ratio).toFixed(2)}%`,
     },
   ];
 
   if (isCostActive) {
     baseColumns.splice(2, 0, {
-      key: 'meetings_cost',
+      key: 'cost',
       header: 'Meetings cost',
       align: 'right',
-      render: (meetings_cost) =>
-        formatCurrency(Number(meetings_cost), currencySign),
+      sortable: true,
+      render: (cost) => formatCurrency(Number(cost), currencySign),
     });
   }
 
@@ -60,21 +61,23 @@ const getAttendeeColumns = (
 
 const getOrganizerColumns = (): Column<TeamInsightOrganizers>[] => [
   {
-    key: 'manager.name',
+    key: 'member_profile.email',
     header: 'Name',
     align: 'left',
+    sortable: true,
     render: (_, organizer) => (
       <UserChip
-        userName={organizer.manager.name}
-        userPic={organizer.manager.photo_url}
-        email={organizer.manager.email}
+        userName={organizer.member_profile.name}
+        userPic={organizer.member_profile.photo_url}
+        email={organizer.member_profile.email}
       />
     ),
   },
   {
-    key: 'organized_meetings',
+    key: 'count',
     header: 'Organized meetings',
     align: 'right',
+    sortable: true,
   },
 ];
 
@@ -87,35 +90,38 @@ const getCollaborationColumns = (
       key: 'team_name',
       header: 'Team',
       align: 'left',
+      sortable: true,
     },
     {
-      key: 'manager.name',
+      key: 'team_manager_profile.email',
       header: 'Manager',
       align: 'left',
+      sortable: true,
       render: (_, collaboration) => (
         <UserChip
-          userName={collaboration.manager.name}
-          userPic={collaboration.manager.photo_url}
-          email={collaboration.manager.email}
+          userName={collaboration.team_manager_profile.name}
+          userPic={collaboration.team_manager_profile.photo_url}
+          email={collaboration.team_manager_profile.email}
         />
       ),
     },
     {
-      key: 'collaboration_time',
+      key: 'collab_time',
       header: 'Collaboration time',
       align: 'right',
-      render: (collaboration_time) =>
-        formatTimeAsMinutes(Number(collaboration_time)),
+      sortable: true,
+      render: (collab_time) => formatTimeAsMinutes(Number(collab_time) * 60),
     },
   ];
 
   if (isCostActive) {
     columns.push({
-      key: 'collaboration_cost',
+      key: 'collab_cost',
       header: 'Collaboration cost',
       align: 'right',
-      render: (collaboration_cost) =>
-        formatCurrency(Number(collaboration_cost), currencySign),
+      sortable: true,
+      render: (collab_cost) =>
+        formatCurrency(Number(collab_cost), currencySign),
     });
   }
 
@@ -128,17 +134,21 @@ const getRecurringColumns = (
 ): Column<TeamInsightRecurringMeetings>[] => {
   const columns: Column<TeamInsightRecurringMeetings>[] = [
     {
-      key: 'meeting.name',
-      header: 'Team',
+      key: 'meeting_profile.name',
+      header: 'Meeting',
       align: 'left',
+      sortable: true,
       render: (_, recurring) => (
         <div className={styles.teamInfo}>
-          <span className={styles.teamName}>{recurring.meeting.name}</span>
+          <span className={styles.teamName}>
+            {recurring.meeting_profile.name}
+          </span>
           <span className={styles.meetingDetails}>
-            {recurring.meeting.recurring} •{' '}
-            {recurring.meeting.duration
-              ? formatTimeAsMinutes(recurring.meeting.duration)
-              : '-'}
+            {recurring.meeting_profile.recurring_type}
+            {recurring.meeting_profile.duration &&
+              ` • ${formatTimeAsMinutes(
+                Number(recurring.meeting_profile.duration) * 60,
+              )}`}
           </span>
         </div>
       ),
@@ -147,11 +157,13 @@ const getRecurringColumns = (
       key: 'attendees',
       header: 'Attendees',
       align: 'right',
+      sortable: true,
     },
     {
       key: 'cancellation_rate',
       header: 'Cancellation rate',
       align: 'right',
+      sortable: true,
       render: (cancellation_rate) =>
         formatPercentage(Number(cancellation_rate)),
     },
@@ -159,7 +171,8 @@ const getRecurringColumns = (
       key: 'total_time',
       header: 'Total time',
       align: 'right',
-      render: (total_time) => formatTimeAsMinutes(Number(total_time)),
+      sortable: true,
+      render: (total_time) => formatTimeAsMinutes(Number(total_time) * 60),
     },
   ];
 
@@ -168,6 +181,7 @@ const getRecurringColumns = (
       key: 'total_cost',
       header: 'Total cost',
       align: 'right',
+      sortable: true,
       render: (total_cost) => formatCurrency(Number(total_cost), currencySign),
     });
   }
@@ -183,13 +197,13 @@ type ColumnGetter<T> = (
 export const columnsMap: {
   attendees: ColumnGetter<TeamInsightAttendees>;
   organizers: ColumnGetter<TeamInsightOrganizers>;
-  collaboration: ColumnGetter<TeamInsightCollaboration>;
-  recurringMeetings: ColumnGetter<TeamInsightRecurringMeetings>;
+  teams_collab: ColumnGetter<TeamInsightCollaboration>;
+  recurring_meetings: ColumnGetter<TeamInsightRecurringMeetings>;
 } = {
   attendees: getAttendeeColumns,
   organizers: getOrganizerColumns,
-  collaboration: getCollaborationColumns,
-  recurringMeetings: getRecurringColumns,
+  teams_collab: getCollaborationColumns,
+  recurring_meetings: getRecurringColumns,
 };
 
 export {

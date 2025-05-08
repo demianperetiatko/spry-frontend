@@ -1,9 +1,7 @@
 import React, { useMemo } from 'react';
-import { Select } from 'components/forms';
-import { DataTable, Column } from 'components/DataTable/DataTable';
+import { DataTable, Column, KeyPath } from 'components/DataTable/DataTable';
 import {
   TeamInsightType,
-  TeamSortType,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightCollaboration,
@@ -15,49 +13,8 @@ import styles from './TeamInsights.module.scss';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
 import { ChartCard, ChartHeader } from 'components';
 import { columnsMap } from './TeamInsightsColumns';
-
-const insightOptions = [
-  {
-    options: [
-      { label: 'Meetings attendees', value: 'attendees' },
-      { label: 'Meetings organizers', value: 'organizers' },
-    ],
-  },
-  {
-    options: [{ label: 'Teams collaboration', value: 'collaboration' }],
-  },
-  {
-    options: [{ label: 'Recurring meetings', value: 'recurringMeetings' }],
-  },
-];
-
-const getSortOptions = (insightType: TeamInsightType) => {
-  if (insightType === 'recurringMeetings') {
-    return [
-      { label: 'Most time spent', value: 'mostTimeSpent' },
-      { label: 'Least time spent', value: 'leastTimeSpent' },
-      { label: 'Most cancelled', value: 'mostCancelled' },
-    ];
-  }
-
-  return [
-    { label: 'Most active', value: 'mostActive' },
-    { label: 'Least active', value: 'leastActive' },
-  ];
-};
-
-type SortFieldMap = {
-  attendees: Record<'mostActive' | 'leastActive', keyof TeamInsightAttendees>;
-  organizers: Record<'mostActive' | 'leastActive', keyof TeamInsightOrganizers>;
-  collaboration: Record<
-    'mostActive' | 'leastActive',
-    keyof TeamInsightCollaboration
-  >;
-  recurringMeetings: Record<
-    'mostTimeSpent' | 'leastTimeSpent' | 'mostCancelled',
-    keyof TeamInsightRecurringMeetings
-  >;
-};
+import { Tabs } from 'components/navigation';
+import { SortDirection } from 'components/DataTable/useSortedData';
 
 type TeamInsightsProps = {
   data:
@@ -67,19 +24,38 @@ type TeamInsightsProps = {
     | TeamInsightRecurringMeetings[];
   insightType: TeamInsightType;
   setInsightType: (type: TeamInsightType) => void;
-  sortType: TeamSortType;
-  setSortType: (type: TeamSortType) => void;
-  title?: string;
+  sortConfig: {
+    key:
+      | KeyPath<TeamInsightAttendees>
+      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightCollaboration>
+      | KeyPath<TeamInsightRecurringMeetings>;
+    direction: SortDirection;
+  };
+  onSort: (
+    key:
+      | KeyPath<TeamInsightAttendees>
+      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightCollaboration>
+      | KeyPath<TeamInsightRecurringMeetings>,
+    direction: SortDirection,
+  ) => void;
   isLoading: boolean;
 };
 
+const insightTabs = [
+  { label: 'Attendees', value: 'attendees' },
+  { label: 'Organizers', value: 'organizers' },
+  { label: 'Teams collaboration', value: 'teams_collab' },
+  { label: 'Recurring meetings', value: 'recurring_meetings' },
+];
+
 export const TeamInsights = ({
-  title,
   data,
   insightType,
   setInsightType,
-  sortType,
-  setSortType,
+  sortConfig,
+  onSort,
   isLoading,
 }: TeamInsightsProps): JSX.Element => {
   const { costSettings } = useOrganization();
@@ -87,99 +63,70 @@ export const TeamInsights = ({
   const isCostActive = costSettingsData?.cost_is_active ?? false;
   const currencySign = getCurrencySign(costSettingsData?.currency ?? 'USD');
 
-  const sortOptions = useMemo(() => getSortOptions(insightType), [insightType]);
-
-  //remove after sort on backend
-  const sortedData = useMemo(() => {
-    if (!data) {
-      return [];
-    }
-
-    const sortedData = [...data];
-
-    const sortFieldMap: SortFieldMap = {
-      attendees: {
-        mostActive: 'time_on_meetings',
-        leastActive: 'time_on_meetings',
-      },
-      organizers: {
-        mostActive: 'organized_meetings',
-        leastActive: 'organized_meetings',
-      },
-      collaboration: {
-        mostActive: 'collaboration_time',
-        leastActive: 'collaboration_time',
-      },
-      recurringMeetings: {
-        mostTimeSpent: 'total_time',
-        leastTimeSpent: 'total_time',
-        mostCancelled: 'cancellation_rate',
-      },
-    };
-
-    let sortField = sortFieldMap[insightType][sortType];
-
-    const isAscending = ['leastActive', 'leastTimeSpent'].includes(sortType);
-
-    return sortedData.sort((a, b) => {
-      const valueA = Number(a[sortField]) || 0;
-      const valueB = Number(b[sortField]) || 0;
-
-      return isAscending ? valueA - valueB : valueB - valueA;
-    });
-  }, [data, insightType, sortType]);
-
   const columns = useMemo(() => {
     return columnsMap[insightType](isCostActive, currencySign);
   }, [insightType, isCostActive, currencySign]);
-
-  const handleInsightTypeChange = (selected: { value: TeamInsightType }) => {
-    setInsightType(selected.value);
-    const defaultSort: TeamSortType =
-      selected.value === 'recurringMeetings' ? 'mostTimeSpent' : 'mostActive';
-    setSortType(defaultSort);
-  };
-
-  const handleSortTypeChange = (selected: { value: TeamSortType }) => {
-    setSortType(selected.value);
-  };
 
   const renderDataTable = () => {
     switch (insightType) {
       case 'attendees':
         return (
           <DataTable<TeamInsightAttendees>
-            data={sortedData as TeamInsightAttendees[]}
+            data={data as TeamInsightAttendees[]}
             columns={columns as Column<TeamInsightAttendees>[]}
             isLoading={isLoading}
             border={false}
+            defaultSortConfig={{
+              key: sortConfig.key as KeyPath<TeamInsightAttendees>,
+              direction: sortConfig.direction,
+            }}
+            useLocalSort={false}
+            onSort={onSort}
           />
         );
       case 'organizers':
         return (
           <DataTable<TeamInsightOrganizers>
-            data={sortedData as TeamInsightOrganizers[]}
+            data={data as TeamInsightOrganizers[]}
             columns={columns as Column<TeamInsightOrganizers>[]}
             isLoading={isLoading}
             border={false}
+            defaultSortConfig={{
+              key: sortConfig.key as KeyPath<TeamInsightOrganizers>,
+              direction: sortConfig.direction,
+            }}
+            useLocalSort={false}
+            onSort={onSort}
           />
         );
-      case 'collaboration':
+      case 'teams_collab':
         return (
           <DataTable<TeamInsightCollaboration>
-            data={sortedData as TeamInsightCollaboration[]}
+            data={data as TeamInsightCollaboration[]}
             columns={columns as Column<TeamInsightCollaboration>[]}
             isLoading={isLoading}
             border={false}
+            defaultSortConfig={{
+              key: sortConfig.key as KeyPath<TeamInsightCollaboration>,
+              direction: sortConfig.direction,
+            }}
+            useLocalSort={false}
+            onSort={onSort}
           />
         );
-      case 'recurringMeetings':
+      case 'recurring_meetings':
         return (
           <DataTable<TeamInsightRecurringMeetings>
-            data={sortedData as TeamInsightRecurringMeetings[]}
+            data={data as TeamInsightRecurringMeetings[]}
             columns={columns as Column<TeamInsightRecurringMeetings>[]}
             isLoading={isLoading}
             border={false}
+            defaultSortConfig={{
+              key: sortConfig.key as KeyPath<TeamInsightRecurringMeetings>,
+              direction: sortConfig.direction,
+            }}
+            useLocalSort={false}
+            onSort={onSort}
           />
         );
       default:
@@ -188,34 +135,23 @@ export const TeamInsights = ({
   };
 
   const insightActions = (
-    <>
-      <Select
-        options={insightOptions}
-        value={insightOptions
-          .flatMap((group) => group.options)
-          .find((option) => option.value === insightType)}
-        onChange={handleInsightTypeChange}
-        menuPlacement="bottom"
-        menuPosition="fixed"
-        formatGroupLabel={() => null}
+    <div className={styles.insightActions}>
+      <Tabs
+        className={styles.insightTabs}
+        tabs={insightTabs.map((tab) => ({
+          label: tab.label,
+          onClick: () => {
+            setInsightType(tab.value as TeamInsightType);
+          },
+          isActive: tab.value === insightType,
+        }))}
       />
-      <Select
-        options={sortOptions}
-        value={sortOptions.find((opt) => opt.value === sortType)}
-        onChange={handleSortTypeChange}
-        menuPlacement="bottom"
-        menuPosition="fixed"
-      />
-    </>
+    </div>
   );
 
   return (
     <ChartCard className={styles.insights}>
-      <ChartHeader
-        title={title}
-        actions={insightActions}
-        className={styles.insightsHeader}
-      />
+      <ChartHeader title={insightActions} className={styles.insightsHeader} />
       <div className={styles.insightsTable}>{renderDataTable()}</div>
     </ChartCard>
   );

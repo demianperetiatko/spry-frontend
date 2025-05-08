@@ -1,14 +1,19 @@
 import { useState, useMemo } from 'react';
 
-type SortDirection = 'asc' | 'desc' | null;
+export type SortDirection = 'asc' | 'desc' | null;
 
 export const useSortedData = <TData extends Record<string, any>>(
   data: TData[],
+  defaultSortKey?: keyof TData,
+  defaultSortOrder?: SortDirection,
 ) => {
   const [sortConfig, setSortConfig] = useState<{
     key: keyof TData | null;
     direction: SortDirection;
-  }>({ key: '' as keyof TData, direction: null });
+  }>({
+    key: defaultSortKey || null,
+    direction: defaultSortKey ? (defaultSortOrder ?? 'asc') : null,
+  });
 
   const sortedData = useMemo(() => {
     if (!sortConfig.key || !sortConfig.direction) return data;

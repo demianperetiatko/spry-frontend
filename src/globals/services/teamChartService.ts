@@ -1,10 +1,4 @@
 import apiClient from 'globals/apiClient';
-import {
-  mockTopAttendees,
-  mockTopOrganizers,
-  mockTeamCollaboration,
-  mockRecurringMeetings,
-} from './mockTeamsData';
 
 import {
   TeamAnalyticsPeriodParams,
@@ -13,12 +7,12 @@ import {
   TeamKPI,
   TeamTimeAndCost,
   TeamInsightCollaboration,
-  TeamTimeRatio,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightRecurringMeetings,
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
+  TeamMeetingsByParticipants,
 } from './teamChartServiceTypes';
 
 export const teamChartService = {
@@ -33,7 +27,7 @@ export const teamChartService = {
 
   getTeamKPI: (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
     return apiClient
-      .get('/analytic/team/meeting/kpi', { params })
+      .get('/analytic/organization/meeting/kpi', { params })
       .then(({ data }) => data.data);
   },
 
@@ -41,13 +35,7 @@ export const teamChartService = {
     params: TeamAnalyticsParams,
   ): Promise<TeamTimeAndCost[]> => {
     return apiClient
-      .get('/analytic/team/meeting', { params })
-      .then(({ data }) => data.data);
-  },
-
-  getTeamTimeRatio: (params: TeamAnalyticsParams): Promise<TeamTimeRatio[]> => {
-    return apiClient
-      .get('/analytic/team/meeting/time', { params })
+      .get('/analytic/organization/meeting', { params })
       .then(({ data }) => data.data);
   },
 
@@ -55,7 +43,15 @@ export const teamChartService = {
     params: TeamAnalyticsParams,
   ): Promise<TeamParticipantDistribution[]> => {
     return apiClient
-      .get('/analytic/team/meeting/participants', { params })
+      .get('/analytic/organization/meeting/participants', { params })
+      .then(({ data }) => data.data);
+  },
+
+  getTeamMeetingsByParticipants: (
+    params: TeamAnalyticsParams,
+  ): Promise<TeamMeetingsByParticipants[]> => {
+    return apiClient
+      .get('/analytic/organization/meeting/distribution', { params })
       .then(({ data }) => data.data);
   },
 
@@ -67,35 +63,15 @@ export const teamChartService = {
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[]
   > => {
-    const { insight_type = 'attendees' } = params;
-
-    // switch (insight_type) {
-    //   case 'attendees':
-    //     return Promise.resolve(mockTopAttendees);
-    //   case 'organizers':
-    //     return Promise.resolve(mockTopOrganizers);
-    //   case 'collaboration':
-    //     return Promise.resolve(mockTeamCollaboration);
-    //   case 'recurringMeetings':
-    //     return Promise.resolve(mockRecurringMeetings);
-    // }
-
-    return teamChartService.delay(4500).then(() => {
-      switch (insight_type) {
-        case 'attendees':
-          return mockTopAttendees;
-        case 'organizers':
-          return mockTopOrganizers;
-        case 'collaboration':
-          return mockTeamCollaboration;
-        case 'recurringMeetings':
-          return mockRecurringMeetings;
-      }
-    });
-
-    // const { insight_type = 'attendees', sort_type = 'mostActive', ...restParams } = params;
-    // return apiClient
-    //   .get(`/analytic/team/member-activity/${insight_type}/${sort_type}`, { params: restParams })
-    //   .then(({ data }) => data.data);
+    return apiClient
+      .get(`/analytic/organization/meeting/table`, {
+        params: {
+          ...params,
+          sort_by: params.sort_by || 'member_name',
+          sort_order: params.sort_order || 'desc',
+          type: params.type || 'attendees',
+        },
+      })
+      .then(({ data }) => data.data);
   },
 };

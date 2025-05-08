@@ -130,7 +130,7 @@ export const ParticipantsDistributionChart = <T extends { date: string }>({
             width={42}
           />
           <Tooltip
-            content={<ChartTooltip periodType={chartPeriod.value} />}
+            content={<ChartTooltip />}
             cursor={{ fill: chartColors.cursorFill }}
           />
           {currentPeriodDate && (

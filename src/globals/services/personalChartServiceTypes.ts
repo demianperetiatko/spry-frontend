@@ -1,3 +1,5 @@
+import { KeyPath } from 'components/DataTable/DataTable';
+
 export type PersonalAnalyticsPeriodParams = {
   start_date: string;
   end_date: string;
@@ -8,8 +10,11 @@ export type PersonalAnalyticsParams = PersonalAnalyticsPeriodParams & {
 };
 
 export type PersonalAnalyticsInsightsParams = PersonalAnalyticsParams & {
-  insight_type?: PersonalInsightType;
-  sort_type?: PersonalSortType;
+  type?: PersonalInsightType;
+  sort_by?:
+    | KeyPath<PersonalInsightCollaboration>
+    | KeyPath<PersonalInsightRecurringMeetings>;
+  sort_order?: 'asc' | 'desc';
 };
 
 export type PersonalKPI = {
@@ -19,21 +24,20 @@ export type PersonalKPI = {
   change: string;
 };
 
-export type PersonalTimeAndCostData = {
+export type PersonalTimeAndCost = {
   date: string;
   recurring: number;
   'one-time': number;
   external: number;
-  avgTimePerMember: number;
-  avgCostPerMember: number;
+  ratio: number;
 };
 
-export type PersonalTimeRatioData = {
+export type PersonalTimeRatio = {
   date: string;
   ratio: number;
 };
 
-export type PersonalParticipantDistributionData = {
+export type PersonalParticipantDistribution = {
   date: string;
   '1:1': number;
   '3-5': number;
@@ -41,22 +45,37 @@ export type PersonalParticipantDistributionData = {
 };
 
 type Member = {
-  id: number;
   name: string;
   email: string;
   photo_url: string | null;
 };
 
 export type PersonalInsightCollaboration = {
-  member: Member;
-  collaboration_time: number;
+  id: number;
+  member_profile: Member;
+  collab_time: number;
+};
+
+type Meeting = {
+  name: string;
+  recurring_type: string;
+  duration: number;
+  cancelled: boolean;
+};
+
+export type PersonalInsightRecurringMeetings = {
+  id: number;
+  meeting_profile: Meeting;
+  cancellation_rate: number;
+  total_time: number;
+  total_cost?: number;
 };
 
 export type PersonalAnalyticsData = {
   KPI: PersonalKPI;
-  timeAndCost: PersonalTimeAndCostData[];
-  meetingsTimeRatio: PersonalTimeRatioData[];
-  meetingsByParticipants: PersonalParticipantDistributionData[];
+  timeAndCost: PersonalTimeAndCost[];
+  meetingsTimeRatio: PersonalTimeRatio[];
+  meetingsByParticipants: PersonalParticipantDistribution[];
   memberActivity: {
     collaboration: PersonalInsightCollaboration[];
   };
@@ -64,6 +83,4 @@ export type PersonalAnalyticsData = {
 
 export type PersonalPeriodType = 'daily' | 'weekly' | 'monthly';
 
-export type PersonalInsightType = 'collaboration';
-
-export type PersonalSortType = 'mostActive' | 'leastActive';
+export type PersonalInsightType = 'collaboration' | 'recurring_meetings';

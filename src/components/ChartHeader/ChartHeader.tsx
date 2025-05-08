@@ -15,7 +15,7 @@ export const ChartHeader = ({
 }: ChartHeaderProps) => {
   return (
     <div className={classNames(styles.chartHeader, className)}>
-      <div className={styles.chartTitle}>{title}</div>
+      {title && <div className={styles.chartTitle}>{title}</div>}
       {actions && <div className={styles.chartActions}>{actions}</div>}
     </div>
   );

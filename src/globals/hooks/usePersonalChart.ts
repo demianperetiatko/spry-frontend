@@ -9,8 +9,11 @@ const PERSONAL_ANALYTICS_CHART_KEY = 'personalAnalyticsChart';
 
 export const PERSONAL_CHART_QUERY_KEYS = {
   personalTimeAndCost: [PERSONAL_ANALYTICS_CHART_KEY, 'personalTimeAndCost'],
-  personalTimeRatio: [PERSONAL_ANALYTICS_CHART_KEY, 'personalTimeRatio'],
   personalParticipants: [PERSONAL_ANALYTICS_CHART_KEY, 'personalParticipants'],
+  personalMeetingsByParticipants: [
+    PERSONAL_ANALYTICS_CHART_KEY,
+    'personalMeetingsByParticipants',
+  ],
   personalMemberStats: [PERSONAL_ANALYTICS_CHART_KEY, 'personalMemberStats'],
   personalKPI: [PERSONAL_ANALYTICS_CHART_KEY, 'personalKPI'],
 } as const;
@@ -60,23 +63,6 @@ export const usePersonalTimeAndCost = (
   });
 };
 
-export const usePersonalTimeRatio = (
-  params: PersonalAnalyticsInsightsParams,
-) => {
-  const isParamsValid = Boolean(
-    params.member_id !== null &&
-      params.member_id !== undefined &&
-      params.start_date &&
-      params.end_date,
-  );
-
-  return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalTimeRatio, params],
-    queryFn: () => personalChartService.getPersonalTimeRatio(params),
-    enabled: isParamsValid,
-  });
-};
-
 export const usePersonalParticipantsDistribution = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
@@ -95,6 +81,27 @@ export const usePersonalParticipantsDistribution = (
   });
 };
 
+export const usePersonalMeetingsByParticipants = (
+  params: PersonalAnalyticsInsightsParams,
+) => {
+  const isParamsValid = Boolean(
+    params.member_id !== null &&
+      params.member_id !== undefined &&
+      params.start_date &&
+      params.end_date,
+  );
+
+  return useQuery({
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalMeetingsByParticipants,
+      params,
+    ],
+    queryFn: () =>
+      personalChartService.getPersonalMeetingsByParticipants(params),
+    enabled: isParamsValid,
+  });
+};
+
 export const usePersonalMemberActivity = (
   params: PersonalAnalyticsInsightsParams,
 ) => {
@@ -103,8 +110,9 @@ export const usePersonalMemberActivity = (
       params.member_id !== undefined &&
       params.start_date &&
       params.end_date &&
-      params.insight_type &&
-      params.sort_type,
+      params.type &&
+      params.sort_by &&
+      params.sort_order,
   );
 
   return useQuery({

@@ -5,8 +5,13 @@
     justify-content: start;
   }
 
+  .insightActions {
+    margin-bottom: -10px;
+  }
+
   .insightsTable {
-    min-height: 354px;
+    max-height: 354px;
+    overflow-y: auto;
   }
 
   .teamInfo {
@@ -31,4 +36,22 @@
     color: $color-neutral-60;
     line-height: 16px;
   }
+}
+
+.insightsHeader {
+  // ... existing code ...
+}
+
+.insightActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.insightTabs {
+  flex: 1;
+}
+
+.insightsTable {
+  // ... existing code ...
 }
