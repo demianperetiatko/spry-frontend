@@ -9,7 +9,10 @@
   }
 }
 
-@mixin shimmer-effect($base-color: $color-neutral-15, $highlight-color: $color-neutral-20) {
+@mixin shimmer-effect(
+  $base-color: $color-neutral-15,
+  $highlight-color: $color-neutral-20
+) {
   background: linear-gradient(
     to right,
     $base-color 4%,

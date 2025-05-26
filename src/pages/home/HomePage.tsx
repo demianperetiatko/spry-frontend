@@ -219,8 +219,8 @@ const HomePage = () => {
                 ? Array(3)
                     .fill({})
                     .map((_, index) => (
-                      <KPICard 
-                        key={`skeleton-${index}`} 
+                      <KPICard
+                        key={`skeleton-${index}`}
                         isLoading={true}
                         className={styles.homeKpiCard}
                       />
