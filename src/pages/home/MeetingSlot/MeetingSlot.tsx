@@ -6,6 +6,7 @@ import TooltipWrapper from 'components/Tooltip/Tooltip';
 import { Member } from 'globals/types/Member';
 import classNames from 'classnames';
 import { useProfile } from 'globals/hooks';
+import { MeetingMembersTooltip } from './MeetingMembersTooltip';
 
 import styles from './MeetingSlot.module.scss';
 
@@ -20,7 +21,6 @@ export type MeetingSlotProps = {
 };
 
 const MAX_AVATARS_TO_SHOW = 5;
-const MAX_MEMBERS_TO_SHOW_IN_TOOLTIP = 8;
 
 const MeetingSlot = ({
   name,
@@ -39,39 +39,6 @@ const MeetingSlot = ({
     const visibleMembers = members.slice(0, MAX_AVATARS_TO_SHOW);
     const tooltipMembers = members.slice(MAX_AVATARS_TO_SHOW);
 
-    const renderTooltipContent = (tooltipMembers: Member[]) => {
-      if (tooltipMembers.length > MAX_MEMBERS_TO_SHOW_IN_TOOLTIP) {
-        return (
-          <div className={styles.avatarTooltipNames}>
-            {tooltipMembers
-              .slice(0, MAX_MEMBERS_TO_SHOW_IN_TOOLTIP)
-              .map((tooltipMember) => (
-                <div
-                  key={tooltipMember.id}
-                  className={styles.avatarTooltipName}
-                >
-                  {tooltipMember.name}
-                </div>
-              ))}
-            <div className={styles.avatarTooltipName}>
-              and {tooltipMembers.length - MAX_MEMBERS_TO_SHOW_IN_TOOLTIP}{' '}
-              more...
-            </div>
-          </div>
-        );
-      }
-
-      return (
-        <div className={styles.avatarTooltipNames}>
-          {tooltipMembers.map((member) => (
-            <div key={member.id} className={styles.avatarTooltipName}>
-              {member.name}
-            </div>
-          ))}
-        </div>
-      );
-    };
-
     return (
       <div className={styles.meetingAvatars}>
         {visibleMembers.map((member) => (
@@ -87,7 +54,10 @@ const MeetingSlot = ({
           </TooltipWrapper>
         ))}
         {tooltipMembers.length > 0 && (
-          <TooltipWrapper overlay={renderTooltipContent(tooltipMembers)}>
+          <TooltipWrapper
+            overlay={<MeetingMembersTooltip tooltipMembers={tooltipMembers} />}
+            rootClassName={styles.avatarMembersTooltip}
+          >
             <div className={styles.avatarContainer}>
               <Avatar
                 size="small"
@@ -113,9 +83,9 @@ const MeetingSlot = ({
           <div className={styles.meetingMeta}>
             {format(parseISO(date), 'MMM d, yyyy')} ·{' '}
             {startTime && endTime
-              ? `${format(parseISO(startTime), 'h:mm a')} - ${format(
+              ? `${format(parseISO(startTime), 'h:mm aaa')} - ${format(
                   parseISO(endTime),
-                  'h:mm a',
+                  'h:mm aaa',
                 )}`
               : ''}
           </div>

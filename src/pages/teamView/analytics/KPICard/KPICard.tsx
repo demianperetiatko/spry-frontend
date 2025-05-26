@@ -9,7 +9,7 @@ type KPICardProps = {
   change?: string;
   className?: string;
   isLoading?: boolean;
-  positive?: boolean;
+  isTreatedAsPositive?: boolean;
 };
 
 export function KPICard({
@@ -18,7 +18,7 @@ export function KPICard({
   change,
   className,
   isLoading = false,
-  positive = true,
+  isTreatedAsPositive = true,
 }: KPICardProps) {
   if (isLoading) {
     return (
@@ -53,10 +53,10 @@ export function KPICard({
         {change && (
           <div
             className={classNames(styles.kpiCardChange, {
-              [styles.negative]: positive
+              [styles.negative]: isTreatedAsPositive
                 ? hasNegativeValue
                 : !hasNegativeValue,
-              [styles.positive]: positive
+              [styles.positive]: isTreatedAsPositive
                 ? !hasNegativeValue
                 : hasNegativeValue,
             })}

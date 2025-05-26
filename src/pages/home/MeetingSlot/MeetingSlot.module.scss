@@ -77,24 +77,17 @@
         color: $color-yellow-50;
       }
     }
-
-    .avatarTooltipNames {
-      text-align: left;
-
-      .avatarTooltipName {
-        white-space: nowrap;
-        margin-bottom: 4px;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
-    }
   }
 
   .meetingAction {
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+}
+
+.avatarMembersTooltip {
+  .avatarTooltipNames {
+    text-align: left;
   }
 }

@@ -66,8 +66,8 @@ export function ReserveModal({
   };
 
   const formatSlotTime = (startTime: string, endTime: string) => {
-    const startStr = format(parseISO(startTime), 'HH:mm');
-    const endStr = format(parseISO(endTime), 'HH:mm');
+    const startStr = format(parseISO(startTime), 'h:mm aaa');
+    const endStr = format(parseISO(endTime), 'h:mm aaa');
     return `${startStr} - ${endStr}`;
   };
 

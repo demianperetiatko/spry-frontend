@@ -5,8 +5,6 @@ import { agendaService } from 'globals/services/agendaService';
 import { generateTimeSlots } from 'globals/services/mockHomeData';
 import { generateMeetings } from 'globals/services/mockHomeData';
 
-export const MEETINGS_QUERY_KEY = 'meetings';
-
 type MeetingsResponse = {
   meetings: Meeting[];
   timeSlots: TimeSlot[];
