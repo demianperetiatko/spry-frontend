@@ -1,0 +1,28 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.agendaModal {
+  padding-top: 8px;
+  border-bottom: 1px solid $color-neutral-25;
+}
+
+.agendaModalContainer {
+  display: flex;  
+  flex-direction: column;
+}
+
+.agendaMeetingSlot {
+  background-color: $color-neutral-15;
+  margin-bottom: 20px;
+}
+
+.editorLabel {
+  margin-bottom: 8px;
+}
+
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}

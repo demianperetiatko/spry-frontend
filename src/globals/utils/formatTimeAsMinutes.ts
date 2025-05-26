@@ -2,12 +2,12 @@ export const formatTimeAsMinutes = (minutes?: number): string => {
   if (minutes === undefined || minutes === null) return '-';
 
   if (minutes < 60) {
-    return `${minutes} min`;
+    return `${minutes}min`;
   } else {
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
     return remainingMinutes > 0
-      ? `${hours} h ${remainingMinutes.toPrecision(2)} min`
-      : `${hours} h`;
+      ? `${hours}h ${remainingMinutes.toPrecision(2)}min`
+      : `${hours}h`;
   }
 };

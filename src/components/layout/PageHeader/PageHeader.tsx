@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import styles from './PageHeader.module.scss';
 import React from 'react';
 
@@ -15,7 +16,7 @@ const PageHeader = ({
   className,
 }: PageHeaderProps) => {
   return (
-    <div className={`${styles.pageHeader} ${className}`}>
+    <div className={classNames(styles.pageHeader, className)}>
       <div className={styles.headerMain}>
         <h2 className={styles.pageTitle}>{title}</h2>
         {children}

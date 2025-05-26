@@ -3,6 +3,11 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const sidebarMenuConfig: SideBarMenu = [
   {
+    icon: 'RiHome2Line',
+    label: 'Home',
+    path: 'home',
+  },
+  {
     icon: 'RiGitForkLine',
     label: 'Organization',
     path: 'organization',

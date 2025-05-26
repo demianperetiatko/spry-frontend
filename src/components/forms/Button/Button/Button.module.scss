@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: center;
   border: none;
+  @extend .t-body2;
   font-weight: 500;
   cursor: pointer;
   gap: 6px;

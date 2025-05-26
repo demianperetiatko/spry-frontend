@@ -9,6 +9,7 @@ type KPICardProps = {
   change?: string;
   className?: string;
   isLoading?: boolean;
+  positive?: boolean;
 };
 
 export function KPICard({
@@ -17,10 +18,11 @@ export function KPICard({
   change,
   className,
   isLoading = false,
+  positive = true,
 }: KPICardProps) {
   if (isLoading) {
     return (
-      <div className={classNames(`${styles.kpiCard}`, className)}>
+      <div className={classNames(styles.kpiCard, className)}>
         <div className={classNames(styles.kpiCardTitle, styles.skeleton)}></div>
         <div className={styles.kpiCardValueRow}>
           <div
@@ -34,8 +36,8 @@ export function KPICard({
     );
   }
 
-  const isNegative = change?.includes('-');
-  const arrow = isNegative ? (
+  const hasNegativeValue = change?.includes('-');
+  const arrow = hasNegativeValue ? (
     <RiArrowRightDownLine size={14} />
   ) : (
     <RiArrowRightUpLine size={14} />
@@ -44,15 +46,19 @@ export function KPICard({
   const formattedChange = change?.replace('+', '').replace('-', '') || '';
 
   return (
-    <div className={classNames(`${styles.kpiCard}`, className)}>
+    <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
       <div className={styles.kpiCardValueRow}>
         <div className={styles.kpiCardValue}>{value}</div>
         {change && (
           <div
             className={classNames(styles.kpiCardChange, {
-              [styles.negative]: isNegative,
-              [styles.positive]: !isNegative,
+              [styles.negative]: positive
+                ? hasNegativeValue
+                : !hasNegativeValue,
+              [styles.positive]: positive
+                ? !hasNegativeValue
+                : hasNegativeValue,
             })}
           >
             <span className={styles.arrow}>{arrow}</span>

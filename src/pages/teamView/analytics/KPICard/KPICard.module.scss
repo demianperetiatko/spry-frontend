@@ -1,14 +1,6 @@
 @use 'styles/colors' as *;
-@use 'styles/typography';
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
+@use 'styles/typography' ;
+@use 'styles/shimmer' as *;
 
 .kpiCard {
   border-radius: 8px;
@@ -87,14 +79,7 @@
   }
 
   .skeleton {
-    background: linear-gradient(
-      to right,
-      $color-neutral-15 4%,
-      $color-neutral-20 25%,
-      $color-neutral-15 36%
-    );
-    background-size: 1000px 100%;
-    animation: shimmer 2s infinite linear;
+    @extend .shimmer-light;
     border-radius: 4px;
   }
 
