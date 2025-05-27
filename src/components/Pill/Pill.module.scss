@@ -45,4 +45,22 @@
     color: $color-blue-70;
     background-color: $color-blue-10;
   }
+
+  &.pill-outline {
+    background-color: transparent;
+    border: 1px solid $color-neutral-25;
+    &.error {
+      border: 1px solid $color-red-70;
+    }
+    &.success {
+      border: 1px solid $color-green-70;
+    }
+    &.info {
+      border: 1px solid $color-blue-70;
+    }
+  }
+
+  &.rounded {
+    border-radius: 28px;
+  }
 }

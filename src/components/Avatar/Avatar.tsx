@@ -9,6 +9,7 @@ type AvatarProps = {
   isRounded?: boolean;
   className?: string;
   iconClassName?: string;
+  customContent?: React.ReactNode;
 };
 
 const Avatar: React.FC<AvatarProps> = ({
@@ -17,6 +18,7 @@ const Avatar: React.FC<AvatarProps> = ({
   isRounded = false,
   className,
   iconClassName,
+  customContent,
 }) => {
   return (
     <div
@@ -28,7 +30,10 @@ const Avatar: React.FC<AvatarProps> = ({
       )}
       style={{ backgroundImage: `url(${src})` }}
     >
-      {!src && (
+      {customContent && (
+        <div className={styles.customContent}>{customContent}</div>
+      )}
+      {!src && !customContent && (
         <RiUserLine className={classNames(styles.icon, iconClassName)} />
       )}
     </div>

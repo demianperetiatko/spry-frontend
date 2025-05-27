@@ -11,18 +11,28 @@ type PillProps = HTMLAttributes<HTMLDivElement> & {
   color: PillColor;
   className?: string;
   onDelete?: () => void;
+  variant?: 'default' | 'outline';
+  rounded?: boolean;
 };
 
 export default function Pill({
   label,
   color = 'default',
+  variant = 'default',
   className,
   onDelete,
+  rounded = false,
   ...rest
 }: PillProps) {
   return (
     <div
-      className={classNames(styles.pill, styles[color], className)}
+      className={classNames(
+        styles.pill,
+        styles[`pill-${variant}`],
+        styles[color],
+        { [styles.rounded]: rounded },
+        className,
+      )}
       {...rest}
     >
       <span className={classNames('t-helper', styles.text)}>{label}</span>

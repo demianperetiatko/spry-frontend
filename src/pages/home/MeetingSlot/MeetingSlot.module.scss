@@ -1,0 +1,93 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.meetingSlot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid $color-neutral-30;
+
+  .meetingInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meetingContent {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+
+    &.card {
+      gap: 12px;
+    }
+  }
+
+  .meetingName {
+    @extend .t-body2;
+    font-weight: 500;
+    color: $color-neutral-75;
+  }
+
+  .meetingMeta {
+    @extend .t-helper;
+    color: $color-neutral-60;
+  }
+
+  .meetingAvatars {
+    display: flex;
+    align-items: center;
+
+    .avatarContainer {
+      position: relative;
+      border: 2px solid $color-neutral-0;
+      border-radius: 100%;
+
+      &:not(:first-child) {
+        margin-left: -6px;
+      }
+    }
+
+    .avatarCounterText {
+      font-size: 9px;
+      line-height: 14px;
+      font-weight: 500;
+      color: $color-neutral-70;
+      cursor: default;
+    }
+
+    .starBadge {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $color-neutral-0;
+      z-index: 1;
+
+      .starIcon {
+        color: $color-yellow-50;
+      }
+    }
+  }
+
+  .meetingAction {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.avatarMembersTooltip {
+  .avatarTooltipNames {
+    text-align: left;
+  }
+}

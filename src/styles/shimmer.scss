@@ -1,0 +1,33 @@
+@use 'colors' as *;
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@mixin shimmer-effect(
+  $base-color: $color-neutral-15,
+  $highlight-color: $color-neutral-20
+) {
+  background: linear-gradient(
+    to right,
+    $base-color 4%,
+    $highlight-color 25%,
+    $base-color 36%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+  border-radius: 4px;
+}
+
+.shimmer-light {
+  @include shimmer-effect($color-neutral-15, $color-neutral-20);
+}
+
+.shimmer-medium {
+  @include shimmer-effect($color-neutral-20, $color-neutral-25);
+}

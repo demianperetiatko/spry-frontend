@@ -34,6 +34,7 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 import OrganizationPage from 'pages/organization/OrganizationPage';
 import AnalyticsPage from 'pages/teamView/analytics/team/AnalyticsPage';
 import PersonalAnalyticsPage from 'pages/teamView/analytics/personal/PersonalAnalyticsPage';
+import HomePage from 'pages/home/HomePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -71,6 +72,10 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <Navigate to="team-view" replace />,
+          },
+          {
+            path: 'home',
+            element: <HomePage />,
           },
           {
             path: 'organization',

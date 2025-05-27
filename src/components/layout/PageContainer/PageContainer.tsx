@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import styles from './PageContainer.module.scss';
 import React from 'react';
 
@@ -6,7 +7,9 @@ const PageContainer: React.FC<{
   className?: string;
 }> = ({ children, className }) => {
   return (
-    <div className={`${styles.pageContainer} ${className}`}>{children}</div>
+    <div className={classNames(styles.pageContainer, className)}>
+      {children}
+    </div>
   );
 };
 

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import styles from './Checkbox.module.scss';
 
 type CheckboxProps = {
-  label: string;
+  label?: string;
   value: boolean;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
