@@ -23,27 +23,13 @@ export function KPICard({
   if (isLoading) {
     return (
       <div className={classNames(styles.kpiCard, className)}>
-        <div
-          className={classNames(
-            'kpiSkeleton',
-            styles.kpiCardTitle,
-            styles.skeleton,
-          )}
-        ></div>
+        <div className={classNames(styles.kpiCardTitle, styles.skeleton)}></div>
         <div className={styles.kpiCardValueRow}>
           <div
-            className={classNames(
-              'kpiSkeleton',
-              styles.kpiCardValue,
-              styles.skeleton,
-            )}
+            className={classNames(styles.kpiCardValue, styles.skeleton)}
           ></div>
           <div
-            className={classNames(
-              'kpiSkeleton',
-              styles.kpiCardChange,
-              styles.skeleton,
-            )}
+            className={classNames(styles.kpiCardChange, styles.skeleton)}
           ></div>
         </div>
       </div>
@@ -53,10 +39,8 @@ export function KPICard({
   return (
     <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
-      <div className={classNames('kpiValueRow', styles.kpiCardValueRow)}>
-        <div className={classNames('kpiValue', styles.kpiCardValue)}>
-          {value}
-        </div>
+      <div className={styles.kpiCardValueRow}>
+        <div className={styles.kpiCardValue}>{value}</div>
         <TrendValue
           change={change}
           isTreatedAsPositive={isTreatedAsPositive}
