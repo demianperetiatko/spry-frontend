@@ -23,13 +23,27 @@ export function KPICard({
   if (isLoading) {
     return (
       <div className={classNames(styles.kpiCard, className)}>
-        <div className={classNames(styles.kpiCardTitle, styles.skeleton)}></div>
+        <div
+          className={classNames(
+            'kpiSkeleton',
+            styles.kpiCardTitle,
+            styles.skeleton,
+          )}
+        ></div>
         <div className={styles.kpiCardValueRow}>
           <div
-            className={classNames(styles.kpiCardValue, styles.skeleton)}
+            className={classNames(
+              'kpiSkeleton',
+              styles.kpiCardValue,
+              styles.skeleton,
+            )}
           ></div>
           <div
-            className={classNames(styles.kpiCardChange, styles.skeleton)}
+            className={classNames(
+              'kpiSkeleton',
+              styles.kpiCardChange,
+              styles.skeleton,
+            )}
           ></div>
         </div>
       </div>
@@ -45,20 +59,27 @@ export function KPICard({
 
   const formattedChange = change?.replace('+', '').replace('-', '') || '';
 
+  const isChangePositive = isTreatedAsPositive
+    ? !hasNegativeValue
+    : hasNegativeValue;
+  const isChangeNegative = isTreatedAsPositive
+    ? hasNegativeValue
+    : !hasNegativeValue;
+
   return (
     <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
-      <div className={styles.kpiCardValueRow}>
-        <div className={styles.kpiCardValue}>{value}</div>
+      <div className={classNames('kpiValueRow', styles.kpiCardValueRow)}>
+        <div className={classNames('kpiValue', styles.kpiCardValue)}>
+          {value}
+        </div>
         {change && (
           <div
-            className={classNames(styles.kpiCardChange, {
-              [styles.negative]: isTreatedAsPositive
-                ? hasNegativeValue
-                : !hasNegativeValue,
-              [styles.positive]: isTreatedAsPositive
-                ? !hasNegativeValue
-                : hasNegativeValue,
+            className={classNames('kpiChange', styles.kpiCardChange, {
+              [styles.negative]: isChangeNegative,
+              [styles.positive]: isChangePositive,
+              negative: isChangeNegative,
+              positive: isChangePositive,
             })}
           >
             <span className={styles.arrow}>{arrow}</span>
