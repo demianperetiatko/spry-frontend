@@ -228,6 +228,7 @@ const HomePage = () => {
                       value={stat.value}
                       change={stat.change}
                       isLoading={false}
+                      isTreatedAsPositive={stat.positive}
                     />
                   ))}
             </div>

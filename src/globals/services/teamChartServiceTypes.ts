@@ -35,6 +35,7 @@ export type TeamKPI = {
   title: string;
   value: string;
   change: string;
+  positive: boolean;
 };
 
 export type TeamTimeAndCost = {
