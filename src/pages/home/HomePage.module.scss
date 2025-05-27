@@ -47,45 +47,6 @@
   gap: 16px;
 }
 
-.homeKpiCard {
-  background: $color-neutral-15;
-  padding: 12px 16px;
-
-  :global(.kpiValueRow) {
-    justify-content: start;
-    align-items: flex-end;
-    gap: 8px;
-  }
-
-  :global(.kpiValue) {
-    font-size: 24px;
-    line-height: 28px;
-  }
-
-  :global(.kpiChange) {
-    line-height: 22px;
-
-    &:global(.positive) {
-      color: $color-green-60;
-      background-color: transparent;
-    }
-
-    &:global(.negative) {
-      color: $color-red-60;
-      background-color: transparent;
-    }
-
-    svg {
-      width: 16px;
-      height: 16px;
-    }
-  }
-
-  :global(.kpiSkeleton) {
-    @extend .shimmer-medium;
-  }
-}
-
 .deepWorkSection {
   gap: 16px;
 

@@ -20,3 +20,5 @@ export { ChartLegend } from './ChartLegend/ChartLegend';
 
 // DatePicker component
 export { default as DatePicker } from './DatePicker/DatePicker';
+
+export { default as TrendValue } from './TrendValue/TrendValue';

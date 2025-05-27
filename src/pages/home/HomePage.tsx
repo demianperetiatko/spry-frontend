@@ -15,7 +15,7 @@ import Button from 'components/forms/Button/Button/Button';
 import { Tooltip } from 'components';
 import MeetingSlot from './MeetingSlot/MeetingSlot';
 import styles from './HomePage.module.scss';
-import { KPICard } from 'pages/teamView/analytics/KPICard/KPICard';
+import { HomeKPICard } from './HomeKPICard/HomeKPICard';
 import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
@@ -219,19 +219,14 @@ const HomePage = () => {
                 ? Array(3)
                     .fill({})
                     .map((_, index) => (
-                      <KPICard
-                        key={`skeleton-${index}`}
-                        isLoading={true}
-                        className={styles.homeKpiCard}
-                      />
+                      <HomeKPICard key={`skeleton-${index}`} isLoading={true} />
                     ))
                 : homeKPIQuery.data?.map((stat) => (
-                    <KPICard
+                    <HomeKPICard
                       key={stat.title}
                       title={stat.title}
                       value={stat.value}
                       change={stat.change}
-                      className={styles.homeKpiCard}
                       isLoading={false}
                     />
                   ))}

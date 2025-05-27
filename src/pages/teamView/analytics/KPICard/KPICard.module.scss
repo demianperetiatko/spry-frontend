@@ -59,12 +59,12 @@
     font-weight: 500;
     @extend .t-body2;
 
-    &.positive {
+    &.kpiCardChangePositive {
       color: $color-green-70;
       background-color: #b7eb8f66;
     }
 
-    &.negative {
+    &.kpiCardChangeNegative {
       color: $color-red-70;
       background-color: rgba(255, 77, 79, 0.1);
     }

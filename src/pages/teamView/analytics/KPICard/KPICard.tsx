@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './KPICard.module.scss';
 import classNames from 'classnames';
-import { RiArrowRightUpLine, RiArrowRightDownLine } from '@remixicon/react';
+import TrendValue from 'components/TrendValue/TrendValue';
 
 type KPICardProps = {
   title?: string;
@@ -50,22 +50,6 @@ export function KPICard({
     );
   }
 
-  const hasNegativeValue = change?.includes('-');
-  const arrow = hasNegativeValue ? (
-    <RiArrowRightDownLine size={14} />
-  ) : (
-    <RiArrowRightUpLine size={14} />
-  );
-
-  const formattedChange = change?.replace('+', '').replace('-', '') || '';
-
-  const isChangePositive = isTreatedAsPositive
-    ? !hasNegativeValue
-    : hasNegativeValue;
-  const isChangeNegative = isTreatedAsPositive
-    ? hasNegativeValue
-    : !hasNegativeValue;
-
   return (
     <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
@@ -73,19 +57,14 @@ export function KPICard({
         <div className={classNames('kpiValue', styles.kpiCardValue)}>
           {value}
         </div>
-        {change && (
-          <div
-            className={classNames('kpiChange', styles.kpiCardChange, {
-              [styles.negative]: isChangeNegative,
-              [styles.positive]: isChangePositive,
-              negative: isChangeNegative,
-              positive: isChangePositive,
-            })}
-          >
-            <span className={styles.arrow}>{arrow}</span>
-            {formattedChange}
-          </div>
-        )}
+        <TrendValue
+          change={change}
+          isTreatedAsPositive={isTreatedAsPositive}
+          className={classNames(styles.kpiCardChange)}
+          positiveClassName={styles.kpiCardChangePositive}
+          negativeClassName={styles.kpiCardChangeNegative}
+          arrowSize={14}
+        />
       </div>
     </div>
   );
