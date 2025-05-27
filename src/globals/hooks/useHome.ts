@@ -48,7 +48,7 @@ export const useHome = () => {
 
   const timeSlotsQuery = useQuery({
     queryKey: HOME_QUERY_KEYS.timeSlots,
-    queryFn: () => fetchHomeData().then((res) => res.timeSlots),
+    queryFn: () => homeService.getTimeSlots(),
   });
 
   const reserveSlotsQuery = useMutation({

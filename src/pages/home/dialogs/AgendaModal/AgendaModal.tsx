@@ -24,7 +24,7 @@ type AgendaModalProps = {
   members?: Member[];
 };
 
-export function AgendaModal({
+export const AgendaModal = ({
   isOpen,
   onClose,
   onSubmit,
@@ -33,7 +33,7 @@ export function AgendaModal({
   startTime,
   endTime,
   members = [],
-}: AgendaModalProps) {
+}: AgendaModalProps) => {
   const [agendaContent, setAgendaContent] = useState('');
 
   const handleSubmit = () => {
@@ -88,7 +88,7 @@ export function AgendaModal({
       </div>
     </Dialog>
   );
-}
+};
 
 export const useAgendaModal = () => {
   return usePromiseModal<

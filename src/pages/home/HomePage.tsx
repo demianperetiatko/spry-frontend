@@ -252,7 +252,7 @@ const HomePage = () => {
                 <div className={styles.deepWorkSlots}>
                   {`${timeSlotsQuery.data?.length} time slots (${formatTimeAsMinutes(
                     timeSlotsQuery.data?.reduce(
-                      (acc, curr) => acc + curr.duration,
+                      (acc, curr) => acc + curr.duration * 60,
                       0,
                     ),
                   )})`}
