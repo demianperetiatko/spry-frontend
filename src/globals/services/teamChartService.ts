@@ -13,6 +13,8 @@ import {
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
   TeamMeetingsByParticipants,
+  TeamProductivity,
+  TeamProductivityParams,
 } from './teamChartServiceTypes';
 
 export const teamChartService = {
@@ -72,6 +74,14 @@ export const teamChartService = {
           type: params.type || 'attendees',
         },
       })
+      .then(({ data }) => data.data);
+  },
+
+  getTeamProductivity: (
+    params: TeamAnalyticsParams & TeamProductivityParams,
+  ): Promise<TeamProductivity> => {
+    return apiClient
+      .get('/analytic/organization/productivity', { params })
       .then(({ data }) => data.data);
   },
 };

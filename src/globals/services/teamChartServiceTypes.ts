@@ -143,3 +143,34 @@ export type TeamInsightType =
   | 'organizers'
   | 'teams_collab'
   | 'recurring_meetings';
+
+export type TeamProductivityParams = {
+  list_type?: 'members' | 'teams';
+  sort_by?: 'meetings_time' | 'deep_work';
+  sort_order?: 'asc' | 'desc';
+};
+
+export type DeepWorkKPIs = {
+  meetings_time: number;
+  deep_work: number;
+  transition_time: number;
+  buffers: number;
+};
+
+export type TeamMemberProductivity = {
+  id: string;
+  member_profile: TeamMember;
+} & DeepWorkKPIs;
+
+export type TeamProductivityItem = {
+  title: keyof DeepWorkKPIs;
+  value: number;
+  change: number;
+  positive: boolean;
+};
+
+export type TeamProductivity = {
+  change_percentage: number;
+  productivity: TeamProductivityItem[];
+  members: TeamMemberProductivity[];
+};

@@ -52,18 +52,17 @@
   display: flex;
   gap: 24px;
 
-  .firstColumn {
-    flex: calc(1 / 3);
-    > div:not(:last-child) {
-      margin-bottom: 24px;
-    }
+  .smallChart {
+    flex: 1;
   }
+}
 
-  .secondColumn {
-    flex: calc(2 / 3);
+.productivityRow {
+  display: flex;
+  gap: 24px;
 
-    > div {
-      height: 100%;
-    }
+  .productivityChart,
+  .insights {
+    flex: 1;
   }
 }

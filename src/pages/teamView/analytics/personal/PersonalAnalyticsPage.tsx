@@ -24,6 +24,7 @@ import {
   usePersonalMemberActivity,
   usePersonalChartsRefresh,
   usePersonalMeetingsByParticipants,
+  usePersonalProductivity,
 } from 'globals/hooks/usePersonalChart';
 import { useProfile } from 'globals/hooks';
 import {
@@ -37,6 +38,7 @@ import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistribu
 import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
+import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 const toastSequence: ToastConfig[] = [
   {
     text: 'Refreshing data... This may take a few seconds.',
@@ -145,12 +147,18 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
+  const personalProductivityQuery = usePersonalProductivity({
+    member_id: selectedMember?.value,
+    ...dateParams,
+  });
+
   const isFetching = [
     membersList.isFetching && !membersList.isLoading,
     personalKpiQuery.isFetching,
     personalTimeAndCostQuery.isFetching,
     personalParticipantsDistributionQuery.isFetching,
     personalActivityQuery.isFetching,
+    personalProductivityQuery.isFetching,
   ].some(Boolean);
 
   const toastConfig = useMemo(
@@ -298,7 +306,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
           <>
             <div className={styles.kpiGrid}>
               {personalKpiQuery.isFetching
-                ? Array(5)
+                ? Array(4)
                     .fill(0)
                     .map((_, index) => (
                       <KPICard
@@ -310,7 +318,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                       />
                     ))
                 : (personalKpiQuery.data || [])
-                    .slice(0, 5)
+                    .slice(0, 4)
                     .map((kpi) => (
                       <KPICard
                         key={kpi.name}
@@ -352,19 +360,56 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 setChartPeriod={setTimeAndCostChartPeriod}
               />
             </div>
-
             <div className={styles.smallChartsRow}>
-              <div className={styles.firstColumn}>
-                <ParticipantsDistributionPieChart
-                  data={personalParticipantsDistributionQuery.data as any}
-                  title="Meetings Distribution"
-                />
+              <div className={styles.smallChart}>
+                <div className={styles.kpiGrid}>
+                  {personalKpiQuery.isFetching
+                    ? Array(2)
+                        .fill(0)
+                        .map((_, index) => (
+                          <KPICard
+                            key={`skeleton-small-${index}`}
+                            title=""
+                            value=""
+                            isLoading={true}
+                          />
+                        ))
+                    : (personalKpiQuery.data || [])
+                        .slice(-2)
+                        .map((kpi) => (
+                          <KPICard
+                            key={kpi.name}
+                            title={kpi.title}
+                            value={kpi.value}
+                            change={kpi.change}
+                            isLoading={false}
+                          />
+                        ))}
+                </div>
+              </div>
+              <div className={styles.smallChart}>
                 <MeetingsByParticipantsPieChart
-                  data={personalMeetingsByParticipantsQuery.data as any}
+                  data={(personalMeetingsByParticipantsQuery.data as any) || []}
                   title="Meetings by Participants"
                 />
               </div>
-              <div className={styles.secondColumn}>
+              <div className={styles.smallChart}>
+                <ParticipantsDistributionPieChart
+                  data={
+                    (personalParticipantsDistributionQuery.data as any) || []
+                  }
+                  title="Meetings Distribution"
+                />
+              </div>
+            </div>
+            <div className={styles.productivityRow}>
+              <div className={styles.productivityChart}>
+                <ProductivityOverall
+                  data={personalProductivityQuery.data}
+                  isLoading={personalProductivityQuery.isFetching}
+                />
+              </div>
+              <div className={styles.insights}>
                 <PersonalInsights
                   data={personalActivityQuery.data || []}
                   type={insightType}

@@ -85,3 +85,15 @@ export type PersonalAnalyticsData = {
 export type PersonalPeriodType = 'daily' | 'weekly' | 'monthly';
 
 export type PersonalInsightType = 'collaboration' | 'recurring_meetings';
+
+export type PersonalProductivityItem = {
+  title: 'meetings_time' | 'deep_work' | 'transition_time' | 'buffers';
+  value: number;
+  change: number;
+  positive: boolean;
+};
+
+export type PersonalProductivity = {
+  change_percentage: number;
+  productivity: PersonalProductivityItem[];
+};
