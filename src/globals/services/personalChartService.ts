@@ -8,6 +8,7 @@ import {
   PersonalTimeAndCost,
   PersonalTimeRatio,
   PersonalInsightRecurringMeetings,
+  PersonalProductivity,
 } from './personalChartServiceTypes';
 import { KeyPath } from 'components/DataTable/DataTable';
 
@@ -71,6 +72,14 @@ export const personalChartService = {
           type: params.type || 'collaboration',
         },
       })
+      .then(({ data }) => data.data);
+  },
+
+  getPersonalProductivity: (
+    params: PersonalAnalyticsParams,
+  ): Promise<PersonalProductivity> => {
+    return apiClient
+      .get('/analytic/personal/productivity', { params })
       .then(({ data }) => data.data);
   },
 };

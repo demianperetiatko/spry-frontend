@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { mockProductivityData } from 'globals/services/mockProductivityData';
 import { teamChartService } from 'globals/services/teamChartService';
 import {
   TeamAnalyticsInsightsParams,
@@ -20,6 +21,7 @@ export const TEAM_CHART_QUERY_KEYS = {
   ],
   memberActivity: [TEAM_ANALYTICS_CHART_KEY, 'teamMemberActivity'],
   KPI: [TEAM_ANALYTICS_CHART_KEY, 'teamKPI'],
+  productivity: [TEAM_ANALYTICS_CHART_KEY, 'teamProductivity'],
 } as const;
 
 export const useTeamChart = (
@@ -124,6 +126,21 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params],
     queryFn: () => teamChartService.getTeamMemberActivity(params),
+    enabled: isParamsValid,
+  });
+};
+
+export const useTeamProductivity = (params: TeamAnalyticsParams) => {
+  const isParamsValid = Boolean(
+    params.team_id !== undefined &&
+      params.team_id !== null &&
+      params.start_date &&
+      params.end_date,
+  );
+
+  return useQuery({
+    queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params],
+    queryFn: () => mockProductivityData,
     enabled: isParamsValid,
   });
 };

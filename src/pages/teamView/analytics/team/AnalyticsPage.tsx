@@ -10,7 +10,9 @@ import {
   useTeamMemberActivity,
   useTeamChartsRefresh,
   useTeamMeetingsByParticipants,
+  useTeamProductivity,
 } from 'globals/hooks/useTeamChart';
+import { ProductivityChart } from '../productivity/ProductivityChart/ProductivityChart';
 import { KPICard } from '../KPICard/KPICard';
 import {
   PeriodType,
@@ -121,6 +123,11 @@ const AnalyticsPage = (): JSX.Element => {
     ...dateParams,
   });
 
+  const teamProductivityQuery = useTeamProductivity({
+    team_id: selectedTeam?.value,
+    ...dateParams,
+  });
+
   const teamParticipantsDistributionQuery = useTeamParticipantsDistribution({
     team_id: selectedTeam?.value,
     ...dateParams,
@@ -145,6 +152,7 @@ const AnalyticsPage = (): JSX.Element => {
     timeAndCostQuery.isFetching,
     teamParticipantsDistributionQuery.isFetching,
     teamActivityQuery.isFetching,
+    teamProductivityQuery.isFetching,
   ].some(Boolean);
 
   const toastConfig = useMemo(
@@ -242,7 +250,7 @@ const AnalyticsPage = (): JSX.Element => {
   return (
     <>
       <PageHeader
-        title="Team"
+        title="Organization"
         actions={
           <div className={styles.headerActions}>
             <Tooltip overlay="Refresh data">
@@ -424,7 +432,12 @@ const AnalyticsPage = (): JSX.Element => {
                 />
               </div>
             </div>
-
+            <div className={styles.mainChart}>
+              <ProductivityChart
+                data={teamProductivityQuery.data}
+                isLoading={teamProductivityQuery.isPending}
+              />
+            </div>
             <TeamInsights
               data={teamActivityQuery.data || []}
               insightType={insightType}

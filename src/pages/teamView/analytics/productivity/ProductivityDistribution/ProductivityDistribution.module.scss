@@ -1,0 +1,21 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.distributionChartContainer {
+  padding: 32px;
+  height: 100%;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.tickLabel {
+  @extend .t-body2;
+  color: $color-neutral-60;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  margin-right: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
