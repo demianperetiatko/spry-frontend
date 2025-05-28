@@ -19,7 +19,7 @@ import { usePromiseModal } from '@prezly/react-promise-modal';
 import styles from './ReserveModal.module.scss';
 
 export type ReserveModalValues = {
-  selectedSlots: number[];
+  selectedSlots: string[];
 };
 
 type ReserveModalProps = {
@@ -35,7 +35,7 @@ export const ReserveModal = ({
   onSubmit,
   timeSlots,
 }: ReserveModalProps) => {
-  const [selectedSlots, setSelectedSlots] = useState<number[]>([]);
+  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
 
   const periods = [
     {
@@ -50,7 +50,7 @@ export const ReserveModal = ({
     },
   ];
 
-  const handleSlotChange = (slotId: number) => {
+  const handleSlotChange = (slotId: string) => {
     const isCurrentlySelected = selectedSlots.includes(slotId);
     if (isCurrentlySelected) {
       setSelectedSlots(selectedSlots.filter((id) => id !== slotId));
@@ -59,7 +59,7 @@ export const ReserveModal = ({
     }
   };
 
-  const handleSlotClick = (slotId: number) => {
+  const handleSlotClick = (slotId: string) => {
     handleSlotChange(slotId);
   };
 

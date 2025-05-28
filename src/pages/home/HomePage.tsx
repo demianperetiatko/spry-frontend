@@ -250,7 +250,7 @@ const HomePage = () => {
             <div className={styles.deepWorkReserve}>
               <div>
                 <div className={styles.deepWorkSlots}>
-                  {`${timeSlotsQuery.data?.length} time slots (${formatTimeAsMinutes(
+                  {`${timeSlotsQuery.data?.length ?? 'Loading'} time slots (${formatTimeAsMinutes(
                     timeSlotsQuery.data?.reduce(
                       (acc, curr) => acc + curr.duration * 60,
                       0,
