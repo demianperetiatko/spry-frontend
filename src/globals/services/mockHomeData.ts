@@ -1,4 +1,4 @@
-import { startOfWeek, addDays } from 'date-fns';
+import { startOfWeek, addDays, format } from 'date-fns';
 import { Member } from 'globals/types/Member';
 import { Meeting, TimeSlot } from './homeService';
 
@@ -109,18 +109,17 @@ export const generateTimeSlots = (slotCount: number): TimeSlot[] => {
   const nextWeekStart = addDays(currentWeekStart, 7);
 
   const slotTemplates = [
-    { hour: 9, minute: 0, duration: 90 },
-    { hour: 10, minute: 30, duration: 60 },
-    { hour: 11, minute: 30, duration: 90 },
-    { hour: 14, minute: 0, duration: 60 },
-    { hour: 15, minute: 30, duration: 60 },
-    { hour: 16, minute: 30, duration: 90 },
+    { hour: 9, minute: 0, duration: 1.5 },
+    { hour: 10, minute: 30, duration: 1 },
+    { hour: 11, minute: 30, duration: 1.5 },
+    { hour: 14, minute: 0, duration: 1 },
+    { hour: 15, minute: 30, duration: 1 },
+    { hour: 16, minute: 30, duration: 1.5 },
   ];
 
   const createSlotsForWeek = (
     weekStart: Date,
     slotsPerWeek: number,
-    startId: number,
   ): TimeSlot[] => {
     const weekSlots: TimeSlot[] = [];
 
@@ -135,14 +134,14 @@ export const generateTimeSlots = (slotCount: number): TimeSlot[] => {
       startTime.setHours(template.hour, template.minute, 0, 0);
 
       const endTime = new Date(startTime);
-      endTime.setMinutes(endTime.getMinutes() + template.duration);
+      endTime.setMinutes(endTime.getMinutes() + template.duration * 60);
 
       weekSlots.push({
-        id: startId + i,
-        startTime: startTime.toISOString(),
-        endTime: endTime.toISOString(),
-        date: slotDate.toISOString(),
+        startTime: format(startTime, 'HH:mm:ss'),
+        endTime: format(endTime, 'HH:mm:ss'),
+        date: format(slotDate, 'yyyy-MM-dd'),
         duration: template.duration,
+        id: i.toString(),
       });
     }
 
@@ -152,11 +151,9 @@ export const generateTimeSlots = (slotCount: number): TimeSlot[] => {
   const currentWeekSlots = Math.ceil(slotCount / 2);
   const nextWeekSlots = slotCount - currentWeekSlots;
 
-  timeSlots.push(...createSlotsForWeek(currentWeekStart, currentWeekSlots, 1));
+  timeSlots.push(...createSlotsForWeek(currentWeekStart, currentWeekSlots));
 
-  timeSlots.push(
-    ...createSlotsForWeek(nextWeekStart, nextWeekSlots, currentWeekSlots + 1),
-  );
+  timeSlots.push(...createSlotsForWeek(nextWeekStart, nextWeekSlots));
 
   return timeSlots;
 };

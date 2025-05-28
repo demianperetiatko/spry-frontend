@@ -319,6 +319,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                         change={kpi.change}
                         className={styles.kpiCard}
                         isLoading={false}
+                        isTreatedAsPositive={kpi.positive}
                       />
                     ))}
             </div>

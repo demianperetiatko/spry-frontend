@@ -22,6 +22,7 @@ export type PersonalKPI = {
   title: string;
   value: string;
   change: string;
+  positive: boolean;
 };
 
 export type PersonalTimeAndCost = {

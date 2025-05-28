@@ -1,6 +1,7 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
+import { parseISO, parse } from 'date-fns';
 
 export type HomePageKPI = {
   title: string;
@@ -26,12 +27,39 @@ export type HomePageMeetings = {
   noMeetings: boolean;
 };
 
-export type TimeSlot = {
-  id: number;
+export type TimeSlotData = {
   startTime: string;
   endTime: string;
   date: string;
   duration: number;
+};
+
+export type TimeSlot = TimeSlotData & {
+  id: string;
+};
+
+const timeSlotMapper = {
+  addIds: (slots: TimeSlotData[]): TimeSlot[] => {
+    return slots.map((slot) => ({
+      ...slot,
+      id: getTimeSlotId(slot),
+    }));
+  },
+
+  toApiFormat: (slots: TimeSlot[]) => {
+    return slots.map((slot) => ({
+      start_time: parse(slot.startTime, 'HH:mm:ss', parseISO(slot.date)),
+      end_time: parse(slot.endTime, 'HH:mm:ss', parseISO(slot.date)),
+    }));
+  },
+};
+
+const getTimeSlotId = (slot: TimeSlotData): string => {
+  const referenceDate = parseISO(slot.date);
+  const startDateTime = parse(slot.startTime, 'HH:mm:ss', referenceDate);
+  const endDateTime = parse(slot.endTime, 'HH:mm:ss', referenceDate);
+
+  return `${startDateTime.toISOString()}-${endDateTime.toISOString()}`;
 };
 
 export const homeService = {
@@ -57,14 +85,16 @@ export const homeService = {
 
   getTimeSlots: (): Promise<TimeSlot[]> => {
     return apiClient
-      .get('/home/time-slots')
-      .then(({ data }) => data.data)
+      .get('/home/deep-work/time-slot')
+      .then(({ data }) => {
+        return timeSlotMapper.addIds(data.slots);
+      })
       .catch(homeService._handleErrors);
   },
 
   reserveTimeSlots: (timeSlots: TimeSlot[]): Promise<AxiosResponse> => {
     return apiClient
-      .post('/home/time-slots', timeSlots)
+      .post('/home/deep-work/time-slot', timeSlotMapper.toApiFormat(timeSlots))
       .catch(homeService._handleErrors);
   },
 

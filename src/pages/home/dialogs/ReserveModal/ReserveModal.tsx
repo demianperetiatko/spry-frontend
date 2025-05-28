@@ -10,16 +10,16 @@ import {
   isWithinInterval,
   addWeeks,
   format,
+  parse,
 } from 'date-fns';
 import Pill from 'components/Pill/Pill';
-import { useHome } from 'globals/hooks/useHome';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 
 import styles from './ReserveModal.module.scss';
 
 export type ReserveModalValues = {
-  selectedSlots: number[];
+  selectedSlots: string[];
 };
 
 type ReserveModalProps = {
@@ -29,15 +29,13 @@ type ReserveModalProps = {
   timeSlots: TimeSlot[];
 };
 
-export function ReserveModal({
+export const ReserveModal = ({
   isOpen,
   onClose,
   onSubmit,
   timeSlots,
-}: ReserveModalProps) {
-  const [selectedSlots, setSelectedSlots] = useState<number[]>([]);
-
-  const { timeSlotsQuery } = useHome();
+}: ReserveModalProps) => {
+  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
 
   const periods = [
     {
@@ -52,7 +50,7 @@ export function ReserveModal({
     },
   ];
 
-  const handleSlotChange = (slotId: number) => {
+  const handleSlotChange = (slotId: string) => {
     const isCurrentlySelected = selectedSlots.includes(slotId);
     if (isCurrentlySelected) {
       setSelectedSlots(selectedSlots.filter((id) => id !== slotId));
@@ -61,22 +59,21 @@ export function ReserveModal({
     }
   };
 
-  const handleSlotClick = (slotId: number) => {
+  const handleSlotClick = (slotId: string) => {
     handleSlotChange(slotId);
   };
 
-  const formatSlotTime = (startTime: string, endTime: string) => {
-    const startStr = format(parseISO(startTime), 'h:mm aaa');
-    const endStr = format(parseISO(endTime), 'h:mm aaa');
-    return `${startStr} - ${endStr}`;
+  const formatSlotTime = (startTime: string, endTime: string, date: string) => {
+    const referenceDate = parseISO(date);
+    return `${format(parse(startTime, 'HH:mm:ss', referenceDate), 'h:mm aaa')} - ${format(parse(endTime, 'HH:mm:ss', referenceDate), 'h:mm aaa')}`;
   };
 
   const calculateTotalSelectedTime = () => {
-    const selectedSlotData = timeSlotsQuery.data?.filter((slot) =>
+    const selectedSlotData = timeSlots?.filter((slot) =>
       selectedSlots.includes(slot.id),
     );
     const totalMinutes = selectedSlotData?.reduce(
-      (total, slot) => total + slot.duration,
+      (total, slot) => total + slot.duration * 60,
       0,
     );
 
@@ -129,7 +126,7 @@ export function ReserveModal({
 
         {periods.map(({ label, startDate, endDate }) => {
           const filteredSlots =
-            timeSlotsQuery.data?.filter((slot) => {
+            timeSlots?.filter((slot) => {
               const slotDate = parseISO(slot.date);
               return isWithinInterval(slotDate, {
                 start: startDate,
@@ -152,13 +149,17 @@ export function ReserveModal({
                         <div className={styles.slotTime}>
                           {format(parseISO(slot.date), 'EEEE, MMM d')}
                           <Pill
-                            label={formatTimeAsMinutes(slot.duration)}
+                            label={formatTimeAsMinutes(slot.duration * 60)}
                             color="default"
                             className={styles.slotDuration}
                           />
                         </div>
                         <div className={styles.slotInterval}>
-                          {formatSlotTime(slot.startTime, slot.endTime)}
+                          {formatSlotTime(
+                            slot.startTime,
+                            slot.endTime,
+                            slot.date,
+                          )}
                         </div>
                       </div>
                       <Checkbox
@@ -175,7 +176,7 @@ export function ReserveModal({
       </div>
     </Dialog>
   );
-}
+};
 
 export const useReserveModal = () => {
   return usePromiseModal<ReserveModalValues, { timeSlots: TimeSlot[] }>(

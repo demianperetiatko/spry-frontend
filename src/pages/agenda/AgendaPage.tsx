@@ -8,8 +8,6 @@ import { toast } from 'react-toastify';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
 
-import styles from './AgendaPage.module.scss';
-
 const AgendaPage = (): JSX.Element => {
   const { templates, createTemplate } = useAgenda();
   const { modal: addTemplateDialog, invoke: showAddTemplateDialog } =

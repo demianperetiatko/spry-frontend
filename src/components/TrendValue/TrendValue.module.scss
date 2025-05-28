@@ -1,0 +1,27 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.trendValue {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 2px;
+  border-radius: 4px;
+  font-weight: 500;
+  @extend .t-body2;
+  line-height: 22px;
+
+  &.positive {
+    color: $color-green-60;
+    background-color: transparent;
+  }
+
+  &.negative {
+    color: $color-red-60;
+    background-color: transparent;
+  }
+
+  .arrow {
+    display: flex;
+  }
+}
