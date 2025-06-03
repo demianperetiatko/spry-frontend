@@ -225,6 +225,10 @@ export const TeamTimeAndCostChart = ({
     [leftAxisFormatter],
   );
 
+  const totalTicks = groupedData?.length || 0;
+  const shouldRotateTicks = totalTicks > 20;
+  const xAxisHeight = shouldRotateTicks ? 48 : 28;
+
   return (
     <ChartCard>
       <ChartHeader
@@ -250,7 +254,12 @@ export const TeamTimeAndCostChart = ({
       <ResponsiveContainer width="100%" height={270}>
         <ComposedChart
           data={groupedData || []}
-          margin={{ top: 26, right: 20, bottom: 20, left: 4 }}
+          margin={{
+            top: 26,
+            right: 20,
+            bottom: shouldRotateTicks ? 40 : 20,
+            left: 4,
+          }}
           barSize={17}
         >
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -262,11 +271,12 @@ export const TeamTimeAndCostChart = ({
                 periodType={chartPeriod.value}
                 textColor={chartColors.text}
                 currentColor={chartColors.current}
+                totalTicks={totalTicks}
               />
             )}
             axisLine={{ stroke: chartColors.lines }}
             tickLine={{ stroke: chartColors.lines }}
-            height={28}
+            height={xAxisHeight}
           />
           <YAxis
             orientation="left"

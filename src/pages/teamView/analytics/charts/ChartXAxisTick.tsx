@@ -10,6 +10,7 @@ export type CustomXAxisTickProps = {
   periodType: PeriodType;
   textColor: string;
   currentColor: string;
+  totalTicks?: number;
 };
 
 export const ChartXAxisTick = ({
@@ -19,11 +20,13 @@ export const ChartXAxisTick = ({
   periodType,
   textColor,
   currentColor,
+  totalTicks = 0,
 }: CustomXAxisTickProps) => {
   const isCurrentTickPeriod = isCurrentPeriod(payload.value, periodType);
   const formattedDate = formatChartDate(payload.value, periodType);
   const textRef = useRef<SVGTextElement>(null);
   const [textWidth, setTextWidth] = useState(0);
+  const shouldRotate = totalTicks > 20;
 
   useEffect(() => {
     if (textRef.current) {
@@ -32,9 +35,14 @@ export const ChartXAxisTick = ({
     }
   }, [formattedDate]);
 
+  const textAnchor = shouldRotate ? 'end' : 'middle';
+  const textTransform = shouldRotate ? 'rotate(-45)' : '';
+  const dyOffset = shouldRotate ? 8 : 12;
+  const dxOffset = shouldRotate ? -4 : 0;
+
   return (
     <g transform={`translate(${x},${y})`}>
-      {isCurrentTickPeriod && (
+      {isCurrentTickPeriod && !shouldRotate && (
         <rect
           x={Math.round(-textWidth / 2) - 6}
           y={0}
@@ -46,13 +54,14 @@ export const ChartXAxisTick = ({
       )}
       <text
         ref={textRef}
-        x={0}
+        x={dxOffset}
         y={0}
-        dy={12}
-        textAnchor="middle"
+        dy={dyOffset}
+        textAnchor={textAnchor}
         fill={isCurrentTickPeriod ? currentColor : textColor}
         fontSize={12}
         fontWeight={isCurrentTickPeriod ? 500 : 400}
+        transform={textTransform}
       >
         {formattedDate}
       </text>
