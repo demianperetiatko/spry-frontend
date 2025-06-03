@@ -6,7 +6,7 @@ import Avatar from 'components/Avatar/Avatar';
 
 export type DefaultOptionProps = {
   label: string;
-  value: string | number;
+  value: string | number | null;
   isFixed?: boolean;
   icon?: string;
   showAvatar?: boolean;

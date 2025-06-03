@@ -24,27 +24,16 @@ const chartColors = {
   cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
 
-type SortValue = { sort_by: string; sort_order: string };
-
-export type SortOption = {
-  label: string;
-  value: SortValue;
-};
-
 type ProductivityDistributionProps = {
-  data?: TeamProductivity;
-  sortBy: SortOption;
-  isLoading?: boolean;
+  distribution?: TeamProductivity;
 };
 
 export const ProductivityDistribution = ({
-  data,
-  sortBy,
-  isLoading = false,
+  distribution,
 }: ProductivityDistributionProps) => {
-  const teamMembersData = data?.members.map((member) => ({
+  const data = distribution?.map((member) => ({
     id: member.id,
-    name: member.member_profile.name,
+    name: member.name,
     meetingsTime: Math.max(member.meetings_time, 0.1),
     deepWork: Math.max(member.deep_work, 0.1),
     transitionTime: Math.max(member.transition_time, 0.1),
@@ -119,42 +108,15 @@ export const ProductivityDistribution = ({
     );
   };
 
-  const sortedTeamData = [...(teamMembersData || [])].sort((a, b) => {
-    const { sort_by: field, sort_order: order } = sortBy.value;
-
-    if (field === 'name') {
-      return order === 'asc'
-        ? a.name.localeCompare(b.name)
-        : b.name.localeCompare(a.name);
-    }
-
-    const fieldMap: Record<string, keyof typeof a> = {
-      deep_work: 'deepWork',
-      meetings_time: 'meetingsTime',
-      transition_time: 'transitionTime',
-      buffers: 'buffers',
-    };
-
-    const mappedField = fieldMap[field];
-
-    if (mappedField) {
-      return order === 'asc'
-        ? Number(a[mappedField]) - Number(b[mappedField])
-        : Number(b[mappedField]) - Number(a[mappedField]);
-    }
-
-    return 0;
-  });
-
   return (
     <div className={styles.distributionChartContainer}>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart
-          data={sortedTeamData}
+          data={data}
           layout="vertical"
           margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
           barSize={16}
-          barGap={1}
+          barGap={2}
         >
           <CartesianGrid
             horizontal

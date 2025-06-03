@@ -15,14 +15,8 @@ import {
   ChartTooltip,
   ChartTooltipPayload,
 } from '../../charts/ChartTooltip/ChartTooltip';
-import {
-  TeamProductivity,
-  TeamProductivityItem,
-} from 'globals/services/teamChartServiceTypes';
-import {
-  PersonalProductivity,
-  PersonalProductivityItem,
-} from 'globals/services/personalChartServiceTypes';
+import { TeamProductivityItem } from 'globals/services/teamChartServiceTypes';
+import { PersonalProductivityItem } from 'globals/services/personalChartServiceTypes';
 import { capitalizeFromSnakeCase } from 'globals/utils/string';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
@@ -36,17 +30,16 @@ const chartColors = {
 };
 
 type ProductivityOverallProps = {
-  data?: TeamProductivity | PersonalProductivity;
+  productivity?: (TeamProductivityItem | PersonalProductivityItem)[];
+  changePercentage?: number;
   title?: React.ReactNode;
-  isLoading?: boolean;
 };
 
 export const ProductivityOverall = ({
-  data,
+  productivity,
+  changePercentage,
   title = 'Productivity',
-  isLoading = false,
 }: ProductivityOverallProps) => {
-  const changePercentage = data?.change_percentage;
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
   const onPieEnter = (_, index: number) => {
@@ -68,7 +61,7 @@ export const ProductivityOverall = ({
 
     const mappedPayload =
       props.payload?.map((item: ChartTooltipPayload) => {
-        const productivityItem = data?.productivity.find(
+        const productivityItem = productivity?.find(
           (productivityItem) => productivityItem.title === item.name,
         );
         return {
@@ -104,7 +97,7 @@ export const ProductivityOverall = ({
             <div className={styles.legendValue}>{legendItem.value}%</div>
             <TrendValue
               change={`${legendItem.positive ? '+' : '-'}${legendItem.change}%`}
-              isTreatedAsPositive={true}
+              isPositive={true}
               arrowSize={16}
             />
           </div>
@@ -120,7 +113,7 @@ export const ProductivityOverall = ({
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data?.productivity}
+              data={productivity}
               cx="50%"
               cy="50%"
               innerRadius={45}
@@ -157,7 +150,7 @@ export const ProductivityOverall = ({
                 />
               )}
             >
-              {data?.productivity.map((entry, index) => (
+              {productivity?.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={chartColors[entry.title]} />
               ))}
             </Pie>
@@ -169,9 +162,7 @@ export const ProductivityOverall = ({
         </ResponsiveContainer>
       </div>
 
-      <div className={styles.legend}>
-        {data?.productivity.map(renderLegendItem)}
-      </div>
+      <div className={styles.legend}>{productivity?.map(renderLegendItem)}</div>
     </div>
   );
 

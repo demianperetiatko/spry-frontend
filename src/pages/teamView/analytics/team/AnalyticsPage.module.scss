@@ -56,3 +56,21 @@
     flex: 1;
   }
 }
+
+.productivityActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .productivityActionsSelect {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.selectGroupLabel {
+  height: 34px;
+  display: flex;
+  align-items: center;
+}

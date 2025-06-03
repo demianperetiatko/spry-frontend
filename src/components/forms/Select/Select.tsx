@@ -1,6 +1,10 @@
 import styles from './Select.module.scss';
 import { default as ReactSelect, Props, SingleValue } from 'react-select';
-import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
+import {
+  RiArrowDownSLine,
+  RiCloseCircleLine,
+  RiCloseLine,
+} from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption, { DefaultOptionProps } from './DefaultOption';
 import { GroupBase } from 'react-select';
@@ -61,6 +65,11 @@ function Select<
         DropdownIndicator: () => (
           <div className={styles.indicator}>
             <RiArrowDownSLine size={18} />
+          </div>
+        ),
+        ClearIndicator: (props) => (
+          <div {...props.innerProps} className={styles.clearIndicator}>
+            <RiCloseCircleLine size={16} />
           </div>
         ),
         ...props.components,

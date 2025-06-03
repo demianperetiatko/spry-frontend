@@ -1,11 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { mockProductivityData } from 'globals/services/mockProductivityData';
 import { teamChartService } from 'globals/services/teamChartService';
 import {
   TeamAnalyticsInsightsParams,
   TeamAnalyticsParams,
   TeamAnalyticsPeriodParams,
   TeamAnalyticsTimeAndCostParams,
+  TeamProductivityParams,
 } from 'globals/services/teamChartServiceTypes';
 
 const TEAM_ANALYTICS_CHART_KEY = 'teamAnalyticsChart';
@@ -50,12 +50,7 @@ export const useTeamChartsRefresh = () => {
 };
 
 export const useTeamKPI = (params: TeamAnalyticsParams) => {
-  const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
-      params.end_date,
-  );
+  const isParamsValid = Boolean(params.start_date && params.end_date);
 
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.KPI, params],
@@ -66,11 +61,7 @@ export const useTeamKPI = (params: TeamAnalyticsParams) => {
 
 export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
   const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
-      params.end_date &&
-      params.type,
+    params.start_date && params.end_date && params.type,
   );
 
   return useQuery({
@@ -83,12 +74,7 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
 export const useTeamParticipantsDistribution = (
   params: TeamAnalyticsParams,
 ) => {
-  const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
-      params.end_date,
-  );
+  const isParamsValid = Boolean(params.start_date && params.end_date);
 
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.teamParticipants, params],
@@ -98,12 +84,7 @@ export const useTeamParticipantsDistribution = (
 };
 
 export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
-  const isParamsValid = Boolean(
-    params.team_id !== null &&
-      params.team_id !== undefined &&
-      params.start_date &&
-      params.end_date,
-  );
+  const isParamsValid = Boolean(params.start_date && params.end_date);
 
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.teamMeetingsByParticipants, params],
@@ -114,9 +95,7 @@ export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
 
 export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
+    params.start_date &&
       params.end_date &&
       params.type &&
       params.sort_by &&
@@ -130,17 +109,24 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   });
 };
 
-export const useTeamProductivity = (params: TeamAnalyticsParams) => {
+export const useTeamProductivity = (
+  params: TeamAnalyticsParams & TeamProductivityParams,
+) => {
+  const isListTypeValid = Boolean(
+    (params.list_type === 'teams' && params.team_id !== undefined) ||
+      params.list_type === 'members',
+  );
   const isParamsValid = Boolean(
-    params.team_id !== undefined &&
-      params.team_id !== null &&
-      params.start_date &&
-      params.end_date,
+    params.start_date &&
+      params.end_date &&
+      isListTypeValid &&
+      params.sort_by &&
+      params.sort_order,
   );
 
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params],
-    queryFn: () => mockProductivityData,
+    queryFn: () => teamChartService.getTeamProductivity(params),
     enabled: isParamsValid,
   });
 };

@@ -52,6 +52,13 @@
   &.checked {
     border: 1px solid $color-neutral-50;
   }
+
+  &.emptySlotItem {
+    @extend .t-body2;
+    cursor: default;
+    color: $color-neutral-60;
+    border-color: $color-neutral-30;
+  }
 }
 
 .slotInfo {

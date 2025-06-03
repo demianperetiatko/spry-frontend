@@ -135,11 +135,11 @@ export const ReserveModal = ({
             }) || [];
 
           return (
-            filteredSlots.length > 0 && (
-              <div key={label}>
-                <div className={styles.timeSlotWeekLabel}>{label}</div>
-                <div className={styles.timeSlotWeekContent}>
-                  {filteredSlots.map((slot) => (
+            <div key={label}>
+              <div className={styles.timeSlotWeekLabel}>{label}</div>
+              <div className={styles.timeSlotWeekContent}>
+                {filteredSlots.length > 0 ? (
+                  filteredSlots.map((slot) => (
                     <div
                       key={slot.id}
                       className={`${styles.slotItem} ${selectedSlots.includes(slot.id) ? styles.checked : ''}`}
@@ -167,10 +167,14 @@ export const ReserveModal = ({
                         onChange={() => handleSlotChange(slot.id)}
                       />
                     </div>
-                  ))}
-                </div>
+                  ))
+                ) : (
+                  <div className={`${styles.slotItem} ${styles.emptySlotItem}`}>
+                    No available slots {label.toLowerCase()}.
+                  </div>
+                )}
               </div>
-            )
+            </div>
           );
         })}
       </div>

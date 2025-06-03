@@ -22,6 +22,7 @@ type AgendaModalProps = {
   startTime: string;
   endTime: string;
   members?: Member[];
+  organizer?: Member;
 };
 
 export const AgendaModal = ({
@@ -33,6 +34,7 @@ export const AgendaModal = ({
   startTime,
   endTime,
   members = [],
+  organizer,
 }: AgendaModalProps) => {
   const [agendaContent, setAgendaContent] = useState('');
 
@@ -75,6 +77,7 @@ export const AgendaModal = ({
           startTime={startTime}
           endTime={endTime}
           members={members}
+          organizer={organizer}
           className={styles.agendaMeetingSlot}
         />
         <Label text="Agenda" className={styles.editorLabel} />
@@ -99,6 +102,7 @@ export const useAgendaModal = () => {
       startTime: string;
       endTime: string;
       members?: Member[];
+      organizer?: Member;
     }
   >(
     ({
@@ -110,6 +114,7 @@ export const useAgendaModal = () => {
       startTime,
       endTime,
       members,
+      organizer,
     }) => {
       return (
         <AgendaModal
@@ -123,6 +128,7 @@ export const useAgendaModal = () => {
           startTime={startTime}
           endTime={endTime}
           members={members}
+          organizer={organizer}
         />
       );
     },

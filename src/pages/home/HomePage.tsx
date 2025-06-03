@@ -8,14 +8,10 @@ import {
   addWeeks,
 } from 'date-fns';
 import { toast } from 'react-toastify';
-import PageContainer from 'components/layout/PageContainer/PageContainer';
-import PageHeader from 'components/layout/PageHeader/PageHeader';
-import Pill from 'components/Pill/Pill';
-import Button from 'components/forms/Button/Button/Button';
-import { Tooltip } from 'components';
+import { Tooltip, PageContainer, PageHeader, Pill } from 'components';
+import { Button } from 'components/forms';
+import { KPICard } from 'components/features';
 import MeetingSlot from './MeetingSlot/MeetingSlot';
-import styles from './HomePage.module.scss';
-import { HomeKPICard } from './HomeKPICard/HomeKPICard';
 import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
@@ -24,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
+import styles from './HomePage.module.scss';
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -88,9 +85,10 @@ const HomePage = () => {
     const result = await showAgendaModal({
       meetingName: meeting.name,
       meetingDate: meeting.date,
-      startTime: meeting.startTime,
-      endTime: meeting.endTime,
+      startTime: meeting.start_time,
+      endTime: meeting.end_time,
       members: meeting.members,
+      organizer: meeting.organizer,
     });
     if (result) {
       addAgendaQuery
@@ -108,8 +106,8 @@ const HomePage = () => {
   };
 
   const renderAgendaStatus = (meeting: Meeting) => {
-    if (meeting.agendaStatus === 'none') {
-      if (meeting.organizer.id === profile?.id) {
+    if (!meeting.invitation_sent) {
+      if (meeting.is_organizer) {
         return (
           <Button
             variant="primary"
@@ -140,16 +138,16 @@ const HomePage = () => {
         );
       }
     }
-    if (meeting.agendaStatus === 'requested') {
+    if (meeting.invitation_sent) {
       return <span className={styles.agendaRequested}>Agenda requested!</span>;
     }
   };
 
   const renderAgendaPill = () => {
-    const noAgendaPercent = meetingsQuery.data?.noAgendaPercent ?? 0;
-    const noMeetings = meetingsQuery.data?.noMeetings ?? false;
+    const allMeetings = meetingsQuery.data?.count_all_events ?? 0;
+    const meetingsWithoutAgenda = meetingsQuery.data?.meetings.length ?? 0;
 
-    if (noMeetings) {
+    if (allMeetings === 0) {
       return (
         <Pill
           label="You have no upcoming meetings."
@@ -159,7 +157,7 @@ const HomePage = () => {
       );
     }
 
-    if (noAgendaPercent === 0) {
+    if (meetingsWithoutAgenda === 0) {
       return (
         <Pill
           label="100% upcoming meetings with agenda!"
@@ -168,13 +166,28 @@ const HomePage = () => {
         />
       );
     }
+
     return (
       <Pill
-        label={`${noAgendaPercent.toFixed(2)}% upcoming meetings without agenda`}
+        label={`${((meetingsWithoutAgenda / allMeetings) * 100).toPrecision(2)}% upcoming meetings without agenda`}
         color="error"
         className={styles.agendaPill}
       />
     );
+  };
+
+  const getDeepWorkAvailabilityText = () => {
+    const thisWeekSlots =
+      timeSlotsQuery.data?.filter((slot) => {
+        return isWithinInterval(parseISO(slot.date), {
+          start: periods[0].startDate,
+          end: periods[0].endDate,
+        });
+      }) ?? [];
+
+    return `available for deep work ${
+      !!thisWeekSlots.length ? 'this week' : 'next week'
+    }.`;
   };
 
   return (
@@ -219,57 +232,71 @@ const HomePage = () => {
                 ? Array(3)
                     .fill({})
                     .map((_, index) => (
-                      <HomeKPICard key={`skeleton-${index}`} isLoading={true} />
+                      <KPICard
+                        key={`skeleton-${index}`}
+                        isLoading={true}
+                        className={styles.kpiCard}
+                        skeletonClassName={styles.kpiCardSkeleton}
+                      />
                     ))
                 : homeKPIQuery.data?.map((stat) => (
-                    <HomeKPICard
+                    <KPICard
                       key={stat.title}
                       title={stat.title}
                       value={stat.value}
                       change={stat.change}
                       isLoading={false}
-                      isTreatedAsPositive={stat.positive}
+                      isPositive={stat.positive}
+                      className={styles.kpiCard}
                     />
                   ))}
             </div>
           </div>
 
           <div className={classNames(styles.homeCard, styles.deepWorkSection)}>
-            <h3
+            <div
               className={classNames(
                 styles.homeCardHeader,
                 styles.deepWorkHeader,
               )}
             >
-              Deep Work Time Management
-            </h3>
-            <div className={styles.deepWorkDescription}>
-              Reserve the nearest free time slots in Google Calendar to ensure
-              time for Deep work.
+              <h3>Deep Work Time Management</h3>
+              {!timeSlotsQuery.isFetching && !timeSlotsQuery.data?.length && (
+                <Pill
+                  label="No available time slots"
+                  color="info"
+                  className={styles.noSlotsPill}
+                />
+              )}
             </div>
-            <div className={styles.deepWorkReserve}>
-              <div>
+            <div className={styles.deepWorkDescription}>
+              {timeSlotsQuery.isFetching || !timeSlotsQuery.data?.length
+                ? 'Here we will show the nearest time slots that can be reserved for Deep work.'
+                : 'Reserve the nearest free time slots in Google Calendar to ensure time for Deep work.'}
+            </div>
+            {!timeSlotsQuery.isFetching && !!timeSlotsQuery.data?.length && (
+              <div className={styles.deepWorkReserve}>
                 <div className={styles.deepWorkSlots}>
-                  {`${timeSlotsQuery.data?.length ?? 'Loading'} time slots (${formatTimeAsMinutes(
+                  {`${timeSlotsQuery.data?.length} time slots (${formatTimeAsMinutes(
                     timeSlotsQuery.data?.reduce(
                       (acc, curr) => acc + curr.duration * 60,
                       0,
-                    ),
+                    ) ?? 0,
                   )})`}
+                  <div className={styles.deepWorkSubtext}>
+                    {getDeepWorkAvailabilityText()}
+                  </div>
                 </div>
-                <div className={styles.deepWorkSubtext}>
-                  available for deep work this week.
-                </div>
+                <Button
+                  onClick={handleReserveSlots}
+                  size="medium"
+                  variant="primary"
+                  className={styles.deepWorkButton}
+                >
+                  Reserve in <img src="/calendar.svg" alt="calendar" />
+                </Button>
               </div>
-              <Button
-                onClick={handleReserveSlots}
-                size="medium"
-                variant="primary"
-                className={styles.deepWorkButton}
-              >
-                Reserve in <img src="/calendar.svg" alt="calendar" />
-              </Button>
-            </div>
+            )}
           </div>
 
           <div className={classNames(styles.homeCard, styles.agendaSection)}>
@@ -277,7 +304,7 @@ const HomePage = () => {
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
               <h3>Agenda Readiness</h3>
-              {renderAgendaPill()}
+              {!timeSlotsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"
                 color="default"
@@ -289,40 +316,51 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardContent, styles.meetingList)}
             >
-              {periods.map(({ label, startDate, endDate }) => {
-                const filteredMeetings = meetingsQuery.data?.meetings.filter(
-                  (meeting) => {
-                    const meetingDate = parseISO(meeting.date);
-                    return isWithinInterval(meetingDate, {
-                      start: startDate,
-                      end: endDate,
-                    });
-                  },
-                );
+              {(meetingsQuery.isFetching ||
+                !meetingsQuery.data?.count_all_events ||
+                !meetingsQuery.data?.meetings.length) && (
+                <div className={styles.noMeetings}>
+                  Here we show the upcoming meetings that have no agenda.
+                </div>
+              )}
+              {!meetingsQuery.isFetching &&
+                periods.map(({ label, startDate, endDate }) => {
+                  const filteredMeetings = meetingsQuery.data?.meetings.filter(
+                    (meeting) => {
+                      const meetingDate = parseISO(meeting.date);
+                      return isWithinInterval(meetingDate, {
+                        start: startDate,
+                        end: endDate,
+                      });
+                    },
+                  );
 
-                return (
-                  filteredMeetings &&
-                  filteredMeetings.length > 0 && (
-                    <div key={label}>
-                      <div className={styles.meetingWeekLabel}>{label}</div>
-                      <div className={styles.meetingWeekContent}>
-                        {filteredMeetings.map((meeting, index) => (
-                          <MeetingSlot
-                            key={index}
-                            name={meeting.name}
-                            date={meeting.date}
-                            startTime={meeting.startTime}
-                            endTime={meeting.endTime}
-                            members={meeting.members}
-                          >
-                            {renderAgendaStatus(meeting)}
-                          </MeetingSlot>
-                        ))}
+                  return (
+                    filteredMeetings &&
+                    !!filteredMeetings.length && (
+                      <div key={label}>
+                        <div className={styles.meetingWeekLabel}>{label}</div>
+                        <div className={styles.meetingWeekContent}>
+                          {filteredMeetings.map(
+                            (meeting: Meeting, index: number) => (
+                              <MeetingSlot
+                                key={index}
+                                name={meeting.name}
+                                date={meeting.date}
+                                startTime={meeting.start_time}
+                                endTime={meeting.end_time}
+                                members={meeting.members}
+                                organizer={meeting.organizer}
+                              >
+                                {renderAgendaStatus(meeting)}
+                              </MeetingSlot>
+                            ),
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )
-                );
-              })}
+                    )
+                  );
+                })}
             </div>
           </div>
         </div>

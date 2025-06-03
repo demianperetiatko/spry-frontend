@@ -5,7 +5,6 @@ import Avatar from 'components/Avatar/Avatar';
 import TooltipWrapper from 'components/Tooltip/Tooltip';
 import { Member } from 'globals/types/Member';
 import classNames from 'classnames';
-import { useProfile } from 'globals/hooks';
 import { MeetingMembersTooltip } from './MeetingMembersTooltip';
 
 import styles from './MeetingSlot.module.scss';
@@ -16,6 +15,7 @@ export type MeetingSlotProps = {
   startTime?: string;
   endTime?: string;
   members?: Member[];
+  organizer?: Member;
   className?: string;
   children?: React.ReactNode;
 };
@@ -28,24 +28,27 @@ const MeetingSlot = ({
   startTime,
   endTime,
   members = [],
+  organizer,
   className,
   children,
 }: MeetingSlotProps) => {
-  const { profile } = useProfile();
-
   const renderAvatars = () => {
     if (members.length === 0) return null;
 
-    const visibleMembers = members.slice(0, MAX_AVATARS_TO_SHOW);
-    const tooltipMembers = members.slice(MAX_AVATARS_TO_SHOW);
+    const sortedMembers = [...members].sort((member) =>
+      organizer && member.email === organizer.email ? -1 : 0,
+    );
+
+    const visibleMembers = sortedMembers.slice(0, MAX_AVATARS_TO_SHOW);
+    const tooltipMembers = sortedMembers.slice(MAX_AVATARS_TO_SHOW);
 
     return (
       <div className={styles.meetingAvatars}>
         {visibleMembers.map((member) => (
-          <TooltipWrapper key={member.id} overlay={member.name}>
+          <TooltipWrapper key={member.id} overlay={member.name || member.email}>
             <div className={styles.avatarContainer}>
               <Avatar size="small" isRounded />
-              {member.id === profile?.id && (
+              {organizer && member.email === organizer.email && (
                 <div className={styles.starBadge}>
                   <RiStarFill className={styles.starIcon} size={8} />
                 </div>

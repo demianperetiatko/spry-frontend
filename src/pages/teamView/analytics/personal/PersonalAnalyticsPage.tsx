@@ -1,9 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Select, Button, SelectOptionProps } from 'components/forms';
-import { DatePicker, Tooltip } from 'components';
-import { KPICard } from '../KPICard/KPICard';
+import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
+import { KPICard } from 'components/features';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
-import { PageContainer, PageHeader } from 'components';
 import { periodOptions } from '../charts/chartHelpers';
 import {
   ToastConfig,
@@ -327,7 +326,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                         change={kpi.change}
                         className={styles.kpiCard}
                         isLoading={false}
-                        isTreatedAsPositive={kpi.positive}
+                        isPositive={kpi.positive}
                       />
                     ))}
             </div>

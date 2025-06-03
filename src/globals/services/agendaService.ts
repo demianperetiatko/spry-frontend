@@ -1,5 +1,6 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
+import { HomePageMeetings } from './homeService';
 
 export type AgendaTemplate = {
   id: number;
@@ -58,20 +59,27 @@ export const agendaService = {
       .catch(agendaService._handleErrors);
   },
 
+  getMeetingsWithoutAgenda: (): Promise<HomePageMeetings> => {
+    return apiClient
+      .get('/home/agenda-beta')
+      .then(({ data }) => data)
+      .catch(agendaService._handleErrors);
+  },
+
   addAgenda: (values: {
     meetingId: number;
     agendaContent: string;
   }): Promise<AxiosResponse> => {
     return apiClient
-      .post(`/agenda/add/${values.meetingId}/`, {
-        agenda_content: values.agendaContent,
+      .post(`/home/agenda-beta/${values.meetingId}/add`, {
+        description: values.agendaContent,
       })
       .catch(agendaService._handleErrors);
   },
 
   requestAgenda: (meetingId: number): Promise<AxiosResponse> => {
     return apiClient
-      .post(`/agenda/request/${meetingId}/`)
+      .post(`/home/agenda-beta/${meetingId}/notify`)
       .catch(agendaService._handleErrors);
   },
 };
