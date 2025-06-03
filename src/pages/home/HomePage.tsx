@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import {
   parseISO,
@@ -176,7 +176,7 @@ const HomePage = () => {
     );
   };
 
-  const getDeepWorkAvailabilityText = () => {
+  const deepWorkAvailabilityText = useMemo(() => {
     const thisWeekSlots =
       timeSlotsQuery.data?.filter((slot) => {
         return isWithinInterval(parseISO(slot.date), {
@@ -188,7 +188,31 @@ const HomePage = () => {
     return `available for deep work ${
       !!thisWeekSlots.length ? 'this week' : 'next week'
     }.`;
-  };
+  }, [periods, timeSlotsQuery.data]);
+
+  const displayTimeSlots = useMemo(() => {
+    if (!timeSlotsQuery.data?.length) return [];
+
+    const thisWeekSlots = timeSlotsQuery.data.filter((slot) => {
+      return isWithinInterval(parseISO(slot.date), {
+        start: periods[0].startDate,
+        end: periods[0].endDate,
+      });
+    });
+
+    if (thisWeekSlots.length > 0) {
+      return thisWeekSlots;
+    }
+
+    const nextWeekSlots = timeSlotsQuery.data.filter((slot) => {
+      return isWithinInterval(parseISO(slot.date), {
+        start: periods[1].startDate,
+        end: periods[1].endDate,
+      });
+    });
+
+    return nextWeekSlots;
+  }, [periods, timeSlotsQuery.data]);
 
   return (
     <>
@@ -277,14 +301,14 @@ const HomePage = () => {
             {!timeSlotsQuery.isFetching && !!timeSlotsQuery.data?.length && (
               <div className={styles.deepWorkReserve}>
                 <div className={styles.deepWorkSlots}>
-                  {`${timeSlotsQuery.data?.length} time slots (${formatTimeAsMinutes(
-                    timeSlotsQuery.data?.reduce(
+                  {`${displayTimeSlots.length} time slots (${formatTimeAsMinutes(
+                    displayTimeSlots.reduce(
                       (acc, curr) => acc + curr.duration * 60,
                       0,
                     ) ?? 0,
                   )})`}
                   <div className={styles.deepWorkSubtext}>
-                    {getDeepWorkAvailabilityText()}
+                    {deepWorkAvailabilityText}
                   </div>
                 </div>
                 <Button
