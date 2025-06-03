@@ -134,7 +134,7 @@ export const usePersonalProductivity = (params: PersonalAnalyticsParams) => {
 
   return useQuery({
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalProductivity, params],
-    queryFn: () => mockPersonalProductivityData,
+    queryFn: () => personalChartService.getPersonalProductivity(params),
     enabled: isParamsValid,
   });
 };

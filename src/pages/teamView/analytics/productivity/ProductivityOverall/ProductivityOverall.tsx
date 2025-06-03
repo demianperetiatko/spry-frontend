@@ -15,7 +15,7 @@ import {
   ChartTooltip,
   ChartTooltipPayload,
 } from '../../charts/ChartTooltip/ChartTooltip';
-import { TeamProductivityItem } from 'globals/services/teamChartServiceTypes';
+import { OrganizationProductivityItem } from 'globals/services/teamChartServiceTypes';
 import { PersonalProductivityItem } from 'globals/services/personalChartServiceTypes';
 import { capitalizeFromSnakeCase } from 'globals/utils/string';
 import Pill from 'components/Pill/Pill';
@@ -30,7 +30,7 @@ const chartColors = {
 };
 
 type ProductivityOverallProps = {
-  productivity?: (TeamProductivityItem | PersonalProductivityItem)[];
+  productivity?: (OrganizationProductivityItem | PersonalProductivityItem)[];
   changePercentage?: number;
   title?: React.ReactNode;
 };
@@ -77,7 +77,7 @@ export const ProductivityOverall = ({
   };
 
   const renderLegendItem = (
-    legendItem: TeamProductivityItem | PersonalProductivityItem,
+    legendItem: OrganizationProductivityItem | PersonalProductivityItem,
     index: number,
   ) => {
     return (

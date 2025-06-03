@@ -141,7 +141,7 @@ const AnalyticsPage = (): JSX.Element => {
 
   const [orgViewType, setOrgViewType] = useState<
     SelectOptionProps<TeamProductivityParams['list_type']>
-  >(orgViewTypeOptions[0]);
+  >(orgViewTypeOptions[1]);
 
   const [productivitySortBy, setProductivitySortBy] = useState<{
     sort_by: TeamProductivityParams['sort_by'];
@@ -540,7 +540,9 @@ const AnalyticsPage = (): JSX.Element => {
             </div>
             <div className={styles.mainChart}>
               <ProductivityChart
-                data={teamProductivityQuery.data}
+                productivity={teamProductivityQuery.data?.productivity}
+                changePercentage={teamProductivityQuery.data?.change_percentage}
+                distribution={teamProductivityQuery.data?.data}
                 actions={
                   <div className={styles.productivityActions}>
                     {selectedTeam?.value === null && (

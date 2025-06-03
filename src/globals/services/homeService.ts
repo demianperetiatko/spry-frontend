@@ -79,7 +79,7 @@ export const homeService = {
   getKPI: (): Promise<HomePageKPI[]> => {
     return apiClient
       .get('/home/kpi')
-      .then(({ data }) => data)
+      .then(({ data }) => data.data)
       .catch(homeService._handleErrors);
   },
 

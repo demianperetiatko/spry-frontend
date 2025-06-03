@@ -157,26 +157,25 @@ export type DeepWorkKPIs = {
   buffers: number;
 };
 
-export type TeamMemberProductivity = {
+export type OrganizationMemberProductivity = {
   id: string;
   member_profile: TeamMember;
 } & DeepWorkKPIs;
 
-export type TeamTeamProductivity = {
+export type OrganizationTeamProductivity = {
   id: string;
   name: string;
 } & DeepWorkKPIs;
 
-export type TeamProductivityItem = {
+export type OrganizationProductivityItem = {
   title: keyof DeepWorkKPIs;
   value: number;
   change: number;
   positive: boolean;
 };
 
-export type TeamProductivity = {
+export type OrganizationProductivity = {
   change_percentage: number;
-  productivity: TeamProductivityItem[];
-  members?: TeamMemberProductivity[];
-  teams?: TeamTeamProductivity[];
+  productivity: OrganizationProductivityItem[];
+  data?: (OrganizationMemberProductivity | OrganizationTeamProductivity)[];
 };

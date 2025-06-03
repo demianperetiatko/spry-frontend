@@ -13,13 +13,10 @@ import {
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
   TeamMeetingsByParticipants,
-  TeamProductivity,
+  OrganizationProductivity,
   TeamProductivityParams,
 } from './teamChartServiceTypes';
-import {
-  mockProductivityData,
-  mockOrganizationProductivityData,
-} from './mockProductivityData';
+import { mapProductivityResponse } from './productivityMapper';
 
 export const teamChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
@@ -83,120 +80,11 @@ export const teamChartService = {
 
   getTeamProductivity: (
     params: TeamAnalyticsParams & TeamProductivityParams,
-  ): Promise<TeamProductivity> => {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        let data: TeamProductivity;
-
-        if (params.team_id === null) {
-          data = mockOrganizationProductivityData;
-
-          if (params.list_type === 'teams') {
-            console.log('Transforming teams data to member-like format');
-            const transformedData: TeamProductivity = {
-              change_percentage: data.change_percentage,
-              productivity: data.productivity,
-              distribution:
-                data.teams?.map((team) => ({
-                  id: team.id,
-                  name: team.name,
-                  meetings_time: team.meetings_time,
-                  deep_work: team.deep_work,
-                  transition_time: team.transition_time,
-                  buffers: team.buffers,
-                })) || [],
-            };
-            console.log('Transformed data:', transformedData);
-
-            if (
-              transformedData.distribution &&
-              params.sort_by &&
-              params.sort_order
-            ) {
-              transformedData.distribution.sort((a, b) => {
-                const aValue = a[params.sort_by as keyof typeof a] as number;
-                const bValue = b[params.sort_by as keyof typeof b] as number;
-
-                if (params.sort_order === 'asc') {
-                  return aValue - bValue;
-                } else {
-                  return bValue - aValue;
-                }
-              });
-            }
-
-            resolve(transformedData);
-          } else {
-            const transformedData: TeamProductivity = {
-              change_percentage: data.change_percentage,
-              productivity: data.productivity,
-              distribution:
-                data.members?.map((member) => ({
-                  id: member.id,
-                  name: member.member_profile.name,
-                  meetings_time: member.meetings_time,
-                  deep_work: member.deep_work,
-                  transition_time: member.transition_time,
-                  buffers: member.buffers,
-                })) || [],
-            };
-
-            if (
-              transformedData.distribution &&
-              params.sort_by &&
-              params.sort_order
-            ) {
-              transformedData.distribution.sort((a, b) => {
-                const aValue = a[params.sort_by as keyof typeof a] as number;
-                const bValue = b[params.sort_by as keyof typeof b] as number;
-
-                if (params.sort_order === 'asc') {
-                  return aValue - bValue;
-                } else {
-                  return bValue - aValue;
-                }
-              });
-            }
-
-            resolve(transformedData);
-          }
-        } else {
-          data = mockProductivityData;
-
-          const transformedData: TeamProductivity = {
-            change_percentage: data.change_percentage,
-            productivity: data.productivity,
-            distribution:
-              data.members?.map((member) => ({
-                id: member.id,
-                name: member.member_profile.name,
-                meetings_time: member.meetings_time,
-                deep_work: member.deep_work,
-                transition_time: member.transition_time,
-                buffers: member.buffers,
-              })) || [],
-          };
-
-          if (
-            transformedData.distribution &&
-            params.sort_by &&
-            params.sort_order
-          ) {
-            transformedData.distribution.sort((a, b) => {
-              const aValue = a[params.sort_by as keyof typeof a] as number;
-              const bValue = b[params.sort_by as keyof typeof b] as number;
-
-              if (params.sort_order === 'asc') {
-                return aValue - bValue;
-              } else {
-                return bValue - aValue;
-              }
-            });
-          }
-
-          resolve(transformedData);
-        }
-      }, 100);
-    });
+  ): Promise<OrganizationProductivity> => {
+    return apiClient
+      .get(`/analytic/organization/productivity`, {
+        params,
+      })
+      .then(({ data }) => mapProductivityResponse(data));
   },
 };

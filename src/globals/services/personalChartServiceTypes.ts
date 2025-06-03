@@ -1,4 +1,5 @@
 import { KeyPath } from 'components/DataTable/DataTable';
+import { DeepWorkKPIs } from './teamChartServiceTypes';
 
 export type PersonalAnalyticsPeriodParams = {
   start_date: string;
@@ -87,7 +88,7 @@ export type PersonalPeriodType = 'daily' | 'weekly' | 'monthly';
 export type PersonalInsightType = 'collaboration' | 'recurring_meetings';
 
 export type PersonalProductivityItem = {
-  title: 'meetings_time' | 'deep_work' | 'transition_time' | 'buffers';
+  title: keyof DeepWorkKPIs;
   value: number;
   change: number;
   positive: boolean;

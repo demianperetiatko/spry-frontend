@@ -1,7 +1,7 @@
-import { TeamProductivity } from './teamChartServiceTypes';
+import { OrganizationProductivity } from './teamChartServiceTypes';
 import { PersonalProductivity } from './personalChartServiceTypes';
 
-export const mockProductivityData: TeamProductivity = {
+export const mockProductivityData: OrganizationProductivity = {
   change_percentage: 15,
   productivity: [
     {
@@ -29,7 +29,7 @@ export const mockProductivityData: TeamProductivity = {
       positive: true,
     },
   ],
-  members: [
+  data: [
     {
       id: '1',
       member_profile: {
@@ -105,7 +105,7 @@ export const mockProductivityData: TeamProductivity = {
   ],
 };
 
-export const mockOrganizationProductivityData: TeamProductivity = {
+export const mockOrganizationProductivityData: OrganizationProductivity = {
   change_percentage: 12,
   productivity: [
     {
@@ -133,7 +133,7 @@ export const mockOrganizationProductivityData: TeamProductivity = {
       positive: true,
     },
   ],
-  members: [
+  data: [
     {
       id: '1',
       member_profile: {
@@ -203,32 +203,6 @@ export const mockOrganizationProductivityData: TeamProductivity = {
       },
       meetings_time: 32,
       deep_work: 38,
-      transition_time: 25,
-      buffers: 5,
-    },
-  ],
-  teams: [
-    {
-      id: '1',
-      name: 'Engineering Team',
-      meetings_time: 22,
-      deep_work: 48,
-      transition_time: 20,
-      buffers: 10,
-    },
-    {
-      id: '2',
-      name: 'Design Team',
-      meetings_time: 32,
-      deep_work: 38,
-      transition_time: 22,
-      buffers: 8,
-    },
-    {
-      id: '3',
-      name: 'Product Team',
-      meetings_time: 35,
-      deep_work: 35,
       transition_time: 25,
       buffers: 5,
     },

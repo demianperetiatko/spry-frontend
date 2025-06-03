@@ -11,6 +11,7 @@ import {
   PersonalProductivity,
 } from './personalChartServiceTypes';
 import { KeyPath } from 'components/DataTable/DataTable';
+import { mapPersonalProductivityResponse } from './productivityMapper';
 
 export const personalChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
@@ -80,6 +81,8 @@ export const personalChartService = {
   ): Promise<PersonalProductivity> => {
     return apiClient
       .get('/analytic/personal/productivity', { params })
-      .then(({ data }) => data.data);
+      .then(({ data }) => {
+        return mapPersonalProductivityResponse(data);
+      });
   },
 };

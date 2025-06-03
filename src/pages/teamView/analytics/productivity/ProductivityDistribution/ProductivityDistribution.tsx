@@ -10,7 +10,11 @@ import {
   TooltipProps,
 } from 'recharts';
 import styles from './ProductivityDistribution.module.scss';
-import { TeamProductivity } from 'globals/services/teamChartServiceTypes';
+import {
+  OrganizationMemberProductivity,
+  OrganizationTeamProductivity,
+} from 'globals/services/teamChartServiceTypes';
+import { getDisplayName } from 'globals/services/productivityMapper';
 import {
   ChartTooltip,
   ChartTooltipPayload,
@@ -25,20 +29,27 @@ const chartColors = {
 };
 
 type ProductivityDistributionProps = {
-  distribution?: TeamProductivity;
+  distribution?: (
+    | OrganizationMemberProductivity
+    | OrganizationTeamProductivity
+  )[];
 };
 
 export const ProductivityDistribution = ({
   distribution,
 }: ProductivityDistributionProps) => {
-  const data = distribution?.map((member) => ({
-    id: member.id,
-    name: member.name,
-    meetingsTime: Math.max(member.meetings_time, 0.1),
-    deepWork: Math.max(member.deep_work, 0.1),
-    transitionTime: Math.max(member.transition_time, 0.1),
-    buffers: Math.max(member.buffers, 0.1),
-  }));
+  const data = distribution?.map((item) => {
+    const name = getDisplayName(item);
+
+    return {
+      id: item.id,
+      name,
+      meetingsTime: Math.max(item.meetings_time, 0.1),
+      deepWork: Math.max(item.deep_work, 0.1),
+      transitionTime: Math.max(item.transition_time, 0.1),
+      buffers: Math.max(item.buffers, 0.1),
+    };
+  });
 
   const renderCustomAxisTick = ({ x, y, payload }: any) => {
     return (

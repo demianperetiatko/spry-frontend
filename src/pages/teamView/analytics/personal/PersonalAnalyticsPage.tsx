@@ -404,8 +404,10 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             <div className={styles.productivityRow}>
               <div className={styles.productivityChart}>
                 <ProductivityOverall
-                  data={personalProductivityQuery.data}
-                  isLoading={personalProductivityQuery.isFetching}
+                  productivity={personalProductivityQuery.data?.productivity}
+                  changePercentage={
+                    personalProductivityQuery.data?.change_percentage
+                  }
                 />
               </div>
               <div className={styles.insights}>
