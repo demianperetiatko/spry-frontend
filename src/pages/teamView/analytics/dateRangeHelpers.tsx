@@ -8,6 +8,8 @@ import {
   endOfMonth,
 } from 'date-fns';
 
+export type DateRangeOption = SelectOptionProps<number | string>;
+
 export const dateRangeOptions: {
   label?: string;
   options: SelectOptionProps<number | string>[];
