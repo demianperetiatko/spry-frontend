@@ -35,7 +35,7 @@ type ProductivityOverallProps = {
   title?: React.ReactNode;
 };
 
-export const ProductivityOverall = ({
+const ProductivityOverallComponent = ({
   productivity,
   changePercentage,
   title = 'Productivity',
@@ -189,3 +189,5 @@ export const ProductivityOverall = ({
     </ChartCard>
   );
 };
+
+export const ProductivityOverall = React.memo(ProductivityOverallComponent);

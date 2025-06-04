@@ -85,6 +85,8 @@ export const teamChartService = {
       .get(`/analytic/organization/productivity`, {
         params,
       })
-      .then(({ data }) => mapProductivityResponse(data));
+      .then(({ data }) =>
+        mapProductivityResponse(data, params.sort_by, params.sort_order),
+      );
   },
 };

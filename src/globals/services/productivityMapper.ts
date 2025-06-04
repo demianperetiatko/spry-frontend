@@ -4,6 +4,7 @@ import {
   OrganizationMemberProductivity,
   OrganizationTeamProductivity,
   DeepWorkKPIs,
+  TeamProductivityParams,
 } from './teamChartServiceTypes';
 import {
   PersonalProductivity,
@@ -72,8 +73,21 @@ const transformData = (
   return transformedData;
 };
 
+const sortData = (
+  data: (OrganizationMemberProductivity | OrganizationTeamProductivity)[],
+  sortBy: TeamProductivityParams['sort_by'] = 'deep_work',
+  sortOrder: TeamProductivityParams['sort_order'] = 'desc',
+): (OrganizationMemberProductivity | OrganizationTeamProductivity)[] => {
+  return [...data].sort((a, b) => {
+    const multiplier = sortOrder === 'desc' ? -1 : 1;
+    return (a[sortBy] - b[sortBy]) * multiplier;
+  });
+};
+
 export const mapProductivityResponse = (
   response: ProductivityApiResponse,
+  sortBy: TeamProductivityParams['sort_by'],
+  sortOrder: TeamProductivityParams['sort_order'],
 ): OrganizationProductivity => {
   const productivity: OrganizationProductivityItem[] =
     response.productivity.map((item) => ({
@@ -83,10 +97,13 @@ export const mapProductivityResponse = (
       positive: item.positive,
     }));
 
+  const transformedData = transformData(response);
+  const sortedData = sortData(transformedData, sortBy, sortOrder);
+
   return {
     change_percentage: response.change_percentage,
     productivity,
-    data: transformData(response),
+    data: sortedData,
   };
 };
 

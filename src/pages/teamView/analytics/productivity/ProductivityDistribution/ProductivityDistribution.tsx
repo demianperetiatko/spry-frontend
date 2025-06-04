@@ -35,7 +35,7 @@ type ProductivityDistributionProps = {
   )[];
 };
 
-export const ProductivityDistribution = ({
+const ProductivityDistributionComponent = ({
   distribution,
 }: ProductivityDistributionProps) => {
   const data = distribution?.map((item) => {
@@ -48,6 +48,7 @@ export const ProductivityDistribution = ({
       deepWork: Math.max(item.deep_work, 0.1),
       transitionTime: Math.max(item.transition_time, 0.1),
       buffers: Math.max(item.buffers, 0.1),
+      timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
     };
   });
 
@@ -176,3 +177,7 @@ export const ProductivityDistribution = ({
     </div>
   );
 };
+
+export const ProductivityDistribution = React.memo(
+  ProductivityDistributionComponent,
+);

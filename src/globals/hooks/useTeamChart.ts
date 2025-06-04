@@ -128,5 +128,6 @@ export const useTeamProductivity = (
     queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params],
     queryFn: () => teamChartService.getTeamProductivity(params),
     enabled: isParamsValid,
+    placeholderData: (previousData) => previousData,
   });
 };
