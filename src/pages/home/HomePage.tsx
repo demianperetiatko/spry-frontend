@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
+import { toDecimal } from 'globals/utils/number';
 import styles from './HomePage.module.scss';
 
 const periods = [
@@ -169,7 +170,7 @@ const HomePage = () => {
 
     return (
       <Pill
-        label={`${((meetingsWithoutAgenda / allMeetings) * 100).toPrecision(2)}% upcoming meetings without agenda`}
+        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings without agenda`}
         color="error"
         className={styles.agendaPill}
       />
