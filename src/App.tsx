@@ -103,10 +103,6 @@ const router = createBrowserRouter([
             ],
           },
           {
-            path: 'agenda',
-            element: <AgendaPage />,
-          },
-          {
             path: 'feedback-loop',
             element: <FeedbackLoop />,
           },
