@@ -1,5 +1,4 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { mockPersonalProductivityData } from 'globals/services/mockProductivityData';
 import { personalChartService } from 'globals/services/personalChartService';
 import {
   PersonalAnalyticsInsightsParams,

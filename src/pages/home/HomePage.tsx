@@ -22,6 +22,19 @@ import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import styles from './HomePage.module.scss';
 
+const periods = [
+  {
+    label: 'THIS WEEK',
+    startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
+    endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
+  },
+  {
+    label: 'NEXT WEEK',
+    startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+    endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+  },
+];
+
 const HomePage = () => {
   const navigate = useNavigate();
   const { profile } = useProfile();
@@ -47,19 +60,6 @@ const HomePage = () => {
   const handleRefresh = () => {
     refreshAllHomeCharts();
   };
-
-  const periods = [
-    {
-      label: 'THIS WEEK',
-      startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
-      endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
-    },
-    {
-      label: 'NEXT WEEK',
-      startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-      endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-    },
-  ];
 
   const handleReserveSlots = async () => {
     if (!timeSlotsQuery.data) return;
