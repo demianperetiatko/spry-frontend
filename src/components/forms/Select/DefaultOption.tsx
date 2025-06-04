@@ -4,9 +4,9 @@ import styles from './Select.module.scss';
 import Icon from '../Icon';
 import Avatar from 'components/Avatar/Avatar';
 
-export type DefaultOptionProps = {
+export type DefaultOptionProps<T = string | number> = {
   label: string;
-  value: string | number;
+  value: T;
   isFixed?: boolean;
   icon?: string;
   showAvatar?: boolean;
@@ -15,7 +15,8 @@ export type DefaultOptionProps = {
 };
 
 function DefaultOption<
-  Option extends DefaultOptionProps = DefaultOptionProps,
+  T = string | number,
+  Option extends DefaultOptionProps<T> = DefaultOptionProps<T>,
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >(props: OptionProps<Option, IsMulti, Group>) {

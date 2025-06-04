@@ -13,9 +13,10 @@ import {
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
   TeamMeetingsByParticipants,
-  TeamProductivity,
+  OrganizationProductivity,
   TeamProductivityParams,
 } from './teamChartServiceTypes';
+import { mapProductivityResponse } from './productivityMapper';
 
 export const teamChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
@@ -79,9 +80,13 @@ export const teamChartService = {
 
   getTeamProductivity: (
     params: TeamAnalyticsParams & TeamProductivityParams,
-  ): Promise<TeamProductivity> => {
+  ): Promise<OrganizationProductivity> => {
     return apiClient
-      .get('/analytic/organization/productivity', { params })
-      .then(({ data }) => data.data);
+      .get(`/analytic/organization/productivity`, {
+        params,
+      })
+      .then(({ data }) =>
+        mapProductivityResponse(data, params.sort_by, params.sort_order),
+      );
   },
 };

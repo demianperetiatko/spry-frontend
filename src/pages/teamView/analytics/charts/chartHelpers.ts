@@ -1,3 +1,4 @@
+import { SelectOptionProps } from 'components/forms';
 import {
   format,
   parseISO,
@@ -9,6 +10,8 @@ import {
 } from 'date-fns';
 
 export type PeriodType = 'daily' | 'weekly' | 'monthly';
+
+export type PeriodOption = SelectOptionProps<PeriodType>;
 
 export const periodOptions: {
   label: string;

@@ -5,7 +5,7 @@ import styles from './TrendValue.module.scss';
 
 type TrendValueProps = {
   change?: string;
-  isTreatedAsPositive?: boolean;
+  isPositive?: boolean;
   arrowSize?: number;
   className?: string;
   positiveClassName?: string;
@@ -14,7 +14,7 @@ type TrendValueProps = {
 
 function TrendValue({
   change,
-  isTreatedAsPositive = true,
+  isPositive = true,
   arrowSize = 16,
   className,
   positiveClassName,
@@ -22,8 +22,7 @@ function TrendValue({
 }: TrendValueProps) {
   if (!change) return null;
 
-  const hasNegativeValue = change.includes('-');
-  const arrow = hasNegativeValue ? (
+  const arrow = !isPositive ? (
     <RiArrowRightDownLine size={arrowSize} />
   ) : (
     <RiArrowRightUpLine size={arrowSize} />
@@ -31,18 +30,11 @@ function TrendValue({
 
   const formattedChange = change.replace('+', '').replace('-', '') || '';
 
-  const isChangePositive = isTreatedAsPositive
-    ? !hasNegativeValue
-    : hasNegativeValue;
-  const isChangeNegative = isTreatedAsPositive
-    ? hasNegativeValue
-    : !hasNegativeValue;
-
   return (
     <div
       className={classNames('trendValue', styles.trendValue, className, {
-        [negativeClassName || styles.negative]: isChangeNegative,
-        [positiveClassName || styles.positive]: isChangePositive,
+        [negativeClassName || styles.negative]: !isPositive,
+        [positiveClassName || styles.positive]: isPositive,
       })}
     >
       <span className={styles.arrow}>{arrow}</span>

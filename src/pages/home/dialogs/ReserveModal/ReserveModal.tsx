@@ -29,6 +29,19 @@ type ReserveModalProps = {
   timeSlots: TimeSlot[];
 };
 
+const periods = [
+  {
+    label: 'THIS WEEK',
+    startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
+    endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
+  },
+  {
+    label: 'NEXT WEEK',
+    startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+    endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+  },
+];
+
 export const ReserveModal = ({
   isOpen,
   onClose,
@@ -36,19 +49,6 @@ export const ReserveModal = ({
   timeSlots,
 }: ReserveModalProps) => {
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
-
-  const periods = [
-    {
-      label: 'THIS WEEK',
-      startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
-      endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
-    },
-    {
-      label: 'NEXT WEEK',
-      startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-      endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-    },
-  ];
 
   const handleSlotChange = (slotId: string) => {
     const isCurrentlySelected = selectedSlots.includes(slotId);
@@ -135,11 +135,11 @@ export const ReserveModal = ({
             }) || [];
 
           return (
-            filteredSlots.length > 0 && (
-              <div key={label}>
-                <div className={styles.timeSlotWeekLabel}>{label}</div>
-                <div className={styles.timeSlotWeekContent}>
-                  {filteredSlots.map((slot) => (
+            <div key={label}>
+              <div className={styles.timeSlotWeekLabel}>{label}</div>
+              <div className={styles.timeSlotWeekContent}>
+                {filteredSlots.length > 0 ? (
+                  filteredSlots.map((slot) => (
                     <div
                       key={slot.id}
                       className={`${styles.slotItem} ${selectedSlots.includes(slot.id) ? styles.checked : ''}`}
@@ -167,10 +167,14 @@ export const ReserveModal = ({
                         onChange={() => handleSlotChange(slot.id)}
                       />
                     </div>
-                  ))}
-                </div>
+                  ))
+                ) : (
+                  <div className={`${styles.slotItem} ${styles.emptySlotItem}`}>
+                    No available slots {label.toLowerCase()}.
+                  </div>
+                )}
               </div>
-            )
+            </div>
           );
         })}
       </div>

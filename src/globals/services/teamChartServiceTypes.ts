@@ -6,7 +6,7 @@ export type TeamAnalyticsPeriodParams = {
 };
 
 export type TeamAnalyticsParams = TeamAnalyticsPeriodParams & {
-  team_id?: number;
+  team_id?: number | null;
 };
 
 export type TeamAnalyticsTimeAndCostParams = TeamAnalyticsParams & {
@@ -157,20 +157,25 @@ export type DeepWorkKPIs = {
   buffers: number;
 };
 
-export type TeamMemberProductivity = {
+export type OrganizationMemberProductivity = {
   id: string;
   member_profile: TeamMember;
 } & DeepWorkKPIs;
 
-export type TeamProductivityItem = {
+export type OrganizationTeamProductivity = {
+  id: string;
+  name: string;
+} & DeepWorkKPIs;
+
+export type OrganizationProductivityItem = {
   title: keyof DeepWorkKPIs;
   value: number;
   change: number;
   positive: boolean;
 };
 
-export type TeamProductivity = {
+export type OrganizationProductivity = {
   change_percentage: number;
-  productivity: TeamProductivityItem[];
-  members: TeamMemberProductivity[];
+  productivity: OrganizationProductivityItem[];
+  data?: (OrganizationMemberProductivity | OrganizationTeamProductivity)[];
 };

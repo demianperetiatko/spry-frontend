@@ -1,62 +1,27 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ChartCard } from 'components/ChartCard/ChartCard';
 import { ChartHeader } from 'components/ChartHeader/ChartHeader';
-import {
-  Label,
-  Select,
-  SelectOptionProps,
-  SelectSingleValue,
-} from 'components/forms';
 import styles from './ProductivityChart.module.scss';
-import { TeamProductivity } from 'globals/services/teamChartServiceTypes';
 import { ProductivityOverall } from '../ProductivityOverall/ProductivityOverall';
 import { ProductivityDistribution } from '../ProductivityDistribution/ProductivityDistribution';
 import Pill from 'components/Pill/Pill';
-
-type SortValue = { sort_by: string; sort_order: string };
-
-type SortOption = SelectOptionProps<SortValue>;
-
-const sortOptions: SortOption[] = [
-  {
-    label: 'Most deep work',
-    value: { sort_by: 'deep_work', sort_order: 'desc' },
-  },
-  {
-    label: 'Least deep work',
-    value: { sort_by: 'deep_work', sort_order: 'asc' },
-  },
-  {
-    label: 'Most meetings time',
-    value: { sort_by: 'meetings_time', sort_order: 'desc' },
-  },
-  {
-    label: 'Least meetings time',
-    value: { sort_by: 'meetings_time', sort_order: 'asc' },
-  },
-];
+import { OrganizationProductivity } from 'globals/services/teamChartServiceTypes';
 
 type ProductivityChartProps = {
-  data?: TeamProductivity;
+  productivity?: OrganizationProductivity['productivity'];
+  changePercentage?: OrganizationProductivity['change_percentage'];
+  distribution?: OrganizationProductivity['data'];
   title?: React.ReactNode;
-  isLoading?: boolean;
+  actions?: React.ReactNode;
 };
 
 export const ProductivityChart = ({
-  data,
+  productivity,
+  changePercentage,
+  distribution,
   title = 'Productivity',
-  isLoading = false,
+  actions,
 }: ProductivityChartProps) => {
-  const [sortOption, setSortOption] = useState<SortOption>(sortOptions[0]);
-
-  const changePercentage = data?.change_percentage;
-
-  const handleSortChange = (newValue: SelectSingleValue<SortValue>) => {
-    if (newValue) {
-      setSortOption(newValue);
-    }
-  };
-
   return (
     <ChartCard>
       <ChartHeader
@@ -71,32 +36,20 @@ export const ProductivityChart = ({
             )}
           </div>
         }
-        actions={
-          <div className={styles.sortContainer}>
-            <Label text="Sort by:" size="large" />
-            <Select<SortOption>
-              options={sortOptions}
-              value={sortOption}
-              onChange={handleSortChange}
-              menuPlacement="bottom"
-              menuPosition="fixed"
-              isSearchable={false}
-            />
-          </div>
-        }
+        actions={actions}
       />
 
       <div className={styles.chartsContainer}>
         <div className={styles.overallChart}>
-          <ProductivityOverall data={data} title={null} isLoading={isLoading} />
+          <ProductivityOverall
+            productivity={productivity}
+            changePercentage={changePercentage}
+            title={null}
+          />
         </div>
 
         <div className={styles.distributionChart}>
-          <ProductivityDistribution
-            data={data}
-            isLoading={isLoading}
-            sortBy={sortOption}
-          />
+          <ProductivityDistribution distribution={distribution} />
         </div>
       </div>
     </ChartCard>

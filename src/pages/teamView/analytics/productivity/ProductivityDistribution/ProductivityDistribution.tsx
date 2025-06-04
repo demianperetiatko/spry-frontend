@@ -10,7 +10,11 @@ import {
   TooltipProps,
 } from 'recharts';
 import styles from './ProductivityDistribution.module.scss';
-import { TeamProductivity } from 'globals/services/teamChartServiceTypes';
+import {
+  OrganizationMemberProductivity,
+  OrganizationTeamProductivity,
+} from 'globals/services/teamChartServiceTypes';
+import { getDisplayName } from 'globals/services/productivityMapper';
 import {
   ChartTooltip,
   ChartTooltipPayload,
@@ -22,34 +26,32 @@ const chartColors = {
   transition_time: '#e9975e',
   buffers: '#299d90',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
-};
-
-type SortValue = { sort_by: string; sort_order: string };
-
-export type SortOption = {
-  label: string;
-  value: SortValue;
+  stroke: '#ffffff',
 };
 
 type ProductivityDistributionProps = {
-  data?: TeamProductivity;
-  sortBy: SortOption;
-  isLoading?: boolean;
+  distribution?: (
+    | OrganizationMemberProductivity
+    | OrganizationTeamProductivity
+  )[];
 };
 
-export const ProductivityDistribution = ({
-  data,
-  sortBy,
-  isLoading = false,
+const ProductivityDistributionComponent = ({
+  distribution,
 }: ProductivityDistributionProps) => {
-  const teamMembersData = data?.members.map((member) => ({
-    id: member.id,
-    name: member.member_profile.name,
-    meetingsTime: Math.max(member.meetings_time, 0.1),
-    deepWork: Math.max(member.deep_work, 0.1),
-    transitionTime: Math.max(member.transition_time, 0.1),
-    buffers: Math.max(member.buffers, 0.1),
-  }));
+  const data = distribution?.map((item) => {
+    const name = getDisplayName(item);
+
+    return {
+      id: item.id,
+      name,
+      meetingsTime: Math.max(item.meetings_time, 0.1),
+      deepWork: Math.max(item.deep_work, 0.1),
+      transitionTime: Math.max(item.transition_time, 0.1),
+      buffers: Math.max(item.buffers, 0.1),
+      timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
+    };
+  });
 
   const renderCustomAxisTick = ({ x, y, payload }: any) => {
     return (
@@ -119,42 +121,14 @@ export const ProductivityDistribution = ({
     );
   };
 
-  const sortedTeamData = [...(teamMembersData || [])].sort((a, b) => {
-    const { sort_by: field, sort_order: order } = sortBy.value;
-
-    if (field === 'name') {
-      return order === 'asc'
-        ? a.name.localeCompare(b.name)
-        : b.name.localeCompare(a.name);
-    }
-
-    const fieldMap: Record<string, keyof typeof a> = {
-      deep_work: 'deepWork',
-      meetings_time: 'meetingsTime',
-      transition_time: 'transitionTime',
-      buffers: 'buffers',
-    };
-
-    const mappedField = fieldMap[field];
-
-    if (mappedField) {
-      return order === 'asc'
-        ? Number(a[mappedField]) - Number(b[mappedField])
-        : Number(b[mappedField]) - Number(a[mappedField]);
-    }
-
-    return 0;
-  });
-
   return (
     <div className={styles.distributionChartContainer}>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart
-          data={sortedTeamData}
+          data={data}
           layout="vertical"
           margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
           barSize={16}
-          barGap={1}
         >
           <CartesianGrid
             horizontal
@@ -179,27 +153,39 @@ export const ProductivityDistribution = ({
             stackId="a"
             fill={chartColors.meetings_time}
             radius={[2, 0, 0, 2]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="deepWork"
             stackId="a"
             fill={chartColors.deep_work}
             radius={[0, 0, 0, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="transitionTime"
             stackId="a"
             fill={chartColors.transition_time}
             radius={[0, 0, 0, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="buffers"
             stackId="a"
             fill={chartColors.buffers}
             radius={[0, 2, 2, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
         </BarChart>
       </ResponsiveContainer>
     </div>
   );
 };
+
+export const ProductivityDistribution = React.memo(
+  ProductivityDistributionComponent,
+);

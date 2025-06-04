@@ -1,29 +1,33 @@
 import styles from './Select.module.scss';
 import { default as ReactSelect, Props, SingleValue } from 'react-select';
-import { RiArrowDownSLine, RiCloseLine } from '@remixicon/react';
+import {
+  RiArrowDownSLine,
+  RiCloseCircleLine,
+  RiCloseLine,
+} from '@remixicon/react';
 import classNames from 'classnames';
 import DefaultOption, { DefaultOptionProps } from './DefaultOption';
 import { GroupBase } from 'react-select';
 
 type SelectProps<
-  Option = unknown,
+  Value = string | number,
+  Option = DefaultOptionProps<Value>,
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 > = Props<Option, IsMulti, Group> & {
   isError?: boolean;
 };
 
-export type SelectOptionProps<T> = DefaultOptionProps & {
-  value: T;
-};
+export type SelectOptionProps<T> = DefaultOptionProps<T>;
 
-export type SelectSingleValue<T> = SingleValue<SelectOptionProps<T>>;
+export type SelectSingleValue<T> = SingleValue<DefaultOptionProps<T>>;
 
 function Select<
-  Option extends DefaultOptionProps = DefaultOptionProps,
+  Value = string | number,
+  Option extends DefaultOptionProps<Value> = DefaultOptionProps<Value>,
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
->(props: SelectProps<Option, IsMulti, Group>) {
+>(props: SelectProps<Value, Option, IsMulti, Group>) {
   return (
     <ReactSelect
       classNames={{
@@ -49,7 +53,7 @@ function Select<
       {...props}
       components={{
         IndicatorSeparator: null,
-        Option: DefaultOption,
+        Option: DefaultOption<Value, Option, IsMulti, Group>,
         MultiValueRemove: (props) => {
           const data = props.data as DefaultOptionProps;
           return data.isFixed ? null : (
@@ -61,6 +65,11 @@ function Select<
         DropdownIndicator: () => (
           <div className={styles.indicator}>
             <RiArrowDownSLine size={18} />
+          </div>
+        ),
+        ClearIndicator: (props) => (
+          <div {...props.innerProps} className={styles.clearIndicator}>
+            <RiCloseCircleLine size={16} />
           </div>
         ),
         ...props.components,

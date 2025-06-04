@@ -13,18 +13,18 @@ export type HomePageKPI = {
 export type Meeting = {
   id: number;
   name: string;
-  startTime: string;
-  endTime: string;
+  start_time: string;
+  end_time: string;
   date: string;
   members: Member[];
   organizer: Member;
-  agendaStatus: 'none' | 'requested';
+  is_organizer: boolean;
+  invitation_sent: boolean;
 };
 
 export type HomePageMeetings = {
   meetings: Meeting[];
-  noAgendaPercent: number;
-  noMeetings: boolean;
+  count_all_events: number;
 };
 
 export type TimeSlotData = {
@@ -79,7 +79,7 @@ export const homeService = {
   getKPI: (): Promise<HomePageKPI[]> => {
     return apiClient
       .get('/home/kpi')
-      .then(({ data }) => data)
+      .then(({ data }) => data.data)
       .catch(homeService._handleErrors);
   },
 

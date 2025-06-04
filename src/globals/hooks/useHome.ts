@@ -1,18 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Meeting, TimeSlot } from 'globals/services/homeService';
 import { homeService } from 'globals/services/homeService';
 import { agendaService } from 'globals/services/agendaService';
-import { generateTimeSlots } from 'globals/services/mockHomeData';
-import { generateMeetings } from 'globals/services/mockHomeData';
-
-type MeetingsResponse = {
-  meetings: Meeting[];
-  timeSlots: TimeSlot[];
-};
-
-const mockMeetings: Meeting[] = generateMeetings(2, 3);
-
-const mockTimeSlots: TimeSlot[] = generateTimeSlots(3);
 
 const HOME_QUERY_KEY = 'home';
 
@@ -21,15 +9,6 @@ export const HOME_QUERY_KEYS = {
   timeSlots: [HOME_QUERY_KEY, 'homeTimeSlots'],
   meetings: [HOME_QUERY_KEY, 'homeMeetings'],
 } as const;
-
-const fetchHomeData = async (): Promise<MeetingsResponse> => {
-  await new Promise((resolve) => setTimeout(resolve, 500));
-
-  return {
-    meetings: mockMeetings,
-    timeSlots: mockTimeSlots,
-  };
-};
 
 export const useHome = () => {
   const queryClient = useQueryClient();
@@ -60,12 +39,7 @@ export const useHome = () => {
 
   const meetingsQuery = useQuery({
     queryKey: HOME_QUERY_KEYS.meetings,
-    queryFn: () =>
-      fetchHomeData().then((res) => ({
-        meetings: res.meetings,
-        noAgendaPercent: Math.random() * 100,
-        noMeetings: false,
-      })),
+    queryFn: () => agendaService.getMeetingsWithoutAgenda(),
   });
 
   const addAgendaQuery = useMutation({

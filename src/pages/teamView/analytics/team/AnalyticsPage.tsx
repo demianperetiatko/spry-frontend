@@ -1,6 +1,7 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Select, Button, type SelectOptionProps } from 'components/forms';
-import { DatePicker, Tooltip } from 'components';
+import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
+import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link } from 'react-router-dom';
 import {
@@ -13,36 +14,39 @@ import {
   useTeamProductivity,
 } from 'globals/hooks/useTeamChart';
 import { ProductivityChart } from '../productivity/ProductivityChart/ProductivityChart';
-import { KPICard } from '../KPICard/KPICard';
 import {
-  PeriodType,
   TeamInsightType,
   TeamInsightAttendees,
   TeamInsightOrganizers,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
+  TeamProductivityParams,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
-import { PageContainer, PageHeader } from 'components';
 import { TeamInsights } from './TeamInsights/TeamInsights';
-import { periodOptions } from '../charts/chartHelpers';
+import { PeriodOption, periodOptions } from '../charts/chartHelpers';
 import {
   ToastConfig,
   useUpdatingToastSequentially,
 } from 'globals/hooks/useUpdatingToastSequentially';
 import {
+  DateRangeOption,
   dateRangeOptions,
   formatDate,
   getDateParams,
 } from '../dateRangeHelpers';
 
 import styles from './AnalyticsPage.module.scss';
-import kpiStyles from '../KPICard/KPICard.module.scss';
+import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
 import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
 import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
+import { useMembers } from 'globals/hooks/useMembers';
+import { useProfile } from 'globals/hooks';
+import { GroupBase } from 'react-select';
+import { Label } from 'components/forms';
 
 const toastSequence: ToastConfig[] = [
   {
@@ -62,18 +66,53 @@ const toastSequence: ToastConfig[] = [
   },
 ];
 
+type TeamSelectOption = SelectOptionProps<number | null>;
+const entireOrganizationOption: TeamSelectOption = {
+  label: 'Entire Organization',
+  value: null,
+};
+
+type OrgViewTypeOption = SelectOptionProps<TeamProductivityParams['list_type']>;
+const orgViewTypeOptions: OrgViewTypeOption[] = [
+  { label: 'Teams', value: 'teams' },
+  { label: 'Members', value: 'members' },
+];
+
+type ProductivitySortOption = SelectOptionProps<{
+  sort_by: TeamProductivityParams['sort_by'];
+  sort_order: TeamProductivityParams['sort_order'];
+}>;
+const productivitySortOptions: ProductivitySortOption[] = [
+  {
+    label: 'Most deep work',
+    value: { sort_by: 'deep_work', sort_order: 'desc' },
+  },
+  {
+    label: 'Least deep work',
+    value: { sort_by: 'deep_work', sort_order: 'asc' },
+  },
+  {
+    label: 'Most meetings time',
+    value: { sort_by: 'meetings_time', sort_order: 'desc' },
+  },
+  {
+    label: 'Least meetings time',
+    value: { sort_by: 'meetings_time', sort_order: 'asc' },
+  },
+];
+
 const AnalyticsPage = (): JSX.Element => {
-  const [selectedTeam, setSelectedTeam] =
-    useState<SelectOptionProps<number> | null>(null);
-  const [dateRange, setDateRange] = useState<
-    SelectOptionProps<number | string>
-  >(dateRangeOptions[0].options[1]);
+  const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
+    null,
+  );
+  const [dateRange, setDateRange] = useState<DateRangeOption>(
+    dateRangeOptions[0].options[1],
+  );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
-    SelectOptionProps<PeriodType>
-  >(periodOptions[0]);
+  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
+    useState<PeriodOption>(periodOptions[0]);
 
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
   const [sortConfig, setSortConfig] = useState<{
@@ -82,7 +121,7 @@ const AnalyticsPage = (): JSX.Element => {
       | KeyPath<TeamInsightOrganizers>
       | KeyPath<TeamInsightCollaboration>
       | KeyPath<TeamInsightRecurringMeetings>;
-    direction: SortDirection;
+    direction: Exclude<SortDirection, null>;
   }>({
     key: 'time',
     direction: 'desc',
@@ -91,6 +130,20 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { teamsListQuery } = useTeamsList();
   const { data: teamsList = [] } = teamsListQuery;
+
+  const { membersList } = useMembers();
+  const { data: members } = membersList;
+
+  const { profile } = useProfile();
+
+  const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption>(
+    orgViewTypeOptions[1],
+  );
+
+  const [productivitySortBy, setProductivitySortBy] = useState<{
+    sort_by: TeamProductivityParams['sort_by'];
+    sort_order: TeamProductivityParams['sort_order'];
+  }>({ sort_by: 'deep_work', sort_order: 'desc' });
 
   useEffect(() => {
     if (teamsList[0] && !selectedTeam) {
@@ -102,11 +155,45 @@ const AnalyticsPage = (): JSX.Element => {
   }, [teamsList, selectedTeam]);
 
   const teamOptions = useMemo(() => {
-    return teamsList.map((team) => ({
-      label: team.name,
-      value: team.id,
+    const currentMember = members.find((member) => member.id === profile?.id);
+    const yourTeams = currentMember?.teams.map((team) => ({
+      label: team.team_name,
+      value: team.team_id,
     }));
-  }, [teamsList]);
+
+    const otherTeams = teamsList
+      .filter(
+        (team) => !yourTeams?.some((yourTeam) => yourTeam.value === team.id),
+      )
+      .map((team) => ({
+        label: team.name,
+        value: team.id,
+      }));
+
+    const groupedOptions = [
+      {
+        options: [entireOrganizationOption],
+      },
+      ...(!!yourTeams?.length
+        ? [
+            {
+              label: 'Your teams',
+              options: yourTeams,
+            },
+          ]
+        : []),
+      ...(!!otherTeams.length
+        ? [
+            {
+              label: 'Other teams',
+              options: otherTeams,
+            },
+          ]
+        : []),
+    ];
+
+    return groupedOptions;
+  }, [members, profile?.id, teamsList]);
 
   const dateParams = useMemo(() => {
     return getDateParams(dateRange, startDate, endDate);
@@ -125,6 +212,9 @@ const AnalyticsPage = (): JSX.Element => {
 
   const teamProductivityQuery = useTeamProductivity({
     team_id: selectedTeam?.value,
+    list_type: orgViewType.value,
+    sort_by: productivitySortBy.sort_by,
+    sort_order: productivitySortBy.sort_order,
     ...dateParams,
   });
 
@@ -142,7 +232,7 @@ const AnalyticsPage = (): JSX.Element => {
     team_id: selectedTeam?.value,
     type: insightType,
     sort_by: sortConfig.key,
-    sort_order: sortConfig.direction || 'desc',
+    sort_order: sortConfig.direction,
     ...dateParams,
   });
 
@@ -174,22 +264,28 @@ const AnalyticsPage = (): JSX.Element => {
     }
   }, [isFetching, showToasts]);
 
-  const handleTeamChange = (newTeam: SelectOptionProps<number> | null) => {
-    setSelectedTeam(newTeam);
-  };
-
-  const handleDateRangeChange = (
-    newDateRange: SelectOptionProps<number | string>,
-  ) => {
-    if (newDateRange.value === 'custom') {
-      setShowDatePicker(true);
-      return;
+  const handleTeamChange = useCallback((newTeam: TeamSelectOption | null) => {
+    if (newTeam === null) {
+      setSelectedTeam(entireOrganizationOption);
+    } else {
+      setSelectedTeam(newTeam);
     }
+  }, []);
 
-    setDateRange(newDateRange);
-  };
+  const handleDateRangeChange = useCallback(
+    (newDateRange: DateRangeOption | null) => {
+      if (!newDateRange) return;
 
-  const handleCustomDateApply = (start: Date, end: Date) => {
+      if (newDateRange.value === 'custom') {
+        setShowDatePicker(true);
+        return;
+      }
+      setDateRange(newDateRange);
+    },
+    [],
+  );
+
+  const handleCustomDateApply = useCallback((start: Date, end: Date) => {
     setStartDate(start);
     setEndDate(end);
     setShowDatePicker(false);
@@ -197,7 +293,8 @@ const AnalyticsPage = (): JSX.Element => {
       label: `${formatDate(start)} - ${formatDate(end)}`,
       value: 'custom',
     });
-  };
+  }, []);
+
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
   const handleRefresh = () => {
@@ -205,9 +302,26 @@ const AnalyticsPage = (): JSX.Element => {
     refreshAllTeamCharts();
   };
 
+  const handleOrgViewTypeChange = useCallback(
+    (newValue: OrgViewTypeOption | null) => {
+      if (newValue) {
+        setOrgViewType(newValue);
+      }
+    },
+    [],
+  );
+
+  const handleProductivitySortChange = useCallback(
+    (newValue: ProductivitySortOption | null) => {
+      if (newValue) {
+        setProductivitySortBy(newValue.value);
+      }
+    },
+    [],
+  );
+
   const handleTypeChange = (type: TeamInsightType) => {
     setInsightType(type);
-    // Set default sort key based on insight type
     switch (type) {
       case 'attendees':
         setSortConfig({ key: 'time', direction: 'desc' });
@@ -269,7 +383,7 @@ const AnalyticsPage = (): JSX.Element => {
       <PageContainer className={styles.pageContainer}>
         <div className={styles.filterRow}>
           <div className={styles.teamSelect}>
-            <Select
+            <Select<number | null>
               options={teamOptions}
               value={selectedTeam}
               onChange={handleTeamChange}
@@ -277,6 +391,12 @@ const AnalyticsPage = (): JSX.Element => {
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}
+              isClearable
+              formatGroupLabel={(group: GroupBase<TeamSelectOption>) =>
+                group.label && (
+                  <div className={styles.groupLabel}>{group.label}</div>
+                )
+              }
             />
           </div>
           <div className={styles.datePickerSelect}>
@@ -334,7 +454,7 @@ const AnalyticsPage = (): JSX.Element => {
                         value={kpi.value}
                         change={kpi.change}
                         isLoading={false}
-                        isTreatedAsPositive={kpi.positive}
+                        isPositive={kpi.positive}
                       />
                     ))}
             </div>
@@ -434,8 +554,52 @@ const AnalyticsPage = (): JSX.Element => {
             </div>
             <div className={styles.mainChart}>
               <ProductivityChart
-                data={teamProductivityQuery.data}
-                isLoading={teamProductivityQuery.isPending}
+                productivity={teamProductivityQuery.data?.productivity}
+                changePercentage={teamProductivityQuery.data?.change_percentage}
+                distribution={teamProductivityQuery.data?.data}
+                actions={
+                  <div className={styles.productivityActions}>
+                    {selectedTeam?.value === null && (
+                      <div className={styles.productivityActionsSelect}>
+                        <Label text="List:" size="large" />
+                        <Select<TeamProductivityParams['list_type']>
+                          options={orgViewTypeOptions}
+                          value={orgViewType}
+                          onChange={handleOrgViewTypeChange}
+                          menuPlacement="bottom"
+                          menuPosition="fixed"
+                          isSearchable={false}
+                          styles={{
+                            control: (base) => ({
+                              ...base,
+                              minWidth: '140px',
+                            }),
+                          }}
+                        />
+                      </div>
+                    )}
+                    <div className={styles.productivityActionsSelect}>
+                      <Label text="Sort by:" size="large" />
+                      <Select<{
+                        sort_by: TeamProductivityParams['sort_by'];
+                        sort_order: TeamProductivityParams['sort_order'];
+                      }>
+                        options={productivitySortOptions}
+                        value={productivitySortOptions.find(
+                          (option) =>
+                            option.value.sort_by ===
+                              productivitySortBy.sort_by &&
+                            option.value.sort_order ===
+                              productivitySortBy.sort_order,
+                        )}
+                        onChange={handleProductivitySortChange}
+                        menuPlacement="bottom"
+                        menuPosition="fixed"
+                        isSearchable={false}
+                      />
+                    </div>
+                  </div>
+                }
               />
             </div>
             <TeamInsights

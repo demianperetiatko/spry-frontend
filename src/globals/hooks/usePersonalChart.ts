@@ -1,5 +1,4 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { mockPersonalProductivityData } from 'globals/services/mockProductivityData';
 import { personalChartService } from 'globals/services/personalChartService';
 import {
   PersonalAnalyticsInsightsParams,
@@ -134,7 +133,7 @@ export const usePersonalProductivity = (params: PersonalAnalyticsParams) => {
 
   return useQuery({
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalProductivity, params],
-    queryFn: () => mockPersonalProductivityData,
+    queryFn: () => personalChartService.getPersonalProductivity(params),
     enabled: isParamsValid,
   });
 };

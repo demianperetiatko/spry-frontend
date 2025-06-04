@@ -17,7 +17,7 @@ export const MeetingMembersTooltip = ({
           .slice(0, MAX_MEMBERS_TO_SHOW_IN_TOOLTIP)
           .map((tooltipMember) => (
             <div key={tooltipMember.id} className={styles.avatarTooltipName}>
-              {tooltipMember.name}
+              {tooltipMember.name || tooltipMember.email}
             </div>
           ))}
         <div className={styles.avatarTooltipName}>
@@ -31,7 +31,7 @@ export const MeetingMembersTooltip = ({
     <div className={styles.avatarTooltipNames}>
       {tooltipMembers.map((member) => (
         <div key={member.id} className={styles.avatarTooltipName}>
-          {member.name}
+          {member.name || member.email}
         </div>
       ))}
     </div>

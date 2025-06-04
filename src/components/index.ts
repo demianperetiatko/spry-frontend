@@ -22,3 +22,5 @@ export { ChartLegend } from './ChartLegend/ChartLegend';
 export { default as DatePicker } from './DatePicker/DatePicker';
 
 export { default as TrendValue } from './TrendValue/TrendValue';
+
+export { default as Pill } from './Pill/Pill';
