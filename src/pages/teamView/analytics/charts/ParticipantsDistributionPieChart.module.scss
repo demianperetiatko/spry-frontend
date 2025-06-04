@@ -3,22 +3,20 @@
   display: flex;
   align-items: center;
   justify-content: start;
-  height: 154px;
+  gap: 16px;
+  padding: 16px;
+  padding-top: 10px;
 }
 
 .pieContainer {
-  flex: 1;
-  height: 124px;
-  width: 124px;
+  width: 100%;
   max-width: 124px;
-}
-
-.legendContainer {
-  margin-left: 20px;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .legend {
-  margin: 24px 16px;
+  padding: 22px 0;
   flex-direction: column;
   align-items: start;
   gap: 12px;

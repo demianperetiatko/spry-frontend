@@ -64,5 +64,9 @@
   .productivityChart,
   .insights {
     flex: 1;
+
+    > div {
+      height: 100%;
+    }
   }
 }
