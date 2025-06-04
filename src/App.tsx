@@ -71,7 +71,7 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Navigate to="team-view" replace />,
+            element: <Navigate to="home" replace />,
           },
           {
             path: 'home',
