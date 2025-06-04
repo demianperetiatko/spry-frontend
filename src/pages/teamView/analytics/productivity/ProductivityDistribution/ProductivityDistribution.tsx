@@ -26,6 +26,7 @@ const chartColors = {
   transition_time: '#e9975e',
   buffers: '#299d90',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
+  stroke: '#ffffff',
 };
 
 type ProductivityDistributionProps = {
@@ -128,7 +129,6 @@ const ProductivityDistributionComponent = ({
           layout="vertical"
           margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
           barSize={16}
-          barGap={2}
         >
           <CartesianGrid
             horizontal
@@ -153,24 +153,32 @@ const ProductivityDistributionComponent = ({
             stackId="a"
             fill={chartColors.meetings_time}
             radius={[2, 0, 0, 2]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="deepWork"
             stackId="a"
             fill={chartColors.deep_work}
             radius={[0, 0, 0, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="transitionTime"
             stackId="a"
             fill={chartColors.transition_time}
             radius={[0, 0, 0, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
           <Bar
             dataKey="buffers"
             stackId="a"
             fill={chartColors.buffers}
             radius={[0, 2, 2, 0]}
+            stroke={chartColors.stroke}
+            strokeWidth={1}
           />
         </BarChart>
       </ResponsiveContainer>
