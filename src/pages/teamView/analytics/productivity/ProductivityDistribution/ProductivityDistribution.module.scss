@@ -2,18 +2,17 @@
 @use 'styles/typography';
 
 .distributionChartContainer {
-  padding: 32px;
+  padding: 24px 32px;
   height: 100%;
-  max-height: 400px;
-  overflow: hidden;
+  max-height: 264px;
+  overflow-y: auto;
 }
 
 .tickLabel {
   @extend .t-body2;
   color: $color-neutral-60;
   text-align: left;
-  display: flex;
-  align-items: center;
+  display: block;
   margin-right: 40px;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -136,9 +136,7 @@ export const MeetingsByParticipantsPieChart = ({
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className={styles.legendContainer}>
-          <ChartLegend items={legendItems} className={styles.legend} />
-        </div>
+        <ChartLegend items={legendItems} className={styles.legend} />
       </div>
     </ChartCard>
   );

@@ -17,7 +17,6 @@ import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayou
 import OverviewPage from 'pages/teamView/overview/OverviewPage';
 import Insights from 'pages/teamView/Insights';
 
-import AgendaPage from 'pages/agenda/AgendaPage';
 import FeedbackLoop from 'pages/FeedbackLoop';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
@@ -101,10 +100,6 @@ const router = createBrowserRouter([
                 element: <Insights />,
               },
             ],
-          },
-          {
-            path: 'agenda',
-            element: <AgendaPage />,
           },
           {
             path: 'feedback-loop',

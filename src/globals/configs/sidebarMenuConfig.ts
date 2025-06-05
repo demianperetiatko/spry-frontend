@@ -27,13 +27,6 @@ const sidebarMenuConfig: SideBarMenu = [
     path: 'personal-analytics',
   },
   {
-    icon: 'RiFileList2Line',
-    label: 'Agenda',
-    path: 'agenda',
-    separate: true,
-    separatorLabel: 'Meetings Efficiency',
-  },
-  {
     icon: 'RiSettingsLine',
     label: 'Settings',
     path: 'settings',

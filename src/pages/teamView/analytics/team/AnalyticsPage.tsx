@@ -391,10 +391,10 @@ const AnalyticsPage = (): JSX.Element => {
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}
-              isClearable
+              isClearable={selectedTeam?.value !== null}
               formatGroupLabel={(group: GroupBase<TeamSelectOption>) =>
                 group.label && (
-                  <div className={styles.groupLabel}>{group.label}</div>
+                  <div className={styles.selectGroupLabel}>{group.label}</div>
                 )
               }
             />

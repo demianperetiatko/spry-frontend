@@ -20,6 +20,7 @@ import { PersonalProductivityItem } from 'globals/services/personalChartServiceT
 import { capitalizeFromSnakeCase } from 'globals/utils/string';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
+import classNames from 'classnames';
 
 const chartColors = {
   meetings_time: '#264753',
@@ -82,33 +83,34 @@ const ProductivityOverallComponent = ({
   ) => {
     return (
       <div key={`legend-item-${index}`} className={styles.legendItem}>
-        <div className={styles.legendItemContent}>
-          <div className={styles.legendInfo}>
-            <div
-              className={styles.legendDot}
-              style={{ backgroundColor: chartColors[legendItem.title] }}
-            />
-            <div className={styles.legendName}>
-              {capitalizeFromSnakeCase(legendItem.title)}
-            </div>
-          </div>
-
-          <div className={styles.legendData}>
-            <div className={styles.legendValue}>{legendItem.value}%</div>
-            <TrendValue
-              change={`${legendItem.positive ? '+' : '-'}${legendItem.change}%`}
-              isPositive={true}
-              arrowSize={16}
-            />
+        <div className={styles.legendInfo}>
+          <div
+            className={styles.legendDot}
+            style={{ backgroundColor: chartColors[legendItem.title] }}
+          />
+          <div className={styles.legendName}>
+            {capitalizeFromSnakeCase(legendItem.title)}
           </div>
         </div>
-        <div className={styles.legendDivider} />
+
+        <div className={styles.legendData}>
+          <div className={styles.legendValue}>{legendItem.value}%</div>
+          <TrendValue
+            change={`${legendItem.positive ? '+' : '-'}${legendItem.change}%`}
+            isPositive={true}
+            arrowSize={16}
+          />
+        </div>
       </div>
     );
   };
 
   const chartContent = (
-    <div className={styles.overallChartContainer}>
+    <div
+      className={classNames(styles.overallChartContainer, {
+        [styles.withTitle]: title !== null,
+      })}
+    >
       <div className={styles.pieChart}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
