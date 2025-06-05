@@ -53,9 +53,40 @@ const ProductivityDistributionComponent = ({
     };
   });
 
+  const chartSettings = {
+    barSize: 16,
+    barCategoryGap: 16,
+    margins: { top: 0, right: 0, bottom: 0, left: 0 },
+    labelSettings: {
+      symbolSize: 8,
+      margin: { right: 40 },
+      maxWidth: 160,
+    },
+  };
+  const itemCount = data?.length ?? 0;
+
+  const maxNameLength =
+    data?.reduce((max, item) => {
+      return Math.max(max, item.name?.length ?? 0);
+    }, 0) ?? 0;
+
+  const labelWidth =
+    maxNameLength * chartSettings.labelSettings.symbolSize +
+    chartSettings.labelSettings.margin.right;
+
+  const calculatedHeight =
+    itemCount * (chartSettings.barSize + chartSettings.barCategoryGap) +
+    chartSettings.margins.top +
+    chartSettings.margins.bottom;
+
   const renderCustomAxisTick = ({ x, y, payload }: any) => {
     return (
-      <foreignObject x={x - 200} y={y - 10} width={200} height={20}>
+      <foreignObject
+        x={x - labelWidth + 8}
+        y={y - 10}
+        width={labelWidth}
+        height={20}
+      >
         <div className={styles.tickLabel}>{payload.value}</div>
       </foreignObject>
     );
@@ -123,24 +154,20 @@ const ProductivityDistributionComponent = ({
 
   return (
     <div className={styles.distributionChartContainer}>
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={calculatedHeight}>
         <BarChart
           data={data}
           layout="vertical"
-          margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
-          barSize={16}
+          barSize={chartSettings.barSize}
+          barCategoryGap={chartSettings.barCategoryGap}
+          margin={chartSettings.margins}
         >
-          <CartesianGrid
-            horizontal
-            strokeDasharray="3 3"
-            stroke="transparent"
-          />
-          <XAxis type="number" hide axisLine={false} tickLine={false} />
+          <XAxis type="number" hide />
           <YAxis
             dataKey="name"
             type="category"
             tick={renderCustomAxisTick}
-            width={200}
+            width={labelWidth}
             axisLine={false}
             tickLine={false}
           />
