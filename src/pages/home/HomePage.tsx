@@ -189,7 +189,7 @@ const HomePage = () => {
     return `available for deep work ${
       !!thisWeekSlots.length ? 'this week' : 'next week'
     }.`;
-  }, [periods, timeSlotsQuery.data]);
+  }, [timeSlotsQuery.data]);
 
   const displayTimeSlots = useMemo(() => {
     if (!timeSlotsQuery.data?.length) return [];
@@ -213,7 +213,7 @@ const HomePage = () => {
     });
 
     return nextWeekSlots;
-  }, [periods, timeSlotsQuery.data]);
+  }, [timeSlotsQuery.data]);
 
   return (
     <>
