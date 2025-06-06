@@ -53,8 +53,8 @@ const ProductivityDistributionComponent = ({
   });
 
   const chartSettings = {
-    barSize: 16,
-    barCategoryGap: 16,
+    barSize: 18,
+    barCategoryGap: 18,
     margins: { top: 0, right: 0, bottom: 0, left: 0 },
     labelSettings: {
       symbolSize: 8,
