@@ -67,8 +67,7 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
         </div>
         {parsedEmails.length === 0 ? (
           <p className={classNames(styles.text, styles.helperText, 't-body2')}>
-            [Additional hint: describe how to add users by bulk or emails with a
-            comma]
+            Hint: enter emails, separated by commas or paste a list.
           </p>
         ) : (
           <div className={styles.emailsList}>

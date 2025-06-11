@@ -255,9 +255,8 @@ const MeetingsCostsPage = () => {
       <PageContainer>
         <div className={styles.text}>
           <p>
-            [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-            eni...]
+            Enable cost tracking, set rates per member or average, choose
+            currency and time unit, and control visibility.
           </p>
         </div>
         <div className={styles.formContainer}>

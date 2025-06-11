@@ -30,11 +30,7 @@ const InviteMembersStep = () => {
     <>
       <div className={styles.mainContainer}>
         <h2>Invite members</h2>
-        <p className={classNames(styles.text, 't-body2')}>
-          [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua.]
-        </p>
-        <div style={{ marginTop: '32px' }}>
+        <div>
           <InviteMembersForm
             onEmailsChange={(valid, emails) => {
               setIsEmailsValid(valid);
