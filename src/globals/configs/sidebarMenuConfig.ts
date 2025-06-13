@@ -33,17 +33,12 @@ const sidebarMenuConfig: SideBarMenu = [
     subMenu: [
       { label: 'Members', path: 'members' },
       { label: 'Teams', path: 'teams' },
-      { label: 'Departments', path: 'departments' },
       {
         label: 'Meetings costs',
         path: 'meetings-costs',
         allowedProfileTypes: [PROFILE_TYPES.owner],
       },
-      { label: 'Profile', path: 'profile', separate: true },
-      { label: 'Notifications', path: 'notifications' },
-      { label: 'Billing', path: 'billing' },
-      { label: 'Plans', path: 'plans' },
-      { label: 'Integrations', path: 'integrations' },
+      { label: 'Profile', path: 'profile' },
     ],
   },
 ];
