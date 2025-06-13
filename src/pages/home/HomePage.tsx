@@ -329,7 +329,7 @@ const HomePage = () => {
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
               <h3>Agenda Readiness</h3>
-              {!timeSlotsQuery.isFetching && renderAgendaPill()}
+              {!meetingsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"
                 color="default"

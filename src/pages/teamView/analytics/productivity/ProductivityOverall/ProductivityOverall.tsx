@@ -17,7 +17,6 @@ import {
 } from '../../charts/ChartTooltip/ChartTooltip';
 import { OrganizationProductivityItem } from 'globals/services/teamChartServiceTypes';
 import { PersonalProductivityItem } from 'globals/services/personalChartServiceTypes';
-import { capitalizeFromSnakeCase } from 'globals/utils/string';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
@@ -32,13 +31,11 @@ const chartColors = {
 
 type ProductivityOverallProps = {
   productivity?: (OrganizationProductivityItem | PersonalProductivityItem)[];
-  changePercentage?: number;
   title?: React.ReactNode;
 };
 
 const ProductivityOverallComponent = ({
   productivity,
-  changePercentage,
   title = 'Productivity',
 }: ProductivityOverallProps) => {
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
@@ -63,14 +60,14 @@ const ProductivityOverallComponent = ({
     const mappedPayload =
       props.payload?.map((item: ChartTooltipPayload) => {
         const productivityItem = productivity?.find(
-          (productivityItem) => productivityItem.title === item.name,
+          (productivityItem) => productivityItem.key === item.name,
         );
         return {
           value: item.value,
           dataKey: item.dataKey,
-          formatter: item.formatter,
-          color: chartColors[productivityItem?.title || ''],
-          name: capitalizeFromSnakeCase(productivityItem?.title || ''),
+          formatter: (value: number) => `${value}%`,
+          color: chartColors[productivityItem?.key || ''],
+          name: productivityItem?.title || '',
         };
       }) || [];
 
@@ -86,17 +83,15 @@ const ProductivityOverallComponent = ({
         <div className={styles.legendInfo}>
           <div
             className={styles.legendDot}
-            style={{ backgroundColor: chartColors[legendItem.title] }}
+            style={{ backgroundColor: chartColors[legendItem.key] }}
           />
-          <div className={styles.legendName}>
-            {capitalizeFromSnakeCase(legendItem.title)}
-          </div>
+          <div className={styles.legendName}>{legendItem.title}</div>
         </div>
 
         <div className={styles.legendData}>
-          <div className={styles.legendValue}>{legendItem.value}%</div>
+          <div className={styles.legendValue}>{legendItem.value}</div>
           <TrendValue
-            change={`${legendItem.positive ? '+' : '-'}${legendItem.change}%`}
+            change={legendItem.change}
             isPositive={true}
             arrowSize={16}
             className={styles.trendValue}
@@ -105,6 +100,8 @@ const ProductivityOverallComponent = ({
       </div>
     );
   };
+
+  const deepWorkItem = productivity?.find((item) => item.key === 'deep_work');
 
   const chartContent = (
     <div
@@ -122,7 +119,7 @@ const ProductivityOverallComponent = ({
               innerRadius={45}
               outerRadius={80}
               dataKey="value"
-              nameKey="title"
+              nameKey="key"
               startAngle={90}
               endAngle={-270}
               activeIndex={activeIndex}
@@ -154,7 +151,7 @@ const ProductivityOverallComponent = ({
               )}
             >
               {productivity?.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={chartColors[entry.title]} />
+                <Cell key={`cell-${index}`} fill={chartColors[entry.key]} />
               ))}
             </Pie>
             <Tooltip
@@ -179,10 +176,10 @@ const ProductivityOverallComponent = ({
         title={
           <div className={styles.headerContainer}>
             <span>{title}</span>
-            {changePercentage != null && (
+            {deepWorkItem && (
               <Pill
-                label={`${changePercentage > 0 ? '+' : ''}${changePercentage}% of Deep work this period`}
-                color={changePercentage > 0 ? 'success' : 'error'}
+                label={`${deepWorkItem?.positive ? '+' : ''}${deepWorkItem?.change || 0} of Deep work this period`}
+                color={deepWorkItem?.positive ? 'success' : 'error'}
               />
             )}
           </div>
