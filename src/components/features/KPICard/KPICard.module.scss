@@ -9,6 +9,9 @@
   flex: 1;
   min-height: 88px;
   border: 1px solid $color-neutral-30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 
   &.kpiCardMoreKPI {
     width: 457px;

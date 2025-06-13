@@ -35,13 +35,9 @@
 
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(224px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
   gap: 18px;
   margin-bottom: 24px;
-
-  .kpiCard {
-    min-width: 224px;
-  }
 }
 
 .mainChart {
