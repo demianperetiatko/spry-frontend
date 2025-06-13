@@ -387,13 +387,17 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 </div>
               </div>
               <div className={styles.smallChart}>
-                <MeetingsByParticipantsPieChart
+                <MeetingsByParticipantsPieChart<
+                  'inside_team' | 'cross_team' | 'external'
+                >
                   data={(personalMeetingsByParticipantsQuery.data as any) || []}
                   title="Meetings by Participants"
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionPieChart
+                <ParticipantsDistributionPieChart<
+                  'one_to_one' | 'three_to_five' | 'more_than_five'
+                >
                   data={
                     (personalParticipantsDistributionQuery.data as any) || []
                   }

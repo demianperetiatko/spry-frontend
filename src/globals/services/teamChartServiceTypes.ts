@@ -52,13 +52,19 @@ export type TeamTimeRatio = {
 };
 
 export type TeamParticipantDistribution = {
-  date: string;
-  [key: string]: string | number;
+  data: Array<{
+    key: 'one_to_one' | 'three_to_five' | 'more_than_five';
+    title: string;
+    value: number;
+  }>;
 };
 
 export type TeamMeetingsByParticipants = {
-  date: string;
-  [key: string]: string | number;
+  data: Array<{
+    key: 'inside_team' | 'cross_team' | 'external';
+    title: string;
+    value: number;
+  }>;
 };
 
 type TeamMember = {

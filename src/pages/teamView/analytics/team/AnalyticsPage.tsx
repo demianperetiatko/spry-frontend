@@ -540,13 +540,17 @@ const AnalyticsPage = (): JSX.Element => {
                 </div>
               </div>
               <div className={styles.smallChart}>
-                <MeetingsByParticipantsPieChart
+                <MeetingsByParticipantsPieChart<
+                  'inside_team' | 'cross_team' | 'external'
+                >
                   data={(teamMeetingsByParticipantsQuery.data as any) || []}
                   title="Meetings by Participants"
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionPieChart
+                <ParticipantsDistributionPieChart<
+                  'one_to_one' | 'three_to_five' | 'more_than_five'
+                >
                   data={(teamParticipantsDistributionQuery.data as any) || []}
                   title="Meetings Distribution"
                 />
