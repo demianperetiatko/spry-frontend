@@ -38,6 +38,7 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
+import classNames from 'classnames';
 const toastSequence: ToastConfig[] = [
   {
     text: 'Refreshing data... This may take a few seconds.',
@@ -361,7 +362,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             </div>
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
-                <div className={styles.kpiGrid}>
+                <div
+                  className={classNames(
+                    styles.kpiGrid,
+                    styles.additionalKpiGrid,
+                  )}
+                >
                   {personalKpiQuery.isFetching
                     ? Array(2)
                         .fill(0)
