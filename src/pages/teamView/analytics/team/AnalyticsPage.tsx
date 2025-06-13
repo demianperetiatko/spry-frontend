@@ -104,7 +104,7 @@ const productivitySortOptions: ProductivitySortOption[] = [
 
 const AnalyticsPage = (): JSX.Element => {
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
-    null,
+    entireOrganizationOption,
   );
   const [dateRange, setDateRange] = useState<DateRangeOption>(
     dateRangeOptions[0].options[1],
