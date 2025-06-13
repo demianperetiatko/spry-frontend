@@ -6,6 +6,12 @@
     width: 100%;
     font-size: 14px;
     max-width: 640px;
+
+    &--updating {
+      width: auto;
+      max-width: none;
+      min-width: 300px;
+    }
   }
 
   .Toastify__toast {
