@@ -99,6 +99,7 @@ const ProductivityOverallComponent = ({
             change={`${legendItem.positive ? '+' : '-'}${legendItem.change}%`}
             isPositive={true}
             arrowSize={16}
+            className={styles.trendValue}
           />
         </div>
       </div>

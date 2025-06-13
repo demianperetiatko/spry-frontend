@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/forms';
 import { toast } from 'react-toastify';
 import styles from './OnboardingStep.module.scss';
-import classNames from 'classnames';
 import { useMembers } from 'globals/hooks/useMembers';
 import { InviteMembersForm } from 'components/features';
 
