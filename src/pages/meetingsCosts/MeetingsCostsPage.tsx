@@ -253,182 +253,190 @@ const MeetingsCostsPage = () => {
     <>
       <PageHeader title="Meetings costs" />
       <PageContainer>
-        <div className={styles.text}>
-          <p>
-            Enable cost tracking, set rates per member or average, choose
-            currency and time unit, and control visibility.
-          </p>
-        </div>
-        <div className={styles.formContainer}>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <Controller
-              name="cost_is_active"
-              control={control}
-              render={({ field }) => (
-                <Toggle
-                  label="Enable meeting costs"
-                  className={styles.enableMeetingCosts}
-                  direction="left"
-                  checked={field.value}
-                  onChange={handleCostIsActiveChange}
-                />
+        <div className={styles.container}>
+          <div className={styles.text}>
+            <p>
+              Enable cost tracking, set rates per member or average, choose
+              currency and time unit, and control visibility.
+            </p>
+          </div>
+          <div className={styles.formContainer}>
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <Controller
+                name="cost_is_active"
+                control={control}
+                render={({ field }) => (
+                  <Toggle
+                    label="Enable meeting costs"
+                    className={styles.enableMeetingCosts}
+                    direction="left"
+                    checked={field.value}
+                    onChange={handleCostIsActiveChange}
+                  />
+                )}
+              />
+
+              {isActive && (
+                <>
+                  <div className={styles.formRowNarrow}>
+                    <Controller
+                      name="currency"
+                      control={control}
+                      render={({ field, fieldState: { error } }) => (
+                        <FieldWrapper
+                          label="Currency"
+                          errorMessage={error?.message}
+                          className={styles.inputFieldWrapper}
+                        >
+                          <Select
+                            options={currencyOptions}
+                            value={currencyOptions.find(
+                              (option) => option.value === field.value,
+                            )}
+                            onChange={(option: {
+                              label: string;
+                              value: string;
+                            }) => field.onChange(option?.value)}
+                          />
+                        </FieldWrapper>
+                      )}
+                    />
+                  </div>
+
+                  <div className={styles.formRowNarrow}>
+                    <Controller
+                      name="cost_period"
+                      control={control}
+                      render={({ field, fieldState: { error } }) => (
+                        <FieldWrapper
+                          label="Cost period"
+                          errorMessage={error?.message}
+                          className={styles.inputFieldWrapper}
+                        >
+                          <Select
+                            options={periodOptions}
+                            value={periodOptions.find(
+                              (option) => option.value === field.value,
+                            )}
+                            onChange={handlePeriodChange}
+                          />
+                        </FieldWrapper>
+                      )}
+                    />
+                  </div>
+
+                  <div className={styles.formRow}>
+                    <Controller
+                      name="cost_type"
+                      control={control}
+                      render={({ field }) => (
+                        <RadioButtonGroup
+                          options={costTypeOptions}
+                          className={styles.costTypeRadioButton}
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {costType === 'average' && (
+                    <div className={styles.averageCost}>
+                      <FieldWrapper
+                        label="Amount"
+                        errorMessage={errors.average_cost?.message}
+                      >
+                        <Input
+                          {...register('average_cost', {
+                            required: "This field can't be empty",
+                            setValueAs: (value) => {
+                              return value
+                                ? parseFloat(String(value).replace(',', '.'))
+                                : value;
+                            },
+                            validate: (value: number) => {
+                              if (value < 0)
+                                return 'The amount must be at least 0';
+                              if (!/^\d*\.?\d{0,2}$/.test(String(value)))
+                                return 'Please enter a valid amount';
+                              return true;
+                            },
+                          })}
+                          type="number"
+                          min={0}
+                          value={watch('average_cost')?.toString()}
+                          placeholder="Enter"
+                          prefix={
+                            <span className={styles.costPrefix}>
+                              {getCurrencySign(currency)}
+                            </span>
+                          }
+                        />
+                      </FieldWrapper>
+                    </div>
+                  )}
+
+                  <div className={styles.formRow}>
+                    <Controller
+                      name="cost_visibility"
+                      control={control}
+                      render={({ field, fieldState: { error } }) => (
+                        <FieldWrapper
+                          errorMessage={error?.message}
+                          label={
+                            <div className={styles.visibilityLabel}>
+                              Visibility
+                              <Tooltip
+                                overlay="Select who can view the Meetings costs"
+                                placement="top"
+                                rootClassName={styles.visibilityTooltip}
+                              >
+                                <div style={{ display: 'flex' }}>
+                                  <RiInformationLine
+                                    className={styles.visibilityLabelIcon}
+                                  />
+                                </div>
+                              </Tooltip>
+                            </div>
+                          }
+                          className={styles.inputFieldWrapper}
+                        >
+                          <Select
+                            options={visibilityOptions}
+                            value={visibilityOptions.find(
+                              (option) => option.value === field.value,
+                            )}
+                            onChange={(option: {
+                              label: string;
+                              value: string;
+                            }) => field.onChange(option?.value)}
+                          />
+                        </FieldWrapper>
+                      )}
+                    />
+                  </div>
+
+                  {isDirty && (
+                    <div className={styles.buttonGroup}>
+                      <Button variant="secondary" onClick={handleCancel}>
+                        Cancel
+                      </Button>
+                      <Button
+                        variant="primary"
+                        onClick={handleSubmit(onSubmit)}
+                      >
+                        Save changes
+                      </Button>
+                    </div>
+                  )}
+                </>
               )}
-            />
-
-            {isActive && (
-              <>
-                <div className={styles.formRowNarrow}>
-                  <Controller
-                    name="currency"
-                    control={control}
-                    render={({ field, fieldState: { error } }) => (
-                      <FieldWrapper
-                        label="Currency"
-                        errorMessage={error?.message}
-                      >
-                        <Select
-                          options={currencyOptions}
-                          value={currencyOptions.find(
-                            (option) => option.value === field.value,
-                          )}
-                          onChange={(option: {
-                            label: string;
-                            value: string;
-                          }) => field.onChange(option?.value)}
-                        />
-                      </FieldWrapper>
-                    )}
-                  />
-                </div>
-
-                <div className={styles.formRowNarrow}>
-                  <Controller
-                    name="cost_period"
-                    control={control}
-                    render={({ field, fieldState: { error } }) => (
-                      <FieldWrapper
-                        label="Cost period"
-                        errorMessage={error?.message}
-                      >
-                        <Select
-                          options={periodOptions}
-                          value={periodOptions.find(
-                            (option) => option.value === field.value,
-                          )}
-                          onChange={handlePeriodChange}
-                        />
-                      </FieldWrapper>
-                    )}
-                  />
-                </div>
-
-                <div className={styles.formRow}>
-                  <Controller
-                    name="cost_type"
-                    control={control}
-                    render={({ field }) => (
-                      <RadioButtonGroup
-                        options={costTypeOptions}
-                        className={styles.costTypeRadioButton}
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                {costType === 'average' && (
-                  <div className={styles.averageCost}>
-                    <FieldWrapper
-                      label="Amount"
-                      errorMessage={errors.average_cost?.message}
-                    >
-                      <Input
-                        {...register('average_cost', {
-                          required: "This field can't be empty",
-                          setValueAs: (value) => {
-                            return value
-                              ? parseFloat(String(value).replace(',', '.'))
-                              : value;
-                          },
-                          validate: (value: number) => {
-                            if (value < 0)
-                              return 'The amount must be at least 0';
-                            if (!/^\d*\.?\d{0,2}$/.test(String(value)))
-                              return 'Please enter a valid amount';
-                            return true;
-                          },
-                        })}
-                        type="number"
-                        min={0}
-                        value={watch('average_cost')?.toString()}
-                        placeholder="Enter"
-                        prefix={
-                          <span className={styles.costPrefix}>
-                            {getCurrencySign(currency)}
-                          </span>
-                        }
-                      />
-                    </FieldWrapper>
-                  </div>
-                )}
-
-                <div className={styles.formRow}>
-                  <Controller
-                    name="cost_visibility"
-                    control={control}
-                    render={({ field, fieldState: { error } }) => (
-                      <FieldWrapper
-                        errorMessage={error?.message}
-                        label={
-                          <div className={styles.visibilityLabel}>
-                            Visibility
-                            <Tooltip
-                              overlay="Select who can view the Meetings costs"
-                              placement="top"
-                              rootClassName={styles.visibilityTooltip}
-                            >
-                              <div style={{ display: 'flex' }}>
-                                <RiInformationLine
-                                  className={styles.visibilityLabelIcon}
-                                />
-                              </div>
-                            </Tooltip>
-                          </div>
-                        }
-                      >
-                        <Select
-                          options={visibilityOptions}
-                          value={visibilityOptions.find(
-                            (option) => option.value === field.value,
-                          )}
-                          onChange={(option: {
-                            label: string;
-                            value: string;
-                          }) => field.onChange(option?.value)}
-                        />
-                      </FieldWrapper>
-                    )}
-                  />
-                </div>
-
-                {isDirty && (
-                  <div className={styles.buttonGroup}>
-                    <Button variant="secondary" onClick={handleCancel}>
-                      Cancel
-                    </Button>
-                    <Button variant="primary" onClick={handleSubmit(onSubmit)}>
-                      Save changes
-                    </Button>
-                  </div>
-                )}
-              </>
-            )}
-          </form>
+            </form>
+          </div>
+          {confirmNavigateDialog}
+          {confirmSubmitDialog}
+          {confirmDeactivateDialog}
         </div>
-        {confirmNavigateDialog}
-        {confirmSubmitDialog}
-        {confirmDeactivateDialog}
       </PageContainer>
     </>
   );

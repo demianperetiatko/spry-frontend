@@ -9,6 +9,7 @@ import {
   PersonalTimeRatio,
   PersonalInsightRecurringMeetings,
   PersonalProductivity,
+  PersonalMeetingsByParticipants,
 } from './personalChartServiceTypes';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { mapPersonalProductivityResponse } from './productivityMapper';
@@ -48,7 +49,7 @@ export const personalChartService = {
 
   getPersonalMeetingsByParticipants: (
     params: PersonalAnalyticsParams,
-  ): Promise<PersonalParticipantDistribution[]> => {
+  ): Promise<PersonalMeetingsByParticipants[]> => {
     return apiClient
       .get('/analytic/personal/meeting/distribution', { params })
       .then(({ data }) => data.data);

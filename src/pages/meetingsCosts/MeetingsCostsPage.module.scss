@@ -1,6 +1,11 @@
 @use 'styles/typography';
 @use 'styles/colors' as *;
 
+.container {
+  width: 648px;
+  margin: 0 auto;
+}
+
 .text {
   margin-bottom: 24px;
   max-width: 560px;
@@ -15,7 +20,7 @@
   flex-direction: column;
   gap: 16px;
 
-  width: 400px;
+  width: 100%;
   padding: 20px;
   border-radius: 8px;
   border: 1px solid $color-neutral-40;
@@ -72,6 +77,10 @@
 
 .visibilityTooltip {
   width: 240px;
+}
+
+.inputFieldWrapper {
+  max-width: 320px;
 }
 
 .formRowNarrow {

@@ -35,9 +35,14 @@
 
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 24px;
   margin-bottom: 24px;
+}
+
+.additionalKpiGrid {
+  grid-template-columns: repeat(1, 1fr);
+  margin-bottom: 0;
 }
 
 .mainChart {
@@ -51,6 +56,7 @@
 .smallChartsRow {
   display: flex;
   gap: 24px;
+  margin-bottom: 24px;
 
   .smallChart {
     flex: 1;

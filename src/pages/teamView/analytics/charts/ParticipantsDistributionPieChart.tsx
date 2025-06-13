@@ -28,33 +28,26 @@ const chartColors = {
   },
 };
 
-const transformDataFormat = (data: {
-  one_to_one: number;
-  three_to_five: number;
-  more_than_five: number;
-}) => {
-  return [
-    { name: '1:1', value: data?.one_to_one },
-    { name: '3-5', value: data?.three_to_five },
-    { name: '>5', value: data?.more_than_five },
-  ];
+type ChartDataItem<T extends string = string> = {
+  key: T;
+  title: string;
+  value: number;
 };
 
-type ParticipantsDistributionPieChartProps = {
-  data: { one_to_one: number; three_to_five: number; more_than_five: number };
+type ParticipantsDistributionPieChartProps<T extends string = string> = {
+  data: ChartDataItem<T>[];
   title?: React.ReactNode;
 };
 
-export const ParticipantsDistributionPieChart = ({
+export const ParticipantsDistributionPieChart = <T extends string = string>({
   data,
   title,
-}: ParticipantsDistributionPieChartProps) => {
-  const chartData = transformDataFormat(data);
+}: ParticipantsDistributionPieChartProps<T>) => {
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
-  const legendItems: ChartLegendItem[] = chartData.map((item, index) => ({
-    label: item.name,
-    color: chartColors.dataColors[index],
+  const legendItems: ChartLegendItem[] = data.map((item, index) => ({
+    label: item.title,
+    color: chartColors.dataColors[index as keyof typeof chartColors.dataColors],
   }));
 
   const onPieEnter = (_, index: number) => {
@@ -72,13 +65,16 @@ export const ParticipantsDistributionPieChart = ({
   ) => {
     const mappedPayload =
       props.payload?.map((item: ChartTooltipPayload) => {
-        const index = chartData.findIndex((data) => data.name === item.name);
+        const index = data.findIndex((d) => d.title === item.name);
         return {
           value: item.value,
           dataKey: item.dataKey,
-          formatter: item.formatter,
-          color: chartColors.dataColors[index],
-          name: chartData[index]?.name,
+          formatter: (value: number) => `${value}%`,
+          color:
+            chartColors.dataColors[
+              index as keyof typeof chartColors.dataColors
+            ],
+          name: data[index]?.title,
         };
       }) || [];
 
@@ -93,13 +89,13 @@ export const ParticipantsDistributionPieChart = ({
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
-                data={chartData}
+                data={data}
                 cx="50%"
                 cy="50%"
                 innerRadius={22}
                 outerRadius={46}
                 dataKey="value"
-                nameKey="name"
+                nameKey="title"
                 startAngle={90}
                 endAngle={-270}
                 activeIndex={activeIndex}
@@ -130,10 +126,14 @@ export const ParticipantsDistributionPieChart = ({
                   />
                 )}
               >
-                {chartData.map((entry, index) => (
+                {data.map((entry, index) => (
                   <Cell
-                    key={`cell-${index}`}
-                    fill={chartColors.dataColors[index]}
+                    key={`cell-${entry.key}`}
+                    fill={
+                      chartColors.dataColors[
+                        index as keyof typeof chartColors.dataColors
+                      ]
+                    }
                   />
                 ))}
               </Pie>

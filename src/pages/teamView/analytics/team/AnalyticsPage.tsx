@@ -47,6 +47,7 @@ import { useMembers } from 'globals/hooks/useMembers';
 import { useProfile } from 'globals/hooks';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
+import classNames from 'classnames';
 
 const toastSequence: ToastConfig[] = [
   {
@@ -514,7 +515,12 @@ const AnalyticsPage = (): JSX.Element => {
 
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
-                <div className={styles.kpiGrid}>
+                <div
+                  className={classNames(
+                    styles.kpiGrid,
+                    styles.additionalKpiGrid,
+                  )}
+                >
                   {teamKpiQuery.isFetching
                     ? Array(2)
                         .fill(0)
@@ -540,13 +546,17 @@ const AnalyticsPage = (): JSX.Element => {
                 </div>
               </div>
               <div className={styles.smallChart}>
-                <MeetingsByParticipantsPieChart
+                <MeetingsByParticipantsPieChart<
+                  'inside_team' | 'cross_team' | 'external'
+                >
                   data={(teamMeetingsByParticipantsQuery.data as any) || []}
                   title="Meetings by Participants"
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionPieChart
+                <ParticipantsDistributionPieChart<
+                  'one_to_one' | 'three_to_five' | 'more_than_five'
+                >
                   data={(teamParticipantsDistributionQuery.data as any) || []}
                   title="Meetings Distribution"
                 />

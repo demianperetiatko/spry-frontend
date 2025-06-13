@@ -38,6 +38,7 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
+import classNames from 'classnames';
 const toastSequence: ToastConfig[] = [
   {
     text: 'Refreshing data... This may take a few seconds.',
@@ -361,7 +362,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             </div>
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
-                <div className={styles.kpiGrid}>
+                <div
+                  className={classNames(
+                    styles.kpiGrid,
+                    styles.additionalKpiGrid,
+                  )}
+                >
                   {personalKpiQuery.isFetching
                     ? Array(2)
                         .fill(0)
@@ -387,13 +393,17 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 </div>
               </div>
               <div className={styles.smallChart}>
-                <MeetingsByParticipantsPieChart
+                <MeetingsByParticipantsPieChart<
+                  'inside_team' | 'cross_team' | 'external'
+                >
                   data={(personalMeetingsByParticipantsQuery.data as any) || []}
                   title="Meetings by Participants"
                 />
               </div>
               <div className={styles.smallChart}>
-                <ParticipantsDistributionPieChart
+                <ParticipantsDistributionPieChart<
+                  'one_to_one' | 'three_to_five' | 'more_than_five'
+                >
                   data={
                     (personalParticipantsDistributionQuery.data as any) || []
                   }

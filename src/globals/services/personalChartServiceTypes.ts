@@ -40,10 +40,19 @@ export type PersonalTimeRatio = {
 };
 
 export type PersonalParticipantDistribution = {
-  date: string;
-  '1:1': number;
-  '3-5': number;
-  '6+': number;
+  data: Array<{
+    key: 'one_to_one' | 'three_to_five' | 'more_than_five';
+    title: string;
+    value: number;
+  }>;
+};
+
+export type PersonalMeetingsByParticipants = {
+  data: Array<{
+    key: 'inside_team' | 'cross_team' | 'external';
+    title: string;
+    value: number;
+  }>;
 };
 
 type Member = {
