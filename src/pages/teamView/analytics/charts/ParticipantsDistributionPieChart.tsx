@@ -20,13 +20,7 @@ import {
 } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import styles from './ParticipantsDistributionPieChart.module.scss';
 
-const chartColors = {
-  dataColors: {
-    0: '#264753',
-    1: '#299d90',
-    2: '#e9c469',
-  },
-};
+const chartColors = ['#264753', '#299d90', '#e9c469'] as const;
 
 type ChartDataItem<T extends string = string> = {
   key: T;
@@ -47,7 +41,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
 
   const legendItems: ChartLegendItem[] = data.map((item, index) => ({
     label: item.title,
-    color: chartColors.dataColors[index as keyof typeof chartColors.dataColors],
+    color: chartColors[index],
   }));
 
   const onPieEnter = (_, index: number) => {
@@ -70,10 +64,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
           value: item.value,
           dataKey: item.dataKey,
           formatter: (value: number) => `${value}%`,
-          color:
-            chartColors.dataColors[
-              index as keyof typeof chartColors.dataColors
-            ],
+          color: chartColors[index],
           name: data[index]?.title,
         };
       }) || [];
@@ -127,14 +118,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
                 )}
               >
                 {data.map((entry, index) => (
-                  <Cell
-                    key={`cell-${entry.key}`}
-                    fill={
-                      chartColors.dataColors[
-                        index as keyof typeof chartColors.dataColors
-                      ]
-                    }
-                  />
+                  <Cell key={`cell-${entry.key}`} fill={chartColors[index]} />
                 ))}
               </Pie>
               <Tooltip content={<ParticipantsDistributionTooltipContent />} />
