@@ -22,7 +22,7 @@ function TrendValue({
 }: TrendValueProps) {
   if (!change) return null;
 
-  const arrow = !isPositive ? (
+  const arrow = change.startsWith('-') ? (
     <RiArrowRightDownLine size={arrowSize} />
   ) : (
     <RiArrowRightUpLine size={arrowSize} />
