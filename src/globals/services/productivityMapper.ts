@@ -19,21 +19,19 @@ export type ProductivityApiResponse = {
     change: number;
     positive: boolean;
   }>;
-  data: Array<
-    Array<{
-      id: string;
-      name?: string;
-      member_profile?: {
-        name: string;
-        email: string;
-        photo_url: string | null;
-      };
-      meetings_time: number;
-      deep_work: number;
-      transition_time: number;
-      buffers: number;
-    }>
-  >;
+  data: Array<{
+    id: string;
+    name?: string;
+    member_profile?: {
+      name: string;
+      email: string;
+      photo_url: string | null;
+    };
+    meetings_time: number;
+    deep_work: number;
+    transition_time: number;
+    buffers: number;
+  }>;
 };
 
 const transformData = (
@@ -45,7 +43,7 @@ const transformData = (
   )[] = [];
 
   if (response.data && response.data.length > 0 && response.data[0]) {
-    const dataArray = response.data[0];
+    const dataArray = response.data;
 
     dataArray.forEach((item) => {
       if (item.member_profile) {
