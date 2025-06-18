@@ -12,11 +12,11 @@ import {
 } from './personalChartServiceTypes';
 
 export type ProductivityApiResponse = {
-  change_percentage: number;
   productivity: Array<{
+    key: keyof DeepWorkKPIs;
     title: string;
     value: number;
-    change: number;
+    change: string;
     positive: boolean;
   }>;
   data: Array<{
@@ -89,7 +89,8 @@ export const mapProductivityResponse = (
 ): OrganizationProductivity => {
   const productivity: OrganizationProductivityItem[] =
     response.productivity.map((item) => ({
-      title: item.title as keyof DeepWorkKPIs,
+      key: item.key as keyof DeepWorkKPIs,
+      title: item.title,
       value: item.value,
       change: item.change,
       positive: item.positive,
@@ -110,7 +111,8 @@ export const mapPersonalProductivityResponse = (
 ): PersonalProductivity => {
   const productivity: PersonalProductivityItem[] = response.productivity.map(
     (item) => ({
-      title: item.title as keyof DeepWorkKPIs,
+      key: item.key as keyof DeepWorkKPIs,
+      title: item.title,
       value: item.value,
       change: item.change,
       positive: item.positive,

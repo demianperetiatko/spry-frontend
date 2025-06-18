@@ -97,9 +97,10 @@ export type PersonalPeriodType = 'daily' | 'weekly' | 'monthly';
 export type PersonalInsightType = 'collaboration' | 'recurring_meetings';
 
 export type PersonalProductivityItem = {
-  title: keyof DeepWorkKPIs;
+  key: keyof DeepWorkKPIs;
+  title: string;
   value: number;
-  change: number;
+  change: string;
   positive: boolean;
 };
 

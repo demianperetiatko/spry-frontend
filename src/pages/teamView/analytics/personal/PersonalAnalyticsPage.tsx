@@ -415,9 +415,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               <div className={styles.productivityChart}>
                 <ProductivityOverall
                   productivity={personalProductivityQuery.data?.productivity}
-                  changePercentage={
-                    personalProductivityQuery.data?.change_percentage
-                  }
                 />
               </div>
               <div className={styles.insights}>
