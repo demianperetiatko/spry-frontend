@@ -182,7 +182,6 @@ export type OrganizationProductivityItem = {
 };
 
 export type OrganizationProductivity = {
-  change_percentage: number;
   productivity: OrganizationProductivityItem[];
   data?: (OrganizationMemberProductivity | OrganizationTeamProductivity)[];
 };

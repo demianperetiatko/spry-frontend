@@ -105,6 +105,5 @@ export type PersonalProductivityItem = {
 };
 
 export type PersonalProductivity = {
-  change_percentage: number;
   productivity: PersonalProductivityItem[];
 };
