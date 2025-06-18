@@ -174,14 +174,14 @@ export type OrganizationTeamProductivity = {
 } & DeepWorkKPIs;
 
 export type OrganizationProductivityItem = {
-  title: keyof DeepWorkKPIs;
+  key: keyof DeepWorkKPIs;
+  title: string;
   value: number;
-  change: number;
+  change: string;
   positive: boolean;
 };
 
 export type OrganizationProductivity = {
-  change_percentage: number;
   productivity: OrganizationProductivityItem[];
   data?: (OrganizationMemberProductivity | OrganizationTeamProductivity)[];
 };

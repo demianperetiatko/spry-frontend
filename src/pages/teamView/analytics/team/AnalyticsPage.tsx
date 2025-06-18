@@ -565,7 +565,6 @@ const AnalyticsPage = (): JSX.Element => {
             <div className={styles.mainChart}>
               <ProductivityChart
                 productivity={teamProductivityQuery.data?.productivity}
-                changePercentage={teamProductivityQuery.data?.change_percentage}
                 distribution={teamProductivityQuery.data?.data}
                 actions={
                   <div className={styles.productivityActions}>

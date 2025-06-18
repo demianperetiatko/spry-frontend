@@ -12,11 +12,11 @@ import {
 } from './personalChartServiceTypes';
 
 export type ProductivityApiResponse = {
-  change_percentage: number;
   productivity: Array<{
+    key: keyof DeepWorkKPIs;
     title: string;
     value: number;
-    change: number;
+    change: string;
     positive: boolean;
   }>;
   data: Array<{
@@ -42,7 +42,7 @@ const transformData = (
     | OrganizationTeamProductivity
   )[] = [];
 
-  if (response.data && response.data.length > 0 && response.data[0]) {
+  if (response.data && response.data.length > 0) {
     const dataArray = response.data;
 
     dataArray.forEach((item) => {
@@ -71,55 +71,14 @@ const transformData = (
   return transformedData;
 };
 
-const sortData = (
-  data: (OrganizationMemberProductivity | OrganizationTeamProductivity)[],
-  sortBy: TeamProductivityParams['sort_by'] = 'deep_work',
-  sortOrder: TeamProductivityParams['sort_order'] = 'desc',
-): (OrganizationMemberProductivity | OrganizationTeamProductivity)[] => {
-  return [...data].sort((a, b) => {
-    const multiplier = sortOrder === 'desc' ? -1 : 1;
-    return (a[sortBy] - b[sortBy]) * multiplier;
-  });
-};
-
 export const mapProductivityResponse = (
   response: ProductivityApiResponse,
   sortBy: TeamProductivityParams['sort_by'],
   sortOrder: TeamProductivityParams['sort_order'],
 ): OrganizationProductivity => {
-  const productivity: OrganizationProductivityItem[] =
-    response.productivity.map((item) => ({
-      title: item.title as keyof DeepWorkKPIs,
-      value: item.value,
-      change: item.change,
-      positive: item.positive,
-    }));
-
-  const transformedData = transformData(response);
-  const sortedData = sortData(transformedData, sortBy, sortOrder);
-
   return {
-    change_percentage: response.change_percentage,
-    productivity,
-    data: sortedData,
-  };
-};
-
-export const mapPersonalProductivityResponse = (
-  response: ProductivityApiResponse,
-): PersonalProductivity => {
-  const productivity: PersonalProductivityItem[] = response.productivity.map(
-    (item) => ({
-      title: item.title as keyof DeepWorkKPIs,
-      value: item.value,
-      change: item.change,
-      positive: item.positive,
-    }),
-  );
-
-  return {
-    change_percentage: response.change_percentage,
-    productivity,
+    productivity: response.productivity,
+    data: transformData(response),
   };
 };
 
