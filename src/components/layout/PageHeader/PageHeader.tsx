@@ -18,7 +18,7 @@ const PageHeader = ({
   return (
     <div className={classNames(styles.pageHeader, className)}>
       <div className={styles.headerMain}>
-        <h2 className={styles.pageTitle}>{title}</h2>
+        <h3 className={styles.pageTitle}>{title}</h3>
         {children}
       </div>
       {actions && <div className={styles.headerActions}>{actions}</div>}
