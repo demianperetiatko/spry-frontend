@@ -1,15 +1,10 @@
 import {
   OrganizationProductivity,
-  OrganizationProductivityItem,
   OrganizationMemberProductivity,
   OrganizationTeamProductivity,
   DeepWorkKPIs,
   TeamProductivityParams,
 } from './teamChartServiceTypes';
-import {
-  PersonalProductivity,
-  PersonalProductivityItem,
-} from './personalChartServiceTypes';
 
 export type ProductivityApiResponse = {
   productivity: Array<{
