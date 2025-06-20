@@ -8,18 +8,24 @@ type EmailPillProps = {
   email: string;
   isValid: boolean;
   removeEmail: (v: string) => void;
+  className?: string;
 };
 
 export default function EmailPill({
   email,
   isValid,
   removeEmail,
+  className,
 }: EmailPillProps) {
   const validPill = (
     <Pill
       label={email}
       color="default"
-      className={classNames(styles.emailPill, !isValid && styles.invalid)}
+      className={classNames(
+        styles.emailPill,
+        !isValid && styles.invalid,
+        className,
+      )}
       onDelete={() => removeEmail(email)}
     />
   );

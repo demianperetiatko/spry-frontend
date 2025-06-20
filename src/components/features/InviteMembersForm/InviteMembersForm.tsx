@@ -54,6 +54,7 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
             size="medium"
             onKeyDown={handleKeyDown}
             placeholder="Enter emails"
+            autoFocus
           />
           <TooltipWrapper overlay="Enter emails first" disabled={!!emailsInput}>
             <Button
@@ -67,7 +68,8 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
         </div>
         {parsedEmails.length === 0 ? (
           <p className={classNames(styles.text, styles.helperText, 't-body2')}>
-            Hint: enter emails, separated by commas or paste a list.
+            Hint: enter emails separated by comma, space or just paste a copied
+            list.
           </p>
         ) : (
           <div className={styles.emailsList}>
@@ -77,6 +79,7 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
                 email={email}
                 isValid={validateEmail(email)}
                 removeEmail={removeEmail(email)}
+                className={styles.emailPill}
               />
             ))}
           </div>
