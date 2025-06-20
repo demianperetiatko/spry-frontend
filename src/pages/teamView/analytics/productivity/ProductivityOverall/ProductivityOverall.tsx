@@ -96,7 +96,7 @@ const ProductivityOverallComponent = ({
           <div className={styles.legendValue}>{legendItem.value}</div>
           <TrendValue
             change={legendItem.change}
-            isPositive={true}
+            isPositive={legendItem.positive}
             arrowSize={16}
             className={styles.trendValue}
           />
