@@ -1,6 +1,10 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
 
+$dialog-title-height: 64px;
+$dialog-control-height: 64px;
+$dialog-spacing: 58px;
+
 .overlay {
   position: fixed;
   top: 0;
@@ -39,7 +43,9 @@
 .dialogContent {
   padding: 16px 24px 24px 24px;
   overflow-y: auto;
-  max-height: 80vh;
+  max-height: calc(
+    100vh - $dialog-title-height - $dialog-control-height - $dialog-spacing * 2
+  );
 
   &.borderTop {
     border-top: 1px solid $color-neutral-30;
