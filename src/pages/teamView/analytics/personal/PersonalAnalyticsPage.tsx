@@ -62,7 +62,7 @@ const toastSequence: ToastConfig[] = [
 const PersonalAnalyticsPage = (): JSX.Element => {
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
     'DATE_RANGE',
-    dateRangeOptions[0].options[1],
+    dateRangeOptions[0].options[0],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
