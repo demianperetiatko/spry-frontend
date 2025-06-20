@@ -19,6 +19,7 @@ import {
   periodOptions,
   PeriodType,
   formatChartDate,
+  getAxisConfig,
 } from './chartHelpers';
 import { ChartTooltip, ChartTooltipPayload } from './ChartTooltip/ChartTooltip';
 import { ChartCard } from 'components/ChartCard/ChartCard';
@@ -96,6 +97,27 @@ export const TeamTimeAndCostChart = ({
       lineChartValues,
     );
   }, [data, chartPeriod.value, barChartValues, lineChartValues]);
+
+  const { barAxisConfig, lineAxisConfig } = useMemo(() => {
+    let barChartMax = 0;
+    let lineChartMax = 0;
+
+    groupedData.forEach((dataPoint) => {
+      const barSum = barChartValues.reduce((sum, key) => {
+        return sum + (Number(dataPoint[key]) || 0);
+      }, 0);
+      barChartMax = Math.max(barChartMax, barSum);
+
+      lineChartValues.forEach((key) => {
+        lineChartMax = Math.max(lineChartMax, Number(dataPoint[key]) || 0);
+      });
+    });
+
+    return {
+      barAxisConfig: getAxisConfig(barChartMax, false),
+      lineAxisConfig: getAxisConfig(lineChartMax, true),
+    };
+  }, [groupedData, barChartValues, lineChartValues]);
 
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
@@ -296,6 +318,8 @@ export const TeamTimeAndCostChart = ({
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={handleBarChartTickFormat}
             width={60}
+            domain={barAxisConfig.domain}
+            ticks={barAxisConfig.ticks}
           />
           {rightAxisFormatter && (
             <YAxis
@@ -306,6 +330,8 @@ export const TeamTimeAndCostChart = ({
               tickLine={{ stroke: chartColors.lines }}
               tickFormatter={handleLineChartTickFormat}
               width={30}
+              domain={lineAxisConfig.domain}
+              ticks={lineAxisConfig.ticks}
             />
           )}
           <Tooltip
