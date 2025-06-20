@@ -481,11 +481,6 @@ const AnalyticsPage = (): JSX.Element => {
                     value: 'ratio',
                     shouldShow: () => activeChartTab === 'time',
                   },
-                  {
-                    label: 'Meeting cost ratio',
-                    value: 'ratio',
-                    shouldShow: () => activeChartTab === 'cost',
-                  },
                 ]}
                 leftAxisFormatter={(value: number) =>
                   `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
