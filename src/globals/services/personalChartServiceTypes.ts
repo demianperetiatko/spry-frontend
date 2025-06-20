@@ -92,8 +92,6 @@ export type PersonalAnalyticsData = {
   };
 };
 
-export type PersonalPeriodType = 'daily' | 'weekly' | 'monthly';
-
 export type PersonalInsightType = 'collaboration' | 'recurring_meetings';
 
 export type PersonalProductivityItem = {

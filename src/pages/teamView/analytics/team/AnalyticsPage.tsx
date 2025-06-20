@@ -35,7 +35,6 @@ import {
   formatDate,
   getDateParams,
 } from '../dateRangeHelpers';
-
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
@@ -44,7 +43,7 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { useMembers } from 'globals/hooks/useMembers';
-import { useProfile } from 'globals/hooks';
+import { useProfile, useSettings } from 'globals/hooks';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
@@ -106,14 +105,15 @@ const AnalyticsPage = (): JSX.Element => {
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
   );
-  const [dateRange, setDateRange] = useState<DateRangeOption>(
+  const [dateRange, setDateRange] = useSettings<DateRangeOption>(
+    'DATE_RANGE',
     dateRangeOptions[0].options[1],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
-    useState<PeriodOption>(periodOptions[0]);
+    useSettings<PeriodOption>('TIME_COST_PERIOD', periodOptions[0]);
 
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
   const [sortConfig, setSortConfig] = useState<{
