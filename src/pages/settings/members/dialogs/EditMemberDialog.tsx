@@ -145,7 +145,7 @@ export function EditMemberDialog({
                   {isNoTeams ? (
                     <p className={styles.noFieldMessage}>
                       No teams created. Go to{' '}
-                      <Link to="/settings/teams">Teams page</Link> to set up
+                      <Link to="/settings/teams">Teams settings</Link> to set up
                       this feature.
                     </p>
                   ) : (
@@ -173,17 +173,12 @@ export function EditMemberDialog({
                 <FieldWrapper
                   label={getCostLabel(costSettingsData)}
                   errorMessage={error?.message}
-                  helperText={
-                    isAverageCost
-                      ? 'The average cost can’t be edited at member level.'
-                      : ''
-                  }
                 >
                   {isCostDisabled ? (
                     <p className={styles.noFieldMessage}>
                       Go to{' '}
                       <Link to={'/settings/meetings-costs'}>
-                        Meetings costs page
+                        Meetings cost settings
                       </Link>{' '}
                       to activate this functionality.
                     </p>
