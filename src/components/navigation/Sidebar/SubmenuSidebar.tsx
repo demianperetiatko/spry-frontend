@@ -25,7 +25,7 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
           onClick={() => navigate('/')}
           className={styles.backButton}
         />
-        <h3>{selectedItem.label}</h3>
+        <h4>{selectedItem.label}</h4>
       </div>
       <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (

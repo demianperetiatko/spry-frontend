@@ -19,6 +19,7 @@ import {
   ChartTooltipPayload,
 } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import styles from './ParticipantsDistributionPieChart.module.scss';
+import { toDecimal } from 'globals/utils/number';
 
 const chartColors = ['#264753', '#299d90', '#e9c469'] as const;
 
@@ -63,7 +64,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
         return {
           value: item.value,
           dataKey: item.dataKey,
-          formatter: (value: number) => `${value}%`,
+          formatter: (value: number) => `${toDecimal(value)}%`,
           color: chartColors[index],
           name: data[index]?.title,
         };

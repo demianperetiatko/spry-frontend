@@ -5,7 +5,12 @@
   .Toastify__toast-container {
     width: 100%;
     font-size: 14px;
-    max-width: 640px;
+    max-width: 70vw;
+
+    &--updating {
+      width: auto;
+      max-width: none;
+    }
   }
 
   .Toastify__toast {

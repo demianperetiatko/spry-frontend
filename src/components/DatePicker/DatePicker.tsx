@@ -56,13 +56,11 @@ const DatePicker = ({
   const handleNextMonth = () => {
     if (datePickerRef.current && datePickerRef.current.calendar) {
       datePickerRef.current.calendar.increaseMonth();
-      datePickerRef.current.calendar.increaseMonth();
     }
   };
 
   const handlePrevMonth = () => {
     if (datePickerRef.current && datePickerRef.current.calendar) {
-      datePickerRef.current.calendar.decreaseMonth();
       datePickerRef.current.calendar.decreaseMonth();
     }
   };
@@ -110,6 +108,7 @@ const DatePicker = ({
           selectsRange={selectsRange}
           inline
           monthsShown={2}
+          calendarStartDay={1}
           renderDayContents={(day: number, date: Date): JSX.Element => {
             return <span>{date.getDate()}</span>;
           }}

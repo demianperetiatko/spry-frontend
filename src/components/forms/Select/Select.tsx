@@ -1,5 +1,12 @@
 import styles from './Select.module.scss';
-import { default as ReactSelect, Props, SingleValue } from 'react-select';
+import {
+  default as ReactSelect,
+  Props,
+  SingleValue,
+  ActionMeta,
+  OnChangeValue,
+  SelectInstance,
+} from 'react-select';
 import {
   RiArrowDownSLine,
   RiCloseCircleLine,
@@ -8,6 +15,7 @@ import {
 import classNames from 'classnames';
 import DefaultOption, { DefaultOptionProps } from './DefaultOption';
 import { GroupBase } from 'react-select';
+import { useRef } from 'react';
 
 type SelectProps<
   Value = string | number,
@@ -28,8 +36,24 @@ function Select<
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >(props: SelectProps<Value, Option, IsMulti, Group>) {
+  const selectRef = useRef<SelectInstance<Option, IsMulti, Group>>(null);
+
+  const handleChange = (
+    newValue: OnChangeValue<Option, IsMulti>,
+    actionMeta: ActionMeta<Option>,
+  ) => {
+    if (props.onChange) {
+      props.onChange(newValue, actionMeta);
+    }
+
+    if (selectRef.current && actionMeta.action === 'select-option') {
+      selectRef.current.blur();
+    }
+  };
+
   return (
     <ReactSelect
+      ref={selectRef}
       classNames={{
         container: () => styles.selectWrapper,
         control: ({ isFocused }) =>
@@ -51,6 +75,7 @@ function Select<
           classNames(styles.option, isSelected && styles.selected),
       }}
       {...props}
+      onChange={handleChange}
       components={{
         IndicatorSeparator: null,
         Option: DefaultOption<Value, Option, IsMulti, Group>,

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import {
   parseISO,
@@ -21,6 +21,10 @@ import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { toDecimal } from 'globals/utils/number';
+import {
+  ToastConfig,
+  useUpdatingToastSequentially,
+} from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
 
 const periods = [
@@ -33,6 +37,24 @@ const periods = [
     label: 'NEXT WEEK',
     startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
     endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+  },
+];
+
+const toastSequence: ToastConfig[] = [
+  {
+    text: 'Refreshing data... This may take a few seconds.',
+    type: 'info',
+    delay: 0,
+  },
+  {
+    text: 'Updating insights… Please wait.',
+    type: 'info',
+    delay: 1500,
+  },
+  {
+    text: 'Data refreshed',
+    type: 'success',
+    delay: 3000,
   },
 ];
 
@@ -57,6 +79,25 @@ const HomePage = () => {
     timeSlotsQuery.isFetching,
     meetingsQuery.isFetching,
   ].some(Boolean);
+
+  const toastConfig = useMemo(
+    () => ({
+      autoClose: 1500,
+      isCompleted: !isFetching,
+    }),
+    [isFetching],
+  );
+
+  const { showToasts } = useUpdatingToastSequentially(
+    toastSequence,
+    toastConfig,
+  );
+
+  useEffect(() => {
+    if (isFetching) {
+      showToasts();
+    }
+  }, [isFetching, showToasts]);
 
   const handleRefresh = () => {
     refreshAllHomeCharts();
@@ -329,7 +370,7 @@ const HomePage = () => {
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
               <h3>Agenda Readiness</h3>
-              {!timeSlotsQuery.isFetching && renderAgendaPill()}
+              {!meetingsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"
                 color="default"

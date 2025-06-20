@@ -169,3 +169,57 @@ export const getCurrentPeriodDate = (
 
   return currentPeriodItem ? currentPeriodItem.date : null;
 };
+
+const MIN_TICKS = 2;
+const MAX_TICKS = 8;
+
+const TICK_STEPS = [
+  0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 100, 150, 200, 250,
+  300, 400, 500,
+];
+const TICK_STEPS_PERCENTAGE = [5, 10, 20, 25, 30, 40, 50, 100];
+
+const getTickStep = (
+  maxValue: number,
+  steps: number[],
+): { tickStep: number; maxVisibleValue: number } => {
+  for (let i = 0; i < steps.length; i++) {
+    const tickStep = steps[i];
+    const maxVisibleValue = Math.ceil(maxValue / tickStep) * tickStep;
+    const tickCount = maxVisibleValue / tickStep + 1;
+
+    if (tickCount >= MIN_TICKS && tickCount <= MAX_TICKS) {
+      return { tickStep, maxVisibleValue };
+    }
+  }
+
+  const fallbackStep = steps[0];
+  return {
+    tickStep: fallbackStep,
+    maxVisibleValue: Math.ceil(maxValue / fallbackStep) * fallbackStep,
+  };
+};
+
+export const getAxisConfig = (
+  maxValue: number,
+  isPercentage: boolean = false,
+): { ticks: number[]; domain: [number, number] } => {
+  if (maxValue <= 0) {
+    return {
+      ticks: [0],
+      domain: [0, isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[1]],
+    };
+  }
+
+  const { tickStep, maxVisibleValue } = getTickStep(
+    maxValue,
+    isPercentage ? TICK_STEPS_PERCENTAGE : TICK_STEPS,
+  );
+
+  const ticks: number[] = [];
+  for (let i = 0; i <= maxVisibleValue; i += tickStep) {
+    ticks.push(i);
+  }
+
+  return { ticks, domain: [0, maxVisibleValue] };
+};

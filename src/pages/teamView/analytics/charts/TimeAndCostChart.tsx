@@ -19,6 +19,7 @@ import {
   periodOptions,
   PeriodType,
   formatChartDate,
+  getAxisConfig,
 } from './chartHelpers';
 import { ChartTooltip, ChartTooltipPayload } from './ChartTooltip/ChartTooltip';
 import { ChartCard } from 'components/ChartCard/ChartCard';
@@ -97,6 +98,27 @@ export const TeamTimeAndCostChart = ({
     );
   }, [data, chartPeriod.value, barChartValues, lineChartValues]);
 
+  const { barAxisConfig, lineAxisConfig } = useMemo(() => {
+    let barChartMax = 0;
+    let lineChartMax = 0;
+
+    groupedData.forEach((dataPoint) => {
+      const barSum = barChartValues.reduce((sum, key) => {
+        return sum + (Number(dataPoint[key]) || 0);
+      }, 0);
+      barChartMax = Math.max(barChartMax, barSum);
+
+      lineChartValues.forEach((key) => {
+        lineChartMax = Math.max(lineChartMax, Number(dataPoint[key]) || 0);
+      });
+    });
+
+    return {
+      barAxisConfig: getAxisConfig(barChartMax, false),
+      lineAxisConfig: getAxisConfig(lineChartMax, true),
+    };
+  }, [groupedData, barChartValues, lineChartValues]);
+
   const currentPeriodDate = useMemo(
     () => getCurrentPeriodDate(groupedData || [], chartPeriod.value),
     [groupedData, chartPeriod.value],
@@ -167,13 +189,23 @@ export const TeamTimeAndCostChart = ({
       };
     }, []);
 
-    const mappedPayload =
-      props.payload?.map((item: ChartTooltipPayload) => {
-        return {
-          ...item,
-          ...(item.dataKey ? legendNamesMap[item.dataKey] : {}),
-        };
-      }) || [];
+    const mappedPayload = useMemo(
+      () =>
+        props.payload
+          ?.flatMap((item: ChartTooltipPayload) => {
+            if (!item.dataKey || !legendNamesMap[item.dataKey]) {
+              return [];
+            }
+            return {
+              ...item,
+              ...legendNamesMap[item.dataKey],
+            };
+          })
+          .sort((a) => {
+            return a.type === 'bar' ? -1 : 1;
+          }),
+      [props.payload, legendNamesMap],
+    );
 
     return (
       <ChartTooltip
@@ -181,7 +213,7 @@ export const TeamTimeAndCostChart = ({
         payload={mappedPayload}
         header={formatChartDate(props.label ?? '', chartPeriod.value)}
         total={handleBarChartTickFormat(
-          mappedPayload.reduce((acc, entry) => {
+          mappedPayload?.reduce((acc, entry) => {
             if (entry.type === 'bar') {
               acc += Number(entry.value);
             }
@@ -286,6 +318,8 @@ export const TeamTimeAndCostChart = ({
             tickLine={{ stroke: chartColors.lines }}
             tickFormatter={handleBarChartTickFormat}
             width={60}
+            domain={barAxisConfig.domain}
+            ticks={barAxisConfig.ticks}
           />
           {rightAxisFormatter && (
             <YAxis
@@ -296,6 +330,8 @@ export const TeamTimeAndCostChart = ({
               tickLine={{ stroke: chartColors.lines }}
               tickFormatter={handleLineChartTickFormat}
               width={30}
+              domain={lineAxisConfig.domain}
+              ticks={lineAxisConfig.ticks}
             />
           )}
           <Tooltip

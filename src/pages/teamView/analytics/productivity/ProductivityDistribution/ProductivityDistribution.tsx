@@ -14,6 +14,7 @@ import {
   OrganizationTeamProductivity,
 } from 'globals/services/teamChartServiceTypes';
 import { getDisplayName } from 'globals/services/productivityMapper';
+import { toDecimal } from 'globals/utils/number';
 import {
   ChartTooltip,
   ChartTooltipPayload,
@@ -102,39 +103,43 @@ const ProductivityDistributionComponent = ({
           name: 'Meetings Time',
           color: chartColors.meetings_time,
           type: 'bar',
-          formatter: (value: number) => `${value}h`,
+          formatter: (value: number) => `${toDecimal(value)}h`,
         },
         deepWork: {
           name: 'Deep Work',
           color: chartColors.deep_work,
           type: 'bar',
-          formatter: (value: number) => `${value}h`,
+          formatter: (value: number) => `${toDecimal(value)}h`,
         },
         transitionTime: {
           name: 'Transition Time',
           color: chartColors.transition_time,
           type: 'bar',
-          formatter: (value: number) => `${value}h`,
+          formatter: (value: number) => `${toDecimal(value)}h`,
         },
         buffers: {
           name: 'Buffers',
           color: chartColors.buffers,
           type: 'bar',
-          formatter: (value: number) => `${value}h`,
+          formatter: (value: number) => `${toDecimal(value)}h`,
         },
       }),
       [],
     );
 
-    const mappedPayload =
-      props.payload?.map((item: ChartTooltipPayload) => {
+    const mappedPayload = props.payload?.flatMap(
+      (item: ChartTooltipPayload) => {
+        if (!item.dataKey || !legendNamesMap[item.dataKey]) {
+          return [];
+        }
         return {
           ...item,
-          ...(item.dataKey ? legendNamesMap[item.dataKey] : {}),
+          ...legendNamesMap[item.dataKey],
         };
-      }) || [];
+      },
+    );
 
-    const total = mappedPayload.reduce((acc, entry) => {
+    const total = mappedPayload?.reduce((acc, entry) => {
       if (entry.type === 'bar') {
         acc += Number(entry.value);
       }
