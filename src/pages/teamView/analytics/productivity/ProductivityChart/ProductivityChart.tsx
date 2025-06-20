@@ -30,7 +30,7 @@ export const ProductivityChart = ({
             <span>{title}</span>
             {deepWorkItem && (
               <Pill
-                label={`${deepWorkItem?.positive ? '+' : ''}${deepWorkItem?.change || '0%'} of Deep work this period`}
+                label={`${deepWorkItem?.change} of Deep work this period`}
                 color={deepWorkItem?.positive ? 'success' : 'error'}
               />
             )}
