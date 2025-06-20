@@ -37,6 +37,7 @@ import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistribu
 import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
+import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 import classNames from 'classnames';
 const toastSequence: ToastConfig[] = [
@@ -354,8 +355,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                     shouldShow: () => true,
                   },
                 ]}
-                rightAxisFormatter={(value: number) => `${value}%`}
-                leftAxisFormatter={(value: number) => `${value}h`}
+                rightAxisFormatter={(value: number) => `${toDecimal(value)}%`}
+                leftAxisFormatter={(value: number) => `${toDecimal(value)}h`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
               />

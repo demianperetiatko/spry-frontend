@@ -17,6 +17,7 @@ import {
 } from '../../charts/ChartTooltip/ChartTooltip';
 import { OrganizationProductivityItem } from 'globals/services/teamChartServiceTypes';
 import { PersonalProductivityItem } from 'globals/services/personalChartServiceTypes';
+import { toDecimal } from 'globals/utils/number';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
@@ -57,19 +58,22 @@ const ProductivityOverallComponent = ({
       return null;
     }
 
-    const mappedPayload =
-      props.payload?.map((item: ChartTooltipPayload) => {
+    const mappedPayload = props.payload?.flatMap(
+      (item: ChartTooltipPayload) => {
         const productivityItem = productivity?.find(
           (productivityItem) => productivityItem.key === item.name,
         );
+        if (!productivityItem) {
+          return [];
+        }
         return {
           value: item.value,
-          dataKey: item.dataKey,
-          formatter: (value: number) => `${value}%`,
-          color: chartColors[productivityItem?.key || ''],
-          name: productivityItem?.title || '',
+          name: productivityItem.title,
+          formatter: (value: number) => `${toDecimal(value)}%`,
+          color: chartColors[productivityItem.key],
         };
-      }) || [];
+      },
+    );
 
     return <ChartTooltip {...props} payload={mappedPayload} />;
   };

@@ -1,22 +1,20 @@
 import React from 'react';
 import { TooltipProps } from 'recharts';
+import { Formatter } from 'recharts/types/component/DefaultTooltipContent';
 import styles from './ChartTooltip.module.scss';
 
 type ValueType = number | string | Array<number | string>;
 type NameType = string;
 
 export type ChartTooltipPayload = {
-  value?: number;
-  name?: string;
+  value: ValueType;
+  name: NameType;
   dataKey?: string;
   type?: string;
-  formatter?: (value: ValueType) => string;
+  formatter?: Formatter<ValueType, NameType>;
 };
 
-type ChartTooltipProps = Omit<
-  TooltipProps<ValueType, NameType>,
-  'formatter'
-> & {
+type ChartTooltipProps = TooltipProps<ValueType, NameType> & {
   header?: string;
   total?: string;
   payload?: ChartTooltipPayload[];
@@ -41,7 +39,7 @@ export const ChartTooltip = ({
               <div className={styles.tooltipItemValue}>{total}</div>
             </div>
           )}
-          {payload.map((entry) => (
+          {payload.map((entry, index) => (
             <div key={entry.name} className={styles.tooltipItem}>
               <div className={styles.tooltipItemLegend}>
                 <div
@@ -54,7 +52,15 @@ export const ChartTooltip = ({
                 <span>{entry.name}</span>
               </div>
               <div className={styles.tooltipItemValue}>
-                {entry.formatter ? entry.formatter(entry.value) : entry.value}
+                {entry.formatter
+                  ? entry.formatter(
+                      entry.value ?? 0,
+                      entry.name ?? '',
+                      entry,
+                      index,
+                      payload,
+                    )
+                  : entry.value}
               </div>
             </div>
           ))}

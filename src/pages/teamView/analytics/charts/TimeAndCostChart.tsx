@@ -167,13 +167,23 @@ export const TeamTimeAndCostChart = ({
       };
     }, []);
 
-    const mappedPayload =
-      props.payload?.map((item: ChartTooltipPayload) => {
-        return {
-          ...item,
-          ...(item.dataKey ? legendNamesMap[item.dataKey] : {}),
-        };
-      }) || [];
+    const mappedPayload = useMemo(
+      () =>
+        props.payload
+          ?.flatMap((item: ChartTooltipPayload) => {
+            if (!item.dataKey || !legendNamesMap[item.dataKey]) {
+              return [];
+            }
+            return {
+              ...item,
+              ...legendNamesMap[item.dataKey],
+            };
+          })
+          .sort((a) => {
+            return a.type === 'bar' ? -1 : 1;
+          }),
+      [props.payload, legendNamesMap],
+    );
 
     return (
       <ChartTooltip
@@ -181,7 +191,7 @@ export const TeamTimeAndCostChart = ({
         payload={mappedPayload}
         header={formatChartDate(props.label ?? '', chartPeriod.value)}
         total={handleBarChartTickFormat(
-          mappedPayload.reduce((acc, entry) => {
+          mappedPayload?.reduce((acc, entry) => {
             if (entry.type === 'bar') {
               acc += Number(entry.value);
             }
