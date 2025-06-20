@@ -11,7 +11,6 @@ import {
 import { useMembers } from 'globals/hooks/useMembers';
 import {
   PersonalInsightType,
-  PersonalPeriodType,
   PersonalInsightCollaboration,
   PersonalInsightRecurringMeetings,
 } from 'globals/services/personalChartServiceTypes';
@@ -25,12 +24,14 @@ import {
   usePersonalMeetingsByParticipants,
   usePersonalProductivity,
 } from 'globals/hooks/usePersonalChart';
-import { useProfile } from 'globals/hooks';
+import { useProfile, useSettings } from 'globals/hooks';
 import {
   dateRangeOptions,
   getDateParams,
   formatDate,
+  DateRangeOption,
 } from '../dateRangeHelpers';
+import { PeriodOption } from '../charts/chartHelpers';
 
 import styles from './PersonalAnalyticsPage.module.scss';
 import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
@@ -59,15 +60,15 @@ const toastSequence: ToastConfig[] = [
 ];
 
 const PersonalAnalyticsPage = (): JSX.Element => {
-  const [dateRange, setDateRange] = useState<
-    SelectOptionProps<number | string>
-  >(dateRangeOptions[0].options[1]);
+  const [dateRange, setDateRange] = useSettings<DateRangeOption>(
+    'DATE_RANGE',
+    dateRangeOptions[0].options[1],
+  );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] = useState<
-    SelectOptionProps<PersonalPeriodType>
-  >(periodOptions[0]);
+  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
+    useSettings<PeriodOption>('TIME_COST_PERIOD', periodOptions[0]);
 
   const [insightType, setInsightType] =
     useState<PersonalInsightType>('collaboration');
