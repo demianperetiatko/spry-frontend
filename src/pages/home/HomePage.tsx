@@ -211,7 +211,7 @@ const HomePage = () => {
 
     return (
       <Pill
-        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings without agenda`}
+        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
         color="error"
         className={styles.agendaPill}
       />
