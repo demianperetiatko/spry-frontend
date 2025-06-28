@@ -208,7 +208,7 @@ const MeetingsCostsPage = () => {
           try {
             await mutateSettings({ cost_is_active: newValue });
             toast.success('Meetings costs deactivated');
-            setValue('cost_is_active', newValue);
+            reset({ ...costSettingsData, cost_is_active: newValue });
           } catch (error) {
             handleValidationError(error);
           }
@@ -217,7 +217,14 @@ const MeetingsCostsPage = () => {
         setValue('cost_is_active', newValue, { shouldDirty: true });
       }
     },
-    [confirmDeactivate, mutateSettings, setValue, handleValidationError],
+    [
+      confirmDeactivate,
+      mutateSettings,
+      reset,
+      setValue,
+      costSettingsData,
+      handleValidationError,
+    ],
   );
 
   const convertCost = (
@@ -254,11 +261,9 @@ const MeetingsCostsPage = () => {
       <PageHeader title="Meetings costs" />
       <PageContainer>
         <div className={styles.container}>
-          <div className={styles.text}>
-            <p>
-              Enable cost tracking, set rates per member or average, choose
-              currency and time unit, and control visibility.
-            </p>
+          <div className={styles.description}>
+            Enable cost tracking, set rates per member or average, choose
+            currency and time unit, and control visibility.
           </div>
           <div className={styles.formContainer}>
             <form onSubmit={handleSubmit(onSubmit)}>
