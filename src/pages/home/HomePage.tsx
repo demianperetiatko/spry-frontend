@@ -288,6 +288,7 @@ const HomePage = () => {
                 variant="tertiary"
                 size="small"
                 onClick={() => navigate('/personal-analytics')}
+                className={styles.moreButton}
               >
                 More
                 <RiArrowRightLine size={14} />
