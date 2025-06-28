@@ -283,7 +283,7 @@ const HomePage = () => {
                 styles.insightsHeader,
               )}
             >
-              <h3>Insights This Week</h3>
+              <h4>Insights This Week</h4>
               <Button
                 variant="tertiary"
                 size="small"
@@ -326,7 +326,7 @@ const HomePage = () => {
                 styles.deepWorkHeader,
               )}
             >
-              <h3>Deep Work Time Management</h3>
+              <h4>Deep Work Time Management</h4>
               {!timeSlotsQuery.isFetching && !timeSlotsQuery.data?.length && (
                 <Pill
                   label="No available time slots"
@@ -369,7 +369,7 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
-              <h3>Agenda Readiness</h3>
+              <h4>Agenda Readiness</h4>
               {!meetingsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"

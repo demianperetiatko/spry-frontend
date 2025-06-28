@@ -28,12 +28,9 @@
 }
 
 .homeCardHeader,
-.insightsHeader h3,
-.agendaHeader h3,
-.deepWorkHeader h3 {
-  @extend .t-body1;
-  font-weight: 500;
-  margin: 0;
+.insightsHeader,
+.agendaHeader,
+.deepWorkHeader {
   color: $color-neutral-75;
 }
 

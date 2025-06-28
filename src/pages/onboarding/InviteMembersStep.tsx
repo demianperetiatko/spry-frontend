@@ -28,7 +28,7 @@ const InviteMembersStep = () => {
   return (
     <>
       <div className={styles.mainContainer}>
-        <h2>Invite members</h2>
+        <h2 className={styles.title}>Invite members</h2>
         <div>
           <InviteMembersForm
             onEmailsChange={(valid, emails) => {

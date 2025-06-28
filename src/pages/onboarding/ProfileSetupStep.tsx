@@ -11,6 +11,7 @@ export default function ProfileSetupStep() {
   return (
     <>
       <div className={styles.mainContainer}>
+        <h2 className={styles.title}>Profile</h2>
         <div className={styles.profileForm}>
           <ProfileForm
             profile={profile}
