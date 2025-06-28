@@ -6,7 +6,6 @@
   align-items: center;
   justify-content: center;
   border: none;
-  @extend .t-body2;
   font-weight: 500;
   cursor: pointer;
   gap: 6px;
@@ -61,18 +60,21 @@
     height: 24px;
     padding: 4px 8px;
     border-radius: 4px;
+    @extend .t-subheader2;
   }
 
   &-medium {
     height: 32px;
     padding: 7px 12px;
     border-radius: 6px;
+    @extend .t-subheader1;
   }
 
   &-large {
     height: 40px;
     padding: 11px 16px;
     border-radius: 8px;
+    @extend .t-subheader1;
   }
 
   &-icon {

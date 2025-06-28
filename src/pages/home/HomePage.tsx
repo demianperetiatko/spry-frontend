@@ -290,7 +290,7 @@ const HomePage = () => {
                 onClick={() => navigate('/personal-analytics')}
               >
                 More
-                <RiArrowRightLine size={16} />
+                <RiArrowRightLine size={14} />
               </Button>
             </div>
             <div className={styles.kpiGrid}>
