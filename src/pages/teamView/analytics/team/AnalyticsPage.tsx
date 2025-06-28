@@ -68,7 +68,7 @@ const toastSequence: ToastConfig[] = [
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
-  label: 'Entire Organization',
+  label: 'Entire organization',
   value: null,
 };
 
@@ -477,7 +477,7 @@ const AnalyticsPage = (): JSX.Element => {
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Meeting time ratio',
+                    label: 'Meetings time ratio',
                     value: 'ratio',
                     shouldShow: () => activeChartTab === 'time',
                   },

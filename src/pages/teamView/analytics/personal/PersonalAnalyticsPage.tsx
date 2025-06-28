@@ -351,7 +351,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Meeting time ratio',
+                    label: 'Meetings time ratio',
                     value: 'ratio',
                     shouldShow: () => true,
                   },
