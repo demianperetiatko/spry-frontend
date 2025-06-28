@@ -2,8 +2,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 export const SETTINGS_KEYS = {
-  DATE_RANGE: 'analytics_date_range',
-  TIME_COST_PERIOD: 'analytics_time_cost_period',
+  TEAM_DATE_RANGE: 'team_analytics_date_range',
+  TEAM_TIME_COST_PERIOD: 'team_analytics_time_cost_period',
+  PERSONAL_DATE_RANGE: 'personal_analytics_date_range',
+  PERSONAL_TIME_COST_PERIOD: 'personal_analytics_time_cost_period',
 } as const;
 
 function useSettings<T>(

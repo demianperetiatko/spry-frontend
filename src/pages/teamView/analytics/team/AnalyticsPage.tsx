@@ -106,14 +106,14 @@ const AnalyticsPage = (): JSX.Element => {
     entireOrganizationOption,
   );
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
-    'DATE_RANGE',
+    'TEAM_DATE_RANGE',
     dateRangeOptions[0].options[0],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
-    useSettings<PeriodOption>('TIME_COST_PERIOD', periodOptions[0]);
+    useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
 
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
   const [sortConfig, setSortConfig] = useState<{
