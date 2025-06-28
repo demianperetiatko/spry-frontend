@@ -24,6 +24,22 @@
     background: none;
     outline: none;
     @extend .t-body2;
+
+    &::placeholder {
+      color: $color-neutral-50;
+    }
+
+    &::-webkit-input-placeholder {
+      color: $color-neutral-50;
+    }
+
+    &::-moz-placeholder {
+      color: $color-neutral-50;
+    }
+
+    &:-ms-input-placeholder {
+      color: $color-neutral-50;
+    }
   }
 
   input::-webkit-outer-spin-button,
