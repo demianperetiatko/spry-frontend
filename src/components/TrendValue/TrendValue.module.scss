@@ -12,12 +12,14 @@
 
   &.positive {
     color: $color-green-60;
-    background-color: transparent;
   }
 
   &.negative {
     color: $color-red-50;
-    background-color: transparent;
+  }
+
+  &.neutral {
+    color: $color-neutral-50;
   }
 
   .arrow {
