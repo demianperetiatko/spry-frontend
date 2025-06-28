@@ -3,14 +3,10 @@
 
 .Toastify {
   .Toastify__toast-container {
-    width: 100%;
+    position: absolute;
+    width: auto;
     font-size: 14px;
-    max-width: 70vw;
-
-    &--updating {
-      width: auto;
-      max-width: none;
-    }
+    max-width: 648px;
   }
 
   .Toastify__toast {

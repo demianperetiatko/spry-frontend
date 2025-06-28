@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sidebar } from 'components/navigation';
 import { Outlet } from 'react-router-dom';
+import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 
 import styles from './ProtectedLayout.module.scss';
 
@@ -12,6 +13,7 @@ const ProtectedLayout = (): JSX.Element => {
       </div>
       <div className={styles.content}>
         <Outlet />
+        <ToastNotifications />
       </div>
     </div>
   );
