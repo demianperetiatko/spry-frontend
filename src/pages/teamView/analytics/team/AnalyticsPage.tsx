@@ -536,6 +536,7 @@ const AnalyticsPage = (): JSX.Element => {
                             value={kpi.value}
                             change={kpi.change}
                             isLoading={false}
+                            isPositive={kpi.positive}
                           />
                         ))}
                 </div>
