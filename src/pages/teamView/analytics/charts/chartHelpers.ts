@@ -170,7 +170,7 @@ export const getCurrentPeriodDate = (
   return currentPeriodItem ? currentPeriodItem.date : null;
 };
 
-const MIN_TICKS = 2;
+const MIN_TICKS = 4;
 const MAX_TICKS = 8;
 
 const TICK_STEPS = [
@@ -222,4 +222,25 @@ export const getAxisConfig = (
   }
 
   return { ticks, domain: [0, maxVisibleValue] };
+};
+
+export const extendTicks = (
+  config: { ticks: number[]; domain: [number, number] },
+  targetTickCount: number,
+): { ticks: number[]; domain: [number, number] } => {
+  const ticksToAdd = targetTickCount - config.ticks.length;
+  const tickStep =
+    config.ticks.length > 1 ? config.ticks[1] - config.ticks[0] : 1;
+
+  const newTicks = [...config.ticks];
+  const lastTick = newTicks[newTicks.length - 1];
+
+  for (let i = 1; i <= ticksToAdd; i++) {
+    newTicks.push(lastTick + tickStep * i);
+  }
+
+  return {
+    ticks: newTicks,
+    domain: [0, newTicks[newTicks.length - 1]],
+  };
 };
