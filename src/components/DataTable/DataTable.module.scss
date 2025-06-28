@@ -32,7 +32,7 @@
 }
 
 .cell {
-  padding: 12px 36px 12px 28px;
+  padding: 12px 36px 12px 16px;
 }
 
 .headerCell {
@@ -41,7 +41,7 @@
   user-select: none;
   @extend .t-subheader2;
   color: $color-neutral-60;
-  padding: 6px 8px 6px 22px;
+  padding: 6px 8px 6px 10px;
   min-width: 0;
 
   &.sortable {
