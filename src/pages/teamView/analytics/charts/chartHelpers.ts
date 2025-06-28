@@ -203,11 +203,20 @@ const getTickStep = (
 const ensureMinTicks = (
   tickStep: number,
   maxVisibleValue: number,
+  isPercentage: boolean = false,
 ): { tickStep: number; maxVisibleValue: number } => {
   const tickCount = maxVisibleValue / tickStep + 1;
 
   if (tickCount < MIN_TICKS) {
     return { tickStep, maxVisibleValue: tickStep * (MIN_TICKS - 1) };
+  }
+
+  if (maxVisibleValue <= 0) {
+    const tickStep = isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[0];
+    return {
+      tickStep,
+      maxVisibleValue: tickStep * (MIN_TICKS - 1),
+    };
   }
 
   return { tickStep, maxVisibleValue };
@@ -217,21 +226,28 @@ export const getAxisConfig = (
   maxValue: number,
   isPercentage: boolean = false,
 ): { ticks: number[]; domain: [number, number] } => {
+  let tickStep: number;
+  let maxVisibleValue: number;
+
   if (maxValue <= 0) {
-    return {
-      ticks: [0],
-      domain: [0, isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[1]],
-    };
+    tickStep = isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[0];
+    maxVisibleValue = 0;
+  } else {
+    const result = getTickStep(
+      maxValue,
+      isPercentage ? TICK_STEPS_PERCENTAGE : TICK_STEPS,
+    );
+    tickStep = result.tickStep;
+    maxVisibleValue = result.maxVisibleValue;
   }
 
-  const initialResult = getTickStep(
-    maxValue,
-    isPercentage ? TICK_STEPS_PERCENTAGE : TICK_STEPS,
+  const resultWithMinTicks = ensureMinTicks(
+    tickStep,
+    maxVisibleValue,
+    isPercentage,
   );
-  const { tickStep, maxVisibleValue } = ensureMinTicks(
-    initialResult.tickStep,
-    initialResult.maxVisibleValue,
-  );
+  tickStep = resultWithMinTicks.tickStep;
+  maxVisibleValue = resultWithMinTicks.maxVisibleValue;
 
   const ticks: number[] = [];
   for (let i = 0; i <= maxVisibleValue; i += tickStep) {
