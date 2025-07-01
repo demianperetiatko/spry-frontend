@@ -31,20 +31,22 @@ export function InviteMembersDialog({
     );
   };
 
-  const handleSendInvitations = async () => {
-    try {
-      await inviteMembers.mutateAsync({ emails });
-      setInvalidEmails([]);
-      onSend(emails);
-    } catch (error) {
-      const errorDetail = error?.response?.data?.detail;
-      if (errorDetail?.existing_emails) {
-        setInvalidEmails(errorDetail.existing_emails);
-        setIsValid(false);
-      } else {
-        toast.error(error.message);
-      }
-    }
+  const handleSendInvitations = () => {
+    inviteMembers
+      .mutateAsync({ emails })
+      .then(() => {
+        setInvalidEmails([]);
+        onSend(emails);
+      })
+      .catch((error) => {
+        const errorDetail = error?.response?.data?.detail;
+        if (errorDetail?.existing_emails) {
+          setInvalidEmails(errorDetail.existing_emails);
+          setIsValid(false);
+        } else {
+          toast.error(error.message);
+        }
+      });
   };
 
   const dialogButtons = (
