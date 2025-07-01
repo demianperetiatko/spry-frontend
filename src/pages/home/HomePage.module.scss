@@ -20,6 +20,10 @@
   border-radius: 12px;
 }
 
+.moreButton {
+  color: $color-neutral-70;
+}
+
 .homeCard {
   padding: 20px;
   display: flex;
@@ -28,12 +32,9 @@
 }
 
 .homeCardHeader,
-.insightsHeader h3,
-.agendaHeader h3,
-.deepWorkHeader h3 {
-  @extend .t-body1;
-  font-weight: 500;
-  margin: 0;
+.insightsHeader,
+.agendaHeader,
+.deepWorkHeader {
   color: $color-neutral-75;
 }
 

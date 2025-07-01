@@ -281,7 +281,7 @@ export default function MembersPage() {
             />
           </div>
           <Button variant="primary" onClick={handleSendInvitations}>
-            Invite Members
+            Invite members
           </Button>
         </div>
         <DataTable

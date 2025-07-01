@@ -30,12 +30,24 @@ function TrendValue({
 
   const formattedChange = change.replace('+', '').replace('-', '') || '';
 
+  const getTrendClassName = () => {
+    if (Number(formattedChange.replace('%', '')) === 0) {
+      return styles.neutral;
+    }
+    if (isPositive) {
+      return positiveClassName || styles.positive;
+    }
+    return negativeClassName || styles.negative;
+  };
+
   return (
     <div
-      className={classNames('trendValue', styles.trendValue, className, {
-        [negativeClassName || styles.negative]: !isPositive,
-        [positiveClassName || styles.positive]: isPositive,
-      })}
+      className={classNames(
+        'trendValue',
+        styles.trendValue,
+        className,
+        getTrendClassName(),
+      )}
     >
       <span className={styles.arrow}>{arrow}</span>
       {formattedChange}

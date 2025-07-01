@@ -242,17 +242,8 @@
       }
 
       &--outside-month {
-        color: $color-neutral-40;
-        background-color: transparent;
-
-        &:hover {
-          background-color: transparent;
-          cursor: default;
-        }
-
-        &:before {
-          background-color: transparent;
-        }
+        visibility: hidden;
+        pointer-events: none;
       }
     }
   }

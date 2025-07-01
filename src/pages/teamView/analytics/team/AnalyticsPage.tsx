@@ -68,7 +68,7 @@ const toastSequence: ToastConfig[] = [
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
-  label: 'Entire Organization',
+  label: 'Entire organization',
   value: null,
 };
 
@@ -106,14 +106,14 @@ const AnalyticsPage = (): JSX.Element => {
     entireOrganizationOption,
   );
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
-    'DATE_RANGE',
+    'TEAM_DATE_RANGE',
     dateRangeOptions[0].options[0],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
-    useSettings<PeriodOption>('TIME_COST_PERIOD', periodOptions[0]);
+    useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
 
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
   const [sortConfig, setSortConfig] = useState<{
@@ -283,18 +283,21 @@ const AnalyticsPage = (): JSX.Element => {
       }
       setDateRange(newDateRange);
     },
-    [],
+    [setDateRange],
   );
 
-  const handleCustomDateApply = useCallback((start: Date, end: Date) => {
-    setStartDate(start);
-    setEndDate(end);
-    setShowDatePicker(false);
-    setDateRange({
-      label: `${formatDate(start)} - ${formatDate(end)}`,
-      value: 'custom',
-    });
-  }, []);
+  const handleCustomDateApply = useCallback(
+    (start: Date, end: Date) => {
+      setStartDate(start);
+      setEndDate(end);
+      setShowDatePicker(false);
+      setDateRange({
+        label: `${formatDate(start)} - ${formatDate(end)}`,
+        value: 'custom',
+      });
+    },
+    [setDateRange],
+  );
 
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
@@ -477,7 +480,7 @@ const AnalyticsPage = (): JSX.Element => {
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Meeting time ratio',
+                    label: 'Meetings time ratio',
                     value: 'ratio',
                     shouldShow: () => activeChartTab === 'time',
                   },
@@ -536,6 +539,7 @@ const AnalyticsPage = (): JSX.Element => {
                             value={kpi.value}
                             change={kpi.change}
                             isLoading={false}
+                            isPositive={kpi.positive}
                           />
                         ))}
                 </div>
@@ -545,7 +549,7 @@ const AnalyticsPage = (): JSX.Element => {
                   'inside_team' | 'cross_team' | 'external'
                 >
                   data={(teamMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by Participants"
+                  title="Meetings by participants"
                 />
               </div>
               <div className={styles.smallChart}>
@@ -553,7 +557,7 @@ const AnalyticsPage = (): JSX.Element => {
                   'one_to_one' | 'three_to_five' | 'more_than_five'
                 >
                   data={(teamParticipantsDistributionQuery.data as any) || []}
-                  title="Meetings Distribution"
+                  title="Meetings distribution"
                 />
               </div>
             </div>

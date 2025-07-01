@@ -6,6 +6,10 @@ $contentWidth: min(90%, 560px);
   color: $color-neutral-60;
 }
 
+.title {
+  margin-bottom: 16px;
+}
+
 .mainContainer {
   width: $contentWidth;
   margin-left: auto;

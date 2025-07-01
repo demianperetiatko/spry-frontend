@@ -170,7 +170,7 @@ export const getCurrentPeriodDate = (
   return currentPeriodItem ? currentPeriodItem.date : null;
 };
 
-const MIN_TICKS = 2;
+const MIN_TICKS = 4;
 const MAX_TICKS = 8;
 
 const TICK_STEPS = [
@@ -200,21 +200,54 @@ const getTickStep = (
   };
 };
 
+const ensureMinTicks = (
+  tickStep: number,
+  maxVisibleValue: number,
+  isPercentage: boolean = false,
+): { tickStep: number; maxVisibleValue: number } => {
+  const tickCount = maxVisibleValue / tickStep + 1;
+
+  if (tickCount < MIN_TICKS) {
+    return { tickStep, maxVisibleValue: tickStep * (MIN_TICKS - 1) };
+  }
+
+  if (maxVisibleValue <= 0) {
+    const tickStep = isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[0];
+    return {
+      tickStep,
+      maxVisibleValue: tickStep * (MIN_TICKS - 1),
+    };
+  }
+
+  return { tickStep, maxVisibleValue };
+};
+
 export const getAxisConfig = (
   maxValue: number,
   isPercentage: boolean = false,
 ): { ticks: number[]; domain: [number, number] } => {
+  let tickStep: number;
+  let maxVisibleValue: number;
+
   if (maxValue <= 0) {
-    return {
-      ticks: [0],
-      domain: [0, isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[1]],
-    };
+    tickStep = isPercentage ? TICK_STEPS_PERCENTAGE[0] : TICK_STEPS[0];
+    maxVisibleValue = 0;
+  } else {
+    const result = getTickStep(
+      maxValue,
+      isPercentage ? TICK_STEPS_PERCENTAGE : TICK_STEPS,
+    );
+    tickStep = result.tickStep;
+    maxVisibleValue = result.maxVisibleValue;
   }
 
-  const { tickStep, maxVisibleValue } = getTickStep(
-    maxValue,
-    isPercentage ? TICK_STEPS_PERCENTAGE : TICK_STEPS,
+  const resultWithMinTicks = ensureMinTicks(
+    tickStep,
+    maxVisibleValue,
+    isPercentage,
   );
+  tickStep = resultWithMinTicks.tickStep;
+  maxVisibleValue = resultWithMinTicks.maxVisibleValue;
 
   const ticks: number[] = [];
   for (let i = 0; i <= maxVisibleValue; i += tickStep) {
@@ -222,4 +255,25 @@ export const getAxisConfig = (
   }
 
   return { ticks, domain: [0, maxVisibleValue] };
+};
+
+export const extendTicks = (
+  config: { ticks: number[]; domain: [number, number] },
+  targetTickCount: number,
+): { ticks: number[]; domain: [number, number] } => {
+  const ticksToAdd = targetTickCount - config.ticks.length;
+  const tickStep =
+    config.ticks.length > 1 ? config.ticks[1] - config.ticks[0] : 1;
+
+  const newTicks = [...config.ticks];
+  const lastTick = newTicks[newTicks.length - 1];
+
+  for (let i = 1; i <= ticksToAdd; i++) {
+    newTicks.push(lastTick + tickStep * i);
+  }
+
+  return {
+    ticks: newTicks,
+    domain: [0, newTicks[newTicks.length - 1]],
+  };
 };

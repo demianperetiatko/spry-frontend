@@ -38,7 +38,7 @@ export function InviteMembersDialog({
           onClick={() => onSend(emails)}
           disabled={!isValid}
         >
-          Send Invitations
+          Send invitations
         </Button>
       </TooltipWrapper>
     </>

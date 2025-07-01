@@ -39,7 +39,8 @@
 }
 
 .insightsHeader {
-  // ... existing code ...
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .insightActions {
@@ -50,8 +51,4 @@
 
 .insightTabs {
   flex: 1;
-}
-
-.insightsTable {
-  // ... existing code ...
 }

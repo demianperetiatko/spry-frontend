@@ -36,15 +36,31 @@ type ProductivityDistributionProps = {
   )[];
 };
 
+const getPercent = (value: number, total: number) => {
+  return total > 0 ? Math.max((value / total) * 100, 0.1) : 0.1;
+};
+
 const ProductivityDistributionComponent = ({
   distribution,
 }: ProductivityDistributionProps) => {
   const data = distribution?.map((item) => {
     const name = getDisplayName(item);
 
+    const total =
+      item.meetings_time + item.deep_work + item.transition_time + item.buffers;
+
+    const meetingsTimePercent = getPercent(item.meetings_time, total);
+    const deepWorkPercent = getPercent(item.deep_work, total);
+    const transitionTimePercent = getPercent(item.transition_time, total);
+    const buffersPercent = getPercent(item.buffers, total);
+
     return {
       id: item.id,
       name,
+      meetingsTimePercent,
+      deepWorkPercent,
+      transitionTimePercent,
+      buffersPercent,
       meetingsTime: Math.max(item.meetings_time, 0.1),
       deepWork: Math.max(item.deep_work, 0.1),
       transitionTime: Math.max(item.transition_time, 0.1),
@@ -99,25 +115,25 @@ const ProductivityDistributionComponent = ({
   ) => {
     const legendNamesMap = useMemo(
       () => ({
-        meetingsTime: {
+        meetingsTimePercent: {
           name: 'Meetings Time',
           color: chartColors.meetings_time,
           type: 'bar',
           formatter: (value: number) => `${toDecimal(value)}h`,
         },
-        deepWork: {
+        deepWorkPercent: {
           name: 'Deep Work',
           color: chartColors.deep_work,
           type: 'bar',
           formatter: (value: number) => `${toDecimal(value)}h`,
         },
-        transitionTime: {
+        transitionTimePercent: {
           name: 'Transition Time',
           color: chartColors.transition_time,
           type: 'bar',
           formatter: (value: number) => `${toDecimal(value)}h`,
         },
-        buffers: {
+        buffersPercent: {
           name: 'Buffers',
           color: chartColors.buffers,
           type: 'bar',
@@ -132,9 +148,19 @@ const ProductivityDistributionComponent = ({
         if (!item.dataKey || !legendNamesMap[item.dataKey]) {
           return [];
         }
+        const chartDataItem = data?.find((d) => d.name === props.label);
+
+        const valueMap = {
+          meetingsTimePercent: chartDataItem?.meetingsTime,
+          deepWorkPercent: chartDataItem?.deepWork,
+          transitionTimePercent: chartDataItem?.transitionTime,
+          buffersPercent: chartDataItem?.buffers,
+        };
+
         return {
           ...item,
           ...legendNamesMap[item.dataKey],
+          value: valueMap[item.dataKey] || item.value,
         };
       },
     );
@@ -151,7 +177,7 @@ const ProductivityDistributionComponent = ({
         {...props}
         payload={mappedPayload}
         header={props.label}
-        total={`${total}h`}
+        total={`${toDecimal(total)}h`}
       />
     );
   };
@@ -166,7 +192,7 @@ const ProductivityDistributionComponent = ({
           barCategoryGap={chartSettings.barCategoryGap}
           margin={chartSettings.margins}
         >
-          <XAxis type="number" hide />
+          <XAxis type="number" hide domain={[0, 100]} />
           <YAxis
             dataKey="name"
             type="category"
@@ -180,7 +206,7 @@ const ProductivityDistributionComponent = ({
             cursor={{ fill: chartColors.cursorFill }}
           />
           <Bar
-            dataKey="meetingsTime"
+            dataKey="meetingsTimePercent"
             stackId="a"
             fill={chartColors.meetings_time}
             radius={[2, 0, 0, 2]}
@@ -188,7 +214,7 @@ const ProductivityDistributionComponent = ({
             strokeWidth={1}
           />
           <Bar
-            dataKey="deepWork"
+            dataKey="deepWorkPercent"
             stackId="a"
             fill={chartColors.deep_work}
             radius={[0, 0, 0, 0]}
@@ -196,7 +222,7 @@ const ProductivityDistributionComponent = ({
             strokeWidth={1}
           />
           <Bar
-            dataKey="transitionTime"
+            dataKey="transitionTimePercent"
             stackId="a"
             fill={chartColors.transition_time}
             radius={[0, 0, 0, 0]}
@@ -204,7 +230,7 @@ const ProductivityDistributionComponent = ({
             strokeWidth={1}
           />
           <Bar
-            dataKey="buffers"
+            dataKey="buffersPercent"
             stackId="a"
             fill={chartColors.buffers}
             radius={[0, 2, 2, 0]}

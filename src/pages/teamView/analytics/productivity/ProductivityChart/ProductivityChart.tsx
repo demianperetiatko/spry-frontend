@@ -22,18 +22,27 @@ export const ProductivityChart = ({
 }: ProductivityChartProps) => {
   const deepWorkItem = productivity?.find((item) => item.key === 'deep_work');
 
+  const renderDeepWorkPill = () => {
+    if (Number(deepWorkItem?.change.replace('%', '')) === 0) {
+      return (
+        <Pill label={`No time for Deep work this period`} color={'error'} />
+      );
+    }
+    return (
+      <Pill
+        label={`${deepWorkItem?.change} of Deep work this period`}
+        color={deepWorkItem?.positive ? 'success' : 'error'}
+      />
+    );
+  };
+
   return (
     <ChartCard>
       <ChartHeader
         title={
           <div className={styles.headerContainer}>
             <span>{title}</span>
-            {deepWorkItem && (
-              <Pill
-                label={`${deepWorkItem?.change} of Deep work this period`}
-                color={deepWorkItem?.positive ? 'success' : 'error'}
-              />
-            )}
+            {deepWorkItem && renderDeepWorkPill()}
           </div>
         }
         actions={actions}

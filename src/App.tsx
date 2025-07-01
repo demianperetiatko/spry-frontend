@@ -21,7 +21,6 @@ import FeedbackLoop from 'pages/FeedbackLoop';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';
-import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
@@ -170,7 +169,6 @@ const App = (): JSX.Element => {
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
-      <ToastNotifications />
     </QueryClientProvider>
   );
 };

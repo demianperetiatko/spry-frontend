@@ -6,14 +6,11 @@
   margin: 0 auto;
 }
 
-.text {
+.description {
   margin-bottom: 24px;
   max-width: 560px;
   color: $color-neutral-60;
-
-  p:first-child {
-    margin-top: 0;
-  }
+  @extend .t-body2;
 }
 
 .formContainer {
@@ -30,7 +27,7 @@
 .enableMeetingCosts {
   justify-content: space-between;
 
-  @extend h3;
+  @extend h4;
 }
 
 .costTypeRadioButton {
@@ -42,7 +39,6 @@
 
 .costType {
   margin-left: 8px;
-  margin-top: -2px;
 }
 
 .costTypeTitle {

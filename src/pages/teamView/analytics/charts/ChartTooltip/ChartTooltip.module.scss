@@ -13,6 +13,7 @@
 .tooltipHeader {
   padding: 10px 12px;
   font-weight: 500;
+  border-bottom: 1px solid $color-neutral-30;
   @extend .t-helper;
 }
 
@@ -21,7 +22,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  border-top: 1px solid $color-neutral-30;
+  color: $color-neutral-70;
 }
 
 .tooltipItem {

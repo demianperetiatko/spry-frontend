@@ -3,22 +3,19 @@
 
 .Toastify {
   .Toastify__toast-container {
-    width: 100%;
+    position: absolute;
     font-size: 14px;
-    max-width: 70vw;
-
-    &--updating {
-      width: auto;
-      max-width: none;
-    }
   }
 
   .Toastify__toast {
+    width: auto;
     min-height: 40px;
+    max-width: 648px;
     background: #fff;
     color: $color-neutral-70;
     border: 1px solid $color-neutral-30;
     box-shadow: 0px 3px 14px 0px #0000001f;
+    padding-right: 22px;
     @extend .t-body2;
   }
 
@@ -28,6 +25,7 @@
     border-radius: 6px;
     align-items: center;
     justify-content: center;
+    margin-right: 12px;
   }
 
   .Toastify__toast-theme--light {

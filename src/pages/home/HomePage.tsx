@@ -211,7 +211,7 @@ const HomePage = () => {
 
     return (
       <Pill
-        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings without agenda`}
+        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
         color="error"
         className={styles.agendaPill}
       />
@@ -283,14 +283,15 @@ const HomePage = () => {
                 styles.insightsHeader,
               )}
             >
-              <h3>Insights This Week</h3>
+              <h4>Insights This Week</h4>
               <Button
                 variant="tertiary"
                 size="small"
                 onClick={() => navigate('/personal-analytics')}
+                className={styles.moreButton}
               >
                 More
-                <RiArrowRightLine size={16} />
+                <RiArrowRightLine size={14} />
               </Button>
             </div>
             <div className={styles.kpiGrid}>
@@ -326,7 +327,7 @@ const HomePage = () => {
                 styles.deepWorkHeader,
               )}
             >
-              <h3>Deep Work Time Management</h3>
+              <h4>Deep Work Time Management</h4>
               {!timeSlotsQuery.isFetching && !timeSlotsQuery.data?.length && (
                 <Pill
                   label="No available time slots"
@@ -369,7 +370,7 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
-              <h3>Agenda Readiness</h3>
+              <h4>Agenda Readiness</h4>
               {!meetingsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"

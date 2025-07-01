@@ -61,14 +61,14 @@ const toastSequence: ToastConfig[] = [
 
 const PersonalAnalyticsPage = (): JSX.Element => {
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
-    'DATE_RANGE',
+    'PERSONAL_DATE_RANGE',
     dateRangeOptions[0].options[0],
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
-    useSettings<PeriodOption>('TIME_COST_PERIOD', periodOptions[0]);
+    useSettings<PeriodOption>('PERSONAL_TIME_COST_PERIOD', periodOptions[0]);
 
   const [insightType, setInsightType] =
     useState<PersonalInsightType>('collaboration');
@@ -351,7 +351,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Meeting time ratio',
+                    label: 'Meetings time ratio',
                     value: 'ratio',
                     shouldShow: () => true,
                   },
@@ -390,6 +390,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                             value={kpi.value}
                             change={kpi.change}
                             isLoading={false}
+                            isPositive={kpi.positive}
                           />
                         ))}
                 </div>
@@ -399,7 +400,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   'inside_team' | 'cross_team' | 'external'
                 >
                   data={(personalMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by Participants"
+                  title="Meetings by participants"
                 />
               </div>
               <div className={styles.smallChart}>
@@ -409,7 +410,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   data={
                     (personalParticipantsDistributionQuery.data as any) || []
                   }
-                  title="Meetings Distribution"
+                  title="Meetings distribution"
                 />
               </div>
             </div>

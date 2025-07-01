@@ -20,6 +20,7 @@ import {
   PeriodType,
   formatChartDate,
   getAxisConfig,
+  extendTicks,
 } from './chartHelpers';
 import { ChartTooltip, ChartTooltipPayload } from './ChartTooltip/ChartTooltip';
 import { ChartCard } from 'components/ChartCard/ChartCard';
@@ -113,9 +114,22 @@ export const TeamTimeAndCostChart = ({
       });
     });
 
+    const initialBarAxisConfig = getAxisConfig(barChartMax, false);
+    const initialLineAxisConfig = getAxisConfig(lineChartMax, true);
+
+    const barTickCount = initialBarAxisConfig.ticks.length;
+    const lineTickCount = initialLineAxisConfig.ticks.length;
+    const maxTickCount = Math.max(barTickCount, lineTickCount);
+
     return {
-      barAxisConfig: getAxisConfig(barChartMax, false),
-      lineAxisConfig: getAxisConfig(lineChartMax, true),
+      barAxisConfig:
+        barTickCount < maxTickCount
+          ? extendTicks(initialBarAxisConfig, maxTickCount)
+          : initialBarAxisConfig,
+      lineAxisConfig:
+        lineTickCount < maxTickCount
+          ? extendTicks(initialLineAxisConfig, maxTickCount)
+          : initialLineAxisConfig,
     };
   }, [groupedData, barChartValues, lineChartValues]);
 

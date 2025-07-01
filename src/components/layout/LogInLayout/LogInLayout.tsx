@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import classNames from 'classnames';
 import { Outlet } from 'react-router-dom';
 import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react';
+import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
 
 import styles from './LogInLayout.module.scss';
 
@@ -72,6 +73,7 @@ const LogInLayout = (): JSX.Element => {
       <div className={styles.rightBox}>
         <Outlet />
       </div>
+      <ToastNotifications />
     </div>
   );
 };

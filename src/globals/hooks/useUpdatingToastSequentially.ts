@@ -63,7 +63,6 @@ export const useUpdatingToastSequentially = (
           type: currentToast.type,
           autoClose,
           closeOnClick: false,
-          className: 'Toastify__toast-container--updating',
         });
       }
 

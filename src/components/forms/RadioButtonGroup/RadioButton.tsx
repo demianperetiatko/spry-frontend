@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import styles from './RadioButton.module.scss';
 import classNames from 'classnames';
+import { RiRadioButtonLine, RiCheckboxBlankCircleLine } from '@remixicon/react';
 
 type RadioButtonProps = {
   label?: string;
@@ -30,7 +31,11 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
             ref={ref}
             {...rest}
           />
-          <span className={styles.radioCircle}></span>
+          {checked ? (
+            <RiRadioButtonLine className={styles.radioIcon} size={20} />
+          ) : (
+            <RiCheckboxBlankCircleLine className={styles.radioIcon} size={20} />
+          )}
         </div>
         {label && <span className={styles.radioText}>{label}</span>}
         {children}
