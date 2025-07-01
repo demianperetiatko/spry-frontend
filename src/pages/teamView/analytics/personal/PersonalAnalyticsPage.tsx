@@ -400,7 +400,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   'inside_team' | 'cross_team' | 'external'
                 >
                   data={(personalMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by Participants"
+                  title="Meetings by participants"
                 />
               </div>
               <div className={styles.smallChart}>
@@ -410,7 +410,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   data={
                     (personalParticipantsDistributionQuery.data as any) || []
                   }
-                  title="Meetings Distribution"
+                  title="Meetings distribution"
                 />
               </div>
             </div>

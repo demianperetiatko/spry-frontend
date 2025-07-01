@@ -546,7 +546,7 @@ const AnalyticsPage = (): JSX.Element => {
                   'inside_team' | 'cross_team' | 'external'
                 >
                   data={(teamMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by Participants"
+                  title="Meetings by participants"
                 />
               </div>
               <div className={styles.smallChart}>
@@ -554,7 +554,7 @@ const AnalyticsPage = (): JSX.Element => {
                   'one_to_one' | 'three_to_five' | 'more_than_five'
                 >
                   data={(teamParticipantsDistributionQuery.data as any) || []}
-                  title="Meetings Distribution"
+                  title="Meetings distribution"
                 />
               </div>
             </div>
