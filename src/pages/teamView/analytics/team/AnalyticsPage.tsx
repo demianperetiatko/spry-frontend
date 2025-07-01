@@ -283,18 +283,21 @@ const AnalyticsPage = (): JSX.Element => {
       }
       setDateRange(newDateRange);
     },
-    [],
+    [setDateRange],
   );
 
-  const handleCustomDateApply = useCallback((start: Date, end: Date) => {
-    setStartDate(start);
-    setEndDate(end);
-    setShowDatePicker(false);
-    setDateRange({
-      label: `${formatDate(start)} - ${formatDate(end)}`,
-      value: 'custom',
-    });
-  }, []);
+  const handleCustomDateApply = useCallback(
+    (start: Date, end: Date) => {
+      setStartDate(start);
+      setEndDate(end);
+      setShowDatePicker(false);
+      setDateRange({
+        label: `${formatDate(start)} - ${formatDate(end)}`,
+        value: 'custom',
+      });
+    },
+    [setDateRange],
+  );
 
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
