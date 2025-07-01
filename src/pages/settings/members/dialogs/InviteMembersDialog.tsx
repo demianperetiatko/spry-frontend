@@ -4,6 +4,8 @@ import { InviteMembersForm } from 'components/features';
 import { Button } from 'components/forms';
 import { Tooltip as TooltipWrapper } from 'components';
 import { usePromiseModal } from '@prezly/react-promise-modal';
+import { useMembers } from 'globals/hooks/useMembers';
+import { toast } from 'react-toastify';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -18,10 +20,31 @@ export function InviteMembersDialog({
 }: InviteMembersDialogProps) {
   const [emails, setEmails] = useState<string[]>([]);
   const [isValid, setIsValid] = useState<boolean>(false);
+  const [invalidEmails, setInvalidEmails] = useState<string[]>([]);
+  const { inviteMembers } = useMembers();
 
   const onEmailsChange = (isValid: boolean, emails: string[]) => {
     setIsValid(isValid);
     setEmails(emails);
+    setInvalidEmails((prev) =>
+      prev.filter((invalidEmail) => emails.includes(invalidEmail)),
+    );
+  };
+
+  const handleSendInvitations = async () => {
+    try {
+      await inviteMembers.mutateAsync({ emails });
+      setInvalidEmails([]);
+      onSend(emails);
+    } catch (error) {
+      const errorDetail = error?.response?.data?.detail;
+      if (errorDetail?.existing_emails) {
+        setInvalidEmails(errorDetail.existing_emails);
+        setIsValid(false);
+      } else {
+        toast.error(error.message);
+      }
+    }
   };
 
   const dialogButtons = (
@@ -35,7 +58,7 @@ export function InviteMembersDialog({
       >
         <Button
           variant="primary"
-          onClick={() => onSend(emails)}
+          onClick={handleSendInvitations}
           disabled={!isValid}
         >
           Send invitations
@@ -52,7 +75,10 @@ export function InviteMembersDialog({
       onDismiss={onClose}
       dialogActions={dialogButtons}
     >
-      <InviteMembersForm onEmailsChange={onEmailsChange} />
+      <InviteMembersForm
+        onEmailsChange={onEmailsChange}
+        invalidEmails={invalidEmails}
+      />
     </Dialog>
   );
 }

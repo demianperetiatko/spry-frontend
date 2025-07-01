@@ -8,9 +8,13 @@ import TooltipWrapper from 'components/Tooltip/Tooltip';
 
 type InviteMembersFormProps = {
   onEmailsChange: (isEmailsValid: boolean, emails: string[]) => void;
+  invalidEmails?: string[];
 };
 
-const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
+const InviteMembersForm = ({
+  onEmailsChange,
+  invalidEmails = [],
+}: InviteMembersFormProps) => {
   const [emailsInput, setEmailsInput] = useState<string>('');
   const [parsedEmails, setParsedEmails] = useState<string[]>([]);
 
@@ -39,9 +43,11 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
 
     onEmailsChange(isEmailsValid(updatedEmails), updatedEmails);
   };
-
+  const isEmailValid = (email: string): boolean => {
+    return validateEmail(email) && !invalidEmails.includes(email);
+  };
   const isEmailsValid = (emails: string[]): boolean => {
-    return emails.every((e) => validateEmail(e)) && emails.length > 0;
+    return emails.every((e) => isEmailValid(e)) && emails.length > 0;
   };
 
   return (
@@ -77,9 +83,10 @@ const InviteMembersForm = ({ onEmailsChange }: InviteMembersFormProps) => {
               <EmailPill
                 key={index}
                 email={email}
-                isValid={validateEmail(email)}
+                isValid={isEmailValid(email)}
                 removeEmail={removeEmail(email)}
                 className={styles.emailPill}
+                invalidEmails={invalidEmails}
               />
             ))}
           </div>
