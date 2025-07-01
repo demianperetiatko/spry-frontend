@@ -48,7 +48,7 @@ const ProfilePage = () => {
               className={styles.deleteButton}
               onClick={handleDeleteAccount}
             >
-              Delete Account
+              Delete account
             </Button>
           </div>
         </div>

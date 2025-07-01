@@ -149,7 +149,7 @@ export default function TeamsPage() {
                 variant="primary"
                 onClick={handleCreateTeam}
               >
-                Create Team
+                Create team
               </Button>
             </div>
             <DataTable data={filteredTeams} columns={columns} />
