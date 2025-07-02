@@ -621,9 +621,7 @@ const AnalyticsPage = (): JSX.Element => {
             <div
               className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
             >
-              <div
-                className={`${kpiStyles.kpiCardTitle} ${kpiStyles.kpiCardTitleMoreKPI}`}
-              >
+              <div className={`${kpiStyles.kpiCardTitle}`}>
                 Need more analytics? Contact us by{' '}
                 <Link to="mailto:email@email.com">email@email.com</Link>
               </div>

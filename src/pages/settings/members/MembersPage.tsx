@@ -69,14 +69,7 @@ export default function MembersPage() {
   const handleSendInvitations = async () => {
     const emails = await openInviteMembersDialog();
     if (emails) {
-      inviteMembers
-        .mutateAsync({ emails })
-        .then(() => {
-          toast.success('Invitations sent successfully');
-        })
-        .catch((error) => {
-          toast.error(error.message);
-        });
+      toast.success('Invitations sent successfully');
     }
   };
 

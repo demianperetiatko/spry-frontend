@@ -32,7 +32,7 @@ import {
   DateRangeOption,
 } from '../dateRangeHelpers';
 import { PeriodOption } from '../charts/chartHelpers';
-
+import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import styles from './PersonalAnalyticsPage.module.scss';
 import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
 import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
@@ -41,6 +41,8 @@ import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 import classNames from 'classnames';
+import { Link } from 'react-router-dom';
+
 const toastSequence: ToastConfig[] = [
   {
     text: 'Refreshing data... This may take a few seconds.',
@@ -429,6 +431,14 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   onSort={handleSortChange}
                   isLoading={personalActivityQuery.isFetching}
                 />
+              </div>
+            </div>
+            <div
+              className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
+            >
+              <div className={`${kpiStyles.kpiCardTitle}`}>
+                Need more analytics? Contact us by{' '}
+                <Link to="mailto:email@email.com">email@email.com</Link>
               </div>
             </div>
           </>

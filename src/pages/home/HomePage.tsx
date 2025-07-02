@@ -20,7 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
-import { toDecimal } from 'globals/utils/number';
+import { toInt } from 'globals/utils/number';
 import {
   ToastConfig,
   useUpdatingToastSequentially,
@@ -211,7 +211,7 @@ const HomePage = () => {
 
     return (
       <Pill
-        label={`${toDecimal((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
+        label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
         color="error"
         className={styles.agendaPill}
       />
@@ -283,7 +283,7 @@ const HomePage = () => {
                 styles.insightsHeader,
               )}
             >
-              <h4>Insights This Week</h4>
+              <h4>Insights this week</h4>
               <Button
                 variant="tertiary"
                 size="small"
@@ -327,7 +327,7 @@ const HomePage = () => {
                 styles.deepWorkHeader,
               )}
             >
-              <h4>Deep Work Time Management</h4>
+              <h4>Deep work time management</h4>
               {!timeSlotsQuery.isFetching && !timeSlotsQuery.data?.length && (
                 <Pill
                   label="No available time slots"
@@ -370,7 +370,7 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardHeader, styles.agendaHeader)}
             >
-              <h4>Agenda Readiness</h4>
+              <h4>Agenda readiness</h4>
               {!meetingsQuery.isFetching && renderAgendaPill()}
               <Pill
                 label="beta"

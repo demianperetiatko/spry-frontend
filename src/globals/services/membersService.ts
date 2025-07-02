@@ -14,7 +14,12 @@ export const membersService = {
       }
       throw new Error(errorText);
     } else {
-      throw new Error(error?.response?.data?.detail || 'Something went wrong');
+      const errorDetail = error?.response?.data?.detail;
+      if (errorDetail && typeof errorDetail === 'object') {
+        throw error;
+      } else {
+        throw new Error(errorDetail || 'Something went wrong');
+      }
     }
   },
   getMembers: (): Promise<Member[]> => {
