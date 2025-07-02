@@ -177,8 +177,8 @@ export type OrganizationTeamProductivity = {
 export type OrganizationProductivityItem = {
   key: keyof DeepWorkKPIs;
   title: string;
-  value: number;
-  change: string;
+  value?: number;
+  change?: string;
   positive: boolean;
 };
 
