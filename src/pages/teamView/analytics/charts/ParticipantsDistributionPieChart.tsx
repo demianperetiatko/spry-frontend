@@ -21,7 +21,8 @@ import {
 import styles from './ParticipantsDistributionPieChart.module.scss';
 import { toDecimal } from 'globals/utils/number';
 
-const chartColors = ['#264753', '#299d90', '#e9c469'] as const;
+const dataColors = ['#264753', '#299d90', '#e9c469'] as const;
+const noMeetingsColor = '#e3e3e5';
 
 type ChartDataItem<T extends string = string> = {
   key: T;
@@ -40,9 +41,24 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
 }: ParticipantsDistributionPieChartProps<T>) => {
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
+  const total = data.reduce((sum, item) => sum + item.value, 0);
+  const isEmpty = total === 0;
+
+  const chartData = isEmpty
+    ? [
+        {
+          key: 'no-meetings',
+          title: 'no meetings',
+          value: 100,
+        },
+      ]
+    : data;
+
+  const chartColors = isEmpty ? [noMeetingsColor] : dataColors;
+
   const legendItems: ChartLegendItem[] = data.map((item, index) => ({
     label: item.title,
-    color: chartColors[index],
+    color: dataColors[index],
   }));
 
   const onPieEnter = (_, index: number) => {
@@ -60,13 +76,15 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
   ) => {
     const mappedPayload =
       props.payload?.map((item: ChartTooltipPayload) => {
-        const index = data.findIndex((d) => d.title === item.name);
+        const index = chartData.findIndex((d) => d.title === item.name);
+        const isNoMeetings = chartData[index]?.title === 'no meetings';
         return {
           value: item.value,
           dataKey: item.dataKey,
-          formatter: (value: number) => `${toDecimal(value)}%`,
+          formatter: (value: number) =>
+            isNoMeetings ? '' : `${toDecimal(value)}%`,
           color: chartColors[index],
-          name: data[index]?.title,
+          name: chartData[index]?.title,
         };
       }) || [];
 
@@ -81,7 +99,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
-                data={data}
+                data={chartData}
                 cx="50%"
                 cy="50%"
                 innerRadius={22}
@@ -118,7 +136,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
                   />
                 )}
               >
-                {data.map((entry, index) => (
+                {chartData.map((entry, index) => (
                   <Cell key={`cell-${entry.key}`} fill={chartColors[index]} />
                 ))}
               </Pie>
