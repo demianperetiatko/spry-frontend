@@ -13,6 +13,7 @@ type KPICardProps = {
   positiveClassName?: string;
   negativeClassName?: string;
   skeletonClassName?: string;
+  customValue?: React.ReactNode;
 };
 
 const KPICard = ({
@@ -25,6 +26,7 @@ const KPICard = ({
   positiveClassName,
   negativeClassName,
   skeletonClassName,
+  customValue,
 }: KPICardProps) => {
   if (isLoading) {
     return (
@@ -60,14 +62,20 @@ const KPICard = ({
     <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
       <div className={classNames(styles.kpiCardValueRow)}>
-        <div className={classNames(styles.kpiCardValue)}>{value}</div>
-        <TrendValue
-          change={change}
-          isPositive={isPositive}
-          positiveClassName={positiveClassName}
-          negativeClassName={negativeClassName}
-          arrowSize={16}
-        />
+        {customValue ? (
+          customValue
+        ) : (
+          <>
+            <div className={classNames(styles.kpiCardValue)}>{value}</div>
+            <TrendValue
+              change={change}
+              isPositive={isPositive}
+              positiveClassName={positiveClassName}
+              negativeClassName={negativeClassName}
+              arrowSize={16}
+            />
+          </>
+        )}
       </div>
     </div>
   );

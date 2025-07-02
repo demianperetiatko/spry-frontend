@@ -3,7 +3,8 @@ import { Select, Button, type SelectOptionProps } from 'components/forms';
 import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
 import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { RiArrowRightLine } from '@remixicon/react';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -21,6 +22,7 @@ import {
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
   TeamProductivityParams,
+  TeamKPI,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TeamInsights } from './TeamInsights/TeamInsights';
@@ -101,7 +103,10 @@ const productivitySortOptions: ProductivitySortOption[] = [
   },
 ];
 
+const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
+
 const AnalyticsPage = (): JSX.Element => {
+  const navigate = useNavigate();
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
   );
@@ -109,8 +114,14 @@ const AnalyticsPage = (): JSX.Element => {
     'TEAM_DATE_RANGE',
     dateRangeOptions[0].options[0],
   );
-  const [startDate, setStartDate] = useState<Date | null>(null);
-  const [endDate, setEndDate] = useState<Date | null>(null);
+  const [startDate, setStartDate] = useSettings<string | null>(
+    'TEAM_START_DATE',
+    null,
+  );
+  const [endDate, setEndDate] = useSettings<string | null>(
+    'TEAM_END_DATE',
+    null,
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
     useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
@@ -197,7 +208,9 @@ const AnalyticsPage = (): JSX.Element => {
   }, [members, profile?.id, teamsList]);
 
   const dateParams = useMemo(() => {
-    return getDateParams(dateRange, startDate, endDate);
+    const parsedStartDate = startDate ? new Date(startDate) : null;
+    const parsedEndDate = endDate ? new Date(endDate) : null;
+    return getDateParams(dateRange, parsedStartDate, parsedEndDate);
   }, [dateRange, startDate, endDate]);
 
   const teamKpiQuery = useTeamKPI({
@@ -288,15 +301,15 @@ const AnalyticsPage = (): JSX.Element => {
 
   const handleCustomDateApply = useCallback(
     (start: Date, end: Date) => {
-      setStartDate(start);
-      setEndDate(end);
+      setStartDate(start.toISOString());
+      setEndDate(end.toISOString());
       setShowDatePicker(false);
       setDateRange({
         label: `${formatDate(start)} - ${formatDate(end)}`,
         value: 'custom',
       });
     },
-    [setDateRange],
+    [setDateRange, setStartDate, setEndDate],
   );
 
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
@@ -365,6 +378,37 @@ const AnalyticsPage = (): JSX.Element => {
     });
   };
 
+  const renderKPI = (kpi: TeamKPI, className?: string) => {
+    const isCost = SET_UP_COST_KPI.includes(kpi.key);
+    const hasValue = kpi.value !== null;
+
+    return (
+      <KPICard
+        key={kpi.name}
+        title={kpi.title}
+        value={kpi.value}
+        change={kpi.change}
+        className={className}
+        isLoading={false}
+        isPositive={kpi.positive}
+        customValue={
+          isCost && !hasValue ? (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => {
+                navigate(`/settings/meetings-costs`);
+              }}
+            >
+              Set up cost
+              <RiArrowRightLine size={14} />
+            </Button>
+          ) : null
+        }
+      />
+    );
+  };
+
   return (
     <>
       <PageHeader
@@ -428,8 +472,10 @@ const AnalyticsPage = (): JSX.Element => {
                 <DatePicker
                   onApply={handleCustomDateApply}
                   onCancel={() => setShowDatePicker(false)}
-                  initialStartDate={startDate ?? new Date()}
-                  initialEndDate={endDate ?? new Date()}
+                  initialStartDate={
+                    startDate ? new Date(startDate) : new Date()
+                  }
+                  initialEndDate={endDate ? new Date(endDate) : new Date()}
                 />
               </div>
             )}
@@ -451,16 +497,7 @@ const AnalyticsPage = (): JSX.Element => {
                     ))
                 : (teamKpiQuery.data || [])
                     .slice(0, 5)
-                    .map((kpi) => (
-                      <KPICard
-                        key={kpi.name}
-                        title={kpi.title}
-                        value={kpi.value}
-                        change={kpi.change}
-                        isLoading={false}
-                        isPositive={kpi.positive}
-                      />
-                    ))}
+                    .map((kpi) => renderKPI(kpi))}
             </div>
 
             <div className={styles.mainChart}>
@@ -532,16 +569,7 @@ const AnalyticsPage = (): JSX.Element => {
                         ))
                     : (teamKpiQuery.data || [])
                         .slice(-2)
-                        .map((kpi) => (
-                          <KPICard
-                            key={kpi.name}
-                            title={kpi.title}
-                            value={kpi.value}
-                            change={kpi.change}
-                            isLoading={false}
-                            isPositive={kpi.positive}
-                          />
-                        ))}
+                        .map((kpi) => renderKPI(kpi))}
                 </div>
               </div>
               <div className={styles.smallChart}>
@@ -623,7 +651,9 @@ const AnalyticsPage = (): JSX.Element => {
             >
               <div className={`${kpiStyles.kpiCardTitle}`}>
                 Need more analytics? Contact us by{' '}
-                <Link to="mailto:email@email.com">email@email.com</Link>
+                <Link to="mailto:support@spryplan.com">
+                  support@spryplan.com
+                </Link>
               </div>
             </div>
           </>

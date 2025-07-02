@@ -4,8 +4,12 @@ import { useEffect, useState } from 'react';
 export const SETTINGS_KEYS = {
   TEAM_DATE_RANGE: 'team_analytics_date_range',
   TEAM_TIME_COST_PERIOD: 'team_analytics_time_cost_period',
+  TEAM_START_DATE: 'team_analytics_start_date',
+  TEAM_END_DATE: 'team_analytics_end_date',
   PERSONAL_DATE_RANGE: 'personal_analytics_date_range',
   PERSONAL_TIME_COST_PERIOD: 'personal_analytics_time_cost_period',
+  PERSONAL_START_DATE: 'personal_analytics_start_date',
+  PERSONAL_END_DATE: 'personal_analytics_end_date',
 } as const;
 
 function useSettings<T>(
