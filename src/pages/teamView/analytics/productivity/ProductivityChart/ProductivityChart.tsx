@@ -23,7 +23,10 @@ export const ProductivityChart = ({
   const deepWorkItem = productivity?.find((item) => item.key === 'deep_work');
 
   const renderDeepWorkPill = () => {
-    if (Number(deepWorkItem?.change?.replace('%', '')) === 0) {
+    if (
+      !deepWorkItem?.change ||
+      Number(deepWorkItem?.change?.replace('%', '')) === 0
+    ) {
       return (
         <Pill label={`No time for Deep work this period`} color={'error'} />
       );
