@@ -37,7 +37,7 @@ type ProductivityDistributionProps = {
 };
 
 const getPercent = (value: number, total: number) => {
-  return total > 0 ? Math.max((value / total) * 100, 0.1) : 0.1;
+  return total > 0 ? Math.max((value / total) * 100, 0) : 0;
 };
 
 const ProductivityDistributionComponent = ({
@@ -61,10 +61,10 @@ const ProductivityDistributionComponent = ({
       deepWorkPercent,
       transitionTimePercent,
       buffersPercent,
-      meetingsTime: Math.max(item.meetings_time, 0.1),
-      deepWork: Math.max(item.deep_work, 0.1),
-      transitionTime: Math.max(item.transition_time, 0.1),
-      buffers: Math.max(item.buffers, 0.1),
+      meetingsTime: Math.max(item.meetings_time, 0),
+      deepWork: Math.max(item.deep_work, 0),
+      transitionTime: Math.max(item.transition_time, 0),
+      buffers: Math.max(item.buffers, 0),
       timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
     };
   });
