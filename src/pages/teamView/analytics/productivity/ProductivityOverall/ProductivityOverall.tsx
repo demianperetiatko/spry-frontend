@@ -50,7 +50,7 @@ const ProductivityOverallComponent = ({
   const chartData = isEmpty
     ? [
         {
-          key: 'no-meetings' as any,
+          key: 'no-meetings',
           title: 'no meetings',
           value: 100,
           change: '',
