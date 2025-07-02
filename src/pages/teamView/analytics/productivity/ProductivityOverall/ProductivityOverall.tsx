@@ -30,6 +30,8 @@ const chartColors = {
   cursorFill: 'rgba(0, 0, 0, 0.05)',
 };
 
+const noMeetingsColor = '#e3e3e5';
+
 type ProductivityOverallProps = {
   productivity?: (OrganizationProductivityItem | PersonalProductivityItem)[];
   title?: React.ReactNode;
@@ -40,6 +42,22 @@ const ProductivityOverallComponent = ({
   title = 'Productivity',
 }: ProductivityOverallProps) => {
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
+
+  const total =
+    productivity?.reduce((sum, item) => sum + (item.value ?? 0), 0) ?? 0;
+  const isEmpty = total === 0;
+
+  const chartData = isEmpty
+    ? [
+        {
+          key: 'no-meetings' as any,
+          title: 'no meetings',
+          value: 100,
+          change: '',
+          positive: false,
+        },
+      ]
+    : productivity;
 
   const onPieEnter = (_, index: number) => {
     setActiveIndex(index);
@@ -60,17 +78,21 @@ const ProductivityOverallComponent = ({
 
     const mappedPayload = props.payload?.flatMap(
       (item: ChartTooltipPayload) => {
-        const productivityItem = productivity?.find(
+        const productivityItem = chartData?.find(
           (productivityItem) => productivityItem.key === item.name,
         );
         if (!productivityItem) {
           return [];
         }
+        const isNoMeetings = productivityItem.key === 'no-meetings';
         return {
           value: item.value,
           name: productivityItem.title,
-          formatter: (value: number) => `${toDecimal(value)}%`,
-          color: chartColors[productivityItem.key],
+          formatter: (value: number) =>
+            isNoMeetings ? '' : `${toDecimal(value)}%`,
+          color: isNoMeetings
+            ? noMeetingsColor
+            : chartColors[productivityItem.key],
         };
       },
     );
@@ -117,7 +139,7 @@ const ProductivityOverallComponent = ({
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={productivity}
+              data={chartData}
               cx="50%"
               cy="50%"
               innerRadius={45}
@@ -154,8 +176,15 @@ const ProductivityOverallComponent = ({
                 />
               )}
             >
-              {productivity?.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={chartColors[entry.key]} />
+              {chartData?.map((entry, index) => (
+                <Cell
+                  key={`cell-${index}`}
+                  fill={
+                    entry.key === 'no-meetings'
+                      ? noMeetingsColor
+                      : chartColors[entry.key]
+                  }
+                />
               ))}
             </Pie>
             <Tooltip

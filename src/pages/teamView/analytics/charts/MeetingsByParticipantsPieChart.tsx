@@ -77,7 +77,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
     const mappedPayload =
       props.payload?.map((item: ChartTooltipPayload) => {
         const index = chartData.findIndex((d) => d.title === item.name);
-        const isNoMeetings = chartData[index]?.title === 'no meetings';
+        const isNoMeetings = chartData[index]?.key === 'no-meetings';
         return {
           value: item.value,
           dataKey: item.dataKey,
