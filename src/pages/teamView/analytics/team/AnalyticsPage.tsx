@@ -114,8 +114,14 @@ const AnalyticsPage = (): JSX.Element => {
     'TEAM_DATE_RANGE',
     dateRangeOptions[0].options[0],
   );
-  const [startDate, setStartDate] = useState<Date | null>(null);
-  const [endDate, setEndDate] = useState<Date | null>(null);
+  const [startDate, setStartDate] = useSettings<string | null>(
+    'TEAM_START_DATE',
+    null,
+  );
+  const [endDate, setEndDate] = useSettings<string | null>(
+    'TEAM_END_DATE',
+    null,
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
     useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
@@ -202,7 +208,9 @@ const AnalyticsPage = (): JSX.Element => {
   }, [members, profile?.id, teamsList]);
 
   const dateParams = useMemo(() => {
-    return getDateParams(dateRange, startDate, endDate);
+    const parsedStartDate = startDate ? new Date(startDate) : null;
+    const parsedEndDate = endDate ? new Date(endDate) : null;
+    return getDateParams(dateRange, parsedStartDate, parsedEndDate);
   }, [dateRange, startDate, endDate]);
 
   const teamKpiQuery = useTeamKPI({
@@ -293,15 +301,15 @@ const AnalyticsPage = (): JSX.Element => {
 
   const handleCustomDateApply = useCallback(
     (start: Date, end: Date) => {
-      setStartDate(start);
-      setEndDate(end);
+      setStartDate(start.toISOString());
+      setEndDate(end.toISOString());
       setShowDatePicker(false);
       setDateRange({
         label: `${formatDate(start)} - ${formatDate(end)}`,
         value: 'custom',
       });
     },
-    [setDateRange],
+    [setDateRange, setStartDate, setEndDate],
   );
 
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
@@ -464,8 +472,10 @@ const AnalyticsPage = (): JSX.Element => {
                 <DatePicker
                   onApply={handleCustomDateApply}
                   onCancel={() => setShowDatePicker(false)}
-                  initialStartDate={startDate ?? new Date()}
-                  initialEndDate={endDate ?? new Date()}
+                  initialStartDate={
+                    startDate ? new Date(startDate) : new Date()
+                  }
+                  initialEndDate={endDate ? new Date(endDate) : new Date()}
                 />
               </div>
             )}
