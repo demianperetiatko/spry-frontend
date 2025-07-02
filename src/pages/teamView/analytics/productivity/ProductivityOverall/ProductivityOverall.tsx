@@ -115,7 +115,9 @@ const ProductivityOverallComponent = ({
         </div>
 
         <div className={styles.legendData}>
-          <div className={styles.legendValue}>{legendItem.value}</div>
+          <div
+            className={styles.legendValue}
+          >{`${legendItem.value ?? 0}%`}</div>
           <TrendValue
             change={legendItem.change}
             isPositive={legendItem.positive}
@@ -204,10 +206,7 @@ const ProductivityOverallComponent = ({
   }
 
   const renderDeepWorkPill = () => {
-    if (
-      !deepWorkItem?.change ||
-      Number(deepWorkItem?.change?.replace('%', '')) === 0
-    ) {
+    if (!deepWorkItem?.value || Number(deepWorkItem?.value) === 0) {
       return (
         <Pill label={`No time for Deep work this period`} color={'error'} />
       );
