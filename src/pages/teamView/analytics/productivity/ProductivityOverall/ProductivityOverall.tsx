@@ -206,7 +206,7 @@ const ProductivityOverallComponent = ({
   }
 
   const renderDeepWorkPill = () => {
-    if (!deepWorkItem?.value || Number(deepWorkItem?.value) === 0) {
+    if (!deepWorkItem?.value) {
       return (
         <Pill label={`No time for Deep work this period`} color={'error'} />
       );
