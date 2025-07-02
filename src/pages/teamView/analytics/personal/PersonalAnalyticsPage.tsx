@@ -13,6 +13,7 @@ import {
   PersonalInsightType,
   PersonalInsightCollaboration,
   PersonalInsightRecurringMeetings,
+  PersonalKPI,
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
@@ -41,7 +42,8 @@ import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 import classNames from 'classnames';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { RiArrowRightLine } from '@remixicon/react';
 
 const toastSequence: ToastConfig[] = [
   {
@@ -61,7 +63,10 @@ const toastSequence: ToastConfig[] = [
   },
 ];
 
+const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
+
 const PersonalAnalyticsPage = (): JSX.Element => {
+  const navigate = useNavigate();
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
     'PERSONAL_DATE_RANGE',
     dateRangeOptions[0].options[0],
@@ -237,6 +242,37 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     });
   };
 
+  const renderKPI = (kpi: PersonalKPI, className?: string) => {
+    const isCost = SET_UP_COST_KPI.includes(kpi.key);
+    const hasValue = kpi.value !== null;
+
+    return (
+      <KPICard
+        key={kpi.name}
+        title={kpi.title}
+        value={kpi.value}
+        change={kpi.change}
+        className={className}
+        isLoading={false}
+        isPositive={kpi.positive}
+        customValue={
+          isCost && !hasValue ? (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => {
+                navigate(`/settings/meetings-costs`);
+              }}
+            >
+              Set up cost
+              <RiArrowRightLine size={14} />
+            </Button>
+          ) : null
+        }
+      />
+    );
+  };
+
   return (
     <>
       <PageHeader
@@ -323,17 +359,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                     ))
                 : (personalKpiQuery.data || [])
                     .slice(0, 4)
-                    .map((kpi) => (
-                      <KPICard
-                        key={kpi.name}
-                        title={kpi.title}
-                        value={kpi.value}
-                        change={kpi.change}
-                        className={styles.kpiCard}
-                        isLoading={false}
-                        isPositive={kpi.positive}
-                      />
-                    ))}
+                    .map((kpi) => renderKPI(kpi, styles.kpiCard))}
             </div>
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
@@ -385,16 +411,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                         ))
                     : (personalKpiQuery.data || [])
                         .slice(-2)
-                        .map((kpi) => (
-                          <KPICard
-                            key={kpi.name}
-                            title={kpi.title}
-                            value={kpi.value}
-                            change={kpi.change}
-                            isLoading={false}
-                            isPositive={kpi.positive}
-                          />
-                        ))}
+                        .map((kpi) => renderKPI(kpi))}
                 </div>
               </div>
               <div className={styles.smallChart}>
@@ -438,7 +455,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             >
               <div className={`${kpiStyles.kpiCardTitle}`}>
                 Need more analytics? Contact us by{' '}
-                <Link to="mailto:email@email.com">email@email.com</Link>
+                <Link to="mailto:support@spryplan.com">
+                  support@spryplan.com
+                </Link>
               </div>
             </div>
           </>

@@ -31,6 +31,7 @@ export type PlotData = {
 };
 
 export type TeamKPI = {
+  key: string;
   name: string;
   title: string;
   value: string;

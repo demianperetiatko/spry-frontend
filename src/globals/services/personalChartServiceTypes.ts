@@ -19,6 +19,7 @@ export type PersonalAnalyticsInsightsParams = PersonalAnalyticsParams & {
 };
 
 export type PersonalKPI = {
+  key: string;
   name: string;
   title: string;
   value: string;

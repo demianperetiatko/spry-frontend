@@ -3,7 +3,8 @@ import { Select, Button, type SelectOptionProps } from 'components/forms';
 import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
 import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { RiArrowRightLine } from '@remixicon/react';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -21,6 +22,7 @@ import {
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
   TeamProductivityParams,
+  TeamKPI,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TeamInsights } from './TeamInsights/TeamInsights';
@@ -101,7 +103,10 @@ const productivitySortOptions: ProductivitySortOption[] = [
   },
 ];
 
+const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
+
 const AnalyticsPage = (): JSX.Element => {
+  const navigate = useNavigate();
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
   );
@@ -365,6 +370,37 @@ const AnalyticsPage = (): JSX.Element => {
     });
   };
 
+  const renderKPI = (kpi: TeamKPI, className?: string) => {
+    const isCost = SET_UP_COST_KPI.includes(kpi.key);
+    const hasValue = kpi.value !== null;
+
+    return (
+      <KPICard
+        key={kpi.name}
+        title={kpi.title}
+        value={kpi.value}
+        change={kpi.change}
+        className={className}
+        isLoading={false}
+        isPositive={kpi.positive}
+        customValue={
+          isCost && !hasValue ? (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => {
+                navigate(`/settings/meetings-costs`);
+              }}
+            >
+              Set up cost
+              <RiArrowRightLine size={14} />
+            </Button>
+          ) : null
+        }
+      />
+    );
+  };
+
   return (
     <>
       <PageHeader
@@ -451,16 +487,7 @@ const AnalyticsPage = (): JSX.Element => {
                     ))
                 : (teamKpiQuery.data || [])
                     .slice(0, 5)
-                    .map((kpi) => (
-                      <KPICard
-                        key={kpi.name}
-                        title={kpi.title}
-                        value={kpi.value}
-                        change={kpi.change}
-                        isLoading={false}
-                        isPositive={kpi.positive}
-                      />
-                    ))}
+                    .map((kpi) => renderKPI(kpi))}
             </div>
 
             <div className={styles.mainChart}>
@@ -532,16 +559,7 @@ const AnalyticsPage = (): JSX.Element => {
                         ))
                     : (teamKpiQuery.data || [])
                         .slice(-2)
-                        .map((kpi) => (
-                          <KPICard
-                            key={kpi.name}
-                            title={kpi.title}
-                            value={kpi.value}
-                            change={kpi.change}
-                            isLoading={false}
-                            isPositive={kpi.positive}
-                          />
-                        ))}
+                        .map((kpi) => renderKPI(kpi))}
                 </div>
               </div>
               <div className={styles.smallChart}>
@@ -623,7 +641,9 @@ const AnalyticsPage = (): JSX.Element => {
             >
               <div className={`${kpiStyles.kpiCardTitle}`}>
                 Need more analytics? Contact us by{' '}
-                <Link to="mailto:email@email.com">email@email.com</Link>
+                <Link to="mailto:support@spryplan.com">
+                  support@spryplan.com
+                </Link>
               </div>
             </div>
           </>
