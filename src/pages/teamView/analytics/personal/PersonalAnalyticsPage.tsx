@@ -4,10 +4,7 @@ import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
 import { KPICard } from 'components/features';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { periodOptions } from '../charts/chartHelpers';
-import {
-  ToastConfig,
-  useUpdatingToastSequentially,
-} from 'globals/hooks/useUpdatingToastSequentially';
+import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import { useMembers } from 'globals/hooks/useMembers';
 import {
   PersonalInsightType,
@@ -44,24 +41,7 @@ import { ProductivityOverall } from '../productivity/ProductivityOverall/Product
 import classNames from 'classnames';
 import { Link, useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
-
-const toastSequence: ToastConfig[] = [
-  {
-    text: 'Refreshing data... This may take a few seconds.',
-    type: 'info',
-    delay: 0,
-  },
-  {
-    text: 'Updating insights… Please wait.',
-    type: 'info',
-    delay: 1500,
-  },
-  {
-    text: 'Data refreshed',
-    type: 'success',
-    delay: 3000,
-  },
-];
+import { toast } from 'react-toastify';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -178,18 +158,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     personalProductivityQuery.isFetching,
   ].some(Boolean);
 
-  const toastConfig = useMemo(
-    () => ({
-      autoClose: 1500,
-      isCompleted: !isFetching,
-    }),
-    [isFetching],
-  );
-
-  const { showToasts } = useUpdatingToastSequentially(
-    toastSequence,
-    toastConfig,
-  );
+  const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   useEffect(() => {
     if (isFetching) {

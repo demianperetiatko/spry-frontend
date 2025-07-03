@@ -21,10 +21,7 @@ import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { toInt } from 'globals/utils/number';
-import {
-  ToastConfig,
-  useUpdatingToastSequentially,
-} from 'globals/hooks/useUpdatingToastSequentially';
+import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
 
 const periods = [
@@ -37,24 +34,6 @@ const periods = [
     label: 'NEXT WEEK',
     startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
     endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-  },
-];
-
-const toastSequence: ToastConfig[] = [
-  {
-    text: 'Refreshing data... This may take a few seconds.',
-    type: 'info',
-    delay: 0,
-  },
-  {
-    text: 'Updating insights… Please wait.',
-    type: 'info',
-    delay: 1500,
-  },
-  {
-    text: 'Data refreshed',
-    type: 'success',
-    delay: 3000,
   },
 ];
 
@@ -80,18 +59,7 @@ const HomePage = () => {
     meetingsQuery.isFetching,
   ].some(Boolean);
 
-  const toastConfig = useMemo(
-    () => ({
-      autoClose: 1500,
-      isCompleted: !isFetching,
-    }),
-    [isFetching],
-  );
-
-  const { showToasts } = useUpdatingToastSequentially(
-    toastSequence,
-    toastConfig,
-  );
+  const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   useEffect(() => {
     if (isFetching) {

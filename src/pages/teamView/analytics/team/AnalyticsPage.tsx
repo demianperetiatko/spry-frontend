@@ -28,10 +28,6 @@ import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TeamInsights } from './TeamInsights/TeamInsights';
 import { PeriodOption, periodOptions } from '../charts/chartHelpers';
 import {
-  ToastConfig,
-  useUpdatingToastSequentially,
-} from 'globals/hooks/useUpdatingToastSequentially';
-import {
   DateRangeOption,
   dateRangeOptions,
   formatDate,
@@ -49,24 +45,7 @@ import { useProfile, useSettings } from 'globals/hooks';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
-
-const toastSequence: ToastConfig[] = [
-  {
-    text: 'Refreshing data... This may take a few seconds.',
-    type: 'info',
-    delay: 0,
-  },
-  {
-    text: 'Updating insights… Please wait.',
-    type: 'info',
-    delay: 1500,
-  },
-  {
-    text: 'Data refreshed',
-    type: 'success',
-    delay: 3000,
-  },
-];
+import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -259,18 +238,7 @@ const AnalyticsPage = (): JSX.Element => {
     teamProductivityQuery.isFetching,
   ].some(Boolean);
 
-  const toastConfig = useMemo(
-    () => ({
-      autoClose: 1500,
-      isCompleted: !isFetching,
-    }),
-    [isFetching],
-  );
-
-  const { showToasts } = useUpdatingToastSequentially(
-    toastSequence,
-    toastConfig,
-  );
+  const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   useEffect(() => {
     if (isFetching) {
