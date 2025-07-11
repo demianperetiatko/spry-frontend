@@ -12,9 +12,14 @@ import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
 import { useEditTeamDialog } from './dialogs/EditTeamDialog';
 import { useConfirmDialog } from 'components/index';
+import { useProfile } from 'globals/hooks';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 export default function TeamsPage() {
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
+  const { profile } = useProfile();
+  const isOwner = profile?.type === PROFILE_TYPES.owner;
+
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
   const { modal: editTeamDialog, invoke: showEditTeamDialog } =
@@ -122,7 +127,9 @@ export default function TeamsPage() {
       header: '',
       width: '100px',
       align: 'right',
-      render: (_, team) => <RowActions item={team} actions={rowActions} />,
+      render: (_, team) => {
+        return isOwner ? <RowActions item={team} actions={rowActions} /> : null;
+      },
     },
   ];
 
@@ -144,13 +151,15 @@ export default function TeamsPage() {
                   value={searchQuery}
                 />
               </div>
-              <Button
-                icon="RiAddFill"
-                variant="primary"
-                onClick={handleCreateTeam}
-              >
-                Create team
-              </Button>
+              {isOwner && (
+                <Button
+                  icon="RiAddFill"
+                  variant="primary"
+                  onClick={handleCreateTeam}
+                >
+                  Create team
+                </Button>
+              )}
             </div>
             <DataTable data={filteredTeams} columns={columns} />
           </>

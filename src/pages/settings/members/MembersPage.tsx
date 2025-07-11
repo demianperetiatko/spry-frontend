@@ -40,6 +40,7 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
+  const isOwner = profile?.type === PROFILE_TYPES.owner;
 
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
@@ -251,9 +252,9 @@ export default function MembersPage() {
       header: '',
       width: '100px',
       align: 'right',
-      render: (_, item) => (
-        <RowActions item={item} actions={getRowActions(item)} />
-      ),
+      render: (_, item) => {
+        return isOwner ? <RowActions item={item} actions={getRowActions(item)} /> : null;
+      },
     },
   ];
 
@@ -273,9 +274,11 @@ export default function MembersPage() {
               value={searchQuery}
             />
           </div>
-          <Button variant="primary" onClick={handleSendInvitations}>
-            Invite members
-          </Button>
+          {isOwner && (
+            <Button variant="primary" onClick={handleSendInvitations}>
+              Invite members
+            </Button>
+          )}
         </div>
         <DataTable
           data={filteredMembers}
