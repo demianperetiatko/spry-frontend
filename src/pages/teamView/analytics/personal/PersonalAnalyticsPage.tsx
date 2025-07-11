@@ -41,7 +41,7 @@ import { ProductivityOverall } from '../productivity/ProductivityOverall/Product
 import classNames from 'classnames';
 import { Link, useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
-import { toast } from 'react-toastify';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -85,6 +85,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   };
 
   const { profile } = useProfile();
+  const isOwner = profile?.type === PROFILE_TYPES.owner;
 
   const [selectedMember, setSelectedMember] =
     useState<SelectOptionProps<number> | null>(null);
@@ -250,6 +251,18 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     );
   };
 
+  const kpiForRole = useMemo(() => {
+    if (!personalKpiQuery.data) return [];
+
+    if (!isOwner) {
+      return personalKpiQuery.data.filter(
+        (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
+      );
+    }
+
+    return personalKpiQuery.data;
+  }, [personalKpiQuery.data, isOwner]);
+
   return (
     <>
       <PageHeader
@@ -325,7 +338,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
           <>
             <div className={styles.kpiGrid}>
               {personalKpiQuery.isFetching
-                ? Array(4)
+                ? Array(isOwner ? 4 : 2)
                     .fill(0)
                     .map((_, index) => (
                       <KPICard
@@ -336,8 +349,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                         isLoading={true}
                       />
                     ))
-                : (personalKpiQuery.data || [])
-                    .slice(0, 4)
+                : kpiForRole
+                    .slice(0, isOwner ? 4 : 2)
                     .map((kpi) => renderKPI(kpi, styles.kpiCard))}
             </div>
             <div className={styles.mainChart}>
@@ -388,9 +401,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                             isLoading={true}
                           />
                         ))
-                    : (personalKpiQuery.data || [])
-                        .slice(-2)
-                        .map((kpi) => renderKPI(kpi))}
+                    : kpiForRole.slice(-2).map((kpi) => renderKPI(kpi))}
                 </div>
               </div>
               <div className={styles.smallChart}>

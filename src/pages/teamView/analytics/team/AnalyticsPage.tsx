@@ -46,6 +46,7 @@ import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
+import { PROFILE_TYPES } from 'globals/constants/profile';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -126,6 +127,7 @@ const AnalyticsPage = (): JSX.Element => {
   const { data: members } = membersList;
 
   const { profile } = useProfile();
+  const isOwner = profile?.type === PROFILE_TYPES.owner;
 
   const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption>(
     orgViewTypeOptions[1],
@@ -377,6 +379,18 @@ const AnalyticsPage = (): JSX.Element => {
     );
   };
 
+  const kpiForRole = useMemo(() => {
+    if (!teamKpiQuery.data) return [];
+
+    if (!isOwner) {
+      return teamKpiQuery.data.filter(
+        (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
+      );
+    }
+
+    return teamKpiQuery.data;
+  }, [teamKpiQuery.data, isOwner]);
+
   return (
     <>
       <PageHeader
@@ -458,13 +472,13 @@ const AnalyticsPage = (): JSX.Element => {
           <>
             <div className={styles.kpiGrid}>
               {teamKpiQuery.isFetching
-                ? Array(5)
+                ? Array(isOwner ? 5 : 3)
                     .fill({})
                     .map((_, index) => (
                       <KPICard key={`skeleton-${index}`} isLoading={true} />
                     ))
-                : (teamKpiQuery.data || [])
-                    .slice(0, 5)
+                : kpiForRole
+                    .slice(0, isOwner ? 5 : 3)
                     .map((kpi) => renderKPI(kpi))}
             </div>
 
@@ -535,9 +549,7 @@ const AnalyticsPage = (): JSX.Element => {
                             isLoading={true}
                           />
                         ))
-                    : (teamKpiQuery.data || [])
-                        .slice(-2)
-                        .map((kpi) => renderKPI(kpi))}
+                    : kpiForRole.slice(-2).map((kpi) => renderKPI(kpi))}
                 </div>
               </div>
               <div className={styles.smallChart}>
