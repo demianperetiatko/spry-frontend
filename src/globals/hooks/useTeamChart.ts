@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { QUERY_STALE_TIME } from 'globals/constants';
 import { teamChartService } from 'globals/services/teamChartService';
 import {
   TeamAnalyticsInsightsParams,
@@ -42,7 +43,6 @@ export const useTeamChartsRefresh = () => {
   const refreshAllTeamCharts = () => {
     queryClient.refetchQueries({
       queryKey: [TEAM_ANALYTICS_CHART_KEY],
-      force: true,
     });
   };
 
@@ -56,6 +56,7 @@ export const useTeamKPI = (params: TeamAnalyticsParams) => {
     queryKey: [...TEAM_CHART_QUERY_KEYS.KPI, params],
     queryFn: () => teamChartService.getTeamKPI(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -68,6 +69,7 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
     queryKey: [...TEAM_CHART_QUERY_KEYS.timeAndCost, params],
     queryFn: () => teamChartService.getTeamTimeAndCost(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -80,6 +82,7 @@ export const useTeamParticipantsDistribution = (
     queryKey: [...TEAM_CHART_QUERY_KEYS.teamParticipants, params],
     queryFn: () => teamChartService.getTeamParticipantsDistribution(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -90,6 +93,7 @@ export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
     queryKey: [...TEAM_CHART_QUERY_KEYS.teamMeetingsByParticipants, params],
     queryFn: () => teamChartService.getTeamMeetingsByParticipants(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -106,6 +110,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
     queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params],
     queryFn: () => teamChartService.getTeamMemberActivity(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -128,6 +133,6 @@ export const useTeamProductivity = (
     queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params],
     queryFn: () => teamChartService.getTeamProductivity(params),
     enabled: isParamsValid,
-    placeholderData: (previousData) => previousData,
+    staleTime: QUERY_STALE_TIME,
   });
 };
