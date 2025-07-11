@@ -62,9 +62,13 @@
     background-color: $color-neutral-15;
   }
 
+  &.active:hover {
+    background-color: $color-neutral-30;
+  }
+
   &:hover {
     .sortButton {
-      color: $color-neutral-60;
+      color: $color-neutral-70;
     }
   }
 }

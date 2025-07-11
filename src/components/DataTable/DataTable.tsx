@@ -138,7 +138,7 @@ export const DataTable = <TData extends Record<string, any>>({
                           >
                             {(sortConfig?.direction === 'asc' ||
                               sortConfig?.direction === null) && (
-                              <RiArrowDownLine size={16} />
+                              <RiArrowUpLine size={16} />
                             )}
                           </TransparentButton>
                         )}
@@ -156,7 +156,7 @@ export const DataTable = <TData extends Record<string, any>>({
                             aria-label="Sort descending"
                           >
                             {sortConfig?.direction === 'desc' && (
-                              <RiArrowUpLine size={16} />
+                              <RiArrowDownLine size={16} />
                             )}
                           </TransparentButton>
                         )}
