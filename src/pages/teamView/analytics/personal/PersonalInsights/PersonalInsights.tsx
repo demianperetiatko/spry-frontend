@@ -152,6 +152,7 @@ export const PersonalInsights = ({
             }}
             useLocalSort={false}
             onSort={onSort}
+            noDataMessage="There aren’t any meeting organised for this period."
           />
         );
       case 'recurring_meetings':
@@ -167,6 +168,7 @@ export const PersonalInsights = ({
             }}
             useLocalSort={false}
             onSort={onSort}
+            noDataMessage="No recurring meetings data available for the selected period."
           />
         );
       default:

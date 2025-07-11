@@ -1,6 +1,10 @@
 @use 'styles/colors' as *;
 
 .insights {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
   .insightsHeader {
     justify-content: space-between;
     padding-left: 0;
@@ -12,6 +16,7 @@
   }
 
   .insightsTable {
+    flex: 1;
     max-height: 354px;
     overflow-y: auto;
   }

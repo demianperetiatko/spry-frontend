@@ -127,6 +127,7 @@ export const TeamInsights = ({
             }}
             useLocalSort={false}
             onSort={onSort}
+            noDataMessage="No recurring meetings data available for the selected period."
           />
         );
       default:
