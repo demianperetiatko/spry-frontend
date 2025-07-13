@@ -3,11 +3,15 @@ import apiClient from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
 import { parseISO, parse } from 'date-fns';
 
+type TypeValue = 'time' | 'percent' | 'count' | 'currency';
+
 export type HomePageKPI = {
+  key: string;
   title: string;
-  value: string;
-  change: string;
+  value?: number;
+  change?: string;
   positive: boolean;
+  type_value: TypeValue;
 };
 
 export type Meeting = {
