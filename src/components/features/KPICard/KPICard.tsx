@@ -2,10 +2,17 @@ import React from 'react';
 import classNames from 'classnames';
 import TrendValue from 'components/TrendValue/TrendValue';
 import styles from './KPICard.module.scss';
+import { formatTime } from 'globals/utils/formatTime.tsx';
+import { formatPercentage } from 'globals/utils/formatPercentage.tsx';
+import { formatCount } from 'globals/utils/formatCount.tsx';
+import { formatCurrency } from 'globals/utils/formatCurrency';
+
+type TypeValue = 'time' | 'percent' | 'count' | 'currency';
 
 type KPICardProps = {
   title?: string;
-  value?: string;
+  value?: number;
+  typeValue?: TypeValue;
   change?: string;
   className?: string;
   isLoading?: boolean;
@@ -16,9 +23,27 @@ type KPICardProps = {
   customValue?: React.ReactNode;
 };
 
+const formatValue = (value?: number, typeValue?: TypeValue): string => {
+  if (value === undefined || value === null || isNaN(value)) return '';
+
+  switch (typeValue) {
+    case 'time':
+      return formatTime(value);
+    case 'percent':
+      return formatPercentage(value);
+    case 'count':
+      return formatCount(value);
+    case 'currency':
+      return formatCurrency(value);
+    default:
+      return value.toString();
+  }
+};
+
 const KPICard = ({
   title,
   value,
+  typeValue,
   change,
   className,
   isLoading = false,
@@ -66,7 +91,9 @@ const KPICard = ({
           customValue
         ) : (
           <>
-            <div className={classNames(styles.kpiCardValue)}>{value}</div>
+            <div className={classNames(styles.kpiCardValue)}>
+              {formatValue(value, typeValue)}
+            </div>
             <TrendValue
               change={change}
               isPositive={isPositive}

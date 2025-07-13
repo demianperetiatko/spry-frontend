@@ -384,9 +384,10 @@ const AnalyticsPage = (): JSX.Element => {
 
     return (
       <KPICard
-        key={kpi.name}
+        key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        typeValue={kpi.type_value}
         change={kpi.change}
         className={className}
         isLoading={false}

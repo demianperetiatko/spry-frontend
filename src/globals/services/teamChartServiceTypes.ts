@@ -30,13 +30,16 @@ export type PlotData = {
   [key: string]: string | number;
 };
 
+type TypeValue = 'time' | 'percent' | 'count' | 'currency';
+
 export type TeamKPI = {
   key: string;
   name: string;
   title: string;
-  value: string;
-  change: string;
+  value?: number;
+  change?: string;
   positive: boolean;
+  type_value: TypeValue;
 };
 
 export type TeamTimeAndCost = {

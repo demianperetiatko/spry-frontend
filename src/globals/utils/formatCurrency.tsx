@@ -1,4 +1,15 @@
-export const formatCurrency = (value?: number, currencySign = '$'): string => {
-  if (value === undefined || value === null) return '-';
-  return `${currencySign}${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+export function formatCurrency(
+  value: number,
+  currency: string = 'USD',
+): string {
+  const symbolToCode: Record<string, string> = {
+    USD: '$',
+    EUR: '€',
+  };
+
+  const currencySymbol = symbolToCode[currency] || currency;
+  const rounded = Math.round(value);
+  const formatted = rounded.toLocaleString('en-US').replace(/,/g, ' ');
+
+  return `${currencySymbol} ${formatted}`;
+}
