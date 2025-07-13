@@ -1,4 +1,7 @@
-export function formatCurrency(value: number, currency: string = 'USD'): string {
+export function formatCurrency(
+  value: number,
+  currency: string = 'USD',
+): string {
   const symbolToCode: Record<string, string> = {
     USD: '$',
     EUR: '€',
