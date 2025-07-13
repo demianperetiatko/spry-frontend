@@ -392,20 +392,6 @@ const AnalyticsPage = (): JSX.Element => {
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
-        customValue={
-          isCost && !hasValue ? (
-            <Button
-              size="small"
-              variant="secondary"
-              onClick={() => {
-                navigate(`/settings/meetings-costs`);
-              }}
-            >
-              Set up cost
-              <RiArrowRightLine size={14} />
-            </Button>
-          ) : null
-        }
       />
     );
   };

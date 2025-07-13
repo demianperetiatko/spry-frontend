@@ -6,6 +6,8 @@ import { formatTime } from 'globals/utils/formatTime.tsx';
 import { formatPercentage } from 'globals/utils/formatPercentage.tsx';
 import { formatCount } from 'globals/utils/formatCount.tsx';
 import { formatCurrency } from 'globals/utils/formatCurrency';
+import { Button } from 'components/forms';
+import { RiArrowRightLine } from '@remixicon/react';
 
 type TypeValue = 'time' | 'percent' | 'count' | 'currency';
 
@@ -20,11 +22,29 @@ type KPICardProps = {
   positiveClassName?: string;
   negativeClassName?: string;
   skeletonClassName?: string;
-  customValue?: React.ReactNode;
 };
 
-const formatValue = (value?: number, typeValue?: TypeValue): string => {
-  if (value === undefined || value === null || isNaN(value)) return '';
+const formatValue = (
+  value?: number,
+  typeValue?: TypeValue,
+): React.ReactNode => {
+  if (value === undefined || value === null || isNaN(value)) {
+    if (typeValue === 'currency') {
+      return (
+        <Button
+          size="small"
+          variant="secondary"
+          onClick={() => {
+            window.location.href = '/settings/meetings-costs';
+          }}
+        >
+          Set up cost
+          <RiArrowRightLine size={14} />
+        </Button>
+      );
+    }
+    return '';
+  }
 
   switch (typeValue) {
     case 'time':
@@ -51,7 +71,6 @@ const KPICard = ({
   positiveClassName,
   negativeClassName,
   skeletonClassName,
-  customValue,
 }: KPICardProps) => {
   if (isLoading) {
     return (
@@ -87,21 +106,17 @@ const KPICard = ({
     <div className={classNames(styles.kpiCard, className)}>
       <div className={styles.kpiCardTitle}>{title}</div>
       <div className={classNames(styles.kpiCardValueRow)}>
-        {customValue ? (
-          customValue
-        ) : (
-          <>
-            <div className={classNames(styles.kpiCardValue)}>
-              {formatValue(value, typeValue)}
-            </div>
-            <TrendValue
-              change={change}
-              isPositive={isPositive}
-              positiveClassName={positiveClassName}
-              negativeClassName={negativeClassName}
-              arrowSize={16}
-            />
-          </>
+        <div className={classNames(styles.kpiCardValue)}>
+          {formatValue(value, typeValue)}
+        </div>
+        {change && (
+          <TrendValue
+            change={change}
+            isPositive={isPositive}
+            positiveClassName={positiveClassName}
+            negativeClassName={negativeClassName}
+            arrowSize={16}
+          />
         )}
       </div>
     </div>
