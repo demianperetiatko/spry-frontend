@@ -14,7 +14,7 @@ import {
   OrganizationTeamProductivity,
 } from 'globals/services/teamChartServiceTypes';
 import { getDisplayName } from 'globals/services/productivityMapper';
-import { toDecimal } from 'globals/utils/number';
+import { formatPercentage } from 'globals/utils/formatPercentage';
 import {
   ChartTooltip,
   ChartTooltipPayload,
@@ -119,25 +119,25 @@ const ProductivityDistributionComponent = ({
           name: 'Meetings Time',
           color: chartColors.meetings_time,
           type: 'bar',
-          formatter: (value: number) => `${toDecimal(value)}h`,
+          formatter: formatPercentage,
         },
         deepWorkPercent: {
           name: 'Deep Work',
           color: chartColors.deep_work,
           type: 'bar',
-          formatter: (value: number) => `${toDecimal(value)}h`,
+          formatter: formatPercentage,
         },
         transitionTimePercent: {
           name: 'Transition Time',
           color: chartColors.transition_time,
           type: 'bar',
-          formatter: (value: number) => `${toDecimal(value)}h`,
+          formatter: formatPercentage,
         },
         buffersPercent: {
           name: 'Buffers',
           color: chartColors.buffers,
           type: 'bar',
-          formatter: (value: number) => `${toDecimal(value)}h`,
+          formatter: formatPercentage,
         },
       }),
       [],
@@ -177,7 +177,7 @@ const ProductivityDistributionComponent = ({
         {...props}
         payload={mappedPayload}
         header={props.label}
-        total={`${toDecimal(total)}h`}
+        total={formatPercentage(total)}
       />
     );
   };
