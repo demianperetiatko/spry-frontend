@@ -317,7 +317,7 @@ const HomePage = () => {
                       (acc, curr) => acc + curr.duration,
                       0,
                     ) ?? 0
-                  })`}
+                  }h)`}
                   <div className={styles.deepWorkSubtext}>
                     {deepWorkAvailabilityText}
                   </div>
