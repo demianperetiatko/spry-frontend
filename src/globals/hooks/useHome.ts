@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { homeService } from 'globals/services/homeService';
 import { agendaService } from 'globals/services/agendaService';
+import { QUERY_STALE_TIME } from 'globals/constants';
 
 const HOME_QUERY_KEY = 'home';
 
@@ -16,18 +17,19 @@ export const useHome = () => {
   const refreshAllHomeCharts = () => {
     queryClient.refetchQueries({
       queryKey: [HOME_QUERY_KEY],
-      force: true,
     });
   };
 
   const homeKPIQuery = useQuery({
     queryKey: HOME_QUERY_KEYS.kpi,
     queryFn: () => homeService.getKPI(),
+    staleTime: QUERY_STALE_TIME,
   });
 
   const timeSlotsQuery = useQuery({
     queryKey: HOME_QUERY_KEYS.timeSlots,
     queryFn: () => homeService.getTimeSlots(),
+    staleTime: QUERY_STALE_TIME,
   });
 
   const reserveSlotsQuery = useMutation({
@@ -40,6 +42,7 @@ export const useHome = () => {
   const meetingsQuery = useQuery({
     queryKey: HOME_QUERY_KEYS.meetings,
     queryFn: () => agendaService.getMeetingsWithoutAgenda(),
+    staleTime: QUERY_STALE_TIME,
   });
 
   const addAgendaQuery = useMutation({

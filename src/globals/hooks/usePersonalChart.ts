@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { QUERY_STALE_TIME } from 'globals/constants';
 import { personalChartService } from 'globals/services/personalChartService';
 import {
   PersonalAnalyticsInsightsParams,
@@ -25,7 +26,6 @@ export const usePersonalChartsRefresh = () => {
   const refreshAllPersonalCharts = () => {
     queryClient.refetchQueries({
       queryKey: [PERSONAL_ANALYTICS_CHART_KEY],
-      force: true,
     });
   };
 
@@ -44,6 +44,7 @@ export const usePersonalKPI = (params: PersonalAnalyticsParams) => {
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalKPI, params],
     queryFn: () => personalChartService.getPersonalKPI(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -61,6 +62,7 @@ export const usePersonalTimeAndCost = (
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalTimeAndCost, params],
     queryFn: () => personalChartService.getPersonalTimeAndCost(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -79,6 +81,7 @@ export const usePersonalParticipantsDistribution = (
     queryFn: () =>
       personalChartService.getPersonalParticipantsDistribution(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -100,6 +103,7 @@ export const usePersonalMeetingsByParticipants = (
     queryFn: () =>
       personalChartService.getPersonalMeetingsByParticipants(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -120,6 +124,7 @@ export const usePersonalMemberActivity = (
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalMemberStats, params],
     queryFn: () => personalChartService.getPersonalActivity(params),
     enabled: isParamsValid,
+    staleTime: QUERY_STALE_TIME,
   });
 };
 
@@ -135,5 +140,7 @@ export const usePersonalProductivity = (params: PersonalAnalyticsParams) => {
     queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalProductivity, params],
     queryFn: () => personalChartService.getPersonalProductivity(params),
     enabled: isParamsValid,
+    placeholderData: (previousData) => previousData,
+    staleTime: QUERY_STALE_TIME,
   });
 };

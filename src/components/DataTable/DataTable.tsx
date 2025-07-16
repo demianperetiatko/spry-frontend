@@ -35,6 +35,7 @@ type DataTableProps<TData> = {
   };
   useLocalSort?: boolean;
   onSort?: (key: KeyPath<TData>, direction?: SortDirection) => void;
+  noDataMessage?: React.ReactNode;
 };
 
 function getNestedValue<T extends Record<string, any>>(
@@ -63,6 +64,7 @@ export const DataTable = <TData extends Record<string, any>>({
   defaultSortConfig,
   useLocalSort = true,
   onSort,
+  noDataMessage = 'No data available',
 }: DataTableProps<TData>) => {
   const sortResult = useSortedData(
     data,
@@ -81,7 +83,11 @@ export const DataTable = <TData extends Record<string, any>>({
 
   const visibleColumns = columns.filter((column) => !column.hidden);
   return (
-    <div className={styles.tableContainer}>
+    <div
+      className={classNames(styles.tableContainer, {
+        [styles.noData]: sortedData.length === 0,
+      })}
+    >
       {isLoading && (
         <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
       )}
@@ -138,7 +144,7 @@ export const DataTable = <TData extends Record<string, any>>({
                           >
                             {(sortConfig?.direction === 'asc' ||
                               sortConfig?.direction === null) && (
-                              <RiArrowDownLine size={16} />
+                              <RiArrowUpLine size={16} />
                             )}
                           </TransparentButton>
                         )}
@@ -156,7 +162,7 @@ export const DataTable = <TData extends Record<string, any>>({
                             aria-label="Sort descending"
                           >
                             {sortConfig?.direction === 'desc' && (
-                              <RiArrowUpLine size={16} />
+                              <RiArrowDownLine size={16} />
                             )}
                           </TransparentButton>
                         )}
@@ -171,8 +177,11 @@ export const DataTable = <TData extends Record<string, any>>({
         <tbody>
           {sortedData.length === 0 ? (
             <tr>
-              <td colSpan={visibleColumns.length} className={styles.noData}>
-                No data available
+              <td
+                colSpan={visibleColumns.length}
+                className={styles.noDataContainer}
+              >
+                <div className={styles.noDataMessage}>{noDataMessage}</div>
               </td>
             </tr>
           ) : (

@@ -1,6 +1,5 @@
 import { Column } from 'components/DataTable/DataTable';
 import { UserChip } from 'components/features';
-import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import {
@@ -35,14 +34,13 @@ const getAttendeeColumns = (
       header: 'Time on meetings',
       align: 'right',
       sortable: true,
-      render: (time) => formatTimeAsMinutes(Number(time) * 60),
     },
     {
       key: 'ratio',
       header: 'Meetings time ratio',
       align: 'right',
       sortable: true,
-      render: (ratio) => `${Number(ratio).toFixed(2)}%`,
+      render: (ratio) => `${ratio}%`,
     },
   ];
 
@@ -110,7 +108,6 @@ const getCollaborationColumns = (
       header: 'Collaboration time',
       align: 'right',
       sortable: true,
-      render: (collab_time) => formatTimeAsMinutes(Number(collab_time) * 60),
     },
   ];
 
@@ -146,9 +143,7 @@ const getRecurringColumns = (
           <span className={styles.meetingDetails}>
             {recurring.meeting_profile.recurring_type}
             {recurring.meeting_profile.duration &&
-              ` • ${formatTimeAsMinutes(
-                Number(recurring.meeting_profile.duration) * 60,
-              )}`}
+              ` • ${recurring.meeting_profile.duration}`}
           </span>
         </div>
       ),
@@ -172,7 +167,6 @@ const getRecurringColumns = (
       header: 'Total time',
       align: 'right',
       sortable: true,
-      render: (total_time) => formatTimeAsMinutes(Number(total_time) * 60),
     },
   ];
 

@@ -34,6 +34,7 @@ type ProductivityDistributionProps = {
     | OrganizationMemberProductivity
     | OrganizationTeamProductivity
   )[];
+  customContent?: React.ReactNode;
 };
 
 const getPercent = (value: number, total: number) => {
@@ -42,6 +43,7 @@ const getPercent = (value: number, total: number) => {
 
 const ProductivityDistributionComponent = ({
   distribution,
+  customContent,
 }: ProductivityDistributionProps) => {
   const data = distribution?.map((item) => {
     const name = getDisplayName(item);
@@ -184,61 +186,63 @@ const ProductivityDistributionComponent = ({
 
   return (
     <div className={styles.distributionChartContainer}>
-      <ResponsiveContainer width="100%" height={calculatedHeight}>
-        <BarChart
-          data={data}
-          layout="vertical"
-          barSize={chartSettings.barSize}
-          barCategoryGap={chartSettings.barCategoryGap}
-          margin={chartSettings.margins}
-        >
-          <XAxis type="number" hide domain={[0, 100]} />
-          <YAxis
-            dataKey="name"
-            type="category"
-            tick={renderCustomAxisTick}
-            width={labelWidth}
-            axisLine={false}
-            tickLine={false}
-          />
-          <Tooltip
-            content={<ProductivityTooltipContent />}
-            cursor={{ fill: chartColors.cursorFill }}
-          />
-          <Bar
-            dataKey="meetingsTimePercent"
-            stackId="a"
-            fill={chartColors.meetings_time}
-            radius={[2, 0, 0, 2]}
-            stroke={chartColors.stroke}
-            strokeWidth={1}
-          />
-          <Bar
-            dataKey="deepWorkPercent"
-            stackId="a"
-            fill={chartColors.deep_work}
-            radius={[0, 0, 0, 0]}
-            stroke={chartColors.stroke}
-            strokeWidth={1}
-          />
-          <Bar
-            dataKey="transitionTimePercent"
-            stackId="a"
-            fill={chartColors.transition_time}
-            radius={[0, 0, 0, 0]}
-            stroke={chartColors.stroke}
-            strokeWidth={1}
-          />
-          <Bar
-            dataKey="buffersPercent"
-            stackId="a"
-            fill={chartColors.buffers}
-            radius={[0, 2, 2, 0]}
-            stroke={chartColors.stroke}
-            strokeWidth={1}
-          />
-        </BarChart>
-      </ResponsiveContainer>
+      {customContent ?? (
+        <ResponsiveContainer width="100%" height={calculatedHeight}>
+          <BarChart
+            data={data}
+            layout="vertical"
+            barSize={chartSettings.barSize}
+            barCategoryGap={chartSettings.barCategoryGap}
+            margin={chartSettings.margins}
+          >
+            <XAxis type="number" hide domain={[0, 100]} />
+            <YAxis
+              dataKey="name"
+              type="category"
+              tick={renderCustomAxisTick}
+              width={labelWidth}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              content={<ProductivityTooltipContent />}
+              cursor={{ fill: chartColors.cursorFill }}
+            />
+            <Bar
+              dataKey="meetingsTimePercent"
+              stackId="a"
+              fill={chartColors.meetings_time}
+              radius={[2, 0, 0, 2]}
+              stroke={chartColors.stroke}
+              strokeWidth={1}
+            />
+            <Bar
+              dataKey="deepWorkPercent"
+              stackId="a"
+              fill={chartColors.deep_work}
+              radius={[0, 0, 0, 0]}
+              stroke={chartColors.stroke}
+              strokeWidth={1}
+            />
+            <Bar
+              dataKey="transitionTimePercent"
+              stackId="a"
+              fill={chartColors.transition_time}
+              radius={[0, 0, 0, 0]}
+              stroke={chartColors.stroke}
+              strokeWidth={1}
+            />
+            <Bar
+              dataKey="buffersPercent"
+              stackId="a"
+              fill={chartColors.buffers}
+              radius={[0, 2, 2, 0]}
+              stroke={chartColors.stroke}
+              strokeWidth={1}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      )}
     </div>
   );
 };

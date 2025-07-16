@@ -1,0 +1,27 @@
+@use 'styles/typography' as *;
+@use 'styles/utils' as *;
+@use 'styles/colors' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 456px;
+  height: 192px;
+  margin: 0 auto;
+  padding: 32px;
+  @extend .box;
+}
+
+.title {
+  @extend .t-body1;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.message {
+  @extend .t-body2;
+  color: $color-text-muted;
+  text-align: center;
+  margin-bottom: 24px;
+}

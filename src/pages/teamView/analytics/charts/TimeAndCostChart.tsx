@@ -32,6 +32,10 @@ import {
 import { ChartXAxisTick, CustomXAxisTickProps } from './ChartXAxisTick';
 import { PersonalTimeAndCost } from 'globals/services/personalChartServiceTypes';
 import { TeamTimeAndCost } from 'globals/services/teamChartServiceTypes';
+import { useOrganization } from 'globals/hooks';
+import { useNavigate } from 'react-router-dom';
+import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
+
 import styles from './TimeAndCostChart.module.scss';
 
 const chartColors = {
@@ -62,6 +66,7 @@ type TeamTimeAndCostChartProps = {
   lineChartCategories?: ChartCategory[];
   leftAxisFormatter?: (value: number) => string;
   rightAxisFormatter?: (value: number) => string;
+  activeTab?: 'time' | 'cost';
 };
 
 export const TeamTimeAndCostChart = ({
@@ -73,7 +78,10 @@ export const TeamTimeAndCostChart = ({
   lineChartCategories = [],
   leftAxisFormatter,
   rightAxisFormatter,
+  activeTab = 'time',
 }: TeamTimeAndCostChartProps) => {
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
   const [visibleBarCategories, visibleLineCategories] = useMemo(
     () => [
       barChartCategories.filter((category) => category.shouldShow()),
@@ -275,26 +283,54 @@ export const TeamTimeAndCostChart = ({
   const shouldRotateTicks = totalTicks > 20;
   const xAxisHeight = shouldRotateTicks ? 48 : 28;
 
+  const navigate = useNavigate();
+
+  const chartHeaderActions = (
+    <Select
+      options={periodOptions}
+      value={chartPeriod}
+      onChange={setChartPeriod}
+      menuPlacement="bottom"
+      menuPosition="fixed"
+      isSearchable={false}
+      styles={{
+        container: (base) => ({
+          ...base,
+          width: '105px',
+        }),
+      }}
+    />
+  );
+
+  if (activeTab === 'cost' && !costSettingsData?.cost_is_active) {
+    return (
+      <ChartCard>
+        <ChartHeader
+          title={title}
+          actions={chartHeaderActions}
+          className={styles.chartHeader}
+        />
+        <NoItemsCallout
+          className={styles.noCostsCallout}
+          title="Gain deeper insights with meetings cost tracking"
+          message="Set individual or average member rates, choose a currency  and define visibility rules for sensitive data."
+          button={{
+            text: 'Set up cost',
+            onClick: () => {
+              navigate('/settings/meetings-costs');
+            },
+          }}
+        />
+      </ChartCard>
+    );
+  }
+
   return (
     <ChartCard>
       <ChartHeader
         title={title}
-        actions={
-          <Select
-            options={periodOptions}
-            value={chartPeriod}
-            onChange={setChartPeriod}
-            menuPlacement="bottom"
-            menuPosition="fixed"
-            isSearchable={false}
-            styles={{
-              container: (base) => ({
-                ...base,
-                width: '105px',
-              }),
-            }}
-          />
-        }
+        actions={chartHeaderActions}
+        className={styles.chartHeader}
       />
       <ChartLegend items={legendItems} className={styles.chartLegend} />
       <ResponsiveContainer width="100%" height={270}>

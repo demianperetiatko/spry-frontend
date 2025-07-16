@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { teamsService } from 'globals/services/teamsService';
 import { MEMBERS_QUERY_KEY } from './useMembers';
+import { QUERY_STALE_TIME } from 'globals/constants';
 
 export const TEAMS_QUERY_KEY = ['teams'];
 
@@ -11,7 +12,7 @@ export const useTeamsList = () => {
     queryFn: () => {
       return teamsService.getTeamsList().then(({ data }) => data);
     },
-    staleTime: 1000 * 60 * 5,
+    staleTime: QUERY_STALE_TIME,
   });
 
   const createTeam = useMutation({

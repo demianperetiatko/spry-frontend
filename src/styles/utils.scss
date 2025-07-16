@@ -1,0 +1,8 @@
+@use 'styles/colors' as *;
+
+$container-width: 648px;
+
+.box {
+  border-radius: 8px;
+  border: 1px solid $color-neutral-30;
+}

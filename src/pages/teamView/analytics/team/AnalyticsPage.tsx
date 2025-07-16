@@ -5,6 +5,7 @@ import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link, useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
+import { components, MenuListProps } from 'react-select';
 import {
   useTeamKPI,
   useTeamTimeAndCost,
@@ -28,10 +29,6 @@ import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TeamInsights } from './TeamInsights/TeamInsights';
 import { PeriodOption, periodOptions } from '../charts/chartHelpers';
 import {
-  ToastConfig,
-  useUpdatingToastSequentially,
-} from 'globals/hooks/useUpdatingToastSequentially';
-import {
   DateRangeOption,
   dateRangeOptions,
   formatDate,
@@ -49,24 +46,9 @@ import { useProfile, useSettings } from 'globals/hooks';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
-
-const toastSequence: ToastConfig[] = [
-  {
-    text: 'Refreshing data... This may take a few seconds.',
-    type: 'info',
-    delay: 0,
-  },
-  {
-    text: 'Updating insights… Please wait.',
-    type: 'info',
-    delay: 1500,
-  },
-  {
-    text: 'Data refreshed',
-    type: 'success',
-    delay: 3000,
-  },
-];
+import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
+import { PROFILE_TYPES } from 'globals/constants/profile';
+import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -104,9 +86,9 @@ const productivitySortOptions: ProductivitySortOption[] = [
 ];
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
-
 const AnalyticsPage = (): JSX.Element => {
   const navigate = useNavigate();
+
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
   );
@@ -145,8 +127,8 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { membersList } = useMembers();
   const { data: members } = membersList;
-
   const { profile } = useProfile();
+  const isOwner = profile?.type === PROFILE_TYPES.owner;
 
   const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption>(
     orgViewTypeOptions[1],
@@ -259,18 +241,7 @@ const AnalyticsPage = (): JSX.Element => {
     teamProductivityQuery.isFetching,
   ].some(Boolean);
 
-  const toastConfig = useMemo(
-    () => ({
-      autoClose: 1500,
-      isCompleted: !isFetching,
-    }),
-    [isFetching],
-  );
-
-  const { showToasts } = useUpdatingToastSequentially(
-    toastSequence,
-    toastConfig,
-  );
+  const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   useEffect(() => {
     if (isFetching) {
@@ -396,6 +367,50 @@ const AnalyticsPage = (): JSX.Element => {
     );
   };
 
+  const kpiForRole = useMemo(() => {
+    if (!teamKpiQuery.data) return [];
+
+    if (!isOwner) {
+      return teamKpiQuery.data.filter(
+        (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
+      );
+    }
+
+    return teamKpiQuery.data;
+  }, [teamKpiQuery.data, isOwner]);
+
+  const hasTeams = teamOptions.length > 1;
+
+  const CustomMenuList = useMemo(() => {
+    return (
+      props: MenuListProps<
+        TeamSelectOption,
+        false,
+        GroupBase<TeamSelectOption>
+      >,
+    ) => (
+      <components.MenuList {...props}>
+        {props.children}
+        {!hasTeams && (
+          <div className={styles.organizationSelectEmpty}>
+            <span className={styles.organizationSelectEmptyText}>
+              You have no teams created
+            </span>
+            <Button
+              variant="secondary"
+              onClick={() => navigate('/settings/teams')}
+              size="small"
+              tabIndex={-1}
+            >
+              Set up teams
+              <RiArrowRightLine size={16} />
+            </Button>
+          </div>
+        )}
+      </components.MenuList>
+    );
+  }, [navigate, hasTeams]);
+
   return (
     <>
       <PageHeader
@@ -432,6 +447,9 @@ const AnalyticsPage = (): JSX.Element => {
                   <div className={styles.selectGroupLabel}>{group.label}</div>
                 )
               }
+              components={{
+                MenuList: CustomMenuList,
+              }}
             />
           </div>
           <div className={styles.datePickerSelect}>
@@ -469,182 +487,203 @@ const AnalyticsPage = (): JSX.Element => {
           </div>
         </div>
 
-        {!selectedTeam ? (
-          <div className={styles.emptyState}>
-            <p>No team to view analytics</p>
+        <>
+          <div className={styles.kpiGrid}>
+            {teamKpiQuery.isFetching
+              ? Array(isOwner ? 5 : 3)
+                  .fill({})
+                  .map((_, index) => (
+                    <KPICard key={`skeleton-${index}`} isLoading={true} />
+                  ))
+              : kpiForRole
+                  .slice(0, isOwner ? 5 : 3)
+                  .map((kpi) => renderKPI(kpi))}
           </div>
-        ) : (
-          <>
-            <div className={styles.kpiGrid}>
-              {teamKpiQuery.isFetching
-                ? Array(5)
-                    .fill({})
-                    .map((_, index) => (
-                      <KPICard key={`skeleton-${index}`} isLoading={true} />
-                    ))
-                : (teamKpiQuery.data || [])
-                    .slice(0, 5)
-                    .map((kpi) => renderKPI(kpi))}
-            </div>
 
-            <div className={styles.mainChart}>
-              <TeamTimeAndCostChart
-                data={timeAndCostQuery.data || []}
-                barChartCategories={[
-                  {
-                    label: 'Recurring',
-                    value: 'recurring',
-                    shouldShow: () => true,
-                  },
-                  {
-                    label: 'One time',
-                    value: 'one_time',
-                    shouldShow: () => true,
-                  },
-                ]}
-                lineChartCategories={[
-                  {
-                    label: 'Meetings time ratio',
-                    value: 'ratio',
-                    shouldShow: () => activeChartTab === 'time',
-                  },
-                ]}
-                leftAxisFormatter={(value: number) =>
-                  `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
-                }
-                rightAxisFormatter={(value: number) => `${value}%`}
-                chartPeriod={timeAndCostChartPeriod}
-                setChartPeriod={setTimeAndCostChartPeriod}
-                title={
-                  <Tabs
-                    className={styles.timeCostTabs}
-                    tabs={[
-                      {
-                        label: 'Time',
-                        onClick: () => setActiveChartTab('time'),
-                        isActive: activeChartTab === 'time',
-                      },
-                      {
-                        label: 'Cost',
-                        onClick: () => setActiveChartTab('cost'),
-                        isActive: activeChartTab === 'cost',
-                      },
-                    ]}
-                  />
-                }
+          <div className={styles.mainChart}>
+            <TeamTimeAndCostChart
+              data={timeAndCostQuery.data || []}
+              barChartCategories={[
+                {
+                  label: 'Recurring',
+                  value: 'recurring',
+                  shouldShow: () => true,
+                },
+                {
+                  label: 'One time',
+                  value: 'one_time',
+                  shouldShow: () => true,
+                },
+              ]}
+              lineChartCategories={[
+                {
+                  label: 'Meetings time ratio',
+                  value: 'ratio',
+                  shouldShow: () => activeChartTab === 'time',
+                },
+              ]}
+              leftAxisFormatter={(value: number) =>
+                `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
+              }
+              rightAxisFormatter={(value: number) => `${value}%`}
+              chartPeriod={timeAndCostChartPeriod}
+              setChartPeriod={setTimeAndCostChartPeriod}
+              activeTab={activeChartTab}
+              title={
+                <Tabs
+                  className={styles.timeCostTabs}
+                  tabs={[
+                    {
+                      label: 'Time',
+                      onClick: () => setActiveChartTab('time'),
+                      isActive: activeChartTab === 'time',
+                    },
+                    {
+                      label: 'Cost',
+                      onClick: () => setActiveChartTab('cost'),
+                      isActive: activeChartTab === 'cost',
+                    },
+                  ]}
+                />
+              }
+            />
+          </div>
+
+          <div className={styles.smallChartsRow}>
+            <div className={styles.smallChart}>
+              <div
+                className={classNames(styles.kpiGrid, styles.additionalKpiGrid)}
+              >
+                {teamKpiQuery.isFetching
+                  ? Array(2)
+                      .fill(0)
+                      .map((_, index) => (
+                        <KPICard
+                          key={`skeleton-small-${index}`}
+                          title=""
+                          value=""
+                          isLoading={true}
+                        />
+                      ))
+                  : kpiForRole.slice(-2).map((kpi) => renderKPI(kpi))}
+              </div>
+            </div>
+            <div className={styles.smallChart}>
+              <MeetingsByParticipantsPieChart<
+                'inside_team' | 'cross_team' | 'external'
+              >
+                data={(teamMeetingsByParticipantsQuery.data as any) || []}
+                title="Meetings by participants"
               />
             </div>
-
-            <div className={styles.smallChartsRow}>
-              <div className={styles.smallChart}>
-                <div
-                  className={classNames(
-                    styles.kpiGrid,
-                    styles.additionalKpiGrid,
-                  )}
-                >
-                  {teamKpiQuery.isFetching
-                    ? Array(2)
-                        .fill(0)
-                        .map((_, index) => (
-                          <KPICard
-                            key={`skeleton-small-${index}`}
-                            title=""
-                            value=""
-                            isLoading={true}
-                          />
-                        ))
-                    : (teamKpiQuery.data || [])
-                        .slice(-2)
-                        .map((kpi) => renderKPI(kpi))}
-                </div>
-              </div>
-              <div className={styles.smallChart}>
-                <MeetingsByParticipantsPieChart<
-                  'inside_team' | 'cross_team' | 'external'
-                >
-                  data={(teamMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by participants"
-                />
-              </div>
-              <div className={styles.smallChart}>
-                <ParticipantsDistributionPieChart<
-                  'one_to_one' | 'three_to_five' | 'more_than_five'
-                >
-                  data={(teamParticipantsDistributionQuery.data as any) || []}
-                  title="Meetings distribution"
-                />
-              </div>
+            <div className={styles.smallChart}>
+              <ParticipantsDistributionPieChart<
+                'one_to_one' | 'three_to_five' | 'more_than_five'
+              >
+                data={(teamParticipantsDistributionQuery.data as any) || []}
+                title="Meetings distribution"
+              />
             </div>
-            <div className={styles.mainChart}>
-              <ProductivityChart
-                productivity={teamProductivityQuery.data?.productivity}
-                distribution={teamProductivityQuery.data?.data}
-                actions={
-                  <div className={styles.productivityActions}>
-                    {selectedTeam?.value === null && (
-                      <div className={styles.productivityActionsSelect}>
-                        <Label text="List:" size="large" />
-                        <Select<TeamProductivityParams['list_type']>
-                          options={orgViewTypeOptions}
-                          value={orgViewType}
-                          onChange={handleOrgViewTypeChange}
-                          menuPlacement="bottom"
-                          menuPosition="fixed"
-                          isSearchable={false}
-                          styles={{
-                            control: (base) => ({
-                              ...base,
-                              minWidth: '140px',
-                            }),
-                          }}
-                        />
-                      </div>
-                    )}
+          </div>
+          <div className={styles.mainChart}>
+            <ProductivityChart
+              productivity={teamProductivityQuery.data?.productivity}
+              distribution={teamProductivityQuery.data?.data}
+              productivityDistributionCustomContent={
+                orgViewType.value === 'teams' &&
+                !teamProductivityQuery.data?.data?.length ? (
+                  <NoItemsCallout
+                    className={styles.noTeamsCallout}
+                    title="Get the power of team-based analytics"
+                    message="Group members into teams to unlock more organized and insightful analytics."
+                    button={{
+                      text: 'Set up teams',
+                      onClick: () => {
+                        navigate('/settings/teams');
+                      },
+                    }}
+                  />
+                ) : undefined
+              }
+              actions={
+                <div className={styles.productivityActions}>
+                  {selectedTeam?.value === null && (
                     <div className={styles.productivityActionsSelect}>
-                      <Label text="Sort by:" size="large" />
-                      <Select<{
-                        sort_by: TeamProductivityParams['sort_by'];
-                        sort_order: TeamProductivityParams['sort_order'];
-                      }>
-                        options={productivitySortOptions}
-                        value={productivitySortOptions.find(
-                          (option) =>
-                            option.value.sort_by ===
-                              productivitySortBy.sort_by &&
-                            option.value.sort_order ===
-                              productivitySortBy.sort_order,
-                        )}
-                        onChange={handleProductivitySortChange}
+                      <Label text="List:" size="large" />
+                      <Select<TeamProductivityParams['list_type']>
+                        options={orgViewTypeOptions}
+                        value={orgViewType}
+                        onChange={handleOrgViewTypeChange}
                         menuPlacement="bottom"
                         menuPosition="fixed"
                         isSearchable={false}
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            minWidth: '140px',
+                          }),
+                        }}
                       />
                     </div>
+                  )}
+                  <div className={styles.productivityActionsSelect}>
+                    <Label text="Sort by:" size="large" />
+                    <Select<{
+                      sort_by: TeamProductivityParams['sort_by'];
+                      sort_order: TeamProductivityParams['sort_order'];
+                    }>
+                      options={productivitySortOptions}
+                      value={productivitySortOptions.find(
+                        (option) =>
+                          option.value.sort_by === productivitySortBy.sort_by &&
+                          option.value.sort_order ===
+                            productivitySortBy.sort_order,
+                      )}
+                      onChange={handleProductivitySortChange}
+                      menuPlacement="bottom"
+                      menuPosition="fixed"
+                      isSearchable={false}
+                    />
                   </div>
-                }
-              />
-            </div>
-            <TeamInsights
-              data={teamActivityQuery.data || []}
-              insightType={insightType}
-              setInsightType={handleTypeChange}
-              sortConfig={sortConfig}
-              onSort={handleSortChange}
-              isLoading={teamActivityQuery.isPending}
+                </div>
+              }
             />
-            <div
-              className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
-            >
-              <div className={`${kpiStyles.kpiCardTitle}`}>
-                Need more analytics? Contact us by{' '}
-                <Link to="mailto:support@spryplan.com">
-                  support@spryplan.com
-                </Link>
-              </div>
+          </div>
+          <TeamInsights
+            data={teamActivityQuery.data || []}
+            insightType={insightType}
+            setInsightType={handleTypeChange}
+            sortConfig={sortConfig}
+            onSort={handleSortChange}
+            isLoading={teamActivityQuery.isPending}
+            customNoData={
+              !teamsList.length
+                ? {
+                    render: (
+                      <NoItemsCallout
+                        className={styles.noTeamsCalloutInsights}
+                        title="Get the power of team-based analytics"
+                        message="Group members into teams to unlock more organized and insightful analytics."
+                        button={{
+                          text: 'Set up teams',
+                          onClick: () => {
+                            navigate('/settings/teams');
+                          },
+                        }}
+                      />
+                    ),
+                    tab: 'teams_collab',
+                  }
+                : undefined
+            }
+          />
+          <div className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}>
+            <div className={`${kpiStyles.kpiCardTitle}`}>
+              Need more analytics? Contact us by{' '}
+              <Link to="mailto:support@spryplan.com">support@spryplan.com</Link>
             </div>
-          </>
-        )}
+          </div>
+        </>
       </PageContainer>
     </>
   );

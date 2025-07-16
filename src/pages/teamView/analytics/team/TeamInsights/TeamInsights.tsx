@@ -41,6 +41,10 @@ type TeamInsightsProps = {
     direction: SortDirection,
   ) => void;
   isLoading: boolean;
+  customNoData?: {
+    render: React.ReactNode;
+    tab: TeamInsightType;
+  };
 };
 
 const insightTabs = [
@@ -57,6 +61,7 @@ export const TeamInsights = ({
   sortConfig,
   onSort,
   isLoading,
+  customNoData,
 }: TeamInsightsProps): JSX.Element => {
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
@@ -68,6 +73,10 @@ export const TeamInsights = ({
   }, [insightType, isCostActive, currencySign]);
 
   const renderDataTable = () => {
+    if (customNoData && customNoData.tab === insightType) {
+      return customNoData.render;
+    }
+
     switch (insightType) {
       case 'attendees':
         return (
@@ -127,6 +136,7 @@ export const TeamInsights = ({
             }}
             useLocalSort={false}
             onSort={onSort}
+            noDataMessage="No recurring meetings data available for the selected period."
           />
         );
       default:

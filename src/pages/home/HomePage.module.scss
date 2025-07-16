@@ -1,6 +1,7 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
 @use 'styles/shimmer' as *;
+@use 'styles/utils' as *;
 
 .headerActions {
   display: flex;
@@ -8,7 +9,7 @@
 }
 
 .homeCards {
-  width: 648px;
+  width: $container-width;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
