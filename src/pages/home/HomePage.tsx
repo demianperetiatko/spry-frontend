@@ -22,6 +22,7 @@ import { Meeting } from 'globals/services/homeService';
 import { toInt } from 'globals/utils/number';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
+import { formatTime } from 'globals/utils/formatTime';
 
 const periods = [
   {
@@ -312,12 +313,12 @@ const HomePage = () => {
             {!timeSlotsQuery.isFetching && !!timeSlotsQuery.data?.length && (
               <div className={styles.deepWorkReserve}>
                 <div className={styles.deepWorkSlots}>
-                  {`${displayTimeSlots.length} time slots (${
+                  {`${displayTimeSlots.length} time slots (${formatTime(
                     displayTimeSlots.reduce(
                       (acc, curr) => acc + curr.duration,
                       0,
-                    ) ?? 0
-                  }h)`}
+                    ) ?? 0,
+                  )})`}
                   <div className={styles.deepWorkSubtext}>
                     {deepWorkAvailabilityText}
                   </div>
