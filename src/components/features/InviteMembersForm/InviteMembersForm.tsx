@@ -74,8 +74,7 @@ const InviteMembersForm = ({
         </div>
         {parsedEmails.length === 0 ? (
           <p className={classNames(styles.text, styles.helperText, 't-body2')}>
-            Hint: enter emails separated by comma, space or just paste a copied
-            list.
+            Enter emails separated by comma, space or just paste a copied list.
           </p>
         ) : (
           <div className={styles.emailsList}>

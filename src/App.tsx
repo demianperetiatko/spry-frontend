@@ -124,10 +124,6 @@ const router = createBrowserRouter([
                 element: <TeamsPage />,
               },
               {
-                path: 'departments',
-                element: <h3>Departments</h3>,
-              },
-              {
                 path: 'meetings-costs',
                 element: (
                   <CheckAccess allowedProfileTypes={[PROFILE_TYPES.owner]}>

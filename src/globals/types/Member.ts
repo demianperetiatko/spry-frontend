@@ -3,7 +3,6 @@ export type Member = {
   email: string;
   photo_url: string | null;
   id: number;
-  department: string;
   teams: Array<MemberTeam>;
   cost: number | null;
   status: MemberStatus;

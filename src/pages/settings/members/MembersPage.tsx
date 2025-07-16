@@ -221,11 +221,6 @@ export default function MembersPage() {
       ),
     },
     {
-      key: 'department',
-      header: 'Department',
-      align: 'left',
-    },
-    {
       key: 'teams',
       header: 'Team',
       align: 'left',
@@ -244,7 +239,11 @@ export default function MembersPage() {
       header: 'Status',
       align: 'left',
       render: (value: string) => (
-        <Pill label={value} color={statusMapping[value]} />
+        <Pill
+          label={value}
+          color={statusMapping[value]}
+          className={styles.statusPill}
+        />
       ),
     },
     {
@@ -253,7 +252,9 @@ export default function MembersPage() {
       width: '100px',
       align: 'right',
       render: (_, item) => {
-        return isOwner ? <RowActions item={item} actions={getRowActions(item)} /> : null;
+        return isOwner ? (
+          <RowActions item={item} actions={getRowActions(item)} />
+        ) : null;
       },
     },
   ];
