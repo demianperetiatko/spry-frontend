@@ -18,13 +18,16 @@ export type PersonalAnalyticsInsightsParams = PersonalAnalyticsParams & {
   sort_order?: 'asc' | 'desc';
 };
 
+type TypeValue = 'time' | 'percent' | 'count' | 'currency';
+
 export type PersonalKPI = {
   key: string;
   name: string;
   title: string;
-  value?: string;
+  value?: number;
   change?: string;
   positive: boolean;
+  type_value: TypeValue;
 };
 
 export type PersonalTimeAndCost = {

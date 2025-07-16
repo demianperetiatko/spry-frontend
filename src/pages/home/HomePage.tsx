@@ -275,9 +275,10 @@ const HomePage = () => {
                     ))
                 : homeKPIQuery.data?.map((stat) => (
                     <KPICard
-                      key={stat.title}
+                      key={stat.key}
                       title={stat.title}
                       value={stat.value}
+                      typeValue={stat.type_value}
                       change={stat.change}
                       isLoading={false}
                       isPositive={stat.positive}
