@@ -305,7 +305,11 @@ export const TeamTimeAndCostChart = ({
   if (activeTab === 'cost' && !costSettingsData?.cost_is_active) {
     return (
       <ChartCard>
-        <ChartHeader title={title} actions={chartHeaderActions} />
+        <ChartHeader
+          title={title}
+          actions={chartHeaderActions}
+          className={styles.chartHeader}
+        />
         <NoItemsCallout
           className={styles.noCostsCallout}
           title="Gain deeper insights with meetings cost tracking"
@@ -323,7 +327,11 @@ export const TeamTimeAndCostChart = ({
 
   return (
     <ChartCard>
-      <ChartHeader title={title} actions={chartHeaderActions} />
+      <ChartHeader
+        title={title}
+        actions={chartHeaderActions}
+        className={styles.chartHeader}
+      />
       <ChartLegend items={legendItems} className={styles.chartLegend} />
       <ResponsiveContainer width="100%" height={270}>
         <ComposedChart
