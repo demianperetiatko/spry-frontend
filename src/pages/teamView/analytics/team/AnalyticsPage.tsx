@@ -603,7 +603,8 @@ const AnalyticsPage = (): JSX.Element => {
               productivity={teamProductivityQuery.data?.productivity}
               distribution={teamProductivityQuery.data?.data}
               productivityDistributionCustomContent={
-                !teamsList.length && (
+                orgViewType.value === 'teams' &&
+                !teamProductivityQuery.data?.data?.length ? (
                   <NoItemsCallout
                     className={styles.noTeamsCallout}
                     title="Get the power of team-based analytics"
@@ -615,7 +616,7 @@ const AnalyticsPage = (): JSX.Element => {
                       },
                     }}
                   />
-                )
+                ) : undefined
               }
               actions={
                 <div className={styles.productivityActions}>

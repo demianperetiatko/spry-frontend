@@ -15,7 +15,6 @@ import {
 } from 'globals/services/teamChartServiceTypes';
 import { getDisplayName } from 'globals/services/productivityMapper';
 import { toDecimal } from 'globals/utils/number';
-import NoItemsCallout from '../../emptyStates/NoItemsCallout/NoItemsCallout';
 import {
   ChartTooltip,
   ChartTooltipPayload,
