@@ -510,6 +510,7 @@ const AnalyticsPage = (): JSX.Element => {
                 rightAxisFormatter={(value: number) => `${value}%`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
+                activeTab={activeChartTab}
                 title={
                   <Tabs
                     className={styles.timeCostTabs}
