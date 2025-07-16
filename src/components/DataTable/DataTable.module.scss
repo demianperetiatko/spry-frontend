@@ -74,7 +74,6 @@
   align-items: center;
   user-select: none;
   @extend .t-subheader2;
-  color: $color-neutral-60;
   padding: 6px 8px 6px 10px;
   min-width: 0;
 
@@ -85,15 +84,27 @@
 
 .headerCellContent {
   background-color: $color-neutral-0;
-  padding: 4px 6px;
+  color: $color-neutral-60;
+  padding: 4px 6px 4px 8px;
   border-radius: 4px;
   display: flex;
   align-items: center;
   line-height: 20px;
 
+  svg {
+    color: $color-neutral-50;
+  }
+
+  &.active {
+    color: $color-neutral-60;
+  }
+
   &.active,
   &:hover {
-    background-color: $color-neutral-15;
+    background-color: $color-neutral-20;
+    svg {
+      color: $color-neutral-70;
+    }
   }
 
   &.active:hover {
