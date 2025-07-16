@@ -43,13 +43,13 @@ const ProfilePage = () => {
             <Button variant="tertiary" onClick={handleLogout}>
               Logout
             </Button>
-            <Button
+            {/* <Button
               variant="tertiary"
               className={styles.deleteButton}
               onClick={handleDeleteAccount}
             >
               Delete account
-            </Button>
+            </Button> */}
           </div>
         </div>
       </PageContainer>

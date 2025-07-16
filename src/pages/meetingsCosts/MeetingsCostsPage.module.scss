@@ -1,9 +1,13 @@
 @use 'styles/typography';
 @use 'styles/colors' as *;
+@use 'styles/utils' as *;
 
 .container {
-  width: 648px;
+  width: $container-width;
   margin: 0 auto;
+  padding: 20px;
+  border: 1px solid $color-neutral-30;
+  border-radius: 8px;
 }
 
 .description {
