@@ -343,7 +343,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
                 data={personalTimeAndCostQuery.data || []}
-                title={<div className={styles.teamChartTitle}>Meetings time</div>}
+                title={
+                  <div className={styles.teamChartTitle}>Meetings time</div>
+                }
                 barChartCategories={[
                   {
                     label: 'Recurring',
