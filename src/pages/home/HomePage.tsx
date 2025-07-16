@@ -19,7 +19,6 @@ import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
-import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { toInt } from 'globals/utils/number';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
@@ -312,12 +311,12 @@ const HomePage = () => {
             {!timeSlotsQuery.isFetching && !!timeSlotsQuery.data?.length && (
               <div className={styles.deepWorkReserve}>
                 <div className={styles.deepWorkSlots}>
-                  {`${displayTimeSlots.length} time slots (${formatTimeAsMinutes(
+                  {`${displayTimeSlots.length} time slots (${
                     displayTimeSlots.reduce(
-                      (acc, curr) => acc + curr.duration * 60,
+                      (acc, curr) => acc + curr.duration,
                       0,
-                    ) ?? 0,
-                  )})`}
+                    ) ?? 0
+                  })`}
                   <div className={styles.deepWorkSubtext}>
                     {deepWorkAvailabilityText}
                   </div>

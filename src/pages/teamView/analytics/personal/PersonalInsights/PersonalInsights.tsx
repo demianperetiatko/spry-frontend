@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { Column, DataTable, KeyPath } from 'components/DataTable/DataTable';
 import { UserChip } from 'components/features';
-import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { ChartCard, ChartHeader } from 'components';
 import {
   PersonalInsightCollaboration,
@@ -73,7 +72,6 @@ export const PersonalInsights = ({
       header: 'Collaboration time',
       align: 'right',
       sortable: true,
-      render: (collab_time) => formatTimeAsMinutes(Number(collab_time) * 60),
     },
   ];
 
@@ -95,9 +93,7 @@ export const PersonalInsights = ({
             <span className={styles.meetingDetails}>
               {recurring.meeting_profile?.recurring_type}
               {recurring.meeting_profile?.duration &&
-                ` • ${formatTimeAsMinutes(
-                  Number(recurring.meeting_profile?.duration) * 60,
-                )}`}
+                ` • ${recurring.meeting_profile?.duration}`}
             </span>
           </div>
         ),
@@ -107,7 +103,6 @@ export const PersonalInsights = ({
         header: 'Total time',
         align: 'right',
         sortable: true,
-        render: (total_time) => formatTimeAsMinutes(Number(total_time) * 60),
       },
       {
         key: 'cancellation_rate',

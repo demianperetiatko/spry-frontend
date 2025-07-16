@@ -13,7 +13,6 @@ import {
   parse,
 } from 'date-fns';
 import Pill from 'components/Pill/Pill';
-import { formatTimeAsMinutes } from 'globals/utils/formatTimeAsMinutes';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 
 import styles from './ReserveModal.module.scss';
@@ -72,12 +71,12 @@ export const ReserveModal = ({
     const selectedSlotData = timeSlots?.filter((slot) =>
       selectedSlots.includes(slot.id),
     );
-    const totalMinutes = selectedSlotData?.reduce(
-      (total, slot) => total + slot.duration * 60,
+    const totalHours = selectedSlotData?.reduce(
+      (total, slot) => total + slot.duration,
       0,
     );
 
-    return formatTimeAsMinutes(totalMinutes);
+    return totalHours;
   };
 
   const handleSubmit = () => {
@@ -149,7 +148,7 @@ export const ReserveModal = ({
                         <div className={styles.slotTime}>
                           {format(parseISO(slot.date), 'EEEE, MMM d')}
                           <Pill
-                            label={formatTimeAsMinutes(slot.duration * 60)}
+                            label={slot.duration.toString()}
                             color="default"
                             className={styles.slotDuration}
                           />
