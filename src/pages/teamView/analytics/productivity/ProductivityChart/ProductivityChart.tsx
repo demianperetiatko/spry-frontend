@@ -12,6 +12,7 @@ type ProductivityChartProps = {
   distribution?: OrganizationProductivity['data'];
   title?: React.ReactNode;
   actions?: React.ReactNode;
+  productivityDistributionCustomContent?: React.ReactNode;
 };
 
 export const ProductivityChart = ({
@@ -19,6 +20,7 @@ export const ProductivityChart = ({
   distribution,
   title = 'Productivity',
   actions,
+  productivityDistributionCustomContent,
 }: ProductivityChartProps) => {
   const deepWorkItem = productivity?.find((item) => item.key === 'deep_work');
 
@@ -54,7 +56,10 @@ export const ProductivityChart = ({
         </div>
 
         <div className={styles.distributionChart}>
-          <ProductivityDistribution distribution={distribution} />
+          <ProductivityDistribution
+            distribution={distribution}
+            customContent={productivityDistributionCustomContent}
+          />
         </div>
       </div>
     </ChartCard>

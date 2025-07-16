@@ -307,6 +307,7 @@ export const TeamTimeAndCostChart = ({
       <ChartCard>
         <ChartHeader title={title} actions={chartHeaderActions} />
         <NoItemsCallout
+          className={styles.noCostsCallout}
           title="Gain deeper insights with meetings cost tracking"
           message="Set individual or average member rates, choose a currency  and define visibility rules for sensitive data."
           button={{
