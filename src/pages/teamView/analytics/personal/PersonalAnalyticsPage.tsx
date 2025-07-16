@@ -39,14 +39,12 @@ import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 import classNames from 'classnames';
-import { Link, useNavigate } from 'react-router-dom';
-import { RiArrowRightLine } from '@remixicon/react';
+import { Link } from 'react-router-dom';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
 const PersonalAnalyticsPage = (): JSX.Element => {
-  const navigate = useNavigate();
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
     'PERSONAL_DATE_RANGE',
     dateRangeOptions[0].options[0],
@@ -343,7 +341,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
                 data={personalTimeAndCostQuery.data || []}
-                title="Meetings time"
+                title={
+                  <div className={styles.teamChartTitle}>Meetings time</div>
+                }
                 barChartCategories={[
                   {
                     label: 'Recurring',

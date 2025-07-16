@@ -10,6 +10,7 @@ import {
 } from 'globals/services/teamChartServiceTypes';
 
 import styles from './TeamInsights.module.scss';
+import { formatTime } from 'globals/utils/formatTime';
 
 const getAttendeeColumns = (
   isCostActive: boolean,
@@ -34,6 +35,7 @@ const getAttendeeColumns = (
       header: 'Time on meetings',
       align: 'right',
       sortable: true,
+      render: (time) => formatTime(Number(time)),
     },
     {
       key: 'ratio',
@@ -108,6 +110,7 @@ const getCollaborationColumns = (
       header: 'Collaboration time',
       align: 'right',
       sortable: true,
+      render: (time) => formatTime(Number(time)),
     },
   ];
 
@@ -132,7 +135,7 @@ const getRecurringColumns = (
   const columns: Column<TeamInsightRecurringMeetings>[] = [
     {
       key: 'meeting_profile.name',
-      header: 'Meeting',
+      header: 'Meetings',
       align: 'left',
       sortable: true,
       render: (_, recurring) => (
@@ -167,6 +170,7 @@ const getRecurringColumns = (
       header: 'Total time',
       align: 'right',
       sortable: true,
+      render: (time) => formatTime(Number(time)),
     },
   ];
 
