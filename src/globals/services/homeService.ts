@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
-import { parseISO, parse } from 'date-fns';
+import { parseISO, parse, format } from 'date-fns';
 
 type TypeValue = 'time' | 'percent' | 'count' | 'currency';
 
@@ -52,8 +52,14 @@ const timeSlotMapper = {
 
   toApiFormat: (slots: TimeSlot[]) => {
     return slots.map((slot) => ({
-      start_time: parse(slot.startTime, 'HH:mm:ss', parseISO(slot.date)),
-      end_time: parse(slot.endTime, 'HH:mm:ss', parseISO(slot.date)),
+      start_time: format(
+        parse(slot.startTime, 'HH:mm:ss', parseISO(slot.date)),
+        "yyyy-MM-dd'T'HH:mm:ss",
+      ),
+      end_time: format(
+        parse(slot.endTime, 'HH:mm:ss', parseISO(slot.date)),
+        "yyyy-MM-dd'T'HH:mm:ss",
+      ),
     }));
   },
 };
