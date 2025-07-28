@@ -14,7 +14,6 @@ import LogInLayout from 'components/layout/LogInLayout/LogInLayout';
 import ProtectedLayout from 'components/layout/ProtectedLayout/ProtectedLayout';
 import OnboardingLayout from 'components/layout/OnboardingLayout/OnboardingLayout';
 
-import OverviewPage from 'pages/teamView/overview/OverviewPage';
 import Insights from 'pages/teamView/Insights';
 
 import FeedbackLoop from 'pages/FeedbackLoop';
@@ -89,10 +88,6 @@ const router = createBrowserRouter([
               {
                 path: 'analytics',
                 element: <AnalyticsPage />,
-              },
-              {
-                path: 'overview',
-                element: <OverviewPage />,
               },
               {
                 path: 'insights',
