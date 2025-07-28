@@ -10,7 +10,7 @@ import {
 import { useOrganization } from 'globals/hooks';
 
 import styles from './TeamInsights.module.scss';
-import { getCurrencySign } from 'globals/utils/getCurrencySign';
+
 import { ChartCard, ChartHeader } from 'components';
 import { columnsMap } from './TeamInsightsColumns';
 import { Tabs } from 'components/navigation';
@@ -66,11 +66,11 @@ export const TeamInsights = ({
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
   const isCostActive = costSettingsData?.cost_is_active ?? false;
-  const currencySign = getCurrencySign(costSettingsData?.currency ?? 'USD');
+  const currency = costSettingsData?.currency ?? 'USD';
 
   const columns = useMemo(() => {
-    return columnsMap[insightType](isCostActive, currencySign);
-  }, [insightType, isCostActive, currencySign]);
+    return columnsMap[insightType](isCostActive, currency);
+  }, [insightType, isCostActive, currency]);
 
   const renderDataTable = () => {
     if (customNoData && customNoData.tab === insightType) {

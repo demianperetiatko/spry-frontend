@@ -14,7 +14,7 @@ import { formatTime } from 'globals/utils/formatTime';
 
 const getAttendeeColumns = (
   isCostActive: boolean,
-  currencySign: string,
+  currency: string,
 ): Column<TeamInsightAttendees>[] => {
   const baseColumns: Column<TeamInsightAttendees>[] = [
     {
@@ -52,7 +52,7 @@ const getAttendeeColumns = (
       header: 'Meetings cost',
       align: 'right',
       sortable: true,
-      render: (cost) => formatCurrency(Number(cost), currencySign),
+      render: (cost) => formatCurrency(Number(cost), currency),
     });
   }
 

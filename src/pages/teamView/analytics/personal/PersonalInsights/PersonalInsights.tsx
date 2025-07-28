@@ -52,7 +52,7 @@ export const PersonalInsights = ({
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
   const isCostActive = costSettingsData?.cost_is_active ?? false;
-  const currencySign = getCurrencySign(costSettingsData?.currency ?? 'USD');
+  const currency = costSettingsData?.currency ?? 'USD';
 
   const collaborationColumns: Column<PersonalInsightCollaboration>[] = [
     {
@@ -79,7 +79,7 @@ export const PersonalInsights = ({
 
   const getRecurringColumns = (
     isCostActive: boolean,
-    currencySign: string,
+    currency: string,
   ): Column<PersonalInsightRecurringMeetings>[] => {
     const columns: Column<PersonalInsightRecurringMeetings>[] = [
       {
@@ -123,8 +123,7 @@ export const PersonalInsights = ({
         header: 'Total cost',
         align: 'right',
         sortable: true,
-        render: (total_cost) =>
-          formatCurrency(Number(total_cost), currencySign),
+        render: (total_cost) => formatCurrency(Number(total_cost), currency),
       });
     }
 
@@ -132,8 +131,8 @@ export const PersonalInsights = ({
   };
 
   const recurringColumns = useMemo(() => {
-    return getRecurringColumns(isCostActive, currencySign);
-  }, [isCostActive, currencySign]);
+    return getRecurringColumns(isCostActive, currency);
+  }, [isCostActive, currency]);
 
   const renderDataTable = () => {
     switch (type) {
