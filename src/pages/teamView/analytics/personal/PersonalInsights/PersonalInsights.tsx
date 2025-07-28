@@ -15,6 +15,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { useOrganization } from 'globals/hooks';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
 import { SortDirection } from 'components/DataTable/useSortedData';
+import { formatTime } from 'globals/utils/formatTime.tsx';
 
 type PersonalInsightsProps = {
   data: PersonalInsightCollaboration[] | PersonalInsightRecurringMeetings[];
@@ -72,6 +73,7 @@ export const PersonalInsights = ({
       header: 'Collaboration time',
       align: 'right',
       sortable: true,
+      render: (time) => formatTime(Number(time)),
     },
   ];
 
@@ -103,6 +105,7 @@ export const PersonalInsights = ({
         header: 'Total time',
         align: 'right',
         sortable: true,
+        render: (time) => formatTime(Number(time)),
       },
       {
         key: 'cancellation_rate',
