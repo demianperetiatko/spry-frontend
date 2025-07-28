@@ -15,6 +15,7 @@ type KPICardProps = {
   title?: string;
   value?: number;
   typeValue?: TypeValue;
+  currency?: string;
   change?: string;
   className?: string;
   isLoading?: boolean;
@@ -27,6 +28,7 @@ type KPICardProps = {
 const formatValue = (
   value?: number,
   typeValue?: TypeValue,
+  currency?: string,
 ): React.ReactNode => {
   if (value === undefined || value === null || isNaN(value)) {
     if (typeValue === 'currency') {
@@ -54,7 +56,7 @@ const formatValue = (
     case 'count':
       return formatCount(value);
     case 'currency':
-      return formatCurrency(value);
+      return formatCurrency(value, currency);
     default:
       return value.toString();
   }
@@ -65,6 +67,7 @@ const KPICard = ({
   value,
   typeValue,
   change,
+  currency,
   className,
   isLoading = false,
   isPositive = true,
@@ -107,7 +110,7 @@ const KPICard = ({
       <div className={styles.kpiCardTitle}>{title}</div>
       <div className={classNames(styles.kpiCardValueRow)}>
         <div className={classNames(styles.kpiCardValue)}>
-          {formatValue(value, typeValue)}
+          {formatValue(value, typeValue, currency)}
         </div>
         {change && (
           <TrendValue

@@ -22,7 +22,7 @@ import {
   usePersonalMeetingsByParticipants,
   usePersonalProductivity,
 } from 'globals/hooks/usePersonalChart';
-import { useProfile, useSettings } from 'globals/hooks';
+import { useOrganization, useProfile, useSettings } from 'globals/hooks';
 import {
   dateRangeOptions,
   getDateParams,
@@ -45,6 +45,9 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
 const PersonalAnalyticsPage = (): JSX.Element => {
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
+
   const [dateRange, setDateRange] = useSettings<DateRangeOption>(
     'PERSONAL_DATE_RANGE',
     dateRangeOptions[0].options[0],
@@ -228,6 +231,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
         title={kpi.title}
         value={kpi.value}
         typeValue={kpi.type_value}
+        currency={costSettingsData?.currency}
         change={kpi.change}
         className={className}
         isLoading={false}

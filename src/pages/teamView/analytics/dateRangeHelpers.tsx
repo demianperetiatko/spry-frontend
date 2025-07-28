@@ -4,49 +4,52 @@ import {
   startOfWeek,
   startOfMonth,
   subDays,
+  addDays,
   endOfWeek,
   endOfMonth,
 } from 'date-fns';
 
-export type DateRangeOption = SelectOptionProps<number | string>;
+export type DateRangeOption = SelectOptionProps<number | string> & {
+  type: 'last' | 'next' | 'current' | 'custom';
+};
 
 export const dateRangeOptions: {
   label?: string;
-  options: SelectOptionProps<number | string>[];
+  options: DateRangeOption[];
 }[] = [
   {
     options: [
-      { label: 'Current week', value: 'current_week' },
-      { label: 'Current month', value: 'current_month' },
+      { label: 'Current week', value: 'current_week', type: 'current' },
+      { label: 'Current month', value: 'current_month', type: 'current' },
     ],
   },
   {
     options: [
-      { label: 'Last 7 days', value: 7 },
-      { label: 'Last 14 days', value: 14 },
-      { label: 'Last 30 days', value: 30 },
+      { label: 'Last 7 days', value: 7, type: 'last' },
+      { label: 'Last 14 days', value: 14, type: 'last' },
+      { label: 'Last 30 days', value: 30, type: 'last' },
     ],
   },
   {
     options: [
-      { label: 'Next 7 days', value: -7 },
-      { label: 'Next 14 days', value: -14 },
-      { label: 'Next 30 days', value: -30 },
+      { label: 'Next 7 days', value: 7, type: 'next' },
+      { label: 'Next 14 days', value: 14, type: 'next' },
+      { label: 'Next 30 days', value: 30, type: 'next' },
     ],
   },
   {
-    options: [{ label: 'Custom period', value: 'custom' }],
+    options: [{ label: 'Custom period', value: 'custom', type: 'custom' }],
   },
 ];
 
 export const getDateParams = (
-  dateRange: { label: string; value: number | string },
+  dateRange: DateRangeOption,
   startDate?: Date | null,
   endDate?: Date | null,
 ) => {
   const today = new Date();
 
-  switch (dateRange.value) {
+  switch (dateRange.type) {
     case 'custom':
       if (startDate && endDate) {
         return {
@@ -60,34 +63,47 @@ export const getDateParams = (
         };
       }
 
-    case 'current_week':
-      const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-      const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
-      return {
-        start_date: format(weekStart, 'yyyy-MM-dd'),
-        end_date: format(weekEnd, 'yyyy-MM-dd'),
-      };
+    case 'current':
+      if (dateRange.value === 'current_week') {
+        const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+        const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
+        return {
+          start_date: format(weekStart, 'yyyy-MM-dd'),
+          end_date: format(weekEnd, 'yyyy-MM-dd'),
+        };
+      } else if (dateRange.value === 'current_month') {
+        const monthStart = startOfMonth(today);
+        const monthEnd = endOfMonth(today);
+        return {
+          start_date: format(monthStart, 'yyyy-MM-dd'),
+          end_date: format(monthEnd, 'yyyy-MM-dd'),
+        };
+      }
+      break;
 
-    case 'current_month':
-      const monthStart = startOfMonth(today);
-      const monthEnd = endOfMonth(today);
-      return {
-        start_date: format(monthStart, 'yyyy-MM-dd'),
-        end_date: format(monthEnd, 'yyyy-MM-dd'),
-      };
-
-    default:
+    case 'last':
       if (typeof dateRange.value === 'number') {
-        const startDate =
-          dateRange.value <= 0 ? today : subDays(today, dateRange.value);
-        const endDate =
-          dateRange.value <= 0 ? subDays(today, dateRange.value) : today;
+        const startDate = subDays(today, dateRange.value);
+        const endDate = subDays(today, 1);
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
           end_date: format(endDate, 'yyyy-MM-dd'),
         };
       }
+      break;
 
+    case 'next':
+      if (typeof dateRange.value === 'number') {
+        const startDate = addDays(today, 1);
+        const endDate = addDays(today, dateRange.value);
+        return {
+          start_date: format(startDate, 'yyyy-MM-dd'),
+          end_date: format(endDate, 'yyyy-MM-dd'),
+        };
+      }
+      break;
+
+    default:
       return {
         start_date: format(today, 'yyyy-MM-dd'),
         end_date: format(today, 'yyyy-MM-dd'),
