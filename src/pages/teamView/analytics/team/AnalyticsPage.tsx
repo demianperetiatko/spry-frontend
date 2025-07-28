@@ -42,7 +42,7 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { useMembers } from 'globals/hooks/useMembers';
-import { useProfile, useSettings } from 'globals/hooks';
+import { useOrganization, useProfile, useSettings } from 'globals/hooks';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
@@ -88,6 +88,8 @@ const productivitySortOptions: ProductivitySortOption[] = [
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 const AnalyticsPage = (): JSX.Element => {
   const navigate = useNavigate();
+  const { costSettings } = useOrganization();
+  const { data: costSettingsData } = costSettings;
 
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
@@ -360,6 +362,7 @@ const AnalyticsPage = (): JSX.Element => {
         value={kpi.value}
         typeValue={kpi.type_value}
         change={kpi.change}
+        currency={costSettingsData?.currency}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
