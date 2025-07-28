@@ -13,7 +13,7 @@ import { Tabs } from 'components/navigation';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { useOrganization } from 'globals/hooks';
-import { getCurrencySign } from 'globals/utils/getCurrencySign';
+
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { formatTime } from 'globals/utils/formatTime.tsx';
 
