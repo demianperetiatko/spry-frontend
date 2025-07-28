@@ -19,7 +19,8 @@ import MemberTeams from './MemberTeams';
 import { useEditMemberDialog } from './dialogs/EditMemberDialog';
 import { getCostLabel } from 'globals/utils/getCostLabel';
 import { optionsToMemberTeams } from './utils';
-import { getCurrencySign } from 'globals/utils/getCurrencySign';
+
+import { formatCurrency } from 'globals/utils/formatCurrency.tsx';
 
 const statusMapping = {
   active: 'success',
@@ -188,9 +189,7 @@ export default function MembersPage() {
     if (value === null) {
       return '-';
     }
-    const currency = getCurrencySign(costSettingsData?.currency);
-    const formattedValue = parseFloat(value);
-    return `${currency} ${formattedValue}`;
+    return formatCurrency(parseFloat(value), costSettingsData?.currency);
   };
 
   const shouldShowCost = useMemo(() => {

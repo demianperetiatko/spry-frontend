@@ -1,10 +1,7 @@
-export function formatCurrency(value: number, currency?: string): string {
-  const symbolToCode: Record<string, string> = {
-    USD: '$',
-    EUR: '€',
-  };
+import { getCurrencySign } from './getCurrencySign.ts';
 
-  const currencySymbol = symbolToCode[currency] || '$';
+export function formatCurrency(value: number, currency?: string): string {
+  const currencySymbol = getCurrencySign(currency);
   const rounded = Math.round(value);
   const formatted = rounded.toLocaleString('en-US').replace(/,/g, ' ');
 

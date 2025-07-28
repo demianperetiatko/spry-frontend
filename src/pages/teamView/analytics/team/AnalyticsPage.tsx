@@ -49,6 +49,9 @@ import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
+import { formatTime } from 'globals/utils/formatTime.tsx';
+import { formatCurrency } from 'globals/utils/formatCurrency.tsx';
+import { formatPercentage } from 'globals/utils/formatPercentage.tsx';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -526,9 +529,9 @@ const AnalyticsPage = (): JSX.Element => {
                 },
               ]}
               leftAxisFormatter={(value: number) =>
-                `${activeChartTab === 'cost' ? `$${value}` : `${value}h`}`
+                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(value)}`
               }
-              rightAxisFormatter={(value: number) => `${value}%`}
+              rightAxisFormatter={(value: number) => formatPercentage(value)}
               chartPeriod={timeAndCostChartPeriod}
               setChartPeriod={setTimeAndCostChartPeriod}
               activeTab={activeChartTab}
