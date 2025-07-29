@@ -11,6 +11,7 @@ import {
 
 export type DateRangeOption = SelectOptionProps<number | string> & {
   type: 'last' | 'next' | 'current' | 'custom';
+  count?: number;
 };
 
 export const dateRangeOptions: {
@@ -25,16 +26,16 @@ export const dateRangeOptions: {
   },
   {
     options: [
-      { label: 'Last 7 days', value: 7, type: 'last' },
-      { label: 'Last 14 days', value: 14, type: 'last' },
-      { label: 'Last 30 days', value: 30, type: 'last' },
+      { label: 'Last 7 days', value: 'last_7', type: 'last', count: 7 },
+      { label: 'Last 14 days', value: 'last_14', type: 'last', count: 14 },
+      { label: 'Last 30 days', value: 'last_30', type: 'last', count: 30 },
     ],
   },
   {
     options: [
-      { label: 'Next 7 days', value: 7, type: 'next' },
-      { label: 'Next 14 days', value: 14, type: 'next' },
-      { label: 'Next 30 days', value: 30, type: 'next' },
+      { label: 'Next 7 days', value: 'next_7', type: 'next', count: 7 },
+      { label: 'Next 14 days', value: 'next_14', type: 'next', count: 14 },
+      { label: 'Next 30 days', value: 'next_30', type: 'next', count: 30 },
     ],
   },
   {
@@ -82,8 +83,8 @@ export const getDateParams = (
       break;
 
     case 'last':
-      if (typeof dateRange.value === 'number') {
-        const startDate = subDays(today, dateRange.value);
+      if (dateRange.count) {
+        const startDate = subDays(today, dateRange.count);
         const endDate = subDays(today, 1);
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
@@ -93,9 +94,9 @@ export const getDateParams = (
       break;
 
     case 'next':
-      if (typeof dateRange.value === 'number') {
+      if (dateRange.count) {
         const startDate = addDays(today, 1);
-        const endDate = addDays(today, dateRange.value);
+        const endDate = addDays(today, dateRange.count);
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
           end_date: format(endDate, 'yyyy-MM-dd'),
