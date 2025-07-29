@@ -85,7 +85,7 @@ export const getDateParams = (
     case 'last':
       if (dateRange.count) {
         const startDate = subDays(today, dateRange.count);
-        const endDate = subDays(today, 1);
+        const endDate = today;
         return {
           start_date: format(startDate, 'yyyy-MM-dd'),
           end_date: format(endDate, 'yyyy-MM-dd'),
