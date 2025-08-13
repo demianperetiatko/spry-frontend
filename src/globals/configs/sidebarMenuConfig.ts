@@ -36,7 +36,7 @@ const sidebarMenuConfig: SideBarMenu = [
       {
         label: 'Meetings costs',
         path: 'meetings-costs',
-        allowedProfileTypes: [PROFILE_TYPES.owner],
+        allowedProfileTypes: [PROFILE_TYPES.admin],
       },
       { label: 'Profile', path: 'profile', separate: true },
     ],

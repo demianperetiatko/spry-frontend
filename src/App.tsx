@@ -121,7 +121,7 @@ const router = createBrowserRouter([
               {
                 path: 'meetings-costs',
                 element: (
-                  <CheckAccess allowedProfileTypes={[PROFILE_TYPES.owner]}>
+                  <CheckAccess allowedProfileTypes={[PROFILE_TYPES.admin]}>
                     <MeetingsCostsPage />
                   </CheckAccess>
                 ),

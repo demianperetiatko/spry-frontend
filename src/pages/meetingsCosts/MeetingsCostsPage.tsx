@@ -30,7 +30,7 @@ const defaultValues: CostSettings = {
   cost_period: 'hour',
   cost_type: 'per_member',
   average_cost: null,
-  cost_visibility: PROFILE_TYPES.owner,
+  cost_visibility: PROFILE_TYPES.admin,
 };
 
 const periodOptions = [
@@ -40,7 +40,7 @@ const periodOptions = [
 ];
 
 const visibilityOptions = [
-  { label: 'Space owner (You)', value: 'owner' },
+  { label: 'Space admin', value: 'admin' },
   { label: 'Team managers', value: 'manager' },
   { label: 'All members', value: 'all' },
 ];
