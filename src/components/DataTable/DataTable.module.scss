@@ -92,16 +92,19 @@
   line-height: 20px;
 
   svg {
-    color: $color-neutral-50;
+    color: transparent;
+  }
+
+  &:hover {
+    background-color: $color-neutral-20;
+    svg {
+      color: $color-neutral-50;
+    }
   }
 
   &.active {
-    color: $color-neutral-60;
-  }
-
-  &.active,
-  &:hover {
     background-color: $color-neutral-20;
+    color: $color-neutral-70;
     svg {
       color: $color-neutral-70;
     }
@@ -109,6 +112,9 @@
 
   &.active:hover {
     background-color: $color-neutral-30;
+    svg {
+      color: $color-neutral-70;
+    }
   }
 
   &:hover {

@@ -14,6 +14,7 @@ type EditTeamDialogProps = {
   teamId: number;
   onClose: () => void;
   onEdit: (values: CreateTeamValues) => void;
+  readOnly?: boolean;
 };
 
 export function EditTeamDialog({
@@ -21,6 +22,7 @@ export function EditTeamDialog({
   teamId,
   onClose,
   onEdit,
+  readOnly = false,
 }: EditTeamDialogProps) {
   const { data: teamDetails, isFetching } = useTeam(teamId);
   const { membersList } = useMembers(true);
@@ -69,9 +71,9 @@ export function EditTeamDialog({
     return (
       <>
         <Button variant="secondary" onClick={onClose}>
-          {isDirty ? 'Cancel' : 'Done'}
+          {isDirty && !readOnly ? 'Cancel' : 'Done'}
         </Button>
-        {isDirty && (
+        {isDirty && !readOnly && (
           <Button variant="primary" onClick={handleEdit}>
             Save changes
           </Button>
@@ -84,7 +86,7 @@ export function EditTeamDialog({
     <Dialog
       isOpen={isOpen}
       width="570px"
-      title={'Edit team'}
+      title={'Details'}
       onDismiss={onClose}
       dialogActions={dialogActions()}
     >
@@ -92,7 +94,11 @@ export function EditTeamDialog({
         <Loading isLoading overlay={false} />
       ) : (
         <>
-          <TeamDialogForm formData={formData} allMembers={membersList.data} />
+          <TeamDialogForm
+            formData={formData}
+            allMembers={membersList.data}
+            readOnly={readOnly}
+          />
         </>
       )}
     </Dialog>
@@ -101,18 +107,20 @@ export function EditTeamDialog({
 
 // use modal as a hook (returns a promise)
 export const useEditTeamDialog = () => {
-  return usePromiseModal<CreateTeamValues, { teamId: number }>(
-    ({ show, onDismiss, onSubmit, teamId }) => {
-      return (
-        <EditTeamDialog
-          isOpen={show}
-          teamId={teamId}
-          onClose={onDismiss}
-          onEdit={(values) => {
-            onSubmit(values);
-          }}
-        />
-      );
-    },
-  );
+  return usePromiseModal<
+    CreateTeamValues,
+    { teamId: number; readOnly?: boolean }
+  >(({ show, onDismiss, onSubmit, teamId, readOnly }) => {
+    return (
+      <EditTeamDialog
+        isOpen={show}
+        teamId={teamId}
+        onClose={onDismiss}
+        onEdit={(values) => {
+          onSubmit(values);
+        }}
+        readOnly={readOnly}
+      />
+    );
+  });
 };

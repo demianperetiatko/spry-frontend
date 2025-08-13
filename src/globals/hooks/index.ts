@@ -4,3 +4,4 @@ export { default as useOrganization } from './useOrganization';
 export { default as useNavigationPrompt } from './useNavigationPrompt';
 export { default as useAgenda } from './useAgenda';
 export { default as useSettings } from './useSettings';
+export { default as usePermissions } from './usePermissions';

@@ -34,6 +34,7 @@ import {
   formatDate,
   getDateParams,
 } from '../dateRangeHelpers';
+import { format } from 'date-fns';
 import styles from './AnalyticsPage.module.scss';
 import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import { Tabs } from 'components/navigation';
@@ -42,12 +43,17 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { useMembers } from 'globals/hooks/useMembers';
-import { useOrganization, useProfile, useSettings } from 'globals/hooks';
+import {
+  useOrganization,
+  useProfile,
+  useSettings,
+  usePermissions,
+} from 'globals/hooks';
+import { PERMISSIONS } from 'globals/constants/permissions';
 import { GroupBase } from 'react-select';
 import { Label } from 'components/forms';
 import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
-import { PROFILE_TYPES } from 'globals/constants/profile';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
 import { formatTime } from 'globals/utils/formatTime.tsx';
 import { formatCurrency } from 'globals/utils/formatCurrency.tsx';
@@ -133,7 +139,13 @@ const AnalyticsPage = (): JSX.Element => {
   const { membersList } = useMembers();
   const { data: members } = membersList;
   const { profile } = useProfile();
-  const isOwner = profile?.type === PROFILE_TYPES.owner;
+  const { hasPermission } = usePermissions();
+
+  useEffect(() => {
+    if (!hasPermission(PERMISSIONS.FINANCE_VIEW) && activeChartTab === 'cost') {
+      setActiveChartTab('time');
+    }
+  }, [hasPermission, activeChartTab]);
 
   const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption>(
     orgViewTypeOptions[1],
@@ -197,7 +209,15 @@ const AnalyticsPage = (): JSX.Element => {
   const dateParams = useMemo(() => {
     const parsedStartDate = startDate ? new Date(startDate) : null;
     const parsedEndDate = endDate ? new Date(endDate) : null;
-    return getDateParams(dateRange, parsedStartDate, parsedEndDate);
+    const params = getDateParams(dateRange, parsedStartDate, parsedEndDate);
+
+    const today = new Date();
+    return (
+      params ?? {
+        start_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(today, 'yyyy-MM-dd'),
+      }
+    );
   }, [dateRange, startDate, endDate]);
 
   const teamKpiQuery = useTeamKPI({
@@ -283,6 +303,7 @@ const AnalyticsPage = (): JSX.Element => {
       setDateRange({
         label: `${formatDate(start)} - ${formatDate(end)}`,
         value: 'custom',
+        type: 'custom',
       });
     },
     [setDateRange, setStartDate, setEndDate],
@@ -355,9 +376,6 @@ const AnalyticsPage = (): JSX.Element => {
   };
 
   const renderKPI = (kpi: TeamKPI, className?: string) => {
-    const isCost = SET_UP_COST_KPI.includes(kpi.key);
-    const hasValue = kpi.value !== null;
-
     return (
       <KPICard
         key={kpi.key}
@@ -376,14 +394,14 @@ const AnalyticsPage = (): JSX.Element => {
   const kpiForRole = useMemo(() => {
     if (!teamKpiQuery.data) return [];
 
-    if (!isOwner) {
+    if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) {
       return teamKpiQuery.data.filter(
         (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
       );
     }
 
     return teamKpiQuery.data;
-  }, [teamKpiQuery.data, isOwner]);
+  }, [teamKpiQuery.data, hasPermission]);
 
   const hasTeams = teamOptions.length > 1;
 
@@ -496,13 +514,13 @@ const AnalyticsPage = (): JSX.Element => {
         <>
           <div className={styles.kpiGrid}>
             {teamKpiQuery.isFetching
-              ? Array(isOwner ? 5 : 3)
+              ? Array(hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
                   .fill({})
                   .map((_, index) => (
                     <KPICard key={`skeleton-${index}`} isLoading={true} />
                   ))
               : kpiForRole
-                  .slice(0, isOwner ? 5 : 3)
+                  .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
                   .map((kpi) => renderKPI(kpi))}
           </div>
 
@@ -544,11 +562,15 @@ const AnalyticsPage = (): JSX.Element => {
                       onClick: () => setActiveChartTab('time'),
                       isActive: activeChartTab === 'time',
                     },
-                    {
-                      label: 'Cost',
-                      onClick: () => setActiveChartTab('cost'),
-                      isActive: activeChartTab === 'cost',
-                    },
+                    ...(hasPermission(PERMISSIONS.FINANCE_VIEW)
+                      ? [
+                          {
+                            label: 'Cost',
+                            onClick: () => setActiveChartTab('cost'),
+                            isActive: activeChartTab === 'cost',
+                          },
+                        ]
+                      : []),
                   ]}
                 />
               }
@@ -567,7 +589,6 @@ const AnalyticsPage = (): JSX.Element => {
                         <KPICard
                           key={`skeleton-small-${index}`}
                           title=""
-                          value=""
                           isLoading={true}
                         />
                       ))

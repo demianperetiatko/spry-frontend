@@ -6,6 +6,7 @@ export type Member = {
   teams: Array<MemberTeam>;
   cost: number | null;
   status: MemberStatus;
+  type: string;
 };
 
 export type MemberTeam = {

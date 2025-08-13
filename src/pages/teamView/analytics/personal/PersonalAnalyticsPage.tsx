@@ -22,13 +22,20 @@ import {
   usePersonalMeetingsByParticipants,
   usePersonalProductivity,
 } from 'globals/hooks/usePersonalChart';
-import { useOrganization, useProfile, useSettings } from 'globals/hooks';
+import {
+  useOrganization,
+  useProfile,
+  useSettings,
+  usePermissions,
+} from 'globals/hooks';
+import { PERMISSIONS } from 'globals/constants/permissions';
 import {
   dateRangeOptions,
   getDateParams,
   formatDate,
   DateRangeOption,
 } from '../dateRangeHelpers';
+import { format } from 'date-fns';
 import { PeriodOption } from '../charts/chartHelpers';
 import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import styles from './PersonalAnalyticsPage.module.scss';
@@ -40,7 +47,6 @@ import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
-import { PROFILE_TYPES } from 'globals/constants/profile';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -86,7 +92,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   };
 
   const { profile } = useProfile();
-  const isOwner = profile?.type === PROFILE_TYPES.owner;
+  const { hasPermission } = usePermissions();
 
   const [selectedMember, setSelectedMember] =
     useState<SelectOptionProps<number> | null>(null);
@@ -112,7 +118,15 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const dateParams = useMemo(() => {
     const parsedStartDate = startDate ? new Date(startDate) : null;
     const parsedEndDate = endDate ? new Date(endDate) : null;
-    return getDateParams(dateRange, parsedStartDate, parsedEndDate);
+    const params = getDateParams(dateRange, parsedStartDate, parsedEndDate);
+
+    const today = new Date();
+    return (
+      params ?? {
+        start_date: format(today, 'yyyy-MM-dd'),
+        end_date: format(today, 'yyyy-MM-dd'),
+      }
+    );
   }, [dateRange, startDate, endDate]);
 
   const personalKpiQuery = usePersonalKPI({
@@ -168,9 +182,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     }
   }, [isFetching, showToasts]);
 
-  const handleDateRangeChange = (
-    newDateRange: SelectOptionProps<number | string>,
-  ) => {
+  const handleDateRangeChange = (newDateRange: DateRangeOption) => {
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);
       return;
@@ -186,6 +198,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     setDateRange({
       label: `${formatDate(start)} - ${formatDate(end)}`,
       value: 'custom',
+      type: 'custom',
     });
   };
 
@@ -222,9 +235,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   };
 
   const renderKPI = (kpi: PersonalKPI, className?: string) => {
-    const isCost = SET_UP_COST_KPI.includes(kpi.key);
-    const hasValue = kpi.value !== null;
-
     return (
       <KPICard
         key={kpi.key}
@@ -243,14 +253,14 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const kpiForRole = useMemo(() => {
     if (!personalKpiQuery.data) return [];
 
-    if (!isOwner) {
+    if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) {
       return personalKpiQuery.data.filter(
         (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
       );
     }
 
     return personalKpiQuery.data;
-  }, [personalKpiQuery.data, isOwner]);
+  }, [personalKpiQuery.data, hasPermission]);
 
   return (
     <>
@@ -327,19 +337,18 @@ const PersonalAnalyticsPage = (): JSX.Element => {
           <>
             <div className={styles.kpiGrid}>
               {personalKpiQuery.isFetching
-                ? Array(isOwner ? 4 : 2)
+                ? Array(hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
                     .fill(0)
                     .map((_, index) => (
                       <KPICard
                         key={`skeleton-${index}`}
                         title=""
-                        value=""
                         className={styles.kpiCard}
                         isLoading={true}
                       />
                     ))
                 : kpiForRole
-                    .slice(0, isOwner ? 4 : 2)
+                    .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
                     .map((kpi) => renderKPI(kpi, styles.kpiCard))}
             </div>
             <div className={styles.mainChart}>
@@ -388,7 +397,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                           <KPICard
                             key={`skeleton-small-${index}`}
                             title=""
-                            value=""
                             isLoading={true}
                           />
                         ))

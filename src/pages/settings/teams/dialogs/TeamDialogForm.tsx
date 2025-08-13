@@ -13,9 +13,14 @@ export type TeamDialogFormValues = {
 type TeamDialogFormProps = {
   formData: UseFormReturn<TeamDialogFormValues>;
   allMembers: Member[];
+  readOnly?: boolean;
 };
 
-export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
+export function TeamDialogForm({
+  formData,
+  allMembers,
+  readOnly = false,
+}: TeamDialogFormProps) {
   const { control, setValue, watch } = formData;
   const teamMembers = watch('team_members');
 
@@ -69,7 +74,12 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
           }}
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <FieldWrapper errorMessage={error?.message} label="Team name">
-              <Input type="text" value={value} onChange={onChange} />
+              <Input
+                type="text"
+                value={value}
+                onChange={onChange}
+                disabled={readOnly}
+              />
             </FieldWrapper>
           )}
         />
@@ -90,6 +100,7 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
                   handleManagerChange(value);
                 }}
                 placeholder="Search by email"
+                isDisabled={readOnly}
               />
             </FieldWrapper>
           )}
@@ -101,6 +112,7 @@ export function TeamDialogForm({ formData, allMembers }: TeamDialogFormProps) {
         onChange={(newMembers) => {
           setValue('team_members', newMembers, { shouldDirty: true });
         }}
+        readOnly={readOnly}
       />
     </>
   );
