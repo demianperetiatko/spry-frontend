@@ -12,13 +12,14 @@ import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
 import { useEditTeamDialog } from './dialogs/EditTeamDialog';
 import { useConfirmDialog } from 'components/index';
-import { useProfile } from 'globals/hooks';
+import { useProfile, usePermissions } from 'globals/hooks';
+import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 
 export default function TeamsPage() {
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
   const { profile } = useProfile();
-  const isOwner = profile?.type === PROFILE_TYPES.owner;
+  const { hasPermission } = usePermissions();
 
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
     useCreateTeamDialog();
@@ -61,8 +62,23 @@ export default function TeamsPage() {
   };
 
   const handleEditTeam = async (id: number) => {
-    const result = await showEditTeamDialog({ teamId: id });
-    if (result) {
+    const team = teamsList.find((t) => t.id === id);
+    const isTeamManager = team ? team.manager_id === profile?.id : false;
+    const hasGlobalEditPermission = hasPermission(PERMISSIONS.TEAMS_EDIT);
+
+    let canEdit = false;
+    if (profile?.type === PROFILE_TYPES.manager) {
+      canEdit = isTeamManager;
+    } else {
+      canEdit = hasGlobalEditPermission || isTeamManager;
+    }
+
+    const result = await showEditTeamDialog({
+      teamId: id,
+      readOnly: !canEdit,
+    });
+
+    if (result && canEdit) {
       editTeam
         .mutateAsync({ team_id: id, ...result })
         .then(() => {
@@ -74,20 +90,31 @@ export default function TeamsPage() {
     }
   };
 
-  const rowActions = [
-    {
-      label: 'Edit',
-      handler: (team) => {
+  const getRowActions = (team: TeamListItem) => {
+    const actions: Array<{
+      label: string;
+      handler: (team: TeamListItem) => void;
+    }> = [];
+
+    // Always show See details action
+    actions.push({
+      label: 'See details',
+      handler: (team: TeamListItem) => {
         handleEditTeam(team.id);
       },
-    },
-    {
-      label: 'Delete',
-      handler: (team) => {
-        handleDelete(team.id);
-      },
-    },
-  ];
+    });
+
+    if (hasPermission(PERMISSIONS.TEAMS_DELETE)) {
+      actions.push({
+        label: 'Delete',
+        handler: (team: TeamListItem) => {
+          handleDelete(team.id);
+        },
+      });
+    }
+
+    return actions;
+  };
 
   const filteredTeams = useMemo(() => {
     if (!searchQuery) {
@@ -128,7 +155,10 @@ export default function TeamsPage() {
       width: '100px',
       align: 'right',
       render: (_, team) => {
-        return isOwner ? <RowActions item={team} actions={rowActions} /> : null;
+        const actions = getRowActions(team);
+        return actions.length > 0 ? (
+          <RowActions item={team} actions={actions} />
+        ) : null;
       },
     },
   ];
@@ -151,7 +181,7 @@ export default function TeamsPage() {
                   value={searchQuery}
                 />
               </div>
-              {isOwner && (
+              {hasPermission(PERMISSIONS.TEAMS_CREATE) && (
                 <Button
                   icon="RiAddFill"
                   variant="primary"
@@ -163,14 +193,14 @@ export default function TeamsPage() {
             </div>
             <DataTable data={filteredTeams} columns={columns} />
           </>
-        ) : (
+        ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
           <NoContentPanel
             title={"You don't have any Teams created"}
             subtitle={'Create a new team to get started'}
             buttonTitle="Create team"
             action={handleCreateTeam}
           />
-        )}
+        ) : null}
       </PageContainer>
       {createTeamDialog}
       {editTeamDialog}

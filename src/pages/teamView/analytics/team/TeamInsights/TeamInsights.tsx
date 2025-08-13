@@ -7,7 +7,8 @@ import {
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
 } from 'globals/services/teamChartServiceTypes';
-import { useOrganization } from 'globals/hooks';
+import { useOrganization, usePermissions } from 'globals/hooks';
+import { PERMISSIONS } from 'globals/constants/permissions';
 
 import styles from './TeamInsights.module.scss';
 
@@ -65,7 +66,10 @@ export const TeamInsights = ({
 }: TeamInsightsProps): JSX.Element => {
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
-  const isCostActive = costSettingsData?.cost_is_active ?? false;
+  const { hasPermission } = usePermissions();
+  const isCostActive =
+    (costSettingsData?.cost_is_active ?? false) &&
+    hasPermission(PERMISSIONS.FINANCE_VIEW);
   const currency = costSettingsData?.currency ?? 'USD';
 
   const columns = useMemo(() => {

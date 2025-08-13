@@ -8,6 +8,7 @@ export type Profile = {
   name: string;
   photo_url?: string;
   type: ProfileType;
+  permissions?: string[];
 };
 
 export const profileService = {

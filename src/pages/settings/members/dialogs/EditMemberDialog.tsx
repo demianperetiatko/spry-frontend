@@ -26,6 +26,7 @@ type EditMemberDialogProps = {
   member: Member;
   onClose: () => void;
   onEdit: (values: EditMemberFormValues) => void;
+  readOnly?: boolean;
 };
 
 export function EditMemberDialog({
@@ -33,6 +34,7 @@ export function EditMemberDialog({
   member,
   onClose,
   onEdit,
+  readOnly = false,
 }: EditMemberDialogProps) {
   const { costSettings } = useOrganization();
   const { teamsListQuery } = useTeamsList();
@@ -81,9 +83,9 @@ export function EditMemberDialog({
     return (
       <>
         <Button variant="secondary" onClick={onClose}>
-          {isDirty ? 'Cancel' : 'Done'}
+          {isDirty && !readOnly ? 'Cancel' : 'Done'}
         </Button>
-        {isDirty && (
+        {isDirty && !readOnly && (
           <Button variant="primary" onClick={handleEdit}>
             Save
           </Button>
@@ -101,7 +103,7 @@ export function EditMemberDialog({
     <Dialog
       isOpen={isOpen}
       width="500px"
-      title={'Edit member'}
+      title={'Details'}
       onDismiss={onClose}
       dialogActions={dialogActions()}
     >
@@ -157,6 +159,7 @@ export function EditMemberDialog({
                       isClearable={false}
                       onChange={onChange}
                       placeholder="Select team"
+                      isDisabled={readOnly}
                     />
                   )}
                 </FieldWrapper>
@@ -187,7 +190,7 @@ export function EditMemberDialog({
                       type="number"
                       value={value}
                       containerClassName={styles.costField}
-                      disabled={isAverageCost}
+                      disabled={isAverageCost || readOnly}
                       onChange={onChange}
                       min={0}
                       prefix={
@@ -209,18 +212,20 @@ export function EditMemberDialog({
 
 // use modal as a hook (returns a promise)
 export const useEditMemberDialog = () => {
-  return usePromiseModal<EditMemberFormValues, { member: Member }>(
-    ({ show, onDismiss, onSubmit, member }) => {
-      return (
-        <EditMemberDialog
-          isOpen={show}
-          member={member}
-          onClose={onDismiss}
-          onEdit={(values) => {
-            onSubmit(values);
-          }}
-        />
-      );
-    },
-  );
+  return usePromiseModal<
+    EditMemberFormValues,
+    { member: Member; readOnly?: boolean }
+  >(({ show, onDismiss, onSubmit, member, readOnly }) => {
+    return (
+      <EditMemberDialog
+        isOpen={show}
+        member={member}
+        onClose={onDismiss}
+        onEdit={(values) => {
+          onSubmit(values);
+        }}
+        readOnly={readOnly}
+      />
+    );
+  });
 };

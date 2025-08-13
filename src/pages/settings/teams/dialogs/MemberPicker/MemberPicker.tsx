@@ -19,16 +19,19 @@ type MemberPickerProps = {
   allMembers: Member[];
   selectedMembers: MemberOption[];
   onChange: (members: MemberOption[]) => void;
+  readOnly?: boolean;
 };
 
 const TeamMember = ({
   member,
   isManager,
   onRemove,
+  readOnly,
 }: {
   member: MemberOption;
   isManager: boolean;
   onRemove?: (v: number) => void;
+  readOnly?: boolean;
 }) => {
   return (
     <div key={member.value} className={styles.member}>
@@ -40,7 +43,7 @@ const TeamMember = ({
       {isManager && (
         <Pill className={styles.managerPill} label="Manager" color="info" />
       )}
-      {!isManager && (
+      {!isManager && !readOnly && (
         <Button
           variant="tertiary"
           className={styles.removeButton}
@@ -57,6 +60,7 @@ export default function MemberPicker({
   allMembers,
   selectedMembers,
   onChange,
+  readOnly = false,
 }: MemberPickerProps) {
   const memberOptions: MemberOption[] = allMembers.map((member) => ({
     label: member.email,
@@ -88,23 +92,25 @@ export default function MemberPicker({
     <div>
       <p className={styles.title}>Members ({selectedMembers.length})</p>
       <div className={styles.memberPicker}>
-        <div className={styles.header}>
-          <Select
-            options={memberOptions}
-            isMulti
-            components={{
-              DropdownIndicator: null,
-            }}
-            controlShouldRenderValue={false}
-            isClearable={false}
-            value={selectedMembers}
-            onChange={(members: MemberOption[]) => {
-              addMembers(members);
-            }}
-            menuPosition="fixed"
-            placeholder="Add users by email"
-          />
-        </div>
+        {!readOnly && (
+          <div className={styles.header}>
+            <Select
+              options={memberOptions}
+              isMulti
+              components={{
+                DropdownIndicator: null,
+              }}
+              controlShouldRenderValue={false}
+              isClearable={false}
+              value={selectedMembers}
+              onChange={(members: MemberOption[]) => {
+                addMembers(members);
+              }}
+              menuPosition="fixed"
+              placeholder="Add users by email"
+            />
+          </div>
+        )}
         <ul className={styles.membersList}>
           {sortedMembers.map((member) => (
             <TeamMember
@@ -112,6 +118,7 @@ export default function MemberPicker({
               member={member}
               isManager={member.isManager}
               onRemove={removeMember}
+              readOnly={readOnly}
             />
           ))}
         </ul>

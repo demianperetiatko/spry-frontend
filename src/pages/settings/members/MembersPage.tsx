@@ -12,7 +12,8 @@ import { Input, Button } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
 import { Tooltip, useConfirmDialog } from 'components';
-import { useOrganization, useProfile } from 'globals/hooks';
+import { useOrganization, useProfile, usePermissions } from 'globals/hooks';
+import { PERMISSIONS } from 'globals/constants/permissions';
 import { RiInformationLine } from '@remixicon/react';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
 import MemberTeams from './MemberTeams';
@@ -41,7 +42,6 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
-  const isOwner = profile?.type === PROFILE_TYPES.owner;
 
   const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
@@ -87,9 +87,30 @@ export default function MembersPage() {
   };
 
   const handleEdit = async (member: Member) => {
-    const values = await openEditMemberDialog({ member });
+    const hasGlobalEditPermission = hasPermission(PERMISSIONS.MEMBERS_EDIT);
 
-    if (values) {
+    const currentUserTeams = profile?.id
+      ? members
+          .find((m) => m.id === profile.id)
+          ?.teams?.filter((t) => t.is_manager) || []
+      : [];
+    const memberTeamIds = member.teams?.map((t) => t.team_id) || [];
+    const isManagerOfMemberTeam = currentUserTeams.some((userTeam) =>
+      memberTeamIds.includes(userTeam.team_id),
+    );
+
+    let canEdit = false;
+    if (profile?.type === PROFILE_TYPES.manager) {
+      canEdit = isManagerOfMemberTeam;
+    } else {
+      canEdit = hasGlobalEditPermission || isManagerOfMemberTeam;
+    }
+    const values = await openEditMemberDialog({
+      member,
+      readOnly: !canEdit,
+    });
+
+    if (values && canEdit) {
       const editValues = {
         cost: +values.cost,
         teams: optionsToMemberTeams(values.teams),
@@ -107,28 +128,36 @@ export default function MembersPage() {
   };
 
   const getRowActions = (item: Member) => {
-    const actions = [
-      {
-        label: 'Edit',
-        handler: (item) => {
-          handleEdit(item);
-        },
+    const actions: Array<{
+      label: string;
+      handler: (item: Member) => void;
+    }> = [];
+
+    actions.push({
+      label: 'See details',
+      handler: (item: Member) => {
+        handleEdit(item);
       },
-      {
+    });
+
+    if (hasPermission(PERMISSIONS.MEMBERS_DELETE)) {
+      actions.push({
         label: 'Delete',
-        handler: (item) => {
+        handler: (item: Member) => {
           handleDelete(item.id);
         },
-      },
-    ];
+      });
+    }
+
     if (item.status === 'pending') {
       actions.push({
         label: 'Resend Invite',
-        handler: (item) => {
+        handler: (item: Member) => {
           handleResendInvitation(item.id);
         },
       });
     }
+
     return actions;
   };
 
@@ -206,10 +235,12 @@ export default function MembersPage() {
       .join(', ');
   };
 
+  const { hasPermission } = usePermissions();
+
   const shouldShowCost = useMemo(() => {
     if (!profile) return false;
 
-    if (profile.type === PROFILE_TYPES.owner) return true;
+    if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) return false;
 
     const allowedProfileTypes = PROFILE_TYPES_MAP[profile.type];
 
@@ -218,7 +249,7 @@ export default function MembersPage() {
       costSettingsData?.cost_visibility &&
       allowedProfileTypes.includes(costSettingsData.cost_visibility)
     );
-  }, [profile, costSettingsData]);
+  }, [profile, costSettingsData, hasPermission]);
 
   const columns: Column<Member>[] = [
     {
@@ -246,6 +277,14 @@ export default function MembersPage() {
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
+      key: 'type',
+      header: 'Role',
+      align: 'left',
+      render: (value: string) => (
+        <span style={{ textTransform: 'capitalize' }}>{value}</span>
+      ),
+    },
+    {
       key: 'cost',
       header: costHeader,
       align: 'center',
@@ -271,8 +310,9 @@ export default function MembersPage() {
       width: '100px',
       align: 'right',
       render: (_, item) => {
-        return isOwner ? (
-          <RowActions item={item} actions={getRowActions(item)} />
+        const actions = getRowActions(item);
+        return actions.length > 0 ? (
+          <RowActions item={item} actions={actions} />
         ) : null;
       },
     },
@@ -294,7 +334,7 @@ export default function MembersPage() {
               value={searchQuery}
             />
           </div>
-          {isOwner && (
+          {hasPermission(PERMISSIONS.MEMBERS_CREATE) && (
             <Button variant="primary" onClick={handleSendInvitations}>
               Invite members
             </Button>
