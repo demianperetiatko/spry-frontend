@@ -1,6 +1,6 @@
-# Getting Started with Create React App
+# Getting Started with Vite + React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project was bootstrapped with [Vite](https://vitejs.dev/).
 
 ## Available Scripts
 
@@ -10,69 +10,59 @@ In the project directory, you can run:
 
 Before running the project, make sure to create a `.env` file based on the `.env.example` file provided.
 
-### `npm start`
+### `yarn start`
 
-Runs the app in the development mode.\
+Runs the app in development mode with Vite.  
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The page will reload when you make changes.  
+You may also see lint errors in the console.
 
-### `npm test`
+### `yarn build`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
+Builds the app for production to the `dist` folder.  
 It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
+The build is minified and the filenames include hashes.  
 Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+See the [Vite deployment guide](https://vitejs.dev/guide/static-deploy.html) for more information.
 
-### `npm run eject`
+### `yarn preview`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Locally preview the production build.  
+This is useful for testing before deployment.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### `yarn lint`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Runs ESLint against `.js`, `.jsx`, `.ts`, and `.tsx` files to check for style and code quality issues.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### `yarn format-staged`
 
-### `format-staged`
+Formats staged files before committing, enforcing consistent code style with Prettier.  
+This includes `.js`, `.jsx`, `.ts`, `.tsx`, `.css`, `.scss` files.
 
-To keep the code style consistent we enforce using Prettier. You can run `npm run format-staged` to format your code before committing. This will only format .js, .jsx, .ts and .tsx files that are staged for commit.
+---
 
 ## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+You can learn more in the [Vite documentation](https://vitejs.dev/guide/).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+To learn React, check out the [React documentation](https://react.dev/).
 
 ### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Vite supports modern ES modules by default. See [Vite build guide](https://vitejs.dev/guide/build.html) for details.
 
 ### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+You can use [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer) or similar tools to analyze your build.
 
 ### Making a Progressive Web App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Check [Vite PWA Plugin](https://vite-pwa-org.netlify.app/) for adding PWA capabilities.
 
 ### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+See the [Vite config guide](https://vitejs.dev/config/) for customizing your setup.
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
