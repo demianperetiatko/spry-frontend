@@ -6,6 +6,7 @@ import { Tooltip as TooltipWrapper } from 'components';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { useMembers } from 'globals/hooks/useMembers';
 import { toast } from 'react-toastify';
+import dialogStyles from 'components/Dialog/Dialog.module.scss';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -75,6 +76,7 @@ export function InviteMembersDialog({
       width="570px"
       title="Invite Members"
       onDismiss={onClose}
+      contentClassName={dialogStyles.noPaddingTop}
       dialogActions={dialogButtons}
     >
       <InviteMembersForm

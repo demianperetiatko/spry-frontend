@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { getCostLabel } from 'globals/utils/getCostLabel';
 import { memberTeamsToOptions } from '../utils';
 import { DefaultOptionProps } from 'components/forms/Select/DefaultOption';
+import dialogStyles from 'components/Dialog/Dialog.module.scss';
 
 type EditMemberFormValues = {
   cost: number;
@@ -105,6 +106,7 @@ export function EditMemberDialog({
       width="500px"
       title={'Details'}
       onDismiss={onClose}
+      contentClassName={styles.dialogContent}
       dialogActions={dialogActions()}
     >
       {isLoading ? (

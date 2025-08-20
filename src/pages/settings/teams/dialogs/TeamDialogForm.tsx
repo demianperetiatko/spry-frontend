@@ -1,12 +1,12 @@
 import { FieldWrapper, Input, Select } from 'components/forms';
 import { Member } from 'globals/types/Member';
-import React from 'react';
+import React, { useState } from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import MemberPicker, { MemberOption } from './MemberPicker/MemberPicker';
 
 export type TeamDialogFormValues = {
   name: string;
-  team_manager: MemberOption;
+  team_manager: MemberOption | null;
   team_members: MemberOption[];
 };
 
@@ -21,8 +21,9 @@ export function TeamDialogForm({
   allMembers,
   readOnly = false,
 }: TeamDialogFormProps) {
-  const { control, setValue, watch } = formData;
+  const { control, setValue, watch, getValues } = formData;
   const teamMembers = watch('team_members');
+  const [isManagerSelectActive, setIsManagerSelectActive] = useState(false);
 
   const managerOptions: MemberOption[] = allMembers.map((member) => ({
     label: member.email,
@@ -63,6 +64,18 @@ export function TeamDialogForm({
     setValue('team_members', updatedMembers, { shouldDirty: true });
   };
 
+  const handleFilter = (
+    option: { label: string; value: string; data: MemberOption },
+    inputValue: string,
+  ) => {
+    if (!inputValue) return true;
+
+    return (
+      option.data.name?.toLowerCase().includes(inputValue.toLowerCase()) ||
+      option.data.email?.toLowerCase().includes(inputValue.toLowerCase())
+    );
+  };
+
   return (
     <>
       <form>
@@ -79,6 +92,7 @@ export function TeamDialogForm({
                 value={value}
                 onChange={onChange}
                 disabled={readOnly}
+                placeholder="Enter"
               />
             </FieldWrapper>
           )}
@@ -99,8 +113,14 @@ export function TeamDialogForm({
                   onChange(value);
                   handleManagerChange(value);
                 }}
-                placeholder="Search by email"
+                placeholder={
+                  isManagerSelectActive ? 'Search by name or email' : 'Select'
+                }
                 isDisabled={readOnly}
+                isSearchable={true}
+                filterOption={handleFilter}
+                onFocus={() => setIsManagerSelectActive(true)}
+                onBlur={() => setIsManagerSelectActive(false)}
               />
             </FieldWrapper>
           )}
@@ -110,6 +130,18 @@ export function TeamDialogForm({
         allMembers={allMembers}
         selectedMembers={teamMembers}
         onChange={(newMembers) => {
+          const currentManager = getValues('team_manager');
+
+          if (currentManager) {
+            const isManagerRemoved = newMembers.find(
+              (member) => member.value === currentManager.value,
+            );
+
+            if (!isManagerRemoved) {
+              setValue('team_manager', null, { shouldDirty: true });
+            }
+          }
+
           setValue('team_members', newMembers, { shouldDirty: true });
         }}
         readOnly={readOnly}

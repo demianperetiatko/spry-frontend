@@ -21,6 +21,7 @@
 
 .panelText {
   margin-top: 0;
+  color: $color-neutral-70;
   @extend .t-helper;
 }
 
@@ -31,4 +32,10 @@
 .noFieldMessage {
   margin-top: 0;
   @extend .t-body2;
+}
+
+.dialogContent {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid $color-neutral-30;
 }

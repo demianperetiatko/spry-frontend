@@ -35,6 +35,7 @@ type DataTableProps<TData> = {
   };
   useLocalSort?: boolean;
   onSort?: (key: KeyPath<TData>, direction?: SortDirection) => void;
+  onRowClick?: (item: TData) => void;
   noDataMessage?: React.ReactNode;
 };
 
@@ -64,6 +65,7 @@ export const DataTable = <TData extends Record<string, any>>({
   defaultSortConfig,
   useLocalSort = true,
   onSort,
+  onRowClick,
   noDataMessage = 'No data available',
 }: DataTableProps<TData>) => {
   const sortResult = useSortedData(
@@ -186,7 +188,13 @@ export const DataTable = <TData extends Record<string, any>>({
             </tr>
           ) : (
             sortedData.map((item, index) => (
-              <tr key={index} className={styles.row}>
+              <tr
+                key={index}
+                className={classNames(styles.row, {
+                  [styles.clickable]: onRowClick,
+                })}
+                onClick={() => onRowClick?.(item)}
+              >
                 {visibleColumns.map((column) => (
                   <td key={String(column.key)}>
                     <div

@@ -30,6 +30,7 @@ const ProfileItem = () => {
       className={styles.profileItem}
       align="left"
       direction="up"
+      menuMinWidth={192}
     >
       <UserChip
         userName={profile?.name}

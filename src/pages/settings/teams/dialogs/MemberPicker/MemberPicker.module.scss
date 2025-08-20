@@ -23,6 +23,7 @@
   align-items: center;
   padding: 8px 12px;
   border-top: 1px solid $color-neutral-30;
+  height: 54px;
 
   .removeButton {
     margin-left: auto;
@@ -53,6 +54,12 @@
 }
 
 .managerPill {
+  padding: 1px 6px;
   margin-left: 8px;
   margin-bottom: auto;
+
+  &.centered {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
 }
