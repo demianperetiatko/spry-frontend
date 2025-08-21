@@ -1,5 +1,5 @@
 export const PROFILE_TYPES = {
-  owner: 'owner',
+  admin: 'admin',
   manager: 'manager',
   member: 'member',
 } as const;
@@ -7,8 +7,8 @@ export const PROFILE_TYPES = {
 export type ProfileType = keyof typeof PROFILE_TYPES;
 
 export const PROFILE_TYPES_MAP: Record<ProfileType, readonly ProfileType[]> = {
-  [PROFILE_TYPES.owner]: [
-    PROFILE_TYPES.owner,
+  [PROFILE_TYPES.admin]: [
+    PROFILE_TYPES.admin,
     PROFILE_TYPES.manager,
     PROFILE_TYPES.member,
   ],
