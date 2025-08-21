@@ -7,6 +7,7 @@ import { useMembers } from 'globals/hooks/useMembers';
 import { CreateTeamValues } from 'globals/services/teamsService';
 import { TeamDialogForm, TeamDialogFormValues } from './TeamDialogForm';
 import { parseTeamMembers } from '../utils';
+import dialogStyles from 'components/Dialog/Dialog.module.scss';
 
 type CreateTeamDialogProps = {
   isOpen: boolean;
@@ -43,6 +44,8 @@ export function CreateTeamDialog({
       width="570px"
       title={'Create team'}
       onDismiss={onClose}
+      contentBorderBottom={true}
+      contentClassName={dialogStyles.noPaddingTop}
       dialogActions={
         <>
           <Button variant="secondary" onClick={onClose}>

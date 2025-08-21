@@ -8,6 +8,7 @@ import { CreateTeamValues } from 'globals/services/teamsService';
 import { useTeam } from 'globals/hooks/useTeam';
 import { TeamDialogForm, TeamDialogFormValues } from './TeamDialogForm';
 import { parseTeamMembers } from '../utils';
+import dialogStyles from 'components/Dialog/Dialog.module.scss';
 
 type EditTeamDialogProps = {
   isOpen: boolean;
@@ -88,6 +89,8 @@ export function EditTeamDialog({
       width="570px"
       title={'Details'}
       onDismiss={onClose}
+      contentBorderBottom={true}
+      contentClassName={dialogStyles.noPaddingTop}
       dialogActions={dialogActions()}
     >
       {teamId && isFetching ? (

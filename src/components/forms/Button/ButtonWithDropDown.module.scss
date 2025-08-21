@@ -1,0 +1,9 @@
+@use 'styles/colors' as *;
+
+.menuActive {
+  background-color: $color-neutral-20;
+
+  &:hover {
+    background-color: $color-neutral-30;
+  }
+}

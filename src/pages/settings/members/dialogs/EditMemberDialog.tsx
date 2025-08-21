@@ -105,6 +105,7 @@ export function EditMemberDialog({
       width="500px"
       title={'Details'}
       onDismiss={onClose}
+      contentClassName={styles.dialogContent}
       dialogActions={dialogActions()}
     >
       {isLoading ? (

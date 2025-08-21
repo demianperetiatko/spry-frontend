@@ -133,6 +133,15 @@ export default function MembersPage() {
       handler: (item: Member) => void;
     }> = [];
 
+    if (item.status === 'pending') {
+      actions.push({
+        label: 'Resend invite',
+        handler: (item: Member) => {
+          handleResendInvitation(item.id);
+        },
+      });
+    }
+
     actions.push({
       label: 'See details',
       handler: (item: Member) => {
@@ -145,15 +154,6 @@ export default function MembersPage() {
         label: 'Delete',
         handler: (item: Member) => {
           handleDelete(item.id);
-        },
-      });
-    }
-
-    if (item.status === 'pending') {
-      actions.push({
-        label: 'Resend Invite',
-        handler: (item: Member) => {
-          handleResendInvitation(item.id);
         },
       });
     }
@@ -220,6 +220,9 @@ export default function MembersPage() {
     }
     return formatCurrency(parseFloat(value), costSettingsData?.currency);
   };
+
+  const { hasPermission } = usePermissions();
+
   const getRole = (value: string[]) => {
     if (!value || value.length === 0) {
       return '-';
@@ -234,8 +237,6 @@ export default function MembersPage() {
       .map((role) => roleMap[role] || role) // можна додати дефолт
       .join(', ');
   };
-
-  const { hasPermission } = usePermissions();
 
   const shouldShowCost = useMemo(() => {
     if (!profile) return false;
@@ -277,12 +278,10 @@ export default function MembersPage() {
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
-      key: 'type',
+      key: 'role',
       header: 'Role',
       align: 'left',
-      render: (value: string) => (
-        <span style={{ textTransform: 'capitalize' }}>{value}</span>
-      ),
+      render: (role: string[]) => getRole(role),
     },
     {
       key: 'cost',
@@ -344,6 +343,7 @@ export default function MembersPage() {
           data={filteredMembers}
           columns={columns}
           isLoading={isTableLoading}
+          onRowClick={handleEdit}
         />
         {inviteMembersDialog}
         {confirmDeleteDialog}

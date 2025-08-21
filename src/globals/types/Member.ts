@@ -7,7 +7,7 @@ export type Member = {
   teams: Array<MemberTeam>;
   cost: number | null;
   status: MemberStatus;
-  type: string;
+  role: string[];
 };
 
 export type MemberTeam = {

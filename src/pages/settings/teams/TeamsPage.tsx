@@ -191,7 +191,11 @@ export default function TeamsPage() {
                 </Button>
               )}
             </div>
-            <DataTable data={filteredTeams} columns={columns} />
+            <DataTable
+              data={filteredTeams}
+              columns={columns}
+              onRowClick={(team) => handleEditTeam(team.id)}
+            />
           </>
         ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
           <NoContentPanel

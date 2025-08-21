@@ -1,9 +1,10 @@
 import { Button, Select } from 'components/forms';
 import { Member } from 'globals/types/Member';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
+import classNames from 'classnames';
 
 export type MemberOption = {
   label: string;
@@ -41,9 +42,16 @@ const TeamMember = ({
         userPic={member.avatar}
       />
       {isManager && (
-        <Pill className={styles.managerPill} label="Manager" color="info" />
+        <Pill
+          className={classNames(
+            styles.managerPill,
+            !member.name && styles.centered,
+          )}
+          label="Manager"
+          color="info"
+        />
       )}
-      {!isManager && !readOnly && (
+      {!readOnly && (
         <Button
           variant="tertiary"
           className={styles.removeButton}
@@ -62,6 +70,9 @@ export default function MemberPicker({
   onChange,
   readOnly = false,
 }: MemberPickerProps) {
+  const [isSelectActive, setIsSelectActive] = useState(false);
+  const [menuIsOpen, setMenuIsOpen] = useState(false);
+
   const memberOptions: MemberOption[] = allMembers.map((member) => ({
     label: member.email,
     value: member.id,
@@ -80,6 +91,24 @@ export default function MemberPicker({
     onChange(selectedMembers.filter((member) => member.value !== memberId));
   };
 
+  const handleFilter = (
+    option: { label: string; value: string; data: MemberOption },
+    inputValue: string,
+  ) => {
+    if (!inputValue) return true;
+
+    return (
+      option.data.name?.toLowerCase().includes(inputValue.toLowerCase()) ||
+      option.data.email?.toLowerCase().includes(inputValue.toLowerCase())
+    );
+  };
+
+  useEffect(() => {
+    if (isSelectActive) {
+      setMenuIsOpen(true);
+    }
+  }, [isSelectActive]);
+
   const sortedMembers = useMemo(() => {
     return selectedMembers.sort((a, b) => {
       if (a.isManager) return -1;
@@ -94,21 +123,43 @@ export default function MemberPicker({
       <div className={styles.memberPicker}>
         {!readOnly && (
           <div className={styles.header}>
-            <Select
-              options={memberOptions}
-              isMulti
-              components={{
-                DropdownIndicator: null,
-              }}
-              controlShouldRenderValue={false}
-              isClearable={false}
-              value={selectedMembers}
-              onChange={(members: MemberOption[]) => {
-                addMembers(members);
-              }}
-              menuPosition="fixed"
-              placeholder="Add users by email"
-            />
+            {!isSelectActive ? (
+              <Button
+                variant="secondary"
+                icon="RiAddLine"
+                onClick={() => setIsSelectActive(true)}
+              >
+                Add
+              </Button>
+            ) : (
+              <Select
+                options={memberOptions}
+                isMulti
+                components={{
+                  DropdownIndicator: null,
+                }}
+                controlShouldRenderValue={false}
+                isClearable={false}
+                value={selectedMembers}
+                onChange={(members: MemberOption[]) => {
+                  addMembers(members);
+                }}
+                onBlur={() => {
+                  setIsSelectActive(false);
+                  setMenuIsOpen(false);
+                }}
+                onMenuClose={() => {
+                  setIsSelectActive(false);
+                  setMenuIsOpen(false);
+                }}
+                menuIsOpen={menuIsOpen}
+                menuPosition="fixed"
+                placeholder="Search by name or email"
+                isSearchable={true}
+                filterOption={handleFilter}
+                autoFocus
+              />
+            )}
           </div>
         )}
         <ul className={styles.membersList}>
