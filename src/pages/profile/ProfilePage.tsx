@@ -5,13 +5,12 @@ import { Button } from 'components/forms';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import { useProfile } from 'globals/hooks';
 import { ProfileForm } from 'components/features';
-import { toast } from 'react-toastify';
+// import { toast } from 'react-toastify';
 
 import styles from './ProfilePage.module.scss';
 
 const ProfilePage = () => {
-  const { profile, isPending, updateProfile, logout, deleteAccount } =
-    useProfile();
+  const { profile, isPending, updateProfile, logout } = useProfile();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -19,14 +18,14 @@ const ProfilePage = () => {
     navigate('/login');
   };
 
-  const handleDeleteAccount = async () => {
-    try {
-      await deleteAccount();
-      navigate('/login');
-    } catch (error) {
-      toast.error('Failed to delete account');
-    }
-  };
+  // const handleDeleteAccount = async () => {
+  //   try {
+  //     await deleteAccount();
+  //     navigate('/login');
+  //   } catch (error) {
+  //     toast.error('Failed to delete account');
+  //   }
+  // };
 
   return (
     <>
