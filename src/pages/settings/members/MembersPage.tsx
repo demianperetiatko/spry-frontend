@@ -220,20 +220,6 @@ export default function MembersPage() {
     }
     return formatCurrency(parseFloat(value), costSettingsData?.currency);
   };
-  const getRole = (value: string[]) => {
-    if (!value || value.length === 0) {
-      return '-';
-    }
-
-    const roleMap: Record<string, string> = {
-      admin: 'Admin',
-      manager: 'Team manager',
-    };
-
-    return value
-      .map((role) => roleMap[role] || role) // можна додати дефолт
-      .join(', ');
-  };
 
   const { hasPermission } = usePermissions();
 
