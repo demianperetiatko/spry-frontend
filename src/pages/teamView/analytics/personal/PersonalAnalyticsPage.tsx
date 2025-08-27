@@ -270,7 +270,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
           <div className={styles.headerActions}>
             <Tooltip overlay="Refresh data">
               <Button
-                variant="secondary"
+                variant="tertiary"
                 onClick={handleRefresh}
                 icon={'RiLoopRightLine'}
                 aria-label="Refresh data"
