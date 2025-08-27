@@ -35,6 +35,7 @@ import { TeamTimeAndCost } from 'globals/services/teamChartServiceTypes';
 import { useOrganization } from 'globals/hooks';
 import { useNavigate } from 'react-router-dom';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
+import { StackedBarWithSeparator } from './StackedBarWithSeparator';
 
 import styles from './TimeAndCostChart.module.scss';
 
@@ -49,6 +50,7 @@ const chartColors = {
   average: '#27C2B1',
   averageLight: '#27C2B11a',
   cursorFill: 'rgba(0, 0, 0, 0.05)',
+  separatorFill: '#ffffff',
 };
 
 type ChartCategory = {
@@ -416,7 +418,11 @@ export const TeamTimeAndCostChart = ({
               stackId="a"
               yAxisId="barAxis"
               fill={chartColors.dataColors[index]}
-              radius={[2, 2, 0, 0]}
+              shape={StackedBarWithSeparator({
+                visibleBarCategories,
+                index,
+                separatorColor: chartColors.separatorFill,
+              })}
             />
           ))}
         </ComposedChart>
