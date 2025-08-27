@@ -636,7 +636,11 @@ const AnalyticsPage = (): JSX.Element => {
                 <div className={styles.productivityActions}>
                   {selectedTeam?.value === null && (
                     <div className={styles.productivityActionsSelect}>
-                      <Label text="List:" size="large" />
+                      <Label
+                        text="List:"
+                        size="large"
+                        className={styles.productivityActionsLabel}
+                      />
                       <Select<TeamProductivityParams['list_type']>
                         options={orgViewTypeOptions}
                         value={orgViewType}
@@ -654,7 +658,11 @@ const AnalyticsPage = (): JSX.Element => {
                     </div>
                   )}
                   <div className={styles.productivityActionsSelect}>
-                    <Label text="Sort by:" size="large" />
+                    <Label
+                      text="Sort by:"
+                      size="large"
+                      className={styles.productivityActionsLabel}
+                    />
                     <Select<{
                       sort_by: TeamProductivityParams['sort_by'];
                       sort_order: TeamProductivityParams['sort_order'];
