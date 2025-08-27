@@ -58,7 +58,7 @@ function useNavigationPrompt({
     } else {
       onDismiss();
       setBlockedNavigation(null);
-      blocker.reset?.();
+      blocker.proceed?.();
     }
   }, [confirmNavigation, blocker, onConfirm, onDismiss]);
 
