@@ -678,6 +678,7 @@ const AnalyticsPage = (): JSX.Element => {
                       menuPlacement="bottom"
                       menuPosition="fixed"
                       isSearchable={false}
+                      menuAlign="right"
                     />
                   </div>
                 </div>
