@@ -443,7 +443,7 @@ const AnalyticsPage = (): JSX.Element => {
           <div className={styles.headerActions}>
             <Tooltip overlay="Refresh data">
               <Button
-                variant="secondary"
+                variant="tertiary"
                 onClick={handleRefresh}
                 icon={'RiLoopRightLine'}
                 aria-label="Refresh data"
@@ -489,10 +489,6 @@ const AnalyticsPage = (): JSX.Element => {
                 menu: (base) => ({
                   ...base,
                   width: '226px',
-                }),
-                menuList: (base) => ({
-                  ...base,
-                  maxHeight: '386px',
                 }),
               }}
             />
@@ -636,7 +632,11 @@ const AnalyticsPage = (): JSX.Element => {
                 <div className={styles.productivityActions}>
                   {selectedTeam?.value === null && (
                     <div className={styles.productivityActionsSelect}>
-                      <Label text="List:" size="large" />
+                      <Label
+                        text="List:"
+                        size="large"
+                        className={styles.productivityActionsLabel}
+                      />
                       <Select<TeamProductivityParams['list_type']>
                         options={orgViewTypeOptions}
                         value={orgViewType}
@@ -654,7 +654,11 @@ const AnalyticsPage = (): JSX.Element => {
                     </div>
                   )}
                   <div className={styles.productivityActionsSelect}>
-                    <Label text="Sort by:" size="large" />
+                    <Label
+                      text="Sort by:"
+                      size="large"
+                      className={styles.productivityActionsLabel}
+                    />
                     <Select<{
                       sort_by: TeamProductivityParams['sort_by'];
                       sort_order: TeamProductivityParams['sort_order'];
@@ -670,6 +674,7 @@ const AnalyticsPage = (): JSX.Element => {
                       menuPlacement="bottom"
                       menuPosition="fixed"
                       isSearchable={false}
+                      menuAlign="right"
                     />
                   </div>
                 </div>

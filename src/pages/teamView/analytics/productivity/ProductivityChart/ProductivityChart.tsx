@@ -30,6 +30,9 @@ export const ProductivityChart = ({
         <Pill label={`No time for Deep work this period`} color={'error'} />
       );
     }
+    if (deepWorkItem?.change === '+0%') {
+      return null;
+    }
     return (
       <Pill
         label={`${deepWorkItem?.change} of Deep work this period`}

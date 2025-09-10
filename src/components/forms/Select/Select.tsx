@@ -24,6 +24,7 @@ type SelectProps<
   Group extends GroupBase<Option> = GroupBase<Option>,
 > = Props<Option, IsMulti, Group> & {
   isError?: boolean;
+  menuAlign?: 'left' | 'right';
 };
 
 export type SelectOptionProps<T> = DefaultOptionProps<T>;
@@ -64,7 +65,12 @@ function Select<
           ),
         placeholder: () => styles.placeholder,
         valueContainer: () => styles.valueContainer,
-        menu: () => styles.menu,
+        menu: () =>
+          classNames(
+            styles.menu,
+            { [styles.right]: props.menuAlign === 'right' },
+            { [styles.left]: props.menuAlign === 'left' },
+          ),
         menuList: () => styles.menuList,
         group: () => styles.optionGroup,
         groupHeading: () => styles.groupHeading,

@@ -19,6 +19,10 @@
     &.error {
       border-color: $color-red-60;
     }
+
+    &:hover {
+      background-color: $color-neutral-15;
+    }
   }
 
   .placeholder {
@@ -53,6 +57,18 @@
     background-color: $color-neutral-0;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: auto;
+    min-width: 100%;
+
+    &.left {
+      left: 0;
+      right: auto;
+    }
+
+    &.right {
+      left: auto;
+      right: 0;
+    }
   }
 
   .menuList {
@@ -60,6 +76,8 @@
     margin-top: 3px;
     margin-bottom: 3px;
     padding: 5px 4px 5px 8px;
+    max-height: none;
+
     &::-webkit-scrollbar {
       width: 4px;
     }
@@ -104,6 +122,7 @@
     color: $color-neutral-70;
     border-radius: 4px;
     margin-bottom: 4px;
+    white-space: nowrap;
 
     &:hover {
       background-color: $color-neutral-20;

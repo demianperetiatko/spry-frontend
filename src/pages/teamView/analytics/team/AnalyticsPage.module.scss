@@ -7,10 +7,6 @@
   padding-left: 32px;
 }
 
-.headerActions {
-  margin-right: 16px;
-}
-
 .filterRow {
   display: flex;
   gap: 16px;
@@ -73,6 +69,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .productivityActionsLabel {
+    margin-bottom: 0;
   }
 }
 
