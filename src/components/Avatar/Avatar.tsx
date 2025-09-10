@@ -5,6 +5,7 @@ import styles from './Avatar.module.scss';
 
 type AvatarProps = {
   src?: string | null;
+  name?: string | null;
   size?: 'small' | 'medium' | 'large';
   isRounded?: boolean;
   className?: string;
@@ -12,14 +13,21 @@ type AvatarProps = {
   customContent?: React.ReactNode;
 };
 
+const getFirstLetter = (name?: string | null) => {
+  return name?.trim().charAt(0).toUpperCase() || '';
+};
+
 const Avatar: React.FC<AvatarProps> = ({
   src,
+  name,
   size = 'large',
   isRounded = false,
   className,
   iconClassName,
   customContent,
 }) => {
+  const firstLetter = getFirstLetter(name);
+
   return (
     <div
       className={classNames(
@@ -33,7 +41,10 @@ const Avatar: React.FC<AvatarProps> = ({
       {customContent && (
         <div className={styles.customContent}>{customContent}</div>
       )}
-      {!src && !customContent && (
+      {!src && !customContent && firstLetter && (
+        <span className={styles.nameInitial}>{firstLetter}</span>
+      )}
+      {!src && !customContent && !firstLetter && (
         <RiUserLine className={classNames(styles.icon, iconClassName)} />
       )}
     </div>

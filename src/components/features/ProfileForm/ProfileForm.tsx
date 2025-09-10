@@ -85,6 +85,7 @@ const ProfileForm = ({
       <ImageEdit
         photoPreview={photoPreview}
         onPhotoChange={handlePhotoChange}
+        name={watch('name')}
       />
       <div className={styles.formContainer}>
         <div className={styles.nameRow}>

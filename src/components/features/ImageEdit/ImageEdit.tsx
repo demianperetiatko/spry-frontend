@@ -6,12 +6,14 @@ import styles from './ImageEdit.module.scss';
 interface ImageEditProps {
   photoPreview: string;
   onPhotoChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  name?: string;
   autoSubmitOnChange?: boolean;
 }
 
 const ImageEdit: React.FC<ImageEditProps> = ({
   photoPreview,
   onPhotoChange,
+  name,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -25,6 +27,7 @@ const ImageEdit: React.FC<ImageEditProps> = ({
       <div className={styles.avatarWrapper}>
         <Avatar
           src={photoPreview}
+          name={name}
           className={styles.avatar}
           iconClassName={styles.avatarIcon}
         />

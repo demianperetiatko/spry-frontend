@@ -27,6 +27,7 @@ export default function UserChip({
         iconClassName={styles.icon}
         size={size}
         src={userPic}
+        name={userName}
         isRounded
       />
       <div className={styles.userInfoContainer}>

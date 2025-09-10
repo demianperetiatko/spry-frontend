@@ -36,6 +36,7 @@ function DefaultOption<
               isRounded={true}
               className={styles.avatar}
               src={avatar}
+              name={data.label}
             />
           )}
           {props.label}
