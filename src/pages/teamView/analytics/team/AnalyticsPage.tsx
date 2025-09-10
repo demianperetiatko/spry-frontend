@@ -490,10 +490,6 @@ const AnalyticsPage = (): JSX.Element => {
                   ...base,
                   width: '226px',
                 }),
-                menuList: (base) => ({
-                  ...base,
-                  maxHeight: '386px',
-                }),
               }}
             />
             {showDatePicker && (
