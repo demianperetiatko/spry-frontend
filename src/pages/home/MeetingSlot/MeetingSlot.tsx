@@ -47,7 +47,12 @@ const MeetingSlot = ({
         {visibleMembers.map((member) => (
           <TooltipWrapper key={member.id} overlay={member.name || member.email}>
             <div className={styles.avatarContainer}>
-              <Avatar size="small" isRounded />
+              <Avatar
+                size="small"
+                isRounded
+                name={member.name}
+                src={member.photo_url}
+              />
               {organizer && member.email === organizer.email && (
                 <div className={styles.starBadge}>
                   <RiStarFill className={styles.starIcon} size={8} />
