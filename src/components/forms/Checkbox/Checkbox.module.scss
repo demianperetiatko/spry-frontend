@@ -1,21 +1,43 @@
 @use 'styles/colors' as *;
+@use 'styles/typography';
 
 .container {
   display: flex;
   align-items: center;
+  cursor: pointer;
+  @extend .t-body2;
 }
 
-.checkbox {
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
-  border: 3px solid $color-neutral-40;
-  accent-color: $color-neutral-70;
+.checkboxInput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
 
-  &:hover {
-    border: 3px solid $color-neutral-50;
-    accent-color: $color-neutral-80;
+  + .checkboxIcon {
+    color: $color-neutral-40;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-neutral-50;
+    }
   }
+
+  &:checked + .checkboxIcon {
+    color: $color-neutral-70;
+
+    &:hover {
+      color: $color-neutral-80;
+    }
+  }
+}
+
+.checkboxIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .checkboxLabel {

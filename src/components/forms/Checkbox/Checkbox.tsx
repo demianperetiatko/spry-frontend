@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import classNames from 'classnames';
+import { RiCheckboxBlankLine, RiCheckboxFill } from '@remixicon/react';
 import styles from './Checkbox.module.scss';
 
 type CheckboxProps = {
@@ -10,19 +11,28 @@ type CheckboxProps = {
 };
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ label, value, onChange, className, ...rest }, ref) => (
-    <label className={classNames(styles.container, className)}>
-      <input
-        type="checkbox"
-        checked={value}
-        onChange={onChange}
-        className={styles.checkbox}
-        ref={ref}
-        {...rest}
-      />
-      <span className={styles.checkboxLabel}>{label}</span>
-    </label>
-  ),
+  ({ label, value, onChange, className, ...rest }, ref) => {
+    return (
+      <label className={classNames(styles.container, className)}>
+        <input
+          type="checkbox"
+          checked={value}
+          onChange={onChange}
+          className={styles.checkboxInput}
+          ref={ref}
+          {...rest}
+        />
+        <div className={styles.checkboxIcon}>
+          {value ? (
+            <RiCheckboxFill size={20} />
+          ) : (
+            <RiCheckboxBlankLine size={20} />
+          )}
+        </div>
+        {label && <span className={styles.checkboxLabel}>{label}</span>}
+      </label>
+    );
+  },
 );
 
 export default Checkbox;

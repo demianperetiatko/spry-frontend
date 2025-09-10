@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Dialog } from 'components';
 import Checkbox from 'components/forms/Checkbox/Checkbox';
 import Button from 'components/forms/Button/Button/Button';
@@ -49,14 +49,16 @@ export const ReserveModal = ({
 }: ReserveModalProps) => {
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
 
-  const handleSlotChange = (slotId: string) => {
-    const isCurrentlySelected = selectedSlots.includes(slotId);
-    if (isCurrentlySelected) {
-      setSelectedSlots(selectedSlots.filter((id) => id !== slotId));
-    } else {
-      setSelectedSlots([...selectedSlots, slotId]);
-    }
-  };
+  const handleSlotChange = useCallback((slotId: string) => {
+    setSelectedSlots((prevSelectedSlots) => {
+      const isCurrentlySelected = prevSelectedSlots.includes(slotId);
+      if (isCurrentlySelected) {
+        return prevSelectedSlots.filter((id) => id !== slotId);
+      } else {
+        return [...prevSelectedSlots, slotId];
+      }
+    });
+  }, []);
 
   const handleSlotClick = (slotId: string) => {
     handleSlotChange(slotId);
