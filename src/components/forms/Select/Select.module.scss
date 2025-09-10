@@ -19,6 +19,10 @@
     &.error {
       border-color: $color-red-60;
     }
+
+    &:hover {
+      background-color: $color-neutral-15;
+    }
   }
 
   .placeholder {
@@ -72,6 +76,8 @@
     margin-top: 3px;
     margin-bottom: 3px;
     padding: 5px 4px 5px 8px;
+    max-height: none;
+
     &::-webkit-scrollbar {
       width: 4px;
     }
