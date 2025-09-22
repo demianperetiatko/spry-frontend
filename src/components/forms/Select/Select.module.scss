@@ -11,17 +11,18 @@
     border-radius: 6px;
     @extend .t-body2;
 
-    &.focused {
-      border-color: $color-neutral-60;
-      outline: none;
-    }
-
     &.error {
       border-color: $color-red-60;
     }
 
     &:hover {
       background-color: $color-neutral-15;
+    }
+
+    &.focused {
+      border-color: $color-neutral-60;
+      outline: none;
+      background-color: $color-neutral-0;
     }
   }
 
