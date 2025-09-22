@@ -259,7 +259,7 @@ export default function MembersPage() {
       align: 'left',
       render: (_, user: Member) => (
         <UserChip
-          userName={user.name}
+          userName={user.name + (profile?.id === user.id ? ' (You)' : '')}
           userPic={user.photo_url}
           email={user.email}
         />
