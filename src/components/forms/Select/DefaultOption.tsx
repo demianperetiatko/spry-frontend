@@ -41,7 +41,7 @@ function DefaultOption<
           )}
           {props.label}
         </div>
-        {props.isSelected && <RiCheckLine size={18} />}
+        {props.isSelected && <RiCheckLine className={styles.check} size={18} />}
       </div>
     </components.Option>
   );
