@@ -109,6 +109,7 @@ const DatePicker = ({
           inline
           monthsShown={2}
           calendarStartDay={1}
+          swapRange={true}
           renderDayContents={(day: number, date: Date): JSX.Element => {
             return <span>{date.getDate()}</span>;
           }}
