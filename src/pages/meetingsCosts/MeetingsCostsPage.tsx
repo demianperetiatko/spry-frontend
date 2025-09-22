@@ -148,13 +148,14 @@ const MeetingsCostsPage = () => {
     reset();
   }, [reset]);
 
-  const onSubmit: SubmitHandler<CostSettings> = useCallback(
-    async (data) => {
+  const handleSaveSettings = useCallback(
+    async (data: CostSettings, skipConfirmation = false) => {
       if (
-        (costSettingsData?.cost_type === 'average' &&
+        !skipConfirmation &&
+        ((costSettingsData?.cost_type === 'average' &&
           costSettingsData?.average_cost !== null) ||
-        (costSettingsData?.cost_type === 'per_member' &&
-          members?.some((member) => member.cost !== null))
+          (costSettingsData?.cost_type === 'per_member' &&
+            members?.some((member) => member.cost !== null)))
       ) {
         const confirmed = await confirmSubmit();
         if (!confirmed) {
@@ -168,6 +169,7 @@ const MeetingsCostsPage = () => {
         toast.success('Meetings costs updated');
       } catch (error) {
         handleValidationError(error);
+        throw error;
       }
     },
     [
@@ -181,9 +183,19 @@ const MeetingsCostsPage = () => {
     ],
   );
 
+  const onSubmit: SubmitHandler<CostSettings> = useCallback(
+    (data) => handleSaveSettings(data, false),
+    [handleSaveSettings],
+  );
+
   const handleNavigationConfirm = useCallback(() => {
-    handleSubmit(onSubmit)();
-  }, [handleSubmit, onSubmit]);
+    return new Promise<void>((resolve, reject) => {
+      handleSubmit(
+        (data) => handleSaveSettings(data, true).then(resolve).catch(reject),
+        () => reject(new Error('Form validation failed')),
+      )();
+    });
+  }, [handleSubmit, handleSaveSettings]);
 
   const { confirmNavigateDialog } = useNavigationPrompt({
     shouldBlock: isDirty,
