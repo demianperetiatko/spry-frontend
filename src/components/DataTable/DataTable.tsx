@@ -197,17 +197,28 @@ export const DataTable = <TData extends Record<string, any>>({
                 })}
                 onClick={() => onRowClick?.(item)}
               >
-                {visibleColumns.map((column) => (
-                  <td key={String(column.key)}>
-                    <div
-                      className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
-                    >
-                      {column.render
-                        ? column.render(getNestedValue(item, column.key), item)
-                        : getNestedValue(item, column.key)}
-                    </div>
-                  </td>
-                ))}
+                {visibleColumns.map((column) => {
+                  return (
+                    <td key={String(column.key)}>
+                      <div
+                        className={classNames(
+                          styles.cell,
+                          styles[`align-${column.align || 'left'}`],
+                          {
+                            [styles.sortable]: column.sortable,
+                          },
+                        )}
+                      >
+                        {column.render
+                          ? column.render(
+                              getNestedValue(item, column.key),
+                              item,
+                            )
+                          : getNestedValue(item, column.key)}
+                      </div>
+                    </td>
+                  );
+                })}
               </tr>
             ))
           )}

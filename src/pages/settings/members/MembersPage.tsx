@@ -286,7 +286,7 @@ export default function MembersPage() {
     {
       key: 'cost',
       header: costHeader,
-      align: 'center',
+      align: 'right',
       render: (value: string | null) => getCostValue(value),
       hidden: !shouldShowCost,
     },
