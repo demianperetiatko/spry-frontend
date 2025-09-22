@@ -15,8 +15,9 @@
 
   .insightsTable {
     flex: 1;
-    max-height: 354px;
+    max-height: 400px;
     overflow-y: auto;
+    overflow-x: auto;
   }
 
   .teamInfo {
@@ -43,17 +44,10 @@
   }
 }
 
-.insightsHeader {
-  padding-left: 0;
-  padding-right: 0;
+.dataTable {
+  min-width: 694px;
 }
 
-.insightActions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.insightTabs {
-  flex: 1;
+.header {
+  min-width: 694px;
 }

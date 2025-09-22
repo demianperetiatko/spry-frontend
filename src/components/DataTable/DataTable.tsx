@@ -29,6 +29,7 @@ type DataTableProps<TData> = {
   columns: Column<TData>[];
   isLoading?: boolean;
   border?: boolean;
+  className?: string;
   defaultSortConfig?: {
     key: KeyPath<TData>;
     direction: SortDirection;
@@ -62,6 +63,7 @@ export const DataTable = <TData extends Record<string, any>>({
   columns,
   isLoading,
   border = true,
+  className,
   defaultSortConfig,
   useLocalSort = true,
   onSort,
@@ -94,7 +96,7 @@ export const DataTable = <TData extends Record<string, any>>({
         <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
       )}
       <table
-        className={classNames(styles.dataTable, {
+        className={classNames(styles.dataTable, className, {
           [styles.border]: border,
         })}
       >

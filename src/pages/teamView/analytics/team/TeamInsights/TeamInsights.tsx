@@ -89,6 +89,7 @@ export const TeamInsights = ({
             columns={columns as Column<TeamInsightAttendees>[]}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<TeamInsightAttendees>,
               direction: sortConfig.direction,
@@ -104,6 +105,7 @@ export const TeamInsights = ({
             columns={columns as Column<TeamInsightOrganizers>[]}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<TeamInsightOrganizers>,
               direction: sortConfig.direction,
@@ -119,6 +121,7 @@ export const TeamInsights = ({
             columns={columns as Column<TeamInsightCollaboration>[]}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<TeamInsightCollaboration>,
               direction: sortConfig.direction,
@@ -134,6 +137,7 @@ export const TeamInsights = ({
             columns={columns as Column<TeamInsightRecurringMeetings>[]}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<TeamInsightRecurringMeetings>,
               direction: sortConfig.direction,
@@ -151,7 +155,6 @@ export const TeamInsights = ({
   const insightActions = (
     <div className={styles.insightActions}>
       <Tabs
-        className={styles.insightTabs}
         tabs={insightTabs.map((tab) => ({
           label: tab.label,
           onClick: () => {
@@ -165,8 +168,10 @@ export const TeamInsights = ({
 
   return (
     <ChartCard className={styles.insights}>
-      <ChartHeader title={insightActions} className={styles.insightsHeader} />
-      <div className={styles.insightsTable}>{renderDataTable()}</div>
+      <div className={styles.insightsTable}>
+        <ChartHeader title={insightActions} className={styles.header} />
+        {renderDataTable()}
+      </div>
     </ChartCard>
   );
 };

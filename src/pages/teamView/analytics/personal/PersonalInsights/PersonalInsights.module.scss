@@ -17,7 +17,15 @@
 
   .insightsTable {
     flex: 1;
-    max-height: 354px;
+    max-height: 340px;
     overflow-y: auto;
   }
+}
+
+.dataTable {
+  min-width: 572px;
+}
+
+.header {
+  min-width: 572px;
 }
