@@ -259,7 +259,7 @@ export default function MembersPage() {
       align: 'left',
       render: (_, user: Member) => (
         <UserChip
-          userName={user.name}
+          userName={user.name + (profile?.id === user.id ? ' (You)' : '')}
           userPic={user.photo_url}
           email={user.email}
         />
@@ -286,7 +286,7 @@ export default function MembersPage() {
     {
       key: 'cost',
       header: costHeader,
-      align: 'center',
+      align: 'right',
       render: (value: string | null) => getCostValue(value),
       hidden: !shouldShowCost,
     },

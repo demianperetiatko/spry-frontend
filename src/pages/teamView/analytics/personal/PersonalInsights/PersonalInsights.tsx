@@ -147,6 +147,7 @@ export const PersonalInsights = ({
             columns={collaborationColumns}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<PersonalInsightCollaboration>,
               direction: sortConfig.direction,
@@ -163,6 +164,7 @@ export const PersonalInsights = ({
             columns={recurringColumns}
             isLoading={isLoading}
             border={false}
+            className={styles.dataTable}
             defaultSortConfig={{
               key: sortConfig.key as KeyPath<PersonalInsightRecurringMeetings>,
               direction: sortConfig.direction,
@@ -194,8 +196,10 @@ export const PersonalInsights = ({
 
   return (
     <ChartCard className={styles.insights}>
-      <ChartHeader title={insightActions} className={styles.insightsHeader} />
-      <div className={styles.insightsTable}>{renderDataTable()}</div>
+      <div className={styles.insightsTable}>
+        <ChartHeader title={insightActions} className={styles.header} />
+        {renderDataTable()}
+      </div>
     </ChartCard>
   );
 };

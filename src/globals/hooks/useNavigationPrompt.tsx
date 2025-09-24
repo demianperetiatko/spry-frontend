@@ -4,7 +4,7 @@ import { useBlocker, Location, NavigationType } from 'react-router-dom';
 
 type NavigationPromptProps = {
   shouldBlock: boolean;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<void>;
   onDismiss: () => void;
   title?: string;
   content?: string;
@@ -52,9 +52,14 @@ function useNavigationPrompt({
   const handleConfirm = useCallback(async () => {
     const confirmed = await confirmNavigation();
     if (confirmed) {
-      onConfirm();
-      setBlockedNavigation(null);
-      blocker.proceed?.();
+      try {
+        await onConfirm();
+        blocker.proceed?.();
+      } catch (error) {
+        blocker.reset?.();
+      } finally {
+        setBlockedNavigation(null);
+      }
     } else {
       onDismiss();
       setBlockedNavigation(null);

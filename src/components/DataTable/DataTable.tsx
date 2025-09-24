@@ -29,6 +29,7 @@ type DataTableProps<TData> = {
   columns: Column<TData>[];
   isLoading?: boolean;
   border?: boolean;
+  className?: string;
   defaultSortConfig?: {
     key: KeyPath<TData>;
     direction: SortDirection;
@@ -62,6 +63,7 @@ export const DataTable = <TData extends Record<string, any>>({
   columns,
   isLoading,
   border = true,
+  className,
   defaultSortConfig,
   useLocalSort = true,
   onSort,
@@ -94,7 +96,7 @@ export const DataTable = <TData extends Record<string, any>>({
         <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
       )}
       <table
-        className={classNames(styles.dataTable, {
+        className={classNames(styles.dataTable, className, {
           [styles.border]: border,
         })}
       >
@@ -195,17 +197,28 @@ export const DataTable = <TData extends Record<string, any>>({
                 })}
                 onClick={() => onRowClick?.(item)}
               >
-                {visibleColumns.map((column) => (
-                  <td key={String(column.key)}>
-                    <div
-                      className={`${styles.cell} ${styles[`align-${column.align || 'left'}`]}`}
-                    >
-                      {column.render
-                        ? column.render(getNestedValue(item, column.key), item)
-                        : getNestedValue(item, column.key)}
-                    </div>
-                  </td>
-                ))}
+                {visibleColumns.map((column) => {
+                  return (
+                    <td key={String(column.key)}>
+                      <div
+                        className={classNames(
+                          styles.cell,
+                          styles[`align-${column.align || 'left'}`],
+                          {
+                            [styles.sortable]: column.sortable,
+                          },
+                        )}
+                      >
+                        {column.render
+                          ? column.render(
+                              getNestedValue(item, column.key),
+                              item,
+                            )
+                          : getNestedValue(item, column.key)}
+                      </div>
+                    </td>
+                  );
+                })}
               </tr>
             ))
           )}

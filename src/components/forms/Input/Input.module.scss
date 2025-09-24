@@ -54,6 +54,7 @@
 
   &:focus-within {
     border-color: $color-neutral-60;
+    background-color: $color-neutral-0;
   }
 
   &.withIcon {

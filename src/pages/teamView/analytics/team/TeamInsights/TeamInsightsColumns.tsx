@@ -132,7 +132,7 @@ const getRecurringColumns = (
   isCostActive: boolean,
   currencySign: string,
 ): Column<TeamInsightRecurringMeetings>[] => {
-  const columns: Column<TeamInsightRecurringMeetings>[] = [
+  return [
     {
       key: 'meeting_profile.name',
       header: 'Meetings',
@@ -158,33 +158,33 @@ const getRecurringColumns = (
       sortable: true,
     },
     {
-      key: 'cancellation_rate',
-      header: 'Cancellation rate',
-      align: 'right',
-      sortable: true,
-      render: (cancellation_rate) =>
-        formatPercentage(Number(cancellation_rate)),
-    },
-    {
       key: 'total_time',
       header: 'Total time',
       align: 'right',
       sortable: true,
       render: (time) => formatTime(Number(time)),
     },
-  ];
-
-  if (isCostActive) {
-    columns.push({
-      key: 'total_cost',
-      header: 'Total cost',
+    ...(isCostActive
+      ? [
+          {
+            key: 'total_cost',
+            header: 'Total cost',
+            align: 'right',
+            sortable: true,
+            render: (total_cost) =>
+              formatCurrency(Number(total_cost), currencySign),
+          } as Column<TeamInsightRecurringMeetings>,
+        ]
+      : []),
+    {
+      key: 'cancellation_rate',
+      header: 'Cancellation',
       align: 'right',
       sortable: true,
-      render: (total_cost) => formatCurrency(Number(total_cost), currencySign),
-    });
-  }
-
-  return columns;
+      render: (cancellation_rate) =>
+        formatPercentage(Number(cancellation_rate)),
+    },
+  ];
 };
 
 type ColumnGetter<T> = (
