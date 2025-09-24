@@ -150,13 +150,14 @@ const MeetingsCostsPage = () => {
 
   const handleSaveSettings = useCallback(
     async (data: CostSettings, skipConfirmation = false) => {
-      if (
-        !skipConfirmation &&
-        ((costSettingsData?.cost_type === 'average' &&
-          costSettingsData?.average_cost !== null) ||
-          (costSettingsData?.cost_type === 'per_member' &&
-            members?.some((member) => member.cost !== null)))
-      ) {
+      const hasCostAverage =
+        costSettingsData?.cost_type === 'average' &&
+        costSettingsData?.average_cost !== null;
+      const hasCostPerMember =
+        costSettingsData?.cost_type === 'per_member' &&
+        members?.some((member) => member.cost !== null);
+
+      if (!skipConfirmation && (hasCostAverage || hasCostPerMember)) {
         const confirmed = await confirmSubmit();
         if (!confirmed) {
           handleCancel();

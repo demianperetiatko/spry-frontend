@@ -54,11 +54,11 @@ function useNavigationPrompt({
     if (confirmed) {
       try {
         await onConfirm();
-        setBlockedNavigation(null);
         blocker.proceed?.();
       } catch (error) {
-        setBlockedNavigation(null);
         blocker.reset?.();
+      } finally {
+        setBlockedNavigation(null);
       }
     } else {
       onDismiss();
