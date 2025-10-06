@@ -5,7 +5,7 @@
     "paths": {
       "*": ["*"]
     },
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "target": "ESNext",
     "module": "ESNext",
     "strict": false,
@@ -15,8 +15,7 @@
     "strictNullChecks": true,
     "types": ["vite/client"],
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
+    "isolatedModules": true
   },
   "include": ["src", "types.d.ts"],
   "exclude": ["node_modules"]

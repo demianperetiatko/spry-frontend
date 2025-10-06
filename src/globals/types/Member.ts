@@ -1,13 +1,12 @@
 export type Member = {
   name: string | null;
   email: string;
-  role: Array<string>;
+  role: string[];
   photo_url: string | null;
   id: number;
   teams: Array<MemberTeam>;
   cost: number | null;
   status: MemberStatus;
-  role: string[];
 };
 
 export type MemberTeam = {

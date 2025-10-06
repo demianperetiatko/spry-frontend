@@ -55,9 +55,9 @@ import { Label } from 'components/forms';
 import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
-import { formatTime } from 'globals/utils/formatTime.tsx';
-import { formatCurrency } from 'globals/utils/formatCurrency.tsx';
-import { formatPercentage } from 'globals/utils/formatPercentage.tsx';
+import { formatTime } from 'globals/utils/formatTime';
+import { formatCurrency } from 'globals/utils/formatCurrency';
+import { formatPercentage } from 'globals/utils/formatPercentage';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {

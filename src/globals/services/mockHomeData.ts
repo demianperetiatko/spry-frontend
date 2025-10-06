@@ -9,14 +9,13 @@ const generateRandomCountOfMembers = (): Member[] => {
   for (let i = 0; i < memberCount; i++) {
     const firstName = 'Demian';
     const lastName = 'Peretiatko';
-    const department = 'Design';
 
     members.push({
       id: i + 1,
       name: `${firstName} ${lastName}`,
       email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}@example.com`,
       photo_url: null,
-      department,
+      role: [],
       teams: [],
       cost: null,
       status: 'active',
@@ -78,12 +77,13 @@ export const generateMeetings = (
       weekMeetings.push({
         id: startId + i,
         name: template.name,
-        startTime: startTime.toISOString(),
-        endTime: endTime.toISOString(),
+        start_time: startTime.toISOString(),
+        end_time: endTime.toISOString(),
         date: meetingDate.toISOString(),
         members: meetingMembers,
         organizer,
-        agendaStatus: agendaStatuses[i % agendaStatuses.length],
+        is_organizer: false,
+        invitation_sent: false,
       });
     }
 
