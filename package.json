@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint --ext .js,.jsx,.ts,.tsx src",
-    "format-staged": "prettier --write $(git diff --cached --name-only | grep -E '\\.[tj]sx?$|\\.(s?css)$' | xargs)"
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@prezly/react-promise-modal": "^2.0.1",
