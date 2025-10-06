@@ -40,7 +40,10 @@ type NoMeetingsItem = {
   positive: boolean;
 };
 
-type ChartDataItem = OrganizationProductivityItem | PersonalProductivityItem | NoMeetingsItem;
+type ChartDataItem =
+  | OrganizationProductivityItem
+  | PersonalProductivityItem
+  | NoMeetingsItem;
 
 type ProductivityOverallProps = {
   productivity?: (OrganizationProductivityItem | PersonalProductivityItem)[];

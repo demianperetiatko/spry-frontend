@@ -65,4 +65,3 @@ Check [Vite PWA Plugin](https://vite-pwa-org.netlify.app/) for adding PWA capabi
 ### Advanced Configuration
 
 See the [Vite config guide](https://vitejs.dev/config/) for customizing your setup.
-
