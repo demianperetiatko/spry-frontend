@@ -32,9 +32,12 @@ const DatePicker = ({
   const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
   const datePickerRef = useRef<ReactDatePicker>(null);
-  const datePickerContainerRef = useRef<HTMLDivElement>(null);
+  const datePickerContainerRef = useRef<HTMLDivElement | null>(null);
 
-  useOnClickOutside(datePickerContainerRef, onCancel);
+  useOnClickOutside(
+    datePickerContainerRef as React.RefObject<HTMLElement>,
+    onCancel,
+  );
 
   const formatDate = (date: Date | null) => {
     if (!date) return '';

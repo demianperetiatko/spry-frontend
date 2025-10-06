@@ -23,7 +23,10 @@ const FieldWrapper: React.FC<FieldWrapperProps> = ({
   return (
     <div className={classNames(styles.fieldContainer, className)}>
       <Label text={label} size={size} />
-      {React.cloneElement(children, { isError: !!errorMessage, size: size })}
+      {React.cloneElement(children, {
+        isError: !!errorMessage,
+        size: size,
+      } as any)}
       {helperText && <p className={styles.helperText}>{helperText}</p>}
       {errorMessage && (
         <p className={classNames(styles.helperText, styles.errorText)}>

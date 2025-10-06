@@ -49,9 +49,9 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   );
 
   const [menuIsOpen, setMenuIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  useOnClickOutside(containerRef, () => {
+  useOnClickOutside(containerRef as React.RefObject<HTMLElement>, () => {
     if (menuIsOpen) {
       setMenuIsOpen(false);
     }

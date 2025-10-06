@@ -12,6 +12,8 @@ export type ChartTooltipPayload = {
   dataKey?: string;
   type?: string;
   formatter?: Formatter<ValueType, NameType>;
+  color?: string;
+  stroke?: string;
 };
 
 type ChartTooltipProps = TooltipProps<ValueType, NameType> & {
@@ -56,9 +58,9 @@ export const ChartTooltip = ({
                   ? entry.formatter(
                       entry.value ?? 0,
                       entry.name ?? '',
-                      entry,
+                      entry as any,
                       index,
-                      payload,
+                      payload as any,
                     )
                   : entry.value}
               </div>

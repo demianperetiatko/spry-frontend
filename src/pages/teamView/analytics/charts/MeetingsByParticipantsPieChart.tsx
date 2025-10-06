@@ -108,7 +108,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
                 nameKey="title"
                 startAngle={90}
                 endAngle={-270}
-                activeIndex={activeIndex}
+                {...(activeIndex !== undefined ? { activeIndex } : {})}
                 onMouseEnter={onPieEnter}
                 onMouseLeave={onPieLeave}
                 isAnimationActive={true}
