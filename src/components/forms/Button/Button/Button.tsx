@@ -1,4 +1,4 @@
-import React, { FC, MouseEventHandler, ReactNode } from 'react';
+import React, { MouseEventHandler, ReactNode } from 'react';
 import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import styles from './Button.module.scss';
@@ -18,7 +18,7 @@ type ButtonProps = DefaultProps & {
   loadingText?: string;
 };
 
-const Button: FC<ButtonProps> = ({
+const Button = ({
   onClick,
   icon,
   disabled = false,
@@ -30,7 +30,7 @@ const Button: FC<ButtonProps> = ({
   isLoading,
   loadingText = 'Loading...',
   ...htmlButtonProps
-}) => {
+}: ButtonProps) => {
   const content =
     typeof children === 'string' ? (
       <span className={styles.buttonText}>{children}</span>

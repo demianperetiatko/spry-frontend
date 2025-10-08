@@ -12,12 +12,12 @@ type CheckAccessProps = {
   fallback?: React.ReactNode;
 };
 
-const CheckAccess: React.FC<CheckAccessProps> = ({
+const CheckAccess = ({
   allowedProfileTypes,
   requiredPermissions,
   children,
   fallback = null,
-}) => {
+}: CheckAccessProps) => {
   const { profile } = useProfile();
 
   if (!profile) {

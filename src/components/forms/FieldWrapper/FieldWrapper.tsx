@@ -8,18 +8,18 @@ interface FieldWrapperProps {
   helperText?: string;
   errorMessage?: string;
   className?: string;
-  children: React.ReactElement;
+  children: React.ReactElement<any>;
   size?: 'medium' | 'large';
 }
 
-const FieldWrapper: React.FC<FieldWrapperProps> = ({
+const FieldWrapper = ({
   label,
   helperText,
   errorMessage,
   className,
   children,
   size,
-}) => {
+}: FieldWrapperProps) => {
   return (
     <div className={classNames(styles.fieldContainer, className)}>
       <Label text={label} size={size} />

@@ -1,14 +1,14 @@
 import React from 'react';
 import classNames from 'classnames';
 import {
-  BarChart,
   Bar,
-  XAxis,
-  YAxis,
+  BarChart,
   CartesianGrid,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
-  ReferenceLine,
+  XAxis,
+  YAxis,
 } from 'recharts';
 
 import styles from './StackedBarChart.module.scss';
@@ -113,7 +113,7 @@ const CustomXAxisLabel = ({
   y,
   payload,
   activeXAxisLabel,
-}: CustomXAxisLabelProps): React.ReactElement => {
+}: CustomXAxisLabelProps): React.ReactElement<any> => {
   return (
     <g>
       <text

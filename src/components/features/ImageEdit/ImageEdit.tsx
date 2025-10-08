@@ -3,6 +3,7 @@ import { Avatar } from 'components';
 import { Button } from 'components/forms';
 
 import styles from './ImageEdit.module.scss';
+
 interface ImageEditProps {
   photoPreview: string;
   onPhotoChange: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -10,11 +11,7 @@ interface ImageEditProps {
   autoSubmitOnChange?: boolean;
 }
 
-const ImageEdit: React.FC<ImageEditProps> = ({
-  photoPreview,
-  onPhotoChange,
-  name,
-}) => {
+const ImageEdit = ({ photoPreview, onPhotoChange, name }: ImageEditProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {

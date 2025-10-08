@@ -9,9 +9,9 @@ type DropDownGroupProps = {
     | null;
 };
 
-const DropDownGroup: React.FC<DropDownGroupProps> = ({
+const DropDownGroup = ({
   children,
-}): JSX.Element | null => {
+}: DropDownGroupProps): JSX.Element | null => {
   if (!children) return null;
   return <div className={styles.dropdownGroup}>{children}</div>;
 };

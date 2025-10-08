@@ -15,7 +15,7 @@ export type DialogProps = {
   contentBorderBottom?: boolean;
 };
 
-const Dialog: React.FC<DialogProps> = ({
+const Dialog = ({
   isOpen = true,
   title,
   onDismiss,
@@ -24,7 +24,7 @@ const Dialog: React.FC<DialogProps> = ({
   dialogActions,
   contentClassName,
   contentBorderBottom,
-}) => {
+}: DialogProps) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const { hasOverflowTop, hasOverflowBottom } = useContentOverflow(contentRef);
 

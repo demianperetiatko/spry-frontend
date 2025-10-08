@@ -1,8 +1,7 @@
-import React, { FC, ReactNode, useState, useRef } from 'react';
+import React, { ReactNode, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { Select } from 'components/forms';
+import { Button, Select } from 'components/forms';
 import { SelectOptionProps } from 'components/forms/Select/Select';
-import { Button } from 'components/forms';
 import { useOnClickOutside } from 'globals/hooks';
 
 import styles from './ButtonWithDropDown.module.scss';
@@ -27,7 +26,7 @@ type ButtonWithDropDownProps = {
   menuMinWidth?: number | string;
 };
 
-const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
+const ButtonWithDropDown = ({
   onSelect,
   icon,
   disabled = false,
@@ -40,7 +39,7 @@ const ButtonWithDropDown: FC<ButtonWithDropDownProps> = ({
   className,
   menuWidth,
   menuMinWidth = 200,
-}) => {
+}: ButtonWithDropDownProps) => {
   const selectOptions: SelectOptionProps<string | number>[] = options.map(
     (option) => ({
       label: option.label,

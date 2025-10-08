@@ -10,13 +10,13 @@ type ConfirmDialogProps = Omit<DialogProps, 'dialogActions'> & {
   cancelButtonText?: string;
 };
 
-export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
+export const ConfirmDialog = ({
   onConfirm,
   confirmButtonText = 'Confirm',
   cancelButtonText = 'Cancel',
   width = '400px',
   ...props
-}) => {
+}: ConfirmDialogProps) => {
   return (
     <Dialog
       {...props}
