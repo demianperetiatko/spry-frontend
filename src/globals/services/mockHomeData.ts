@@ -45,8 +45,6 @@ export const generateMeetings = (
   ];
 
   const members = generateRandomCountOfMembers();
-  const agendaStatuses: ('none' | 'requested')[] = ['none', 'requested'];
-
   let meetingId = 1;
 
   const createMeetingsForWeek = (

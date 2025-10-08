@@ -34,10 +34,7 @@ const DatePicker = ({
   const datePickerRef = useRef<ReactDatePicker>(null);
   const datePickerContainerRef = useRef<HTMLDivElement>(null);
 
-  useOnClickOutside(
-    datePickerContainerRef as React.RefObject<HTMLElement>,
-    onCancel,
-  );
+  useOnClickOutside(datePickerContainerRef, onCancel);
 
   const formatDate = (date: Date | null) => {
     if (!date) return '';
