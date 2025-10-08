@@ -163,7 +163,7 @@ const ProductivityOverallComponent = ({
               nameKey="key"
               startAngle={90}
               endAngle={-270}
-              {...(activeIndex !== undefined ? { activeIndex } : {})}
+              activeIndex={activeIndex}
               onMouseEnter={onPieEnter}
               onMouseLeave={onPieLeave}
               isAnimationActive={true}

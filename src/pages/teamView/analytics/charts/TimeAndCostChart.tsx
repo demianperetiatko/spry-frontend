@@ -177,7 +177,6 @@ export const TeamTimeAndCostChart = ({
   const TeamTimeAndCostTooltipContent = (
     props: TooltipProps<number, string> & {
       payload?: ChartTooltipPayload[];
-      label?: string;
     },
   ) => {
     const legendNamesMap = useMemo(() => {

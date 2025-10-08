@@ -108,7 +108,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
                 nameKey="title"
                 startAngle={90}
                 endAngle={-270}
-                {...(activeIndex !== undefined ? { activeIndex } : {})}
+                activeIndex={activeIndex}
                 onMouseEnter={onPieEnter}
                 onMouseLeave={onPieLeave}
                 isAnimationActive={true}

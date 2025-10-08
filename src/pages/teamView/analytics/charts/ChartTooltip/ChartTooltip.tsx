@@ -58,9 +58,9 @@ export const ChartTooltip = ({
                   ? entry.formatter(
                       entry.value ?? 0,
                       entry.name ?? '',
-                      entry as any,
+                      entry,
                       index,
-                      payload as any,
+                      payload,
                     )
                   : entry.value}
               </div>

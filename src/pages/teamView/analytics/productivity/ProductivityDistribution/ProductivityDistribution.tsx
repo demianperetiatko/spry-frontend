@@ -113,7 +113,6 @@ const ProductivityDistributionComponent = ({
   const ProductivityTooltipContent = (
     props: TooltipProps<number, string> & {
       payload?: ChartTooltipPayload[];
-      label?: string;
     },
   ) => {
     const legendNamesMap = useMemo(
