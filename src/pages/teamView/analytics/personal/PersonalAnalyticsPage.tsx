@@ -1,42 +1,41 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { Select, Button, SelectOptionProps } from 'components/forms';
-import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Button, Select, SelectOptionProps } from 'components/forms';
+import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
 import { KPICard } from 'components/features';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
-import { periodOptions } from '../charts/chartHelpers';
+import { PeriodOption, periodOptions } from '../charts/chartHelpers';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import { useMembers } from 'globals/hooks/useMembers';
 import {
-  PersonalInsightType,
   PersonalInsightCollaboration,
   PersonalInsightRecurringMeetings,
+  PersonalInsightType,
   PersonalKPI,
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
-  usePersonalKPI,
-  usePersonalTimeAndCost,
-  usePersonalParticipantsDistribution,
-  usePersonalMemberActivity,
   usePersonalChartsRefresh,
+  usePersonalKPI,
   usePersonalMeetingsByParticipants,
+  usePersonalMemberActivity,
+  usePersonalParticipantsDistribution,
   usePersonalProductivity,
+  usePersonalTimeAndCost,
 } from 'globals/hooks/usePersonalChart';
 import {
   useOrganization,
+  usePermissions,
   useProfile,
   useSettings,
-  usePermissions,
 } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import {
-  dateRangeOptions,
-  getDateParams,
-  formatDate,
   DateRangeOption,
+  dateRangeOptions,
+  formatDate,
+  getDateParams,
 } from '../dateRangeHelpers';
 import { format } from 'date-fns';
-import { PeriodOption } from '../charts/chartHelpers';
 import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import styles from './PersonalAnalyticsPage.module.scss';
 import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
@@ -44,7 +43,7 @@ import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipants
 import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
-import { ProductivityOverall } from '../productivity/ProductivityOverall/ProductivityOverall';
+import { ProductivityOverall } from '../productivity';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 
@@ -176,12 +175,6 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
-  useEffect(() => {
-    if (isFetching) {
-      showToasts();
-    }
-  }, [isFetching, showToasts]);
-
   const handleDateRangeChange = (newDateRange: DateRangeOption) => {
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);
@@ -205,6 +198,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const { refreshAllPersonalCharts } = usePersonalChartsRefresh();
 
   const handleRefresh = () => {
+    showToasts();
     membersList.refetch();
     refreshAllPersonalCharts();
   };
