@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { format, isSameDay } from 'date-fns';
+import { enUS } from 'date-fns/locale';
 import ReactDatePicker, {
   DatePickerProps as ReactDatePickerProps,
 } from 'react-datepicker';
@@ -33,6 +34,17 @@ const DatePicker = ({
   const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
   const datePickerRef = useRef<ReactDatePicker>(null);
   const datePickerContainerRef = useRef<HTMLDivElement>(null);
+
+  const customLocale = {
+    ...enUS,
+    localize: {
+      ...enUS.localize,
+      day: (day: number) => {
+        const days = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+        return days[day];
+      },
+    },
+  };
 
   useOnClickOutside(datePickerContainerRef, onCancel);
 
@@ -110,10 +122,10 @@ const DatePicker = ({
           monthsShown={2}
           calendarStartDay={1}
           swapRange={true}
+          locale={customLocale}
           renderDayContents={(day: number, date: Date): JSX.Element => {
             return <span>{date.getDate()}</span>;
           }}
-          formatWeekDay={(day) => day.slice(0, 2).toUpperCase()}
         />
       </div>
 

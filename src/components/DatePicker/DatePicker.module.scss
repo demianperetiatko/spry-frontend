@@ -152,6 +152,12 @@
         cursor: pointer;
       }
 
+      &-name {
+        & span[aria-hidden='true'] {
+          display: none;
+        }
+      }
+
       &--selected {
         background-color: $color-yellow-50;
         color: $color-neutral-80;
