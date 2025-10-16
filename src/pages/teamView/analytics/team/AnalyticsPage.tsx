@@ -268,12 +268,6 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
-  useEffect(() => {
-    if (isFetching) {
-      showToasts();
-    }
-  }, [isFetching, showToasts]);
-
   const handleTeamChange = useCallback((newTeam: TeamSelectOption | null) => {
     if (newTeam === null) {
       setSelectedTeam(entireOrganizationOption);
@@ -312,6 +306,7 @@ const AnalyticsPage = (): JSX.Element => {
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
 
   const handleRefresh = () => {
+    showToasts();
     teamsListQuery.refetch();
     refreshAllTeamCharts();
   };

@@ -1,14 +1,14 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import {
-  parseISO,
-  startOfWeek,
+  addWeeks,
   endOfWeek,
   isWithinInterval,
-  addWeeks,
+  parseISO,
+  startOfWeek,
 } from 'date-fns';
 import { toast } from 'react-toastify';
-import { Tooltip, PageContainer, PageHeader, Pill } from 'components';
+import { PageContainer, PageHeader, Pill, Tooltip } from 'components';
 import { Button } from 'components/forms';
 import { KPICard } from 'components/features';
 import MeetingSlot from './MeetingSlot/MeetingSlot';
@@ -61,13 +61,8 @@ const HomePage = () => {
 
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
-  useEffect(() => {
-    if (isFetching) {
-      showToasts();
-    }
-  }, [isFetching, showToasts]);
-
   const handleRefresh = () => {
+    showToasts();
     refreshAllHomeCharts();
   };
 
