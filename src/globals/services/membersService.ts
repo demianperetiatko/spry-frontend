@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
-import { Member } from 'globals/types/Member';
+import { Member, MembersResponse } from 'globals/types/Member';
 
 export type EditmemberFields = Pick<Member, 'id' | 'cost' | 'teams'>;
 
@@ -22,11 +22,13 @@ export const membersService = {
       }
     }
   },
-  getMembers: (): Promise<Member[]> => {
-    return apiClient
-      .get('/member/')
-      .then(({ data }) => data.data)
-      .catch(membersService._handleErrors);
+  getMembers: async (): Promise<MembersResponse> => {
+    try {
+      const { data } = await apiClient.get('/members/');
+      return data;
+    } catch (error) {
+      return membersService._handleErrors(error);
+    }
   },
 
   sendInvitations: (values: { emails: string[] }): Promise<AxiosResponse> => {

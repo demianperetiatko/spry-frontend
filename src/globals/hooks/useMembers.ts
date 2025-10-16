@@ -46,7 +46,7 @@ export const useMembers = (fetchList = true) => {
   return {
     membersList: {
       ...membersList,
-      data: membersList.data || [],
+      data: membersList.data?.results || [],
     },
     editMember,
     inviteMembers,
