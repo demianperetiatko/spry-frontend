@@ -158,6 +158,12 @@ export default function MemberPicker({
                 isSearchable={true}
                 filterOption={handleFilter}
                 autoFocus
+                styles={{
+                  menuList: (base) => ({
+                    ...base,
+                    maxHeight: '200px',
+                  }),
+                }}
               />
             )}
           </div>
