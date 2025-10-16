@@ -107,7 +107,12 @@ export const groupDataByPeriod = <
     .sort((a, b) => a.date.localeCompare(b.date));
 };
 
-export const formatChartDate = (dateStr: string, period: string): string => {
+export const formatChartDate = (
+  dateStr: string,
+  period: string,
+  rangeStartDate?: string,
+  rangeEndDate?: string,
+): string => {
   if (!dateStr) {
     return '';
   }
@@ -115,9 +120,25 @@ export const formatChartDate = (dateStr: string, period: string): string => {
   switch (period) {
     case 'daily':
       return format(date, 'MMM d, yyyy');
-    case 'weekly':
-      const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
-      return `${format(date, 'MMM d')} - ${format(weekEnd, 'MMM d')}`;
+    case 'weekly': {
+      let weekStart = date;
+      let weekEnd = endOfWeek(date, { weekStartsOn: 1 });
+
+      if (rangeStartDate) {
+        const rangeStart = parseISO(rangeStartDate);
+        if (weekStart < rangeStart) {
+          weekStart = rangeStart;
+        }
+      }
+      if (rangeEndDate) {
+        const rangeEnd = parseISO(rangeEndDate);
+        if (weekEnd > rangeEnd) {
+          weekEnd = rangeEnd;
+        }
+      }
+
+      return `${format(weekStart, 'MMM d')} - ${format(weekEnd, 'MMM d')}`;
+    }
     case 'monthly':
       return format(date, 'MMM yyyy');
     default:

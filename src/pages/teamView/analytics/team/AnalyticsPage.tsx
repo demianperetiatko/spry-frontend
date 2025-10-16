@@ -549,6 +549,8 @@ const AnalyticsPage = (): JSX.Element => {
               chartPeriod={timeAndCostChartPeriod}
               setChartPeriod={setTimeAndCostChartPeriod}
               activeTab={activeChartTab}
+              rangeStartDate={dateParams.start_date}
+              rangeEndDate={dateParams.end_date}
               title={
                 <Tabs
                   className={styles.timeCostTabs}

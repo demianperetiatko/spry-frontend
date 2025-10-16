@@ -11,6 +11,8 @@ export type CustomXAxisTickProps = {
   textColor: string;
   currentColor: string;
   totalTicks?: number;
+  rangeStartDate?: string;
+  rangeEndDate?: string;
 };
 
 export const ChartXAxisTick = ({
@@ -21,9 +23,16 @@ export const ChartXAxisTick = ({
   textColor,
   currentColor,
   totalTicks = 0,
+  rangeStartDate,
+  rangeEndDate,
 }: CustomXAxisTickProps) => {
   const isCurrentTickPeriod = isCurrentPeriod(payload.value, periodType);
-  const formattedDate = formatChartDate(payload.value, periodType);
+  const formattedDate = formatChartDate(
+    payload.value,
+    periodType,
+    rangeStartDate,
+    rangeEndDate,
+  );
   const textRef = useRef<SVGTextElement>(null);
   const [textWidth, setTextWidth] = useState(0);
   const shouldRotate = totalTicks > 20;
