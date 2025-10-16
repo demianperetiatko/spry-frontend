@@ -12,6 +12,8 @@ export type ChartTooltipPayload = {
   dataKey?: string;
   type?: string;
   formatter?: Formatter<ValueType, NameType>;
+  color?: string;
+  stroke?: string;
 };
 
 type ChartTooltipProps = TooltipProps<ValueType, NameType> & {

@@ -21,7 +21,7 @@ import { useEditMemberDialog } from './dialogs/EditMemberDialog';
 import { getCostLabel } from 'globals/utils/getCostLabel';
 import { optionsToMemberTeams } from './utils';
 
-import { formatCurrency } from 'globals/utils/formatCurrency.tsx';
+import { formatCurrency } from 'globals/utils/formatCurrency';
 
 const statusMapping = {
   active: 'success',

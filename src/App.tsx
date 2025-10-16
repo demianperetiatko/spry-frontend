@@ -47,6 +47,7 @@ const router = createBrowserRouter([
     path: '/',
     loader: loginLoader,
     element: <LogInLayout />,
+    hydrateFallbackElement: <></>,
     children: [
       {
         path: 'login',
@@ -62,6 +63,7 @@ const router = createBrowserRouter([
     path: '/',
     loader: protectedLoader,
     errorElement: <NotFound />,
+    hydrateFallbackElement: <></>,
     children: [
       {
         element: <ProtectedLayout />,

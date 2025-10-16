@@ -1,4 +1,4 @@
-import { getCurrencySign } from './getCurrencySign.ts';
+import { getCurrencySign } from './getCurrencySign';
 
 export function formatCurrency(value: number, currency?: string): string {
   const currencySymbol = getCurrencySign(currency);

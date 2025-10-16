@@ -7,10 +7,7 @@ type ChartCardProps = {
   className?: string;
 };
 
-export const ChartCard: React.FC<ChartCardProps> = ({
-  children,
-  className,
-}) => {
+export const ChartCard = ({ children, className }: ChartCardProps) => {
   return (
     <div className={classNames(styles.chartCard, className)}>{children}</div>
   );

@@ -17,7 +17,7 @@ const getFirstLetter = (name?: string | null) => {
   return name?.trim().charAt(0).toUpperCase() || '';
 };
 
-const Avatar: React.FC<AvatarProps> = ({
+const Avatar = ({
   src,
   name,
   size = 'large',
@@ -25,7 +25,7 @@ const Avatar: React.FC<AvatarProps> = ({
   className,
   iconClassName,
   customContent,
-}) => {
+}: AvatarProps) => {
   const firstLetter = getFirstLetter(name);
 
   return (

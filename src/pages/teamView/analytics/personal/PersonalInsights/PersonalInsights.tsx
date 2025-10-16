@@ -16,7 +16,7 @@ import { useOrganization, usePermissions } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 
 import { SortDirection } from 'components/DataTable/useSortedData';
-import { formatTime } from 'globals/utils/formatTime.tsx';
+import { formatTime } from 'globals/utils/formatTime';
 
 type PersonalInsightsProps = {
   data: PersonalInsightCollaboration[] | PersonalInsightRecurringMeetings[];

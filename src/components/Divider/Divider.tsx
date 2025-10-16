@@ -6,7 +6,7 @@ type DividerProps = {
   className?: string;
 };
 
-const Divider: React.FC<DividerProps> = ({ className }) => {
+const Divider = ({ className }: DividerProps) => {
   return <hr className={classNames(styles.divider, className)} />;
 };
 

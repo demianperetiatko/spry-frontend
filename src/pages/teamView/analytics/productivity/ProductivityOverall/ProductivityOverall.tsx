@@ -32,6 +32,19 @@ const chartColors = {
 
 const noMeetingsColor = '#e3e3e5';
 
+type NoMeetingsItem = {
+  key: string;
+  title: string;
+  value: number;
+  change: string;
+  positive: boolean;
+};
+
+type ChartDataItem =
+  | OrganizationProductivityItem
+  | PersonalProductivityItem
+  | NoMeetingsItem;
+
 type ProductivityOverallProps = {
   productivity?: (OrganizationProductivityItem | PersonalProductivityItem)[];
   title?: React.ReactNode;
@@ -47,7 +60,7 @@ const ProductivityOverallComponent = ({
     productivity?.reduce((sum, item) => sum + (item.value ?? 0), 0) ?? 0;
   const isEmpty = total === 0;
 
-  const chartData = isEmpty
+  const chartData: ChartDataItem[] | undefined = isEmpty
     ? [
         {
           key: 'no-meetings',
