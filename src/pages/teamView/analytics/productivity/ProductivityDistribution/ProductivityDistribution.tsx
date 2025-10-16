@@ -15,6 +15,7 @@ import {
 } from 'globals/services/teamChartServiceTypes';
 import { getDisplayName } from 'globals/services/productivityMapper';
 import { formatPercentage } from 'globals/utils/formatPercentage';
+import { formatTime } from 'globals/utils/formatTime';
 import {
   ChartTooltip,
   ChartTooltipPayload,
@@ -48,8 +49,7 @@ const ProductivityDistributionComponent = ({
   const data = distribution?.map((item) => {
     const name = getDisplayName(item);
 
-    const total =
-      item.meetings_time + item.deep_work + item.transition_time + item.buffers;
+    const total = item.meeting_hours;
 
     const meetingsTimePercent = getPercent(item.meetings_time, total);
     const deepWorkPercent = getPercent(item.deep_work, total);
@@ -67,6 +67,7 @@ const ProductivityDistributionComponent = ({
       deepWork: Math.max(item.deep_work, 0),
       transitionTime: Math.max(item.transition_time, 0),
       buffers: Math.max(item.buffers, 0),
+      meetingHours: item.meeting_hours,
       timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
     };
   });
@@ -145,12 +146,13 @@ const ProductivityDistributionComponent = ({
       [],
     );
 
+    const chartDataItem = data?.find((d) => d.name === props.label);
+
     const mappedPayload = props.payload?.flatMap(
       (item: ChartTooltipPayload) => {
         if (!item.dataKey || !legendNamesMap[item.dataKey]) {
           return [];
         }
-        const chartDataItem = data?.find((d) => d.name === props.label);
 
         const valueMap = {
           meetingsTimePercent: chartDataItem?.meetingsTime,
@@ -167,19 +169,12 @@ const ProductivityDistributionComponent = ({
       },
     );
 
-    const total = mappedPayload?.reduce((acc, entry) => {
-      if (entry.type === 'bar') {
-        acc += Number(entry.value);
-      }
-      return acc;
-    }, 0);
-
     return (
       <ChartTooltip
         {...props}
         payload={mappedPayload}
         header={props.label}
-        total={formatPercentage(total)}
+        total={formatTime(chartDataItem?.meetingHours)}
       />
     );
   };

@@ -26,6 +26,7 @@ export type ProductivityApiResponse = {
     deep_work: number;
     transition_time: number;
     buffers: number;
+    meeting_hours: number;
   }>;
 };
 
@@ -49,6 +50,7 @@ const transformData = (
           deep_work: item.deep_work,
           transition_time: item.transition_time,
           buffers: item.buffers,
+          meeting_hours: item.meeting_hours,
         } as OrganizationMemberProductivity);
       } else if (item.name) {
         transformedData.push({
@@ -58,6 +60,7 @@ const transformData = (
           deep_work: item.deep_work,
           transition_time: item.transition_time,
           buffers: item.buffers,
+          meeting_hours: item.meeting_hours,
         } as OrganizationTeamProductivity);
       }
     });

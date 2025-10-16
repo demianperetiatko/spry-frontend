@@ -165,6 +165,7 @@ export type DeepWorkKPIs = {
   deep_work: number;
   transition_time: number;
   buffers: number;
+  meeting_hours: number;
 };
 
 export type OrganizationMemberProductivity = {
