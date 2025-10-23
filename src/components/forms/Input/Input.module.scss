@@ -16,7 +16,11 @@
   border-radius: 6px;
   padding: 6px 8px;
   height: 32px;
-  gap: 6px;
+  gap: 2px;
+
+  &:has(input:disabled) {
+    border: 1px solid $color-neutral-25;
+  }
 
   .input {
     width: 100%;
@@ -39,6 +43,10 @@
 
     &:-ms-input-placeholder {
       color: $color-neutral-50;
+    }
+
+    &:disabled {
+      color: GrayText;
     }
   }
 
@@ -82,6 +90,14 @@
     .input {
       @extend .t-body1;
     }
+  }
+
+  .prefix {
+    @extend .t-body2;
+  }
+
+  &:has(input:disabled) .prefix {
+    color: GrayText;
   }
 }
 

@@ -49,7 +49,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       >
         {icon && <Icon name={icon} size={18} className={styles.icon} />}
-        {prefix}
+        {prefix && <span className={styles.prefix}>{prefix}</span>}
         <input
           ref={ref}
           className={classNames(styles.input, className)}

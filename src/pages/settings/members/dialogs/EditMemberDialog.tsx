@@ -187,19 +187,26 @@ export function EditMemberDialog({
                       to activate this functionality.
                     </p>
                   ) : (
-                    <Input
-                      type="number"
-                      value={value}
-                      containerClassName={styles.costField}
-                      disabled={isAverageCost || readOnly}
-                      onChange={onChange}
-                      min={0}
-                      prefix={
-                        <span>
-                          {getCurrencySign(costSettingsData!.currency)}
-                        </span>
-                      }
-                    />
+                    <>
+                      <Input
+                        type="number"
+                        value={value}
+                        containerClassName={styles.costField}
+                        disabled={isAverageCost || readOnly}
+                        onChange={onChange}
+                        min={0}
+                        prefix={
+                          <span>
+                            {getCurrencySign(costSettingsData!.currency)}
+                          </span>
+                        }
+                      />
+                      {isAverageCost && (
+                        <p className={styles.averageCostMessage}>
+                          The average cost can’t be edited at member level.
+                        </p>
+                      )}
+                    </>
                   )}
                 </FieldWrapper>
               )}
