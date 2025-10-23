@@ -1,3 +1,6 @@
-export function formatTime(value: number): string {
-  return `${Math.round(value * 10) / 10}h`;
+export function formatTime(value?: number | null): string {
+  if (typeof value !== 'number' || isNaN(value)) {
+    return '0h';
+  }
+  return `${Number(value.toFixed(1))}h`;
 }

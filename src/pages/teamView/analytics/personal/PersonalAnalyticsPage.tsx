@@ -370,6 +370,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 leftAxisFormatter={(value: number) => `${toDecimal(value)}h`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}
+                rangeStartDate={dateParams.start_date}
+                rangeEndDate={dateParams.end_date}
               />
             </div>
             <div className={styles.smallChartsRow}>

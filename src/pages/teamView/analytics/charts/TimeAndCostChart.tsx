@@ -69,6 +69,8 @@ type TeamTimeAndCostChartProps = {
   leftAxisFormatter?: (value: number) => string;
   rightAxisFormatter?: (value: number) => string;
   activeTab?: 'time' | 'cost';
+  rangeStartDate?: string;
+  rangeEndDate?: string;
 };
 
 export const TeamTimeAndCostChart = ({
@@ -81,6 +83,8 @@ export const TeamTimeAndCostChart = ({
   leftAxisFormatter,
   rightAxisFormatter,
   activeTab = 'time',
+  rangeStartDate,
+  rangeEndDate,
 }: TeamTimeAndCostChartProps) => {
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
@@ -235,7 +239,12 @@ export const TeamTimeAndCostChart = ({
       <ChartTooltip
         {...props}
         payload={mappedPayload}
-        header={formatChartDate(props.label ?? '', chartPeriod.value)}
+        header={formatChartDate(
+          props.label ?? '',
+          chartPeriod.value,
+          rangeStartDate,
+          rangeEndDate,
+        )}
         total={handleBarChartTickFormat(
           mappedPayload?.reduce((acc, entry) => {
             if (entry.type === 'bar') {
@@ -356,6 +365,8 @@ export const TeamTimeAndCostChart = ({
                 textColor={chartColors.text}
                 currentColor={chartColors.current}
                 totalTicks={totalTicks}
+                rangeStartDate={rangeStartDate}
+                rangeEndDate={rangeEndDate}
               />
             )}
             axisLine={{ stroke: chartColors.lines }}

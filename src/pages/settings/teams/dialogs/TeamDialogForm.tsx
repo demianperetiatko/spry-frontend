@@ -121,6 +121,12 @@ export function TeamDialogForm({
                 filterOption={handleFilter}
                 onFocus={() => setIsManagerSelectActive(true)}
                 onBlur={() => setIsManagerSelectActive(false)}
+                styles={{
+                  menuList: (base) => ({
+                    ...base,
+                    maxHeight: '200px',
+                  }),
+                }}
               />
             </FieldWrapper>
           )}
