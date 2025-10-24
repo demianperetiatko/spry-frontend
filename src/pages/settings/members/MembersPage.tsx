@@ -22,6 +22,10 @@ import { getCostLabel } from 'globals/utils/getCostLabel';
 import { optionsToMemberTeams } from './utils';
 
 import { formatCurrency } from 'globals/utils/formatCurrency';
+import { Pagination } from 'components/Pagination';
+import { useDebounce } from 'globals/hooks/useDebounce';
+
+const PAGE_LIMIT = 20;
 
 const statusMapping = {
   active: 'success',
@@ -29,21 +33,25 @@ const statusMapping = {
 };
 
 export default function MembersPage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [offset, setOffset] = useState(0);
+
+  const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 500);
+
   const {
     membersList,
     deleteMember,
     inviteMembers,
     resendInvitation,
     editMember,
-  } = useMembers();
-  const { data: members } = membersList;
+  } = useMembers(true, offset, PAGE_LIMIT, debouncedSearchQuery);
+  const { data: members, paginatedData: membersListData } = membersList;
 
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
 
-  const [searchQuery, setSearchQuery] = useState('');
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
   const { modal: confirmDeleteDialog, invoke: openConfirmDeleteDialog } =
@@ -53,6 +61,10 @@ export default function MembersPage() {
     });
   const { modal: editMemberDialog, invoke: openEditMemberDialog } =
     useEditMemberDialog();
+
+  const handlePageChange = (newOffset: number) => {
+    setOffset(newOffset);
+  };
 
   const handleDelete = async (id: number) => {
     const isConfirmed = await openConfirmDeleteDialog();
@@ -161,20 +173,6 @@ export default function MembersPage() {
     return actions;
   };
 
-  const filteredMembers = useMemo(() => {
-    if (!searchQuery) {
-      return members;
-    }
-
-    return members.filter((member) => {
-      return (
-        (member.name &&
-          member.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        member.email.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    });
-  }, [members, searchQuery]);
-
   const isTableLoading = [
     membersList,
     deleteMember,
@@ -255,7 +253,7 @@ export default function MembersPage() {
   const columns: Column<Member>[] = [
     {
       key: 'email',
-      header: `Members (${filteredMembers.length})`,
+      header: `Members (${membersListData?.count})`,
       align: 'left',
       render: (_, user: Member) => (
         <UserChip
@@ -276,12 +274,6 @@ export default function MembersPage() {
       header: 'Team',
       align: 'left',
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
-    },
-    {
-      key: 'role',
-      header: 'Role',
-      align: 'left',
-      render: (role: string[]) => getRole(role),
     },
     {
       key: 'cost',
@@ -317,6 +309,11 @@ export default function MembersPage() {
     },
   ];
 
+  const onSearchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setOffset(0);
+    setSearchQuery(e.target.value);
+  };
+
   return (
     <>
       <PageHeader title="Members" />
@@ -329,7 +326,7 @@ export default function MembersPage() {
               size="medium"
               containerClassName={styles.membersSearch}
               icon="RiSearchLine"
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={onSearchHandler}
               value={searchQuery}
             />
           </div>
@@ -340,11 +337,12 @@ export default function MembersPage() {
           )}
         </div>
         <DataTable
-          data={filteredMembers}
+          data={members}
           columns={columns}
           isLoading={isTableLoading}
           onRowClick={handleEdit}
         />
+        <Pagination data={membersListData} onPageChange={handlePageChange} />
         {inviteMembersDialog}
         {confirmDeleteDialog}
         {editMemberDialog}

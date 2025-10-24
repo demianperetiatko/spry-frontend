@@ -9,13 +9,6 @@ export type Member = {
   status: MemberStatus;
 };
 
-export interface MembersResponse {
-  count: number;
-  limit: number;
-  offset: number;
-  results: Member[];
-}
-
 export type MemberTeam = {
   team_id: number;
   team_name: string;

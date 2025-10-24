@@ -1,6 +1,7 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
-import { Member, MembersResponse } from 'globals/types/Member';
+import { Member } from 'globals/types/Member';
+import { Paginated } from 'globals/types';
 
 export type EditmemberFields = Pick<Member, 'id' | 'cost' | 'teams'>;
 
@@ -22,9 +23,15 @@ export const membersService = {
       }
     }
   },
-  getMembers: async (): Promise<MembersResponse> => {
+  getMembers: async (
+    offset = 0,
+    limit = 20,
+    searchQuery = '',
+  ): Promise<Paginated<Member>> => {
     try {
-      const { data } = await apiClient.get('/members/');
+      const { data } = await apiClient.get('/members/', {
+        params: { offset, limit, search_query: searchQuery },
+      });
       return data;
     } catch (error) {
       return membersService._handleErrors(error);
