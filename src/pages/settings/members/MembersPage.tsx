@@ -36,7 +36,7 @@ export default function MembersPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [offset, setOffset] = useState(0);
 
-  const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 500);
+  const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 300);
 
   const {
     membersList,
