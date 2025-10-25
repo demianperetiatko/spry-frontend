@@ -16,8 +16,6 @@
   .insightsTable {
     flex: 1;
     max-height: 400px;
-    overflow-y: auto;
-    overflow-x: auto;
   }
 
   .teamInfo {
@@ -41,6 +39,17 @@
     font-size: 12px;
     color: $color-neutral-60;
     line-height: 16px;
+  }
+}
+
+.dataTableContainer {
+  overflow: scroll;
+  max-height: 304px;
+
+  thead {
+    top: 0;
+    background-color: $color-neutral-0;
+    position: sticky;
   }
 }
 

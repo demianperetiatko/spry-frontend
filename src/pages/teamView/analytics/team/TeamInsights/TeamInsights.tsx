@@ -170,7 +170,7 @@ export const TeamInsights = ({
     <ChartCard className={styles.insights}>
       <div className={styles.insightsTable}>
         <ChartHeader title={insightActions} className={styles.header} />
-        {renderDataTable()}
+        <div className={styles.dataTableContainer}>{renderDataTable()}</div>
       </div>
     </ChartCard>
   );
