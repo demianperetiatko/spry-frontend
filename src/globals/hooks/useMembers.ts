@@ -5,11 +5,16 @@ import { QUERY_STALE_TIME } from 'globals/constants';
 
 export const MEMBERS_QUERY_KEY = ['members'];
 
-export const useMembers = (fetchList = true) => {
+export const useMembers = (
+  fetchList = true,
+  offset = 0,
+  limit = 20,
+  searchQuery = '',
+) => {
   const queryClient = useQueryClient();
   const membersList = useQuery({
-    queryKey: MEMBERS_QUERY_KEY,
-    queryFn: () => membersService.getMembers(),
+    queryKey: [...MEMBERS_QUERY_KEY, offset, limit, searchQuery],
+    queryFn: () => membersService.getMembers(offset, limit, searchQuery),
     enabled: fetchList,
     staleTime: QUERY_STALE_TIME,
   });
@@ -47,6 +52,7 @@ export const useMembers = (fetchList = true) => {
     membersList: {
       ...membersList,
       data: membersList.data?.results || [],
+      paginatedData: membersList.data,
     },
     editMember,
     inviteMembers,
