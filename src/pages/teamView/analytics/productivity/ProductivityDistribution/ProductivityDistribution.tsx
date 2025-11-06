@@ -45,6 +45,12 @@ const ProductivityDistributionComponent = ({
   const data = distribution?.map((item) => {
     const name = getDisplayName(item);
 
+    const totalMeetingHours =
+      item.meetings_time.hours +
+      item.deep_work.hours +
+      item.transition_time.hours +
+      item.buffers.hours;
+
     return {
       id: item.id,
       name,
@@ -56,6 +62,7 @@ const ProductivityDistributionComponent = ({
       deepWork: Math.max(item.deep_work.hours, 0),
       transitionTime: Math.max(item.transition_time.hours, 0),
       buffers: Math.max(item.buffers.hours, 0),
+      totalMeetingHours,
       timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
     };
   });
@@ -143,10 +150,10 @@ const ProductivityDistributionComponent = ({
         }
 
         const valueMap = {
-          meetingsTimePercent: chartDataItem?.meetingsTime,
-          deepWorkPercent: chartDataItem?.deepWork,
-          transitionTimePercent: chartDataItem?.transitionTime,
-          buffersPercent: chartDataItem?.buffers,
+          meetingsTimePercent: chartDataItem?.meetingsTimePercent,
+          deepWorkPercent: chartDataItem?.deepWorkPercent,
+          transitionTimePercent: chartDataItem?.transitionTimePercent,
+          buffersPercent: chartDataItem?.buffersPercent,
         };
 
         return {
@@ -162,7 +169,7 @@ const ProductivityDistributionComponent = ({
         {...props}
         payload={mappedPayload}
         header={props.label}
-        total={formatTime(chartDataItem?.meetingHours)}
+        total={formatTime(chartDataItem?.totalMeetingHours)}
       />
     );
   };
