@@ -1,5 +1,6 @@
 import { KeyPath } from 'components/DataTable/DataTable';
 import { DeepWorkKPIs } from './teamChartServiceTypes';
+import { Meeting } from 'globals/types/Meeting';
 
 export type PersonalAnalyticsPeriodParams = {
   start_date: string;
@@ -43,21 +44,13 @@ export type PersonalTimeRatio = {
   ratio: number;
 };
 
-export type PersonalParticipantDistribution = {
-  data: Array<{
-    key: 'one_to_one' | 'three_to_five' | 'more_than_five';
-    title: string;
-    value: number;
-  }>;
-};
+export interface PersonalParticipantDistribution {
+  data: Meeting<'one_to_one' | 'three_to_five' | 'more_than_five'>[];
+}
 
-export type PersonalMeetingsByParticipants = {
-  data: Array<{
-    key: 'inside_team' | 'cross_team' | 'external';
-    title: string;
-    value: number;
-  }>;
-};
+export interface PersonalMeetingsByParticipants {
+  data: Meeting<'inside_team' | 'cross_team' | 'external'>[];
+}
 
 type Member = {
   name: string;
@@ -71,7 +64,7 @@ export type PersonalInsightCollaboration = {
   collab_time: number;
 };
 
-type Meeting = {
+type MeetingProfile = {
   name: string;
   recurring_type: string;
   duration: number;
@@ -80,7 +73,7 @@ type Meeting = {
 
 export type PersonalInsightRecurringMeetings = {
   id: number;
-  meeting_profile: Meeting;
+  meeting_profile: MeetingProfile;
   cancellation_rate: number;
   total_time: number;
   total_cost?: number;
@@ -101,9 +94,13 @@ export type PersonalInsightType = 'collaboration' | 'recurring_meetings';
 export type PersonalProductivityItem = {
   key: keyof DeepWorkKPIs;
   title: string;
-  value: number;
+  value: {
+    percent: number;
+    hours: number;
+  };
   change: string;
   positive: boolean;
+  type_value: 'productivity';
 };
 
 export type PersonalProductivity = {

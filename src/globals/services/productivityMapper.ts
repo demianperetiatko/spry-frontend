@@ -10,9 +10,13 @@ export type ProductivityApiResponse = {
   productivity: Array<{
     key: keyof DeepWorkKPIs;
     title: string;
-    value: number;
+    value: {
+      percent: number;
+      hours: number;
+    };
     change: string;
     positive: boolean;
+    type_value: 'productivity';
   }>;
   data: Array<{
     id: string;
@@ -22,11 +26,22 @@ export type ProductivityApiResponse = {
       email: string;
       photo_url: string | null;
     };
-    meetings_time: number;
-    deep_work: number;
-    transition_time: number;
-    buffers: number;
-    meeting_hours: number;
+    meetings_time: {
+      percent: number;
+      hours: number;
+    };
+    deep_work: {
+      percent: number;
+      hours: number;
+    };
+    transition_time: {
+      percent: number;
+      hours: number;
+    };
+    buffers: {
+      percent: number;
+      hours: number;
+    };
   }>;
 };
 
@@ -50,7 +65,6 @@ const transformData = (
           deep_work: item.deep_work,
           transition_time: item.transition_time,
           buffers: item.buffers,
-          meeting_hours: item.meeting_hours,
         } as OrganizationMemberProductivity);
       } else if (item.name) {
         transformedData.push({
@@ -60,7 +74,6 @@ const transformData = (
           deep_work: item.deep_work,
           transition_time: item.transition_time,
           buffers: item.buffers,
-          meeting_hours: item.meeting_hours,
         } as OrganizationTeamProductivity);
       }
     });

@@ -1,4 +1,5 @@
 import { KeyPath } from 'components/DataTable/DataTable';
+import { Meeting } from 'globals/types/Meeting';
 
 export type TeamAnalyticsPeriodParams = {
   start_date: string;
@@ -55,21 +56,13 @@ export type TeamTimeRatio = {
   ratio: number;
 };
 
-export type TeamParticipantDistribution = {
-  data: Array<{
-    key: 'one_to_one' | 'three_to_five' | 'more_than_five';
-    title: string;
-    value: number;
-  }>;
-};
+export interface TeamParticipantDistribution {
+  data: Meeting<'one_to_one' | 'three_to_five' | 'more_than_five'>[];
+}
 
-export type TeamMeetingsByParticipants = {
-  data: Array<{
-    key: 'inside_team' | 'cross_team' | 'external';
-    title: string;
-    value: number;
-  }>;
-};
+export interface TeamMeetingsByParticipants {
+  data: Meeting<'inside_team' | 'cross_team' | 'external'>[];
+}
 
 type TeamMember = {
   name: string;
@@ -99,7 +92,7 @@ export type TeamInsightCollaboration = {
   collab_cost?: number;
 };
 
-type RecurringMeeting = {
+type MeetingProfile = {
   name: string;
   duration: number;
   recurring_type: string;
@@ -107,7 +100,7 @@ type RecurringMeeting = {
 
 export type TeamInsightRecurringMeetings = {
   id: number;
-  meeting_profile: RecurringMeeting;
+  meeting_profile: MeetingProfile;
   attendees: number;
   cancellation_rate: number;
   total_time: number;
@@ -161,11 +154,22 @@ export type TeamProductivityParams = {
 };
 
 export type DeepWorkKPIs = {
-  meetings_time: number;
-  deep_work: number;
-  transition_time: number;
-  buffers: number;
-  meeting_hours: number;
+  meetings_time: {
+    percent: number;
+    hours: number;
+  };
+  deep_work: {
+    percent: number;
+    hours: number;
+  };
+  transition_time: {
+    percent: number;
+    hours: number;
+  };
+  buffers: {
+    percent: number;
+    hours: number;
+  };
 };
 
 export type OrganizationMemberProductivity = {
@@ -181,9 +185,13 @@ export type OrganizationTeamProductivity = {
 export type OrganizationProductivityItem = {
   key: keyof DeepWorkKPIs;
   title: string;
-  value?: number;
+  value?: {
+    percent: number;
+    hours: number;
+  };
   change?: string;
   positive: boolean;
+  type_value: 'productivity';
 };
 
 export type OrganizationProductivity = {

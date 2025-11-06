@@ -38,10 +38,6 @@ type ProductivityDistributionProps = {
   customContent?: React.ReactNode;
 };
 
-const getPercent = (value: number, total: number) => {
-  return total > 0 ? Math.max((value / total) * 100, 0) : 0;
-};
-
 const ProductivityDistributionComponent = ({
   distribution,
   customContent,
@@ -49,25 +45,17 @@ const ProductivityDistributionComponent = ({
   const data = distribution?.map((item) => {
     const name = getDisplayName(item);
 
-    const total = item.meeting_hours;
-
-    const meetingsTimePercent = getPercent(item.meetings_time, total);
-    const deepWorkPercent = getPercent(item.deep_work, total);
-    const transitionTimePercent = getPercent(item.transition_time, total);
-    const buffersPercent = getPercent(item.buffers, total);
-
     return {
       id: item.id,
       name,
-      meetingsTimePercent,
-      deepWorkPercent,
-      transitionTimePercent,
-      buffersPercent,
-      meetingsTime: Math.max(item.meetings_time, 0),
-      deepWork: Math.max(item.deep_work, 0),
-      transitionTime: Math.max(item.transition_time, 0),
-      buffers: Math.max(item.buffers, 0),
-      meetingHours: item.meeting_hours,
+      meetingsTimePercent: item.meetings_time.percent,
+      deepWorkPercent: item.deep_work.percent,
+      transitionTimePercent: item.transition_time.percent,
+      buffersPercent: item.buffers.percent,
+      meetingsTime: Math.max(item.meetings_time.hours, 0),
+      deepWork: Math.max(item.deep_work.hours, 0),
+      transitionTime: Math.max(item.transition_time.hours, 0),
+      buffers: Math.max(item.buffers.hours, 0),
       timestamp: Date.now(), // added to force re-render and animate even if data form react-query is the same
     };
   });

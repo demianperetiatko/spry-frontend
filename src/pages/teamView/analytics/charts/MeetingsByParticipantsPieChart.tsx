@@ -20,18 +20,13 @@ import {
 } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import styles from './ParticipantsDistributionPieChart.module.scss';
 import { toDecimal } from 'globals/utils/number';
+import { Meeting } from 'globals/types/Meeting';
 
 const dataColors = ['#264753', '#299d90', '#e9c469'] as const;
 const noMeetingsColor = '#e3e3e5';
 
-type ChartDataItem<T extends string = string> = {
-  key: T;
-  title: string;
-  value: number;
-};
-
 type MeetingsByParticipantsPieChartProps<T extends string = string> = {
-  data: ChartDataItem<T>[];
+  data: Meeting<T>[];
   title?: React.ReactNode;
 };
 
@@ -41,7 +36,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
 }: MeetingsByParticipantsPieChartProps<T>) => {
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
-  const total = data.reduce((sum, item) => sum + item.value, 0);
+  const total = data.reduce((sum, item) => sum + item.value.percent, 0);
   const isEmpty = total === 0;
 
   const chartData = isEmpty
@@ -49,7 +44,10 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
         {
           key: 'no-meetings',
           title: 'no meetings',
-          value: 100,
+          value: {
+            percent: 100,
+            hours: 0,
+          },
         },
       ]
     : data;
@@ -104,7 +102,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
                 cy="50%"
                 innerRadius={22}
                 outerRadius={46}
-                dataKey="value"
+                dataKey="value.percent"
                 nameKey="title"
                 startAngle={90}
                 endAngle={-270}
