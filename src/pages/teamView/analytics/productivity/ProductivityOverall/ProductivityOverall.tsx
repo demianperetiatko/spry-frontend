@@ -35,7 +35,10 @@ const noMeetingsColor = '#e3e3e5';
 type NoMeetingsItem = {
   key: string;
   title: string;
-  value: number;
+  value: {
+    percent: number;
+    hours: number;
+  };
   change: string;
   positive: boolean;
 };
@@ -57,7 +60,8 @@ const ProductivityOverallComponent = ({
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
   const total =
-    productivity?.reduce((sum, item) => sum + (item.value ?? 0), 0) ?? 0;
+    productivity?.reduce((sum, item) => sum + (item.value?.percent ?? 0), 0) ??
+    0;
   const isEmpty = total === 0;
 
   const chartData: ChartDataItem[] | undefined = isEmpty
@@ -65,7 +69,10 @@ const ProductivityOverallComponent = ({
         {
           key: 'no-meetings',
           title: 'no meetings',
-          value: 100,
+          value: {
+            percent: 100,
+            hours: 0,
+          },
           change: '',
           positive: false,
         },
@@ -130,7 +137,7 @@ const ProductivityOverallComponent = ({
         <div className={styles.legendData}>
           <div
             className={styles.legendValue}
-          >{`${legendItem.value ?? 0}%`}</div>
+          >{`${legendItem.value?.percent ?? 0}%`}</div>
           <TrendValue
             change={legendItem.change}
             isPositive={legendItem.positive}
@@ -159,7 +166,7 @@ const ProductivityOverallComponent = ({
               cy="50%"
               innerRadius={45}
               outerRadius={80}
-              dataKey="value"
+              dataKey="value.percent"
               nameKey="key"
               startAngle={90}
               endAngle={-270}
@@ -219,7 +226,7 @@ const ProductivityOverallComponent = ({
   }
 
   const renderDeepWorkPill = () => {
-    if (!deepWorkItem?.value) {
+    if (!deepWorkItem?.value?.percent) {
       return (
         <Pill label={`No time for Deep work this period`} color={'error'} />
       );

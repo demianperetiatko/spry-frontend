@@ -16,45 +16,54 @@ import { KeyPath } from 'components/DataTable/DataTable';
 export const personalChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
 
-  getPersonalKPI: (params: PersonalAnalyticsParams): Promise<PersonalKPI[]> => {
-    return apiClient
-      .get('/analytic/personal/meeting/kpi', { params })
-      .then(({ data }) => data.data);
+  getPersonalKPI: async (
+    params: PersonalAnalyticsParams,
+  ): Promise<PersonalKPI[]> => {
+    const { data } = await apiClient.get('/analytic/personal/meeting/kpi', {
+      params,
+    });
+    return data.data;
   },
 
-  getPersonalTimeAndCost: (
+  getPersonalTimeAndCost: async (
     params: PersonalAnalyticsParams,
   ): Promise<PersonalTimeAndCost[]> => {
-    return apiClient
-      .get('/analytic/personal/meeting', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get('/analytic/personal/meeting', {
+      params,
+    });
+    return data.data;
   },
 
-  getPersonalTimeRatio: (
+  getPersonalTimeRatio: async (
     params: PersonalAnalyticsParams,
   ): Promise<PersonalTimeRatio[]> => {
-    return apiClient
-      .get('/analytic/personal/meeting/time', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get('/analytic/personal/meeting/time', {
+      params,
+    });
+    return data.data;
   },
 
-  getPersonalParticipantsDistribution: (
+  getPersonalParticipantsDistribution: async (
     params: PersonalAnalyticsParams,
   ): Promise<PersonalParticipantDistribution[]> => {
-    return apiClient
-      .get('/analytic/personal/meeting/participants', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get(
+      '/analytic/personal/meeting/participants',
+      { params },
+    );
+    return data.data;
   },
 
-  getPersonalMeetingsByParticipants: (
+  getPersonalMeetingsByParticipants: async (
     params: PersonalAnalyticsParams,
   ): Promise<PersonalMeetingsByParticipants[]> => {
-    return apiClient
-      .get('/analytic/personal/meeting/distribution', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get(
+      '/analytic/personal/meeting/distribution',
+      { params },
+    );
+    return data.data;
   },
 
-  getPersonalActivity: (
+  getPersonalActivity: async (
     params: PersonalAnalyticsParams & {
       insight_type?: PersonalInsightType;
       sort_by?:
@@ -64,23 +73,23 @@ export const personalChartService = {
       type?: string;
     },
   ): Promise<PersonalInsightCollaboration[]> => {
-    return apiClient
-      .get(`/analytic/personal/meeting/table`, {
-        params: {
-          ...params,
-          sort_by: params.sort_by || 'email',
-          sort_order: params.sort_order || 'desc',
-          type: params.type || 'collaboration',
-        },
-      })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get(`/analytic/personal/meeting/table`, {
+      params: {
+        ...params,
+        sort_by: params.sort_by || 'email',
+        sort_order: params.sort_order || 'desc',
+        type: params.type || 'collaboration',
+      },
+    });
+    return data.data;
   },
 
-  getPersonalProductivity: (
+  getPersonalProductivity: async (
     params: PersonalAnalyticsParams,
   ): Promise<PersonalProductivity> => {
-    return apiClient
-      .get('/analytic/personal/productivity', { params })
-      .then(({ data }) => data);
+    const { data } = await apiClient.get('/analytic/personal/productivity', {
+      params,
+    });
+    return data;
   },
 };

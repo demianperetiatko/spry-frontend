@@ -20,45 +20,51 @@ import { mapProductivityResponse } from './productivityMapper';
 
 export const teamChartService = {
   delay: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
-  getTeamChartData: (
+
+  getTeamChartData: async (
     params: TeamAnalyticsPeriodParams,
   ): Promise<PlotData[]> => {
-    return apiClient
-      .get('/team/chart/', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get('/team/chart/', { params });
+    return data.data;
   },
 
-  getTeamKPI: (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
-    return apiClient
-      .get('/analytic/organization/meeting/kpi', { params })
-      .then(({ data }) => data.data);
+  getTeamKPI: async (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
+    const { data } = await apiClient.get('/analytic/organization/meeting/kpi', {
+      params,
+    });
+    return data.data;
   },
 
-  getTeamTimeAndCost: (
+  getTeamTimeAndCost: async (
     params: TeamAnalyticsParams,
   ): Promise<TeamTimeAndCost[]> => {
-    return apiClient
-      .get('/analytic/organization/meeting', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get('/analytic/organization/meeting', {
+      params,
+    });
+    return data.data;
   },
 
-  getTeamParticipantsDistribution: (
+  getTeamParticipantsDistribution: async (
     params: TeamAnalyticsParams,
   ): Promise<TeamParticipantDistribution[]> => {
-    return apiClient
-      .get('/analytic/organization/meeting/participants', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get(
+      '/analytic/organization/meeting/participants',
+      { params },
+    );
+    return data.data;
   },
 
-  getTeamMeetingsByParticipants: (
+  getTeamMeetingsByParticipants: async (
     params: TeamAnalyticsParams,
   ): Promise<TeamMeetingsByParticipants[]> => {
-    return apiClient
-      .get('/analytic/organization/meeting/distribution', { params })
-      .then(({ data }) => data.data);
+    const { data } = await apiClient.get(
+      '/analytic/organization/meeting/distribution',
+      { params },
+    );
+    return data.data;
   },
 
-  getTeamMemberActivity: (
+  getTeamMemberActivity: async (
     params: TeamAnalyticsInsightsParams,
   ): Promise<
     | TeamInsightAttendees[]
@@ -66,27 +72,29 @@ export const teamChartService = {
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[]
   > => {
-    return apiClient
-      .get(`/analytic/organization/meeting/table`, {
+    const { data } = await apiClient.get(
+      `/analytic/organization/meeting/table`,
+      {
         params: {
           ...params,
           sort_by: params.sort_by || 'member_name',
           sort_order: params.sort_order || 'desc',
           type: params.type || 'attendees',
         },
-      })
-      .then(({ data }) => data.data);
+      },
+    );
+    return data.data;
   },
 
-  getTeamProductivity: (
+  getTeamProductivity: async (
     params: TeamAnalyticsParams & TeamProductivityParams,
   ): Promise<OrganizationProductivity> => {
-    return apiClient
-      .get(`/analytic/organization/productivity`, {
+    const { data } = await apiClient.get(
+      `/analytic/organization/productivity`,
+      {
         params,
-      })
-      .then(({ data }) =>
-        mapProductivityResponse(data, params.sort_by, params.sort_order),
-      );
+      },
+    );
+    return mapProductivityResponse(data, params.sort_by, params.sort_order);
   },
 };
