@@ -5,6 +5,14 @@
   flex-direction: column;
   height: 100%;
 
+  .header {
+    overflow-x: scroll;
+
+    div {
+      white-space: nowrap;
+    }
+  }
+
   .insightsHeader {
     justify-content: start;
   }
@@ -47,16 +55,9 @@
   max-height: 304px;
 
   thead {
+    white-space: nowrap;
     top: 0;
     background-color: $color-neutral-0;
     position: sticky;
   }
-}
-
-.dataTable {
-  min-width: 694px;
-}
-
-.header {
-  min-width: 694px;
 }
