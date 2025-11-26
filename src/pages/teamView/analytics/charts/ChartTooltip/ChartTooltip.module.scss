@@ -27,6 +27,7 @@
 
 .tooltipItem {
   display: flex;
+  gap: 16px;
   justify-content: space-between;
   height: 18px;
   @extend .t-helper;
@@ -35,6 +36,7 @@
 .tooltipItemLegend {
   display: flex;
   align-items: center;
+  min-width: 137px;
 }
 
 .tooltipItemLegendDot {
@@ -45,5 +47,13 @@
 }
 
 .tooltipItemValue {
-  margin-left: 16px;
+  display: flex;
+  gap: 12px;
+  justify-content: right;
+  width: 100%;
+
+  div {
+    width: 30px;
+    text-align: right;
+  }
 }

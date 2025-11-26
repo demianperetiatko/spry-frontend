@@ -150,10 +150,22 @@ const ProductivityDistributionComponent = ({
         }
 
         const valueMap = {
-          meetingsTimePercent: chartDataItem?.meetingsTimePercent,
-          deepWorkPercent: chartDataItem?.deepWorkPercent,
-          transitionTimePercent: chartDataItem?.transitionTimePercent,
-          buffersPercent: chartDataItem?.buffersPercent,
+          meetingsTimePercent: [
+            chartDataItem?.meetingsTimePercent,
+            chartDataItem?.meetingsTime,
+          ],
+          deepWorkPercent: [
+            chartDataItem?.deepWorkPercent,
+            chartDataItem?.deepWork,
+          ],
+          transitionTimePercent: [
+            chartDataItem?.transitionTimePercent,
+            chartDataItem?.transitionTime,
+          ],
+          buffersPercent: [
+            chartDataItem?.buffersPercent,
+            chartDataItem?.buffers,
+          ],
         };
 
         return {
@@ -170,6 +182,7 @@ const ProductivityDistributionComponent = ({
         payload={mappedPayload}
         header={props.label}
         total={formatTime(chartDataItem?.totalMeetingHours)}
+        showHoursColumn={true}
       />
     );
   };

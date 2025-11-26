@@ -1,7 +1,11 @@
 import React from 'react';
 import { TooltipProps } from 'recharts';
-import { Formatter } from 'recharts/types/component/DefaultTooltipContent';
+import {
+  Formatter,
+  Payload,
+} from 'recharts/types/component/DefaultTooltipContent';
 import styles from './ChartTooltip.module.scss';
+import { formatHours } from 'globals/utils/formatHours';
 
 type ValueType = number | string | Array<number | string>;
 type NameType = string;
@@ -14,12 +18,15 @@ export type ChartTooltipPayload = {
   formatter?: Formatter<ValueType, NameType>;
   color?: string;
   stroke?: string;
+  // TODO: improve any type in the future
+  payload?: any;
 };
 
 type ChartTooltipProps = TooltipProps<ValueType, NameType> & {
   header?: string;
   total?: string;
   payload?: ChartTooltipPayload[];
+  showHoursColumn?: boolean;
 };
 
 export const ChartTooltip = ({
@@ -27,8 +34,17 @@ export const ChartTooltip = ({
   payload,
   header,
   total,
+  showHoursColumn = false,
 }: ChartTooltipProps) => {
   if (active && payload && payload.length) {
+    const formatValue = (entry: Payload<ValueType, string>, index: number) => {
+      const raw = showHoursColumn ? entry.value?.[0] : entry.value;
+
+      return entry.formatter
+        ? entry.formatter(raw ?? 0, entry.name ?? '', entry, index, payload)
+        : raw;
+    };
+
     return (
       <div className={styles.customTooltip}>
         {header && <div className={styles.tooltipHeader}>{header}</div>}
@@ -38,7 +54,14 @@ export const ChartTooltip = ({
               <div className={styles.tooltipItemLegend}>
                 <span>Total</span>
               </div>
-              <div className={styles.tooltipItemValue}>{total}</div>
+              {showHoursColumn ? (
+                <>
+                  <div className={styles.tooltipItemValue}>100%</div>
+                  <div className={styles.tooltipItemValue}>{total}</div>
+                </>
+              ) : (
+                <div className={styles.tooltipItemValue}>{total}</div>
+              )}
             </div>
           )}
           {payload.map((entry, index) => (
@@ -54,15 +77,8 @@ export const ChartTooltip = ({
                 <span>{entry.name}</span>
               </div>
               <div className={styles.tooltipItemValue}>
-                {entry.formatter
-                  ? entry.formatter(
-                      entry.value ?? 0,
-                      entry.name ?? '',
-                      entry,
-                      index,
-                      payload,
-                    )
-                  : entry.value}
+                <div>{formatValue(entry, index)}</div>
+                {showHoursColumn && <div>{formatHours(entry.value?.[1])}</div>}
               </div>
             </div>
           ))}

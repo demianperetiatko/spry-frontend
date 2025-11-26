@@ -21,6 +21,7 @@ import { toDecimal } from 'globals/utils/number';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
+import { formatHours } from 'globals/utils/formatHours';
 
 const chartColors = {
   meetings_time: '#264753',
@@ -106,7 +107,10 @@ const ProductivityOverallComponent = ({
         }
         const isNoMeetings = productivityItem.key === 'no-meetings';
         return {
-          value: item.value,
+          value: [
+            productivityItem?.value?.percent ?? 0,
+            productivityItem?.value?.hours ?? 0,
+          ],
           name: productivityItem.title,
           formatter: (value: number) =>
             isNoMeetings ? '' : `${toDecimal(value)}%`,
@@ -117,7 +121,9 @@ const ProductivityOverallComponent = ({
       },
     );
 
-    return <ChartTooltip {...props} payload={mappedPayload} />;
+    return (
+      <ChartTooltip {...props} payload={mappedPayload} showHoursColumn={true} />
+    );
   };
 
   const renderLegendItem = (
@@ -138,6 +144,9 @@ const ProductivityOverallComponent = ({
           <div
             className={styles.legendValue}
           >{`${legendItem.value?.percent ?? 0}%`}</div>
+          <div
+            className={styles.legendValue}
+          >{`${formatHours(legendItem.value?.hours)}`}</div>
           <TrendValue
             change={legendItem.change}
             isPositive={legendItem.positive}

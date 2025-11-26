@@ -77,7 +77,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
         const index = chartData.findIndex((d) => d.title === item.name);
         const isNoMeetings = chartData[index]?.key === 'no-meetings';
         return {
-          value: item.value,
+          value: [item?.payload?.value?.percent, item?.payload?.value?.hours],
           dataKey: item.dataKey,
           formatter: (value: number) =>
             isNoMeetings ? '' : `${toDecimal(value)}%`,
@@ -86,7 +86,9 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
         };
       }) || [];
 
-    return <ChartTooltip {...props} payload={mappedPayload} />;
+    return (
+      <ChartTooltip {...props} payload={mappedPayload} showHoursColumn={true} />
+    );
   };
 
   return (
