@@ -264,7 +264,7 @@ export default function MembersPage() {
       ),
     },
     {
-      key: 'role',
+      key: 'roles',
       header: 'Role',
       align: 'left',
       render: (role: string[]) => getRole(role),
