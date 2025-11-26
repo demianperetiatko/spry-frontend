@@ -42,26 +42,29 @@ const MeetingSlot = ({
     const visibleMembers = sortedMembers.slice(0, MAX_AVATARS_TO_SHOW);
     const tooltipMembers = sortedMembers.slice(MAX_AVATARS_TO_SHOW);
 
+    const renderMemberAvatar = (member: Member) => (
+      <TooltipWrapper key={member.id} overlay={member.name || member.email}>
+        <div className={styles.avatarContainer}>
+          <Avatar
+            size="small"
+            isRounded
+            name={member.name}
+            src={member.photo_url}
+          />
+          {organizer && member.email === organizer.email && (
+            <div className={styles.starBadge}>
+              <RiStarFill className={styles.starIcon} size={8} />
+            </div>
+          )}
+        </div>
+      </TooltipWrapper>
+    );
+
     return (
       <div className={styles.meetingAvatars}>
-        {visibleMembers.map((member) => (
-          <TooltipWrapper key={member.id} overlay={member.name || member.email}>
-            <div className={styles.avatarContainer}>
-              <Avatar
-                size="small"
-                isRounded
-                name={member.name}
-                src={member.photo_url}
-              />
-              {organizer && member.email === organizer.email && (
-                <div className={styles.starBadge}>
-                  <RiStarFill className={styles.starIcon} size={8} />
-                </div>
-              )}
-            </div>
-          </TooltipWrapper>
-        ))}
-        {tooltipMembers.length > 0 && (
+        {visibleMembers.map((member) => renderMemberAvatar(member))}
+        {tooltipMembers.length === 1 && renderMemberAvatar(tooltipMembers[0])}
+        {tooltipMembers.length > 1 && (
           <TooltipWrapper
             overlay={<MeetingMembersTooltip tooltipMembers={tooltipMembers} />}
             rootClassName={styles.avatarMembersTooltip}
