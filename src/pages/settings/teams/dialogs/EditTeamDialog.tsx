@@ -9,6 +9,11 @@ import { useTeam } from 'globals/hooks/useTeam';
 import { TeamDialogForm, TeamDialogFormValues } from './TeamDialogForm';
 import { parseTeamMembers } from '../utils';
 import dialogStyles from 'components/Dialog/Dialog.module.scss';
+import { useProfile } from 'globals/hooks';
+import {
+  formatYouTeamMember,
+  formatYouTitle,
+} from 'globals/utils/formatYouTitle';
 
 type EditTeamDialogProps = {
   isOpen: boolean;
@@ -26,6 +31,7 @@ export function EditTeamDialog({
   readOnly = false,
 }: EditTeamDialogProps) {
   const { data: teamDetails, isFetching } = useTeam(teamId);
+  const { profile } = useProfile();
   const { membersList } = useMembers(true);
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
@@ -39,24 +45,26 @@ export function EditTeamDialog({
   // format values from API to match the form structure;
   useEffect(() => {
     if (teamDetails) {
-      const teamMembers = teamDetails.team_members.map((member) => ({
-        label: member.email,
-        value: member.member_id,
-        avatar: member.photo_url,
-        name: member.name,
-        email: member.email,
-        isManager: member.type === 'manager',
-      }));
+      const teamMembers = teamDetails.team_members
+        .map((member) => formatYouTeamMember(profile?.id, member))
+        .map((member) => ({
+          label: member.email + formatYouTitle(profile?.id, member.member_id),
+          value: member.member_id,
+          avatar: member.photo_url,
+          name: member.name,
+          email: member.email,
+          isManager: member.type === 'manager',
+        }));
 
       const manager = teamMembers.find((member) => member.isManager);
 
       reset({
-        name: teamDetails.name,
+        name: teamDetails.name + formatYouTitle(profile?.id, teamDetails.id),
         team_manager: manager,
         team_members: teamMembers,
       });
     }
-  }, [teamDetails, reset]);
+  }, [teamDetails, reset, profile]);
 
   const handleEdit = () => {
     handleSubmit((values) => {

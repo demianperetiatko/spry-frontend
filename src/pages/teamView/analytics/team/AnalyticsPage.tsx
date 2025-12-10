@@ -18,8 +18,8 @@ import {
 import { ProductivityChart } from '../productivity/ProductivityChart/ProductivityChart';
 import {
   TeamInsightType,
-  TeamInsightAttendees,
-  TeamInsightOrganizers,
+  TeamInsightAttendee,
+  TeamInsightOrganizer,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
   TeamProductivityParams,
@@ -122,8 +122,8 @@ const AnalyticsPage = (): JSX.Element => {
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
   const [sortConfig, setSortConfig] = useState<{
     key:
-      | KeyPath<TeamInsightAttendees>
-      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightAttendee>
+      | KeyPath<TeamInsightOrganizer>
       | KeyPath<TeamInsightCollaboration>
       | KeyPath<TeamInsightRecurringMeetings>;
     direction: Exclude<SortDirection, null>;
@@ -349,8 +349,8 @@ const AnalyticsPage = (): JSX.Element => {
 
   const handleSortChange = (
     key:
-      | KeyPath<TeamInsightAttendees>
-      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightAttendee>
+      | KeyPath<TeamInsightOrganizer>
       | KeyPath<TeamInsightCollaboration>
       | KeyPath<TeamInsightRecurringMeetings>,
     direction: SortDirection,

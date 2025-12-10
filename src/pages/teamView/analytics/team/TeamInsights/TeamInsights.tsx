@@ -2,12 +2,12 @@ import React, { useMemo } from 'react';
 import { DataTable, Column, KeyPath } from 'components/DataTable/DataTable';
 import {
   TeamInsightType,
-  TeamInsightAttendees,
-  TeamInsightOrganizers,
+  TeamInsightAttendee,
+  TeamInsightOrganizer,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
 } from 'globals/services/teamChartServiceTypes';
-import { useOrganization, usePermissions } from 'globals/hooks';
+import { useOrganization, usePermissions, useProfile } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 
 import styles from './TeamInsights.module.scss';
@@ -16,27 +16,31 @@ import { ChartCard, ChartHeader } from 'components';
 import { columnsMap } from './TeamInsightsColumns';
 import { Tabs } from 'components/navigation';
 import { SortDirection } from 'components/DataTable/useSortedData';
+import {
+  formatYouTeamInsightCollaboration,
+  formatYouTeamInsightMembers,
+} from 'globals/utils/formatYouTitle';
 
 type TeamInsightsProps = {
   data:
-    | TeamInsightAttendees[]
-    | TeamInsightOrganizers[]
+    | TeamInsightAttendee[]
+    | TeamInsightOrganizer[]
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[];
   insightType: TeamInsightType;
   setInsightType: (type: TeamInsightType) => void;
   sortConfig: {
     key:
-      | KeyPath<TeamInsightAttendees>
-      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightAttendee>
+      | KeyPath<TeamInsightOrganizer>
       | KeyPath<TeamInsightCollaboration>
       | KeyPath<TeamInsightRecurringMeetings>;
     direction: SortDirection;
   };
   onSort: (
     key:
-      | KeyPath<TeamInsightAttendees>
-      | KeyPath<TeamInsightOrganizers>
+      | KeyPath<TeamInsightAttendee>
+      | KeyPath<TeamInsightOrganizer>
       | KeyPath<TeamInsightCollaboration>
       | KeyPath<TeamInsightRecurringMeetings>,
     direction: SortDirection,
@@ -67,6 +71,7 @@ export const TeamInsights = ({
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
   const { hasPermission } = usePermissions();
+  const { profile } = useProfile();
   const isCostActive =
     (costSettingsData?.cost_is_active ?? false) &&
     hasPermission(PERMISSIONS.FINANCE_VIEW);
@@ -81,17 +86,22 @@ export const TeamInsights = ({
       return customNoData.render;
     }
 
+    console.log(data, 'dara');
+
     switch (insightType) {
       case 'attendees':
         return (
-          <DataTable<TeamInsightAttendees>
-            data={data as TeamInsightAttendees[]}
-            columns={columns as Column<TeamInsightAttendees>[]}
+          <DataTable<TeamInsightAttendee>
+            data={formatYouTeamInsightMembers(
+              profile?.id,
+              data as TeamInsightAttendee[],
+            )}
+            columns={columns as Column<TeamInsightAttendee>[]}
             isLoading={isLoading}
             border={false}
             className={styles.dataTable}
             defaultSortConfig={{
-              key: sortConfig.key as KeyPath<TeamInsightAttendees>,
+              key: sortConfig.key as KeyPath<TeamInsightAttendee>,
               direction: sortConfig.direction,
             }}
             useLocalSort={false}
@@ -100,14 +110,17 @@ export const TeamInsights = ({
         );
       case 'organizers':
         return (
-          <DataTable<TeamInsightOrganizers>
-            data={data as TeamInsightOrganizers[]}
-            columns={columns as Column<TeamInsightOrganizers>[]}
+          <DataTable<TeamInsightOrganizer>
+            data={formatYouTeamInsightMembers(
+              profile?.id,
+              data as TeamInsightOrganizer[],
+            )}
+            columns={columns as Column<TeamInsightOrganizer>[]}
             isLoading={isLoading}
             border={false}
             className={styles.dataTable}
             defaultSortConfig={{
-              key: sortConfig.key as KeyPath<TeamInsightOrganizers>,
+              key: sortConfig.key as KeyPath<TeamInsightOrganizer>,
               direction: sortConfig.direction,
             }}
             useLocalSort={false}
@@ -117,7 +130,10 @@ export const TeamInsights = ({
       case 'teams_collab':
         return (
           <DataTable<TeamInsightCollaboration>
-            data={data as TeamInsightCollaboration[]}
+            data={formatYouTeamInsightCollaboration(
+              profile?.id,
+              data as TeamInsightCollaboration[],
+            )}
             columns={columns as Column<TeamInsightCollaboration>[]}
             isLoading={isLoading}
             border={false}

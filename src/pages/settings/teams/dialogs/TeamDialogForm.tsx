@@ -3,6 +3,8 @@ import { Member } from 'globals/types/Member';
 import React, { useState } from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import MemberPicker, { MemberOption } from './MemberPicker/MemberPicker';
+import { useProfile } from 'globals/hooks';
+import { formatYouMembers, formatYouTitle } from 'globals/utils/formatYouTitle';
 
 export type TeamDialogFormValues = {
   name: string;
@@ -25,8 +27,12 @@ export function TeamDialogForm({
   const teamMembers = watch('team_members');
   const [isManagerSelectActive, setIsManagerSelectActive] = useState(false);
 
-  const managerOptions: MemberOption[] = allMembers.map((member) => ({
-    label: member.email,
+  const { profile } = useProfile();
+
+  const formattedAllMembers = formatYouMembers(profile?.id, allMembers);
+
+  const managerOptions: MemberOption[] = formattedAllMembers.map((member) => ({
+    label: member.email + formatYouTitle(profile?.id, member.id),
     value: member.id,
     isManager: true,
     name: member.name,
@@ -133,7 +139,7 @@ export function TeamDialogForm({
         />
       </form>
       <MemberPicker
-        allMembers={allMembers}
+        allMembers={formattedAllMembers}
         selectedMembers={teamMembers}
         onChange={(newMembers) => {
           const currentManager = getValues('team_manager');

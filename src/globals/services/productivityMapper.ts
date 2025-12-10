@@ -5,6 +5,7 @@ import {
   DeepWorkKPIs,
   TeamProductivityParams,
 } from './teamChartServiceTypes';
+import { formatYouTitle } from '../utils/formatYouTitle';
 
 export type ProductivityApiResponse = {
   productivity: Array<{
@@ -94,9 +95,14 @@ export const mapProductivityResponse = (
 };
 
 export const getDisplayName = (
+  currentProfileId: number | string | undefined,
   item: OrganizationMemberProductivity | OrganizationTeamProductivity,
 ): string => {
-  return 'member_profile' in item ? item.member_profile.name : item.name;
+  const name = 'member_profile' in item ? item.member_profile.name : item.name;
+  if ('member_profile' in item) {
+    return name + formatYouTitle(currentProfileId, item.member_profile.id);
+  }
+  return name;
 };
 
 export const isMemberData = (

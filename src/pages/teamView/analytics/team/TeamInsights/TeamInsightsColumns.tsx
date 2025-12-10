@@ -3,8 +3,8 @@ import { UserChip } from 'components/features';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import {
-  TeamInsightAttendees,
-  TeamInsightOrganizers,
+  TeamInsightAttendee,
+  TeamInsightOrganizer,
   TeamInsightCollaboration,
   TeamInsightRecurringMeetings,
 } from 'globals/services/teamChartServiceTypes';
@@ -15,8 +15,8 @@ import { formatTime } from 'globals/utils/formatTime';
 const getAttendeeColumns = (
   isCostActive: boolean,
   currency: string,
-): Column<TeamInsightAttendees>[] => {
-  const baseColumns: Column<TeamInsightAttendees>[] = [
+): Column<TeamInsightAttendee>[] => {
+  const baseColumns: Column<TeamInsightAttendee>[] = [
     {
       key: 'member_profile.email',
       header: 'Name',
@@ -59,7 +59,7 @@ const getAttendeeColumns = (
   return baseColumns;
 };
 
-const getOrganizerColumns = (): Column<TeamInsightOrganizers>[] => [
+const getOrganizerColumns = (): Column<TeamInsightOrganizer>[] => [
   {
     key: 'member_profile.email',
     header: 'Name',
@@ -193,8 +193,8 @@ type ColumnGetter<T> = (
 ) => Column<T>[];
 
 export const columnsMap: {
-  attendees: ColumnGetter<TeamInsightAttendees>;
-  organizers: ColumnGetter<TeamInsightOrganizers>;
+  attendees: ColumnGetter<TeamInsightAttendee>;
+  organizers: ColumnGetter<TeamInsightOrganizer>;
   teams_collab: ColumnGetter<TeamInsightCollaboration>;
   recurring_meetings: ColumnGetter<TeamInsightRecurringMeetings>;
 } = {

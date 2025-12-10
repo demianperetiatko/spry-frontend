@@ -20,6 +20,7 @@ import {
   ChartTooltip,
   ChartTooltipPayload,
 } from '../../charts/ChartTooltip/ChartTooltip';
+import { useProfile } from 'globals/hooks';
 
 const chartColors = {
   meetings_time: '#264753',
@@ -42,8 +43,10 @@ const ProductivityDistributionComponent = ({
   distribution,
   customContent,
 }: ProductivityDistributionProps) => {
+  const { profile } = useProfile();
+
   const data = distribution?.map((item) => {
-    const name = getDisplayName(item);
+    const name = getDisplayName(profile?.id, item);
 
     const totalMeetingHours =
       item.meetings_time.hours +

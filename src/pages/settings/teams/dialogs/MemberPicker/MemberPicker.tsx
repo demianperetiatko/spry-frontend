@@ -5,6 +5,8 @@ import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import classNames from 'classnames';
+import { formatYouTitle } from 'globals/utils/formatYouTitle';
+import { useProfile } from 'globals/hooks';
 
 export type MemberOption = {
   label: string;
@@ -72,9 +74,10 @@ export default function MemberPicker({
 }: MemberPickerProps) {
   const [isSelectActive, setIsSelectActive] = useState(false);
   const [menuIsOpen, setMenuIsOpen] = useState(false);
+  const { profile } = useProfile();
 
   const memberOptions: MemberOption[] = allMembers.map((member) => ({
-    label: member.email,
+    label: member.email + formatYouTitle(profile?.id, member.id),
     value: member.id,
     avatar: member.photo_url,
     name: member.name,

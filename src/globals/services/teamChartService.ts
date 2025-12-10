@@ -7,8 +7,8 @@ import {
   TeamKPI,
   TeamTimeAndCost,
   TeamInsightCollaboration,
-  TeamInsightAttendees,
-  TeamInsightOrganizers,
+  TeamInsightAttendee,
+  TeamInsightOrganizer,
   TeamInsightRecurringMeetings,
   TeamAnalyticsInsightsParams,
   TeamParticipantDistribution,
@@ -67,8 +67,8 @@ export const teamChartService = {
   getTeamMemberActivity: async (
     params: TeamAnalyticsInsightsParams,
   ): Promise<
-    | TeamInsightAttendees[]
-    | TeamInsightOrganizers[]
+    | TeamInsightAttendee[]
+    | TeamInsightOrganizer[]
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[]
   > => {

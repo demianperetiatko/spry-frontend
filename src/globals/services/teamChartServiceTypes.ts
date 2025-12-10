@@ -17,8 +17,8 @@ export type TeamAnalyticsTimeAndCostParams = TeamAnalyticsParams & {
 export type TeamAnalyticsInsightsParams = TeamAnalyticsParams & {
   type?: TeamInsightType;
   sort_by?:
-    | KeyPath<TeamInsightAttendees>
-    | KeyPath<TeamInsightOrganizers>
+    | KeyPath<TeamInsightAttendee>
+    | KeyPath<TeamInsightOrganizer>
     | KeyPath<TeamInsightCollaboration>
     | KeyPath<TeamInsightRecurringMeetings>;
   sort_order?: 'asc' | 'desc';
@@ -65,24 +65,26 @@ export interface TeamMeetingsByParticipants {
 }
 
 type TeamMember = {
+  id: string;
   name: string;
   email: string;
   photo_url: string | null;
 };
 
-export type TeamInsightAttendees = {
+export interface TeamInsightMember {
   id: number;
   member_profile: TeamMember;
+}
+
+export interface TeamInsightAttendee extends TeamInsightMember {
   time: number;
   cost?: number;
   ratio: number;
-};
+}
 
-export type TeamInsightOrganizers = {
-  id: number;
-  member_profile: TeamMember;
+export interface TeamInsightOrganizer extends TeamInsightMember {
   count?: number;
-};
+}
 
 export type TeamInsightCollaboration = {
   id: number;
@@ -113,8 +115,8 @@ export type TeamAnalyticsData = {
   meetingsTimeRatio: TeamTimeRatio[];
   meetingsByParticipants: TeamParticipantDistribution[];
   memberActivity: {
-    attendees: TeamInsightAttendees[];
-    organizers: TeamInsightOrganizers[];
+    attendees: TeamInsightAttendee[];
+    organizers: TeamInsightOrganizer[];
     teams_collab: TeamInsightCollaboration[];
     recurring_meetings: TeamInsightRecurringMeetings[];
   };
