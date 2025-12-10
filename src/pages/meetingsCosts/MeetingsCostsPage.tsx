@@ -247,7 +247,7 @@ const MeetingsCostsPage = () => {
   ): number => {
     if (fromPeriod === toPeriod) return amount;
     const rate = periodConversionRates[fromPeriod][toPeriod];
-    return Math.round(amount * rate * 100) / 100;
+    return Math.round(amount * rate);
   };
 
   const handlePeriodChange = useCallback(
