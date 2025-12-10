@@ -1,5 +1,5 @@
 import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useState, useRef } from 'react';
 import { useBlocker, Location, NavigationType } from 'react-router-dom';
 
 type NavigationPromptProps = {
@@ -49,29 +49,34 @@ function useNavigationPrompt({
       cancelButtonText,
     });
 
-  const handleConfirm = useCallback(async () => {
-    const confirmed = await confirmNavigation();
-    if (confirmed) {
-      try {
-        await onConfirm();
-        blocker.proceed?.();
-      } catch (error) {
-        blocker.reset?.();
-      } finally {
-        setBlockedNavigation(null);
-      }
-    } else {
-      onDismiss();
-      setBlockedNavigation(null);
-      blocker.proceed?.();
-    }
-  }, [confirmNavigation, blocker, onConfirm, onDismiss]);
+  const dialogInvokedRef = useRef(false);
 
   useEffect(() => {
-    if (blockedNavigation) {
-      handleConfirm();
+    if (blockedNavigation && !dialogInvokedRef.current) {
+      dialogInvokedRef.current = true;
+
+      confirmNavigation().then((confirmed) => {
+        dialogInvokedRef.current = false;
+
+        if (confirmed) {
+          Promise.resolve(onConfirm())
+            .then(() => {
+              blocker.proceed?.();
+            })
+            .catch(() => {
+              blocker.reset?.();
+            })
+            .finally(() => {
+              setBlockedNavigation(null);
+            });
+        } else {
+          onDismiss();
+          blocker.proceed?.();
+          setBlockedNavigation(null);
+        }
+      });
     }
-  }, [blockedNavigation, handleConfirm]);
+  }, [blockedNavigation, confirmNavigation, blocker, onConfirm, onDismiss]);
 
   useEffect(() => {
     if (blocker.state === 'blocked' && !shouldBlock) {
