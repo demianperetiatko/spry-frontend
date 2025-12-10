@@ -5,6 +5,8 @@ import { authService } from 'globals/services/authService';
 
 export const PROFILE_QUERY_KEY = ['profile'];
 
+type CancellableError = Error & { cancelled?: boolean };
+
 export default function useProfile() {
   const queryClient = useQueryClient();
 
@@ -14,27 +16,28 @@ export default function useProfile() {
     enabled: !queryClient.getQueryData(PROFILE_QUERY_KEY),
   });
 
-  if (profile.error) {
-    toast.error(profile.error.message);
-  }
-
   const { mutateAsync: updateProfile } = useMutation({
     mutationFn: profileService.updateProfile,
     onSuccess: () => {
       profile.refetch();
     },
-    onError: (error: Error) => {
-      toast.error(error.message);
+    onError: (error: CancellableError) => {
+      if (!error.cancelled) {
+        toast.error(error.message);
+      }
     },
   });
 
   const { mutateAsync: logout } = useMutation({
     mutationFn: authService.logout,
     onSuccess: () => {
+      queryClient.cancelQueries();
       queryClient.setQueryData(PROFILE_QUERY_KEY, null);
     },
-    onError: (error: Error) => {
-      toast.error(error.message);
+    onError: (error: CancellableError) => {
+      if (!error.cancelled) {
+        toast.error(error.message);
+      }
     },
   });
 
@@ -43,8 +46,10 @@ export default function useProfile() {
     onSuccess: () => {
       queryClient.setQueryData(PROFILE_QUERY_KEY, null);
     },
-    onError: (error: Error) => {
-      toast.error(error.message);
+    onError: (error: CancellableError) => {
+      if (!error.cancelled) {
+        toast.error(error.message);
+      }
     },
   });
 

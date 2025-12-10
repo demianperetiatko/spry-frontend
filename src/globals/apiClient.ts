@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 
 const getBaseUrl = () => {
   if (import.meta.env.VITE_APP_ENV === 'production') {
@@ -28,15 +28,31 @@ export type DetailedErrors = {
   errors: Record<string, string>;
 };
 
-apiClient.interceptors.response.use(null, (error) => {
-  // Do we need this?
-  if (error.status === 422) {
+apiClient.interceptors.response.use(null, (error: AxiosError) => {
+  const status = error.response?.status;
+
+  if (status === 401) {
+    const publicPaths = ['/login', '/signup'];
+    const isPublicPath = publicPaths.some((path) =>
+      window.location.pathname.startsWith(path),
+    );
+
+    if (!isPublicPath) {
+      window.location.href = '/login';
+    }
+    return Promise.reject({ ...error, cancelled: true });
+  }
+
+  if (status === 422) {
     const errData = error.response?.data as CustomErrorType;
-    const errors = errData.detail.reduce((acc, curr) => {
-      const key = curr.loc.slice(1).join('.');
-      acc[key] = curr.msg;
-      return acc;
-    }, {});
+    const errors = errData.detail.reduce<Record<string, string>>(
+      (acc, curr) => {
+        const key = curr.loc.slice(1).join('.');
+        acc[key] = curr.msg;
+        return acc;
+      },
+      {},
+    );
 
     return Promise.reject({ status: error.status, errors });
   }
