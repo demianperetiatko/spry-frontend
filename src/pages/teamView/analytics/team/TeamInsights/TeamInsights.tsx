@@ -86,8 +86,6 @@ export const TeamInsights = ({
       return customNoData.render;
     }
 
-    console.log(data, 'dara');
-
     switch (insightType) {
       case 'attendees':
         return (

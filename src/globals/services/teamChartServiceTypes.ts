@@ -83,7 +83,11 @@ export interface TeamInsightAttendee extends TeamInsightMember {
 }
 
 export interface TeamInsightOrganizer extends TeamInsightMember {
+  avg_attendees?: number;
   count?: number;
+  meetings_time?: number;
+  meetings_wo_agenda_percent?: number;
+  recurring_meetings_percent?: number;
 }
 
 export type TeamInsightCollaboration = {

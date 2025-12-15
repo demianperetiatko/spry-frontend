@@ -79,6 +79,33 @@ const getOrganizerColumns = (): Column<TeamInsightOrganizer>[] => [
     align: 'right',
     sortable: true,
   },
+  {
+    key: 'meetings_time',
+    header: 'Meetings time',
+    align: 'right',
+    sortable: true,
+    render: (time) => formatTime(Number(time)),
+  },
+  {
+    key: 'recurring_meetings_percent',
+    header: 'Recurring meetings',
+    align: 'right',
+    sortable: true,
+    render: (ratio) => `${ratio}%`,
+  },
+  {
+    key: 'avg_attendees',
+    header: 'People on calls (Avg.)',
+    align: 'right',
+    sortable: true,
+  },
+  {
+    key: 'meetings_wo_agenda_percent',
+    header: 'Meetings w/o agenda',
+    align: 'right',
+    sortable: true,
+    render: (ratio) => `${ratio}%`,
+  },
 ];
 
 const getCollaborationColumns = (
