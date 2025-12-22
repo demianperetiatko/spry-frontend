@@ -20,7 +20,6 @@ import { PersonalProductivityItem } from 'globals/services/personalChartServiceT
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
-import { formatHours } from 'globals/utils/formatHours';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 
 const chartColors = {
@@ -144,9 +143,6 @@ const ProductivityOverallComponent = ({
           <div
             className={styles.legendValue}
           >{`${formatPercentage(legendItem.value?.percent) ?? 0}`}</div>
-          <div
-            className={styles.legendValue}
-          >{`${formatHours(legendItem.value?.hours)}`}</div>
           <TrendValue
             change={legendItem.change}
             isPositive={legendItem.positive}
