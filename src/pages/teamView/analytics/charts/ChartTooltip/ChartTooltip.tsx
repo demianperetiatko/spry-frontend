@@ -49,19 +49,12 @@ export const ChartTooltip = ({
       <div className={styles.customTooltip}>
         {header && <div className={styles.tooltipHeader}>{header}</div>}
         <div className={styles.tooltipItems}>
-          {total && (
+          {total && !showHoursColumn && (
             <div key="total" className={styles.tooltipItem}>
               <div className={styles.tooltipItemLegend}>
                 <span>Total</span>
               </div>
-              {showHoursColumn ? (
-                <>
-                  <div className={styles.tooltipItemValue}>100%</div>
-                  <div className={styles.tooltipItemValue}>{total}</div>
-                </>
-              ) : (
-                <div className={styles.tooltipItemValue}>{total}</div>
-              )}
+              <div className={styles.tooltipItemValue}>{total}</div>
             </div>
           )}
           {payload.map((entry, index) => (
