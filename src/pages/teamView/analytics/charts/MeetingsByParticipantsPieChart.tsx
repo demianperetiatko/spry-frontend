@@ -19,8 +19,8 @@ import {
   ChartTooltipPayload,
 } from 'pages/teamView/analytics/charts/ChartTooltip/ChartTooltip';
 import styles from './ParticipantsDistributionPieChart.module.scss';
-import { toDecimal } from 'globals/utils/number';
 import { Meeting } from 'globals/types/Meeting';
+import { formatPercentage } from 'globals/utils/formatPercentage';
 
 const dataColors = ['#264753', '#299d90', '#e9c469'] as const;
 const noMeetingsColor = '#e3e3e5';
@@ -80,7 +80,7 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
           value: [item?.payload?.value?.percent, item?.payload?.value?.hours],
           dataKey: item.dataKey,
           formatter: (value: number) =>
-            isNoMeetings ? '' : `${toDecimal(value)}%`,
+            isNoMeetings ? '' : `${formatPercentage(value)}`,
           color: chartColors[index],
           name: chartData[index]?.title,
         };

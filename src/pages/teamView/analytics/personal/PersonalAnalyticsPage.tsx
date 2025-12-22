@@ -46,6 +46,7 @@ import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
+import { formatPercentage } from 'globals/utils/formatPercentage';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -366,7 +367,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                     shouldShow: () => true,
                   },
                 ]}
-                rightAxisFormatter={(value: number) => `${toDecimal(value)}%`}
+                rightAxisFormatter={(value: number) =>
+                  `${formatPercentage(value)}`
+                }
                 leftAxisFormatter={(value: number) => `${toDecimal(value)}h`}
                 chartPeriod={timeAndCostChartPeriod}
                 setChartPeriod={setTimeAndCostChartPeriod}

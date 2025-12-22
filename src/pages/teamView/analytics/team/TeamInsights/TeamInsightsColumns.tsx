@@ -42,7 +42,7 @@ const getAttendeeColumns = (
       header: 'Meetings time ratio',
       align: 'right',
       sortable: true,
-      render: (ratio) => `${ratio}%`,
+      render: (ratio: number | undefined) => `${formatPercentage(ratio)}`,
     },
   ];
 
@@ -91,7 +91,7 @@ const getOrganizerColumns = (): Column<TeamInsightOrganizer>[] => [
     header: 'Recurring meetings',
     align: 'right',
     sortable: true,
-    render: (ratio) => `${ratio}%`,
+    render: (ratio: number | undefined) => `${formatPercentage(ratio)}`,
   },
   {
     key: 'avg_attendees',
@@ -104,7 +104,7 @@ const getOrganizerColumns = (): Column<TeamInsightOrganizer>[] => [
     header: 'Meetings w/o agenda',
     align: 'right',
     sortable: true,
-    render: (ratio) => `${ratio}%`,
+    render: (ratio: number | undefined) => `${formatPercentage(ratio)}`,
   },
 ];
 

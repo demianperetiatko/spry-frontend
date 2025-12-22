@@ -17,10 +17,11 @@ import {
 } from '../../charts/ChartTooltip/ChartTooltip';
 import { OrganizationProductivityItem } from 'globals/services/teamChartServiceTypes';
 import { PersonalProductivityItem } from 'globals/services/personalChartServiceTypes';
-import { toDecimal } from 'globals/utils/number';
 import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
+import { formatHours } from 'globals/utils/formatHours';
+import { formatPercentage } from 'globals/utils/formatPercentage';
 
 const chartColors = {
   meetings_time: '#264753',
@@ -107,12 +108,12 @@ const ProductivityOverallComponent = ({
         const isNoMeetings = productivityItem.key === 'no-meetings';
         return {
           value: [
-            productivityItem?.value?.percent ?? 0,
+            Math.round(productivityItem?.value?.percent ?? 0),
             productivityItem?.value?.hours ?? 0,
           ],
           name: productivityItem.title,
           formatter: (value: number) =>
-            isNoMeetings ? '' : `${toDecimal(value)}%`,
+            isNoMeetings ? '' : `${formatPercentage(value)}`,
           color: isNoMeetings
             ? noMeetingsColor
             : chartColors[productivityItem.key],
@@ -142,7 +143,10 @@ const ProductivityOverallComponent = ({
         <div className={styles.legendData}>
           <div
             className={styles.legendValue}
-          >{`${legendItem.value?.percent ?? 0}%`}</div>
+          >{`${formatPercentage(legendItem.value?.percent) ?? 0}`}</div>
+          <div
+            className={styles.legendValue}
+          >{`${formatHours(legendItem.value?.hours)}`}</div>
           <TrendValue
             change={legendItem.change}
             isPositive={legendItem.positive}
