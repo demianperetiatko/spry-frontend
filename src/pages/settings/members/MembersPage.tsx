@@ -255,13 +255,17 @@ export default function MembersPage() {
       key: 'email',
       header: `Members (${membersListData?.count})`,
       align: 'left',
-      render: (_, user: Member) => (
-        <UserChip
-          userName={user.name + (profile?.id === user.id ? ' (You)' : '')}
-          userPic={user.photo_url}
-          email={user.email}
-        />
-      ),
+      render: (_, user: Member) => {
+        return (
+          <UserChip
+            userName={
+              (user.name ?? '') + (profile?.id === user.id ? ' (You)' : '')
+            }
+            userPic={user.photo_url}
+            email={user.email}
+          />
+        );
+      },
     },
     {
       key: 'roles',
