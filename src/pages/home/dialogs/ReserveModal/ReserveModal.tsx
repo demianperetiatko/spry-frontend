@@ -16,6 +16,8 @@ import Pill from 'components/Pill/Pill';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { formatTime } from 'globals/utils/formatTime';
 import styles from './ReserveModal.module.scss';
+import { logEvent } from 'globals/utils/amplitude';
+import getWeekStatus from 'globals/utils/getWeekStatus';
 
 export type ReserveModalValues = {
   selectedSlots: string[];
@@ -185,13 +187,33 @@ export const ReserveModal = ({
 export const useReserveModal = () => {
   return usePromiseModal<ReserveModalValues, { timeSlots: TimeSlot[] }>(
     ({ show, onDismiss, onSubmit, timeSlots }) => {
+      const onCloseHandler = () => {
+        logEvent('Time Blocking - Action', {
+          Result: 'Cancelled',
+          'Number of Slots': '',
+          'Week Type': '',
+        });
+
+        onDismiss();
+      };
+      const onSubmitHandler = (values: ReserveModalValues) => {
+        const weekType = [
+          ...new Set(values?.selectedSlots?.map(getWeekStatus) ?? []),
+        ].join(', ');
+
+        logEvent('Time Blocking - Action', {
+          Result: 'Time Blocked',
+          'Number of Slots': values.selectedSlots.length,
+          'Week Type': weekType,
+        });
+
+        onSubmit(values);
+      };
       return (
         <ReserveModal
           isOpen={show}
-          onClose={onDismiss}
-          onSubmit={(values) => {
-            onSubmit(values);
-          }}
+          onClose={onCloseHandler}
+          onSubmit={onSubmitHandler}
           timeSlots={timeSlots}
         />
       );

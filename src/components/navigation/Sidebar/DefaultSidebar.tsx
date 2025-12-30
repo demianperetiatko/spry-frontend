@@ -60,6 +60,7 @@ const DefaultSidebar = (): JSX.Element => {
               linkTo={item.path}
               label={item.label}
               expanded={isExpanded}
+              amplitudeEvent={item?.amplitudeEvent}
             />
           </Fragment>
         ))}

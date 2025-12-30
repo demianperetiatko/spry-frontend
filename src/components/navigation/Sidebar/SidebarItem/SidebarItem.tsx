@@ -3,12 +3,15 @@ import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styles from './SidebarItem.module.scss';
+import { logEvent } from 'globals/utils/amplitude';
+import { AmplitudeEvent } from '../types';
 
 type SidebarItemProps = {
   icon?: string;
   label?: string;
   expanded: boolean;
   linkTo?: string;
+  amplitudeEvent?: AmplitudeEvent;
 };
 
 const SidebarItem = ({
@@ -16,6 +19,7 @@ const SidebarItem = ({
   label,
   expanded,
   linkTo,
+  amplitudeEvent,
 }: SidebarItemProps): JSX.Element => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,6 +34,13 @@ const SidebarItem = ({
     return null;
   };
 
+  const onClickHandler = () => {
+    if (amplitudeEvent) {
+      logEvent(amplitudeEvent.eventName, amplitudeEvent?.eventProperties);
+    }
+
+    linkTo && navigate(linkTo);
+  };
   return (
     <div
       className={classNames(
@@ -39,7 +50,7 @@ const SidebarItem = ({
         },
         't-subheader1',
       )}
-      onClick={() => linkTo && navigate(linkTo)}
+      onClick={onClickHandler}
     >
       {renderIcon()}
       {expanded && <span className={styles.itemLabel}>{label}</span>}

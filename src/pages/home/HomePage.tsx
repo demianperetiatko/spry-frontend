@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import {
   addWeeks,
@@ -23,6 +23,7 @@ import { toInt } from 'globals/utils/number';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
 import { formatTime } from 'globals/utils/formatTime';
+import { logEvent } from 'globals/utils/amplitude';
 
 const periods = [
   {
@@ -50,6 +51,13 @@ const HomePage = () => {
     refreshAllHomeCharts,
   } = useHome();
 
+  useEffect(() => {
+    logEvent('Analytics - Opened', {
+      Source: 'Product Launch',
+      Type: 'Home',
+    });
+  }, []);
+
   const { modal: reserveModal, invoke: showReserveModal } = useReserveModal();
   const { modal: agendaModal, invoke: showAgendaModal } = useAgendaModal();
 
@@ -67,6 +75,8 @@ const HomePage = () => {
   };
 
   const handleReserveSlots = async () => {
+    logEvent('Time Blocking - Opened');
+
     if (!timeSlotsQuery.data) return;
 
     const result = await showReserveModal({ timeSlots: timeSlotsQuery.data });
@@ -87,6 +97,8 @@ const HomePage = () => {
   };
 
   const handleAddAgenda = async (meeting: Meeting) => {
+    logEvent('Agenda Readiness - Add Agenda Opened');
+
     const result = await showAgendaModal({
       meetingName: meeting.name,
       meetingDate: meeting.date,
@@ -110,6 +122,19 @@ const HomePage = () => {
     }
   };
 
+  const handleRequestAgenda = (meetingId: number) => {
+    logEvent('Agenda Readiness - Request Agenda Clicked');
+
+    requestAgendaQuery.mutateAsync(meetingId, {
+      onSuccess: () => {
+        toast.success('Agenda requested');
+      },
+      onError: () => {
+        toast.error('Failed to request agenda');
+      },
+    });
+  };
+
   const renderAgendaStatus = (meeting: Meeting) => {
     if (!meeting.invitation_sent) {
       if (meeting.is_organizer) {
@@ -127,16 +152,7 @@ const HomePage = () => {
           <Button
             variant="secondary"
             className={styles.requestAgenda}
-            onClick={() => {
-              requestAgendaQuery.mutateAsync(meeting.id, {
-                onSuccess: () => {
-                  toast.success('Agenda requested');
-                },
-                onError: () => {
-                  toast.error('Failed to request agenda');
-                },
-              });
-            }}
+            onClick={() => handleRequestAgenda(meeting.id)}
           >
             Request agenda
           </Button>
@@ -219,6 +235,15 @@ const HomePage = () => {
     return nextWeekSlots;
   }, [timeSlotsQuery.data]);
 
+  const onMoreClickHandler = () => {
+    logEvent('Analytics - Opened', {
+      Source: 'Home Page',
+      Type: 'Members',
+    });
+
+    navigate('/personal-analytics');
+  };
+
   return (
     <>
       <PageHeader
@@ -250,7 +275,7 @@ const HomePage = () => {
               <Button
                 variant="tertiary"
                 size="small"
-                onClick={() => navigate('/personal-analytics')}
+                onClick={onMoreClickHandler}
                 className={styles.moreButton}
               >
                 More

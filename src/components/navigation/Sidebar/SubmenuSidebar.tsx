@@ -49,6 +49,7 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
                 linkTo={`${selectedItem.path}/${item.path}`}
                 label={item.label}
                 expanded={true}
+                amplitudeEvent={item?.amplitudeEvent}
               />
             </CheckAccess>
           </Fragment>

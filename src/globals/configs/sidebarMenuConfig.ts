@@ -6,6 +6,10 @@ const sidebarMenuConfig: SideBarMenu = [
     icon: 'RiHome2Line',
     label: 'Home',
     path: 'home',
+    amplitudeEvent: {
+      eventName: 'Analytics - Opened',
+      eventProperties: { Source: 'Sidebar', Type: 'Home' },
+    },
   },
   {
     icon: 'RiGitForkLine',
@@ -13,6 +17,10 @@ const sidebarMenuConfig: SideBarMenu = [
     path: 'team-view',
     separate: true,
     separatorLabel: 'Meetings Analytics',
+    amplitudeEvent: {
+      eventName: 'Analytics - Opened',
+      eventProperties: { Source: 'Sidebar', Type: 'Organization' },
+    },
   },
   // {
   //   icon: 'RiGroup3Line',
@@ -25,20 +33,51 @@ const sidebarMenuConfig: SideBarMenu = [
     icon: 'RiAccountCircleLine',
     label: 'Member',
     path: 'personal-analytics',
+    amplitudeEvent: {
+      eventName: 'Analytics - Opened',
+      eventProperties: { Source: 'Sidebar', Type: 'Members' },
+    },
   },
   {
     icon: 'RiSettingsLine',
     label: 'Settings',
     path: 'settings',
+    amplitudeEvent: {
+      eventName: 'Settings Members - Screen Opened',
+      eventProperties: { Source: 'Settings Launch' },
+    },
     subMenu: [
-      { label: 'Members', path: 'members' },
-      { label: 'Teams', path: 'teams' },
+      {
+        label: 'Members',
+        path: 'members',
+        amplitudeEvent: {
+          eventName: 'Settings Members - Screen Opened',
+          eventProperties: { Source: 'Intentional' },
+        },
+      },
+      {
+        label: 'Teams',
+        path: 'teams',
+        amplitudeEvent: {
+          eventName: 'Settings Team - Screen Opened',
+        },
+      },
       {
         label: 'Meetings costs',
         path: 'meetings-costs',
         allowedProfileTypes: [PROFILE_TYPES.admin],
+        amplitudeEvent: {
+          eventName: 'Settings Meetings Costs - Screen Opened',
+        },
       },
-      { label: 'Profile', path: 'profile', separate: true },
+      {
+        label: 'Profile',
+        path: 'profile',
+        separate: true,
+        amplitudeEvent: {
+          eventName: 'Settings Profile - Screen Opened',
+        },
+      },
     ],
   },
 ];
