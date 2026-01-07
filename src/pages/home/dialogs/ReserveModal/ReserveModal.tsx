@@ -1,16 +1,16 @@
-import React, { useState, useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Dialog } from 'components';
 import Checkbox from 'components/forms/Checkbox/Checkbox';
 import Button from 'components/forms/Button/Button/Button';
 import { TimeSlot } from 'globals/services/homeService';
 import {
+  addWeeks,
+  endOfWeek,
+  format,
+  isWithinInterval,
+  parse,
   parseISO,
   startOfWeek,
-  endOfWeek,
-  isWithinInterval,
-  addWeeks,
-  format,
-  parse,
 } from 'date-fns';
 import Pill from 'components/Pill/Pill';
 import { usePromiseModal } from '@prezly/react-promise-modal';
@@ -18,6 +18,7 @@ import { formatTime } from 'globals/utils/formatTime';
 import styles from './ReserveModal.module.scss';
 import { logEvent } from 'globals/utils/amplitude';
 import getWeekStatus from 'globals/utils/getWeekStatus';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
 export type ReserveModalValues = {
   selectedSlots: string[];
@@ -188,7 +189,7 @@ export const useReserveModal = () => {
   return usePromiseModal<ReserveModalValues, { timeSlots: TimeSlot[] }>(
     ({ show, onDismiss, onSubmit, timeSlots }) => {
       const onCloseHandler = () => {
-        logEvent('Time Blocking - Action', {
+        logEvent(AMPLITUDE_EVENT_NAMES.TIME_BLOCKING_ACTION, {
           Result: 'Cancelled',
           'Number of Slots': '',
           'Week Type': '',
@@ -201,7 +202,7 @@ export const useReserveModal = () => {
           ...new Set(values?.selectedSlots?.map(getWeekStatus) ?? []),
         ].join(', ');
 
-        logEvent('Time Blocking - Action', {
+        logEvent(AMPLITUDE_EVENT_NAMES.TIME_BLOCKING_ACTION, {
           Result: 'Time Blocked',
           'Number of Slots': values.selectedSlots.length,
           'Week Type': weekType,

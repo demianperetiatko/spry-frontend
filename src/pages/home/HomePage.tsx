@@ -23,7 +23,11 @@ import { toInt } from 'globals/utils/number';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
 import { formatTime } from 'globals/utils/formatTime';
-import { logEvent } from 'globals/utils/amplitude';
+import { logEvent, logEventObject } from 'globals/utils/amplitude';
+import {
+  AMPLITUDE_EVENT_NAMES,
+  AMPLITUDE_EVENTS,
+} from 'globals/constants/amplitudeEvents';
 
 const periods = [
   {
@@ -52,10 +56,7 @@ const HomePage = () => {
   } = useHome();
 
   useEffect(() => {
-    logEvent('Analytics - Opened', {
-      Source: 'Product Launch',
-      Type: 'Home',
-    });
+    logEventObject(AMPLITUDE_EVENTS.ANALYTICS_OPENED_PRODUCT_LAUNCH_HOME);
   }, []);
 
   const { modal: reserveModal, invoke: showReserveModal } = useReserveModal();
@@ -75,7 +76,7 @@ const HomePage = () => {
   };
 
   const handleReserveSlots = async () => {
-    logEvent('Time Blocking - Opened');
+    logEventObject(AMPLITUDE_EVENTS.TIME_BLOCKING_OPENED);
 
     if (!timeSlotsQuery.data) return;
 
@@ -97,7 +98,7 @@ const HomePage = () => {
   };
 
   const handleAddAgenda = async (meeting: Meeting) => {
-    logEvent('Agenda Readiness - Add Agenda Opened');
+    logEvent(AMPLITUDE_EVENT_NAMES.AGENDA_READINESS_ADD_AGENDA_OPENED);
 
     const result = await showAgendaModal({
       meetingName: meeting.name,
@@ -123,7 +124,7 @@ const HomePage = () => {
   };
 
   const handleRequestAgenda = (meetingId: number) => {
-    logEvent('Agenda Readiness - Request Agenda Clicked');
+    logEvent(AMPLITUDE_EVENT_NAMES.AGENDA_READINESS_REQUEST_AGENDA_CLICKED);
 
     requestAgendaQuery.mutateAsync(meetingId, {
       onSuccess: () => {
@@ -236,10 +237,7 @@ const HomePage = () => {
   }, [timeSlotsQuery.data]);
 
   const onMoreClickHandler = () => {
-    logEvent('Analytics - Opened', {
-      Source: 'Home Page',
-      Type: 'Members',
-    });
+    logEventObject(AMPLITUDE_EVENTS.ANALYTICS_OPENED_HOMEPAGE_MEMBERS);
 
     navigate('/personal-analytics');
   };

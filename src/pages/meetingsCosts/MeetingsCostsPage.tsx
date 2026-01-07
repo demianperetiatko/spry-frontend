@@ -23,6 +23,14 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 
 import styles from './MeetingsCostsPage.module.scss';
 import { getCurrencySign } from 'globals/utils/getCurrencySign';
+import { logEvent, logEventObject } from 'globals/utils/amplitude';
+import {
+  AMPLITUDE_EVENT_NAMES,
+  AMPLITUDE_EVENTS,
+} from 'globals/constants/amplitudeEvents';
+import { getWageType } from 'globals/utils/getWageType';
+import { getCostPeriod } from 'globals/utils/getCostPeriod';
+import { getCurrencyName } from 'globals/utils/getCurrencyName';
 
 const defaultValues: CostSettings = {
   cost_is_active: false,
@@ -167,6 +175,14 @@ const MeetingsCostsPage = () => {
 
       try {
         await mutateSettings(data);
+
+        logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_MEETINGS_COSTS_EDITED, {
+          Action: costSettingsData?.cost_is_active ? 'Edited' : 'Activated',
+          Currency: getCurrencyName(data?.currency),
+          'Cost Period': getCostPeriod(data?.cost_period),
+          'Wage Type': getWageType(data?.cost_type),
+        });
+
         toast.success('Meetings costs updated');
       } catch (error) {
         handleValidationError(error);
@@ -176,6 +192,7 @@ const MeetingsCostsPage = () => {
     [
       costSettingsData?.cost_type,
       costSettingsData?.average_cost,
+      costSettingsData?.cost_is_active,
       members,
       confirmSubmit,
       handleCancel,
@@ -220,6 +237,11 @@ const MeetingsCostsPage = () => {
         } else {
           try {
             await mutateSettings({ cost_is_active: newValue });
+
+            logEventObject(
+              AMPLITUDE_EVENTS.SETTINGS_MEETINGS_COSTS_EDITED_DEACTIVATED,
+            );
+
             toast.success('Meetings costs deactivated');
             reset({ ...costSettingsData, cost_is_active: newValue });
           } catch (error) {

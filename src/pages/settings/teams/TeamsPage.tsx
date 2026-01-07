@@ -15,6 +15,8 @@ import { useConfirmDialog } from 'components/index';
 import { useProfile, usePermissions } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES } from 'globals/constants/profile';
+import { logEvent } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
 export default function TeamsPage() {
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
@@ -53,6 +55,10 @@ export default function TeamsPage() {
       createTeam
         .mutateAsync(result)
         .then(() => {
+          logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_NEW_TEAM_CREATED, {
+            'Users Number': result?.team_members?.length,
+          });
+
           toast.success('Team created successfully');
         })
         .catch(() => {
@@ -82,6 +88,7 @@ export default function TeamsPage() {
       editTeam
         .mutateAsync({ team_id: id, ...result })
         .then(() => {
+          logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_EDITED);
           toast.success('Team updated successfully');
         })
         .catch(() => {

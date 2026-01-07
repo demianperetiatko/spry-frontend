@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styles from './SidebarItem.module.scss';
-import { logEvent } from 'globals/utils/amplitude';
+import { logEventObject } from 'globals/utils/amplitude';
 import { AmplitudeEvent } from '../types';
 
 type SidebarItemProps = {
@@ -36,7 +36,7 @@ const SidebarItem = ({
 
   const onClickHandler = () => {
     if (amplitudeEvent) {
-      logEvent(amplitudeEvent.eventName, amplitudeEvent?.eventProperties);
+      logEventObject(amplitudeEvent);
     }
 
     linkTo && navigate(linkTo);

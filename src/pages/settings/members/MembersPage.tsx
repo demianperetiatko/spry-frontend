@@ -8,11 +8,11 @@ import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
 import { useMembers } from 'globals/hooks/useMembers';
 import { Member, MemberTeam } from 'globals/types/Member';
-import { Input, Button } from 'components/forms';
+import { Button, Input } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
 import { Tooltip, useConfirmDialog } from 'components';
-import { useOrganization, useProfile, usePermissions } from 'globals/hooks';
+import { useOrganization, usePermissions, useProfile } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { RiInformationLine } from '@remixicon/react';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
@@ -24,6 +24,8 @@ import { optionsToMemberTeams } from './utils';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { Pagination } from 'components/Pagination';
 import { useDebounce } from 'globals/hooks/useDebounce';
+import { logEventObject } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
 
 const PAGE_LIMIT = 20;
 
@@ -149,6 +151,9 @@ export default function MembersPage() {
       actions.push({
         label: 'Resend invite',
         handler: (item: Member) => {
+          logEventObject(
+            AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_RESEND_INVITE,
+          );
           handleResendInvitation(item.id);
         },
       });
@@ -157,6 +162,7 @@ export default function MembersPage() {
     actions.push({
       label: 'See details',
       handler: (item: Member) => {
+        logEventObject(AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_SEE_DETAILS);
         handleEdit(item);
       },
     });
@@ -165,6 +171,7 @@ export default function MembersPage() {
       actions.push({
         label: 'Delete',
         handler: (item: Member) => {
+          logEventObject(AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_DELETE);
           handleDelete(item.id);
         },
       });

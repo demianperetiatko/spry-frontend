@@ -47,6 +47,9 @@ import { ProductivityOverall } from '../productivity';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 import { formatPercentage } from 'globals/utils/formatPercentage';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import { logEvent } from 'globals/utils/amplitude';
+import getDateType from 'globals/utils/getDateType';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -177,6 +180,14 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   const handleDateRangeChange = (newDateRange: DateRangeOption) => {
+    if (newDateRange?.value !== 'custom') {
+      logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+        Type: 'Date',
+        'User Cohort': 'Member',
+        'Date Type': getDateType(newDateRange),
+      });
+    }
+
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);
       return;
@@ -194,6 +205,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       value: 'custom',
       type: 'custom',
     });
+
+    logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+      Type: 'Date',
+      'User Cohort': 'Member',
+      'Date Type': getDateType(dateRange, start, end),
+    });
   };
 
   const { refreshAllPersonalCharts } = usePersonalChartsRefresh();
@@ -206,6 +223,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const handleMemberChange = (newMember: SelectOptionProps<number> | null) => {
     setSelectedMember(newMember);
+
+    logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+      Type: 'User Cohort',
+      'User Cohort': 'Member',
+      'Date Type': getDateType(dateRange),
+    });
   };
 
   const handleSortChange = (
