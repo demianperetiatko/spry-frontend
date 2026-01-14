@@ -173,7 +173,7 @@ export default function TeamsPage() {
     <>
       <PageHeader title="Teams" />
       <PageContainer>
-        {teamsList.length ? (
+        {teamsList.length || isTeamListLoading ? (
           <>
             <div className={styles.teamActions}>
               <div>
