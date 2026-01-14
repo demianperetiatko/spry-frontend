@@ -1,0 +1,77 @@
+@use 'styles/colors' as *;
+@use 'styles/shimmer' as *;
+
+.periodSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.weekLabel {
+  @include shimmer-effect;
+  width: 80px;
+  height: 12px;
+  margin-bottom: 8px;
+}
+
+.weekContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meetingSlot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid $color-neutral-30;
+}
+
+.meetingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meetingName {
+  @include shimmer-effect;
+  width: 180px;
+  height: 16px;
+}
+
+.meetingContent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.meetingMeta {
+  @include shimmer-effect;
+  width: 200px;
+  height: 14px;
+}
+
+.meetingAvatars {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  @include shimmer-effect;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid $color-neutral-0;
+
+  &:not(:first-child) {
+    margin-left: -6px;
+  }
+}
+
+.meetingAction {
+  @include shimmer-effect;
+  width: 100px;
+  height: 32px;
+}

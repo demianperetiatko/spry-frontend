@@ -647,6 +647,7 @@ const AnalyticsPage = (): JSX.Element => {
             <ProductivityChart
               productivity={teamProductivityQuery.data?.productivity}
               distribution={teamProductivityQuery.data?.data}
+              isLoading={teamProductivityQuery.isLoading}
               productivityDistributionCustomContent={
                 orgViewType.value === 'teams' &&
                 !teamProductivityQuery.data?.data?.length ? (
