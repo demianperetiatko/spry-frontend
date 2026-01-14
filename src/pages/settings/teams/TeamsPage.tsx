@@ -33,7 +33,6 @@ export default function TeamsPage() {
       toast.success('Team created successfully');
     } catch (error) {
       toast.error('Failed to create team');
-      throw error;
     }
   };
 

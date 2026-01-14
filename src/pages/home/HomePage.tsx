@@ -243,6 +243,10 @@ const HomePage = () => {
     navigate('/personal-analytics');
   };
 
+  const hasNoMeetings =
+    meetingsQuery.data?.count_all_events === 0 ||
+    meetingsQuery.data?.meetings.length === 0;
+
   return (
     <>
       <PageHeader
@@ -371,8 +375,7 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardContent, styles.meetingList)}
             >
-              {(meetingsQuery.data?.count_all_events === 0 ||
-                meetingsQuery.data?.meetings.length === 0) && (
+              {hasNoMeetings && (
                 <div className={styles.noMeetings}>
                   Here we show the upcoming meetings that have no agenda.
                 </div>

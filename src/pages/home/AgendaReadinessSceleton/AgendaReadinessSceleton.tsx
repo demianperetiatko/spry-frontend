@@ -8,11 +8,9 @@ const MeetingSlotSkeleton = () => (
       <div className={styles.meetingContent}>
         <div className={styles.meetingMeta} />
         <div className={styles.meetingAvatars}>
-          {Array(3)
-            .fill(null)
-            .map((_, i) => (
-              <div key={i} className={styles.avatar} />
-            ))}
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className={styles.avatar} />
+          ))}
         </div>
       </div>
     </div>
