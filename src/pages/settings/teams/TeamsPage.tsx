@@ -32,7 +32,7 @@ export default function TeamsPage() {
       title: 'Delete team',
       content: 'Are you sure you want to delete this team?',
     });
-  const { data: teamsList } = teamsListQuery;
+  const { data: teamsList, isLoading: isTeamListLoading } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleDelete = async (id: number) => {
@@ -201,6 +201,7 @@ export default function TeamsPage() {
             <DataTable
               data={filteredTeams}
               columns={columns}
+              isLoading={isTeamListLoading}
               onRowClick={(team) => handleEditTeam(team.id)}
             />
           </>
