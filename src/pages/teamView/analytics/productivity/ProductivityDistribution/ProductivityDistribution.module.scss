@@ -1,5 +1,6 @@
 @use 'styles/colors' as *;
 @use 'styles/typography';
+@use 'styles/shimmer' as *;
 
 .distributionChartContainer {
   padding: 24px 32px;
@@ -17,4 +18,33 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.distributionSkeleton {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 200px;
+
+  .skeletonBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .skeletonLabel {
+      @extend .shimmer-light;
+      width: 80px;
+      height: 18px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .skeletonChart {
+      @extend .shimmer-light;
+      flex: 1;
+      height: 18px;
+      border-radius: 4px;
+    }
+  }
 }
