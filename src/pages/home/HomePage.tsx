@@ -28,6 +28,7 @@ import {
   AMPLITUDE_EVENT_NAMES,
   AMPLITUDE_EVENTS,
 } from 'globals/constants/amplitudeEvents';
+import { AgendaReadinessSceleton } from './AgendaReadinessSceleton';
 
 const periods = [
   {
@@ -370,14 +371,15 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardContent, styles.meetingList)}
             >
-              {(meetingsQuery.isFetching ||
-                !meetingsQuery.data?.count_all_events ||
-                !meetingsQuery.data?.meetings.length) && (
+              {(meetingsQuery.data?.count_all_events === 0 ||
+                meetingsQuery.data?.meetings.length === 0) && (
                 <div className={styles.noMeetings}>
                   Here we show the upcoming meetings that have no agenda.
                 </div>
               )}
-              {!meetingsQuery.isFetching &&
+              {meetingsQuery.isFetching ? (
+                <AgendaReadinessSceleton />
+              ) : (
                 periods.map(({ label, startDate, endDate }) => {
                   const filteredMeetings = meetingsQuery.data?.meetings.filter(
                     (meeting) => {
@@ -414,7 +416,8 @@ const HomePage = () => {
                       </div>
                     )
                   );
-                })}
+                })
+              )}
             </div>
           </div>
         </div>
