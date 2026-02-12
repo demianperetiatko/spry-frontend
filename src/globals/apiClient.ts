@@ -1,9 +1,16 @@
 import axios, { AxiosError } from 'axios';
 
 const getBaseUrl = () => {
-  if (import.meta.env.VITE_APP_ENV === 'production') {
+  const env = import.meta.env.VITE_APP_ENV;
+
+  if (env === 'production') {
     return 'https://api.spryplan.com';
   }
+
+  if (env === 'dev') {
+    return 'https://dev-api.spryplan.com';
+  }
+
   return 'http://localhost:8000';
 };
 
