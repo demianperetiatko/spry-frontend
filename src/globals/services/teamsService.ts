@@ -34,9 +34,9 @@ export const teamsService = {
       throw new Error(error?.response?.data?.detail || 'Something went wrong');
     }
   },
-  getTeamsList: (): Promise<TeamsListResponse> => {
+  getTeamsList: (organizationId: string): Promise<TeamsListResponse> => {
     return apiClient
-      .get('/team/')
+      .get(`/organizations/${organizationId}/teams`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },

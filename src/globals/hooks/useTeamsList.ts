@@ -2,17 +2,22 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { teamsService } from 'globals/services/teamsService';
 import { MEMBERS_QUERY_KEY } from './useMembers';
 import { QUERY_STALE_TIME } from 'globals/constants';
+import { useUserOrganizations } from './useUserOrganizations';
 
 export const TEAMS_QUERY_KEY = ['teams'];
 
 export const useTeamsList = () => {
   const queryClient = useQueryClient();
+  const { organizations } = useUserOrganizations();
+  const organizationId = organizations[0]?.organization_id;
+
   const teamsListQuery = useQuery({
     queryKey: TEAMS_QUERY_KEY,
     queryFn: () => {
-      return teamsService.getTeamsList().then(({ data }) => data);
+      return teamsService.getTeamsList(organizationId).then(({ data }) => data);
     },
     staleTime: QUERY_STALE_TIME,
+    enabled: !!organizationId,
   });
 
   const createTeam = useMutation({
