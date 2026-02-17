@@ -338,7 +338,7 @@ const HomePage = () => {
                 <div className={styles.deepWorkSlots}>
                   {`${displayTimeSlots.length} time slots (${formatTime(
                     displayTimeSlots.reduce(
-                      (acc, curr) => acc + curr.duration,
+                      (acc, curr) => +acc + +curr.duration,
                       0,
                     ) ?? 0,
                   )})`}

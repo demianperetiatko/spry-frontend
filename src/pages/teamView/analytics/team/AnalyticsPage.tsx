@@ -576,7 +576,7 @@ const AnalyticsPage = (): JSX.Element => {
                 },
               ]}
               leftAxisFormatter={(value: number) =>
-                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(value)}`
+                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(+value)}`
               }
               rightAxisFormatter={(value: number) => formatPercentage(value)}
               chartPeriod={timeAndCostChartPeriod}

@@ -48,9 +48,10 @@ const formatValue = (
     return '';
   }
 
+  //TODO check all values and unify types
   switch (typeValue) {
     case 'time':
-      return formatTime(value);
+      return formatTime(+value);
     case 'percent':
       return formatPercentage(value);
     case 'count':
