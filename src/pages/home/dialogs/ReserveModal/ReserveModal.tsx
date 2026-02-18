@@ -77,7 +77,7 @@ export const ReserveModal = ({
       selectedSlots.includes(slot.id),
     );
     const totalHours = selectedSlotData?.reduce(
-      (total, slot) => total + slot.duration,
+      (total, slot) => +total + +slot.duration,
       0,
     );
     return typeof totalHours === 'number' ? formatTime(totalHours) : totalHours;
@@ -152,7 +152,7 @@ export const ReserveModal = ({
                         <div className={styles.slotTime}>
                           {format(parseISO(slot.date), 'EEEE, MMM d')}
                           <Pill
-                            label={formatTime(slot.duration)}
+                            label={formatTime(+slot.duration)}
                             color="default"
                             className={styles.slotDuration}
                           />
