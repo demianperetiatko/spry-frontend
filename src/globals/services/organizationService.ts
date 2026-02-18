@@ -12,8 +12,10 @@ export type CostSettings = {
 };
 
 export const organizationService = {
-  getCostSettings: (): Promise<CostSettings> => {
-    return apiClient.get('/settings/cost').then(({ data }) => data);
+  getCostSettings: (organizationId: string): Promise<CostSettings> => {
+    return apiClient
+      .get(`/organizations/${organizationId}/cost`)
+      .then(({ data }) => data);
   },
 
   updateCostSettings: (costSettings: CostSettings): Promise<AxiosResponse> => {
