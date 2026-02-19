@@ -8,7 +8,8 @@ type TeamsListResponse = {
 };
 
 export type ParsedMember = {
-  member_id: number;
+  // member_id: number;
+  user_id: number;
   type: 'manager' | 'member';
 };
 
@@ -42,9 +43,12 @@ export const teamsService = {
       .catch(teamsService._handleErrors);
   },
 
-  getTeamDetails: (teamId: number): Promise<TeamDetails> => {
+  getTeamDetails: (
+    teamId: number,
+    organizationId: string,
+  ): Promise<TeamDetails> => {
     return apiClient
-      .get(`/team/${teamId}`)
+      .get(`/organizations/${organizationId}/teams/${teamId}`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },

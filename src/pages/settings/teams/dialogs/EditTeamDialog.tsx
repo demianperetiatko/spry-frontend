@@ -45,11 +45,11 @@ export function EditTeamDialog({
   // format values from API to match the form structure;
   useEffect(() => {
     if (teamDetails) {
-      const teamMembers = teamDetails.team_members
+      const teamMembers = teamDetails.members
         .map((member) => formatYouTeamMember(profile?.id, member))
         .map((member) => ({
-          label: member.email + formatYouTitle(profile?.id, member.member_id),
-          value: member.member_id,
+          label: member.email + formatYouTitle(profile?.id, member.user_id),
+          value: member.user_id,
           avatar: member.photo_url,
           name: member.name,
           email: member.email,

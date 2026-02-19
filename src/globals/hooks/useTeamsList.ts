@@ -6,14 +6,13 @@ import {
 } from 'globals/services/teamsService';
 import { MEMBERS_QUERY_KEY } from './useMembers';
 import { QUERY_STALE_TIME } from 'globals/constants';
-import { useUserOrganizations } from './useUserOrganizations';
+import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 
 export const TEAMS_QUERY_KEY = ['teams'];
 
 export const useTeamsList = () => {
   const queryClient = useQueryClient();
-  const { organizations } = useUserOrganizations();
-  const organizationId = organizations[0]?.organization_id;
+  const { data: organizationId } = useSelectedOrganizationId();
 
   const teamsListQuery = useQuery({
     queryKey: [...TEAMS_QUERY_KEY, organizationId],

@@ -13,12 +13,12 @@ export type Profile = {
 
 export const profileService = {
   getProfile: async (): Promise<Profile> => {
-    const { data } = await apiClient.get('/profile/');
+    const { data } = await apiClient.get('/users/profile/');
     return data;
   },
 
   updateProfile: (profileData: FormData): Promise<AxiosResponse> => {
-    return apiClient.put('/profile/', profileData, {
+    return apiClient.put('/users/profile/', profileData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -26,6 +26,6 @@ export const profileService = {
   },
 
   deleteAccount: (): Promise<AxiosResponse> => {
-    return apiClient.get('/auth/delete');
+    return apiClient.get('/users/delete');
   },
 };
