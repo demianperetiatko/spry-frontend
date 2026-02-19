@@ -8,6 +8,7 @@ import {
   TeamAnalyticsTimeAndCostParams,
   TeamProductivityParams,
 } from 'globals/services/teamChartServiceTypes';
+import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 
 const TEAM_ANALYTICS_CHART_KEY = 'teamAnalyticsChart';
 
@@ -50,24 +51,30 @@ export const useTeamChartsRefresh = () => {
 };
 
 export const useTeamKPI = (params: TeamAnalyticsParams) => {
-  const isParamsValid = Boolean(params.start_date && params.end_date);
+  const { data: organizationId } = useSelectedOrganizationId();
+
+  const isParamsValid = Boolean(
+    params.start_date && params.end_date && organizationId,
+  );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.KPI, params],
-    queryFn: () => teamChartService.getTeamKPI(params),
+    queryKey: [...TEAM_CHART_QUERY_KEYS.KPI, params, organizationId],
+    queryFn: () => teamChartService.getTeamKPI(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
 };
 
 export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
+  const { data: organizationId } = useSelectedOrganizationId();
+
   const isParamsValid = Boolean(
-    params.start_date && params.end_date && params.type,
+    params.start_date && params.end_date && params.type && organizationId,
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.timeAndCost, params],
-    queryFn: () => teamChartService.getTeamTimeAndCost(params),
+    queryKey: [...TEAM_CHART_QUERY_KEYS.timeAndCost, params, organizationId],
+    queryFn: () => teamChartService.getTeamTimeAndCost(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
@@ -76,39 +83,60 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
 export const useTeamParticipantsDistribution = (
   params: TeamAnalyticsParams,
 ) => {
-  const isParamsValid = Boolean(params.start_date && params.end_date);
+  const { data: organizationId } = useSelectedOrganizationId();
 
+  const isParamsValid = Boolean(
+    params.start_date && params.end_date && organizationId,
+  );
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.teamParticipants, params],
-    queryFn: () => teamChartService.getTeamParticipantsDistribution(params),
+    queryKey: [
+      ...TEAM_CHART_QUERY_KEYS.teamParticipants,
+      params,
+      organizationId,
+    ],
+    queryFn: () =>
+      teamChartService.getTeamParticipantsDistribution(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
 };
 
 export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
-  const isParamsValid = Boolean(params.start_date && params.end_date);
+  const { data: organizationId } = useSelectedOrganizationId();
+
+  const isParamsValid = Boolean(
+    params.start_date && params.end_date && organizationId,
+  );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.teamMeetingsByParticipants, params],
-    queryFn: () => teamChartService.getTeamMeetingsByParticipants(params),
+    queryKey: [
+      ...TEAM_CHART_QUERY_KEYS.teamMeetingsByParticipants,
+      params,
+      organizationId,
+    ],
+    queryFn: () =>
+      teamChartService.getTeamMeetingsByParticipants(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
 };
 
 export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
+  const { data: organizationId } = useSelectedOrganizationId();
+
   const isParamsValid = Boolean(
     params.start_date &&
       params.end_date &&
       params.type &&
       params.sort_by &&
-      params.sort_order,
+      params.sort_order &&
+      organizationId,
   );
 
   return useQuery({
     queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params],
-    queryFn: () => teamChartService.getTeamMemberActivity(params),
+    queryFn: () =>
+      teamChartService.getTeamMemberActivity(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
@@ -117,6 +145,8 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
 export const useTeamProductivity = (
   params: TeamAnalyticsParams & TeamProductivityParams,
 ) => {
+  const { data: organizationId } = useSelectedOrganizationId();
+
   const isListTypeValid = Boolean(
     (params.list_type === 'teams' && params.team_id !== undefined) ||
       params.list_type === 'members',
@@ -126,12 +156,13 @@ export const useTeamProductivity = (
       params.end_date &&
       isListTypeValid &&
       params.sort_by &&
-      params.sort_order,
+      params.sort_order &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params],
-    queryFn: () => teamChartService.getTeamProductivity(params),
+    queryKey: [...TEAM_CHART_QUERY_KEYS.productivity, params, organizationId],
+    queryFn: () => teamChartService.getTeamProductivity(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
   });
