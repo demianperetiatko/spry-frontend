@@ -10,7 +10,7 @@ export type TeamListItem = {
 
 export type TeamMember = {
   id: number;
-  member_id: number;
+  user_id: number;
   email: string;
   name: string | null;
   photo_url: string | null;
@@ -20,5 +20,5 @@ export type TeamMember = {
 export type TeamDetails = {
   id: number;
   name: string;
-  team_members: TeamMember[];
+  members: TeamMember[];
 };

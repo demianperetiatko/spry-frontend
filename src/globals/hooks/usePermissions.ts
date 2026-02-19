@@ -1,43 +1,47 @@
 import { useMemo } from 'react';
-import { useProfile } from 'globals/hooks';
 import { Permission } from 'globals/constants/permissions';
-import { Profile } from 'globals/services/profileService';
+import { useUserOrganizations } from './useUserOrganizations';
+import { Organization } from '../services/userOrganizationsService';
 
 export const hasPermission = (
-  profile: Profile | undefined,
+  organization: Organization | undefined,
   permission: Permission,
 ): boolean => {
-  return profile?.permissions?.includes(permission) ?? false;
+  return organization?.permissions?.includes(permission) ?? false;
 };
 
 export const hasAllPermissions = (
-  profile: Profile | undefined,
+  organization: Organization | undefined,
   permissions: Permission[],
 ): boolean => {
-  return permissions.every((permission) => hasPermission(profile, permission));
+  return permissions.every((permission) =>
+    hasPermission(organization, permission),
+  );
 };
 
 export function usePermissions() {
-  const { profile } = useProfile();
+  const { data: organizations = [] } = useUserOrganizations();
+  const organization = organizations[0] || undefined;
 
   const check = useMemo(
     () => ({
       hasPermission: (permission: Permission) =>
-        hasPermission(profile, permission),
+        hasPermission(organization, permission),
       hasAllPermissions: (permissions: Permission[]) =>
-        hasAllPermissions(profile, permissions),
+        hasAllPermissions(organization, permissions),
     }),
-    [profile],
+    [organization],
   );
 
   return check;
 }
 
 export function useHasPermission(permission: Permission): boolean {
-  const { profile } = useProfile();
+  const { data: organizations = [] } = useUserOrganizations();
+  const organization = organizations[0] || undefined;
   return useMemo(
-    () => hasPermission(profile, permission),
-    [profile, permission],
+    () => hasPermission(organization, permission),
+    [organization, permission],
   );
 }
 
