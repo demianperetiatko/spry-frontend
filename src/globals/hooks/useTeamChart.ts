@@ -127,7 +127,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   const isParamsValid = Boolean(
     params.start_date &&
       params.end_date &&
-      params.type &&
+      params.table_type &&
       params.sort_by &&
       params.sort_order &&
       organizationId,
