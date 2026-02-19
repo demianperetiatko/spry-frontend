@@ -1,20 +1,18 @@
-import firebase from 'firebase/compat/app';
-import User = firebase.User;
 import apiClient from '../apiClient';
-import { TeamListItem } from '../types';
 
-type TeamsListResponse = {
-  data: {
-  organization_id: string,
-  organization_name: string,
-  role: string,
-  status: string,
-  member_id: string,
-  type: string,
-  permissions: string[]
-  }[];
+type OrganizationstResponse = {
+  data: Organization[];
 };
 
+export type Organization = {
+  organization_id: string;
+  organization_name: string;
+  role: string;
+  status: string;
+  member_id: string;
+  type: string;
+  permissions: string[];
+};
 
 export const userOrganizationsService = {
   _handleErrors: (error) => {
@@ -30,7 +28,7 @@ export const userOrganizationsService = {
     }
   },
 
-  getUserOrganizations: async (): Promise<TeamsListResponse> => {
+  getUserOrganizations: async (): Promise<OrganizationstResponse> => {
     try {
       const { data } = await apiClient.get('/users/organizations');
       return data;
