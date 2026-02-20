@@ -257,7 +257,7 @@ const AnalyticsPage = (): JSX.Element => {
 
   const teamActivityQuery = useTeamMemberActivity({
     team_id: selectedTeam?.value,
-    type: insightType,
+    table_type: insightType,
     sort_by: sortConfig.key,
     sort_order: sortConfig.direction,
     ...dateParams,

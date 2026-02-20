@@ -28,27 +28,38 @@ export const teamChartService = {
     return data.data;
   },
 
-  getTeamKPI: async (params: TeamAnalyticsParams): Promise<TeamKPI[]> => {
-    const { data } = await apiClient.get('/analytic/organization/meeting/kpi', {
-      params,
-    });
+  getTeamKPI: async (
+    params: TeamAnalyticsParams,
+    organizationId: string,
+  ): Promise<TeamKPI[]> => {
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/analytics/organization/meeting/kpi`,
+      {
+        params,
+      },
+    );
     return data.data;
   },
 
   getTeamTimeAndCost: async (
     params: TeamAnalyticsParams,
+    organizationId: string,
   ): Promise<TeamTimeAndCost[]> => {
-    const { data } = await apiClient.get('/analytic/organization/meeting', {
-      params,
-    });
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/analytics/organization/meeting`,
+      {
+        params,
+      },
+    );
     return data.data;
   },
 
   getTeamParticipantsDistribution: async (
     params: TeamAnalyticsParams,
+    organizationId: string,
   ): Promise<TeamParticipantDistribution[]> => {
     const { data } = await apiClient.get(
-      '/analytic/organization/meeting/participants',
+      `/organizations/${organizationId}/analytics/organization/meeting/participants`,
       { params },
     );
     return data.data;
@@ -56,9 +67,10 @@ export const teamChartService = {
 
   getTeamMeetingsByParticipants: async (
     params: TeamAnalyticsParams,
+    organizationId: string,
   ): Promise<TeamMeetingsByParticipants[]> => {
     const { data } = await apiClient.get(
-      '/analytic/organization/meeting/distribution',
+      `/organizations/${organizationId}/analytics/organization/meeting/distribution`,
       { params },
     );
     return data.data;
@@ -66,6 +78,7 @@ export const teamChartService = {
 
   getTeamMemberActivity: async (
     params: TeamAnalyticsInsightsParams,
+    organizationId: string,
   ): Promise<
     | TeamInsightAttendee[]
     | TeamInsightOrganizer[]
@@ -73,7 +86,7 @@ export const teamChartService = {
     | TeamInsightRecurringMeetings[]
   > => {
     const { data } = await apiClient.get(
-      `/analytic/organization/meeting/table`,
+      `/organizations/${organizationId}/analytics/organization/meeting/table`,
       {
         params: {
           ...params,
@@ -88,9 +101,10 @@ export const teamChartService = {
 
   getTeamProductivity: async (
     params: TeamAnalyticsParams & TeamProductivityParams,
+    organizationId: string,
   ): Promise<OrganizationProductivity> => {
     const { data } = await apiClient.get(
-      `/analytic/organization/productivity`,
+      `/organizations/${organizationId}/analytics/organization/productivity`,
       {
         params,
       },

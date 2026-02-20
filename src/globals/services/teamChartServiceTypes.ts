@@ -15,7 +15,7 @@ export type TeamAnalyticsTimeAndCostParams = TeamAnalyticsParams & {
 };
 
 export type TeamAnalyticsInsightsParams = TeamAnalyticsParams & {
-  type?: TeamInsightType;
+  table_type?: TeamInsightType;
   sort_by?:
     | KeyPath<TeamInsightAttendee>
     | KeyPath<TeamInsightOrganizer>
