@@ -66,9 +66,9 @@ export const PersonalInsights = ({
       sortable: true,
       render: (_, attendee) => (
         <UserChip
-          userName={attendee.member_profile.name}
-          userPic={attendee.member_profile.photo_url}
-          email={attendee.member_profile.email}
+          userName={attendee?.member_profile?.name || attendee?.email}
+          userPic={attendee?.member_profile?.photo_url}
+          email={attendee?.member_profile?.email}
         />
       ),
     },

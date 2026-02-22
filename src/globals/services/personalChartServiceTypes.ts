@@ -61,6 +61,7 @@ type Member = {
 export type PersonalInsightCollaboration = {
   id: number;
   member_profile: Member;
+  email: string | undefined;
   collab_time: number;
 };
 
