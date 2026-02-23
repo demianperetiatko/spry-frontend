@@ -8,12 +8,15 @@ import { formatCount } from 'globals/utils/formatCount';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { Button } from 'components/forms';
 import { RiArrowRightLine } from '@remixicon/react';
-
+import { useContent } from '../../../globals/hooks/useContent';
+import { RiInformationLine } from '@remixicon/react';
+import TooltipWrapper from '../../Tooltip/Tooltip';
 type TypeValue = 'time' | 'percent' | 'count' | 'currency';
 
 type KPICardProps = {
   title?: string;
   value?: number;
+  keyValue?: string;
   typeValue?: TypeValue;
   currency?: string;
   change?: string;
@@ -48,7 +51,6 @@ const formatValue = (
     return '';
   }
 
-  //TODO check all values and unify types
   switch (typeValue) {
     case 'time':
       return formatTime(+value);
@@ -66,6 +68,7 @@ const formatValue = (
 const KPICard = ({
   title,
   value,
+  keyValue,
   typeValue,
   change,
   currency,
@@ -76,6 +79,8 @@ const KPICard = ({
   negativeClassName,
   skeletonClassName,
 }: KPICardProps) => {
+  const { getContent } = useContent();
+
   if (isLoading) {
     return (
       <div className={classNames(styles.kpiCard, className)}>
@@ -108,7 +113,17 @@ const KPICard = ({
 
   return (
     <div className={classNames(styles.kpiCard, className)}>
-      <div className={styles.kpiCardTitle}>{title}</div>
+      <div className={styles.kpiCardTitle}>
+        <div>{title}</div>
+        <div className={styles.kpiCardTooltip}>
+          <TooltipWrapper
+            trigger={'hover'}
+            overlay={getContent(`analytics.tooltips.${keyValue as never}`)}
+          >
+            <RiInformationLine size={20} />
+          </TooltipWrapper>
+        </div>
+      </div>
       <div className={classNames(styles.kpiCardValueRow)}>
         <div className={classNames(styles.kpiCardValue)}>
           {formatValue(value, typeValue, currency)}

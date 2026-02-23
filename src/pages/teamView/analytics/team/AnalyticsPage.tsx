@@ -64,6 +64,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import getDateType from 'globals/utils/getDateType';
+import { useContent } from '../../../../globals/hooks/useContent';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -414,6 +415,7 @@ const AnalyticsPage = (): JSX.Element => {
         key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        keyValue={kpi.key}
         typeValue={kpi.type_value}
         change={kpi.change}
         currency={costSettingsData?.currency}

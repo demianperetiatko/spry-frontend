@@ -1,0 +1,21 @@
+{
+  "tooltips": {
+    "meeting_time": "Group meetings or calls",
+    "focus_time": "90+ min time blocks or blocked focus time",
+    "buffer_time": "10 minutes before and after meetings",
+    "transitional_time": "Brief time outside focus and meetings",
+    "time_on_meeting": "Hours spent in meetings.",
+    "meetings_count": "Number of meetings attended.",
+    "deep_work_time": "Hours available for deep work from calendar.",
+    "total_time_on_meetings": "Total hours spent in meetings by all members",
+    "meetings_time_ratio": "% of meeting time vs total work hours",
+    "avg_hours_per_member": "Average meeting hours per person",
+    "total_cost": "Total meeting cost based on wages (if enabled)",
+    "avg_cost_per_member": "Average meeting cost per person",
+    "time_on_meetings": "Total hours spent in meetings",
+    "avg_daily_meeting_time": "Average meeting hours per day",
+    "total_meetings_cost": "Total cost of meetings based on wages",
+    "avg_daily_meetings_cost": "Average daily cost of meetings",
+    "meetings_wo_agenda": "need to add"
+  }
+}
