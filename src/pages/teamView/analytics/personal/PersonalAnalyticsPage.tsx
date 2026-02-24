@@ -252,18 +252,24 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const renderKPI = (kpi: PersonalKPI, className?: string) => {
+  const renderKPI = (
+    kpi: PersonalKPI,
+    tooltipPlacement = 'top',
+    className?: string,
+  ) => {
     return (
       <KPICard
         key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        keyValue={kpi.key}
         typeValue={kpi.type_value}
         currency={costSettingsData?.currency}
         change={kpi.change}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
+        tooltipPlacement={tooltipPlacement}
       />
     );
   };
@@ -363,7 +369,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                     ))
                 : kpiForRole
                     .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
-                    .map((kpi) => renderKPI(kpi, styles.kpiCard))}
+                    .map((kpi, index, arr) => {
+                      const isLast = index === arr.length - 1;
+                      const tooltipPlacement = isLast ? 'topRight' : 'top';
+
+                      return renderKPI(kpi, tooltipPlacement, styles.kpiCard);
+                    })}
             </div>
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
@@ -375,11 +386,13 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   {
                     label: 'Recurring',
                     value: 'recurring',
+                    key: 'recurring',
                     shouldShow: () => true,
                   },
                   {
                     label: 'One time',
                     value: 'one_time',
+                    key: 'one_time',
                     shouldShow: () => true,
                   },
                 ]}
@@ -387,6 +400,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   {
                     label: 'Meetings time ratio',
                     value: 'ratio',
+                    key: 'meetings_time_ratio',
                     shouldShow: () => true,
                   },
                 ]}

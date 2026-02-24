@@ -1,21 +1,31 @@
 {
   "tooltips": {
-    "meeting_time": "Group meetings or calls",
+    "meetings_time": "Group meetings or calls",
     "focus_time": "90+ min time blocks or blocked focus time",
-    "buffer_time": "10 minutes before and after meetings",
-    "transitional_time": "Brief time outside focus and meetings",
+    "buffers": "10 minutes before and after meetings",
+    "transition_time": "Brief time outside focus and meetings",
     "time_on_meeting": "Hours spent in meetings.",
     "meetings_count": "Number of meetings attended.",
-    "deep_work_time": "Hours available for deep work from calendar.",
+    "time_deep_work": "Hours available for deep work from calendar.",
+    "deep_work": "Hours available for deep work from calendar.",
     "total_time_on_meetings": "Total hours spent in meetings by all members",
     "meetings_time_ratio": "% of meeting time vs total work hours",
     "avg_hours_per_member": "Average meeting hours per person",
     "total_cost": "Total meeting cost based on wages (if enabled)",
     "avg_cost_per_member": "Average meeting cost per person",
     "time_on_meetings": "Total hours spent in meetings",
-    "avg_daily_meeting_time": "Average meeting hours per day",
+    "avg_daily_meetings_time": "Average meeting hours per day",
     "total_meetings_cost": "Total cost of meetings based on wages",
     "avg_daily_meetings_cost": "Average daily cost of meetings",
-    "meetings_wo_agenda": "need to add"
+    "meetings_wo_agenda": "need to add...",
+    "cancelled_meetings": "need to add...",
+    "inside_team": "need to add...",
+    "cross_team": "need to add...",
+    "external": "need to add...",
+    "one_to_one": "need to add...",
+    "three_to_five": "need to add...",
+    "more_than_five": "need to add...",
+    "one_time": "need to add...",
+    "recurring": "need to add..."
   }
 }

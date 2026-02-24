@@ -26,6 +26,7 @@ type KPICardProps = {
   positiveClassName?: string;
   negativeClassName?: string;
   skeletonClassName?: string;
+  tooltipPlacement?: string;
 };
 
 const formatValue = (
@@ -78,6 +79,7 @@ const KPICard = ({
   positiveClassName,
   negativeClassName,
   skeletonClassName,
+  tooltipPlacement = 'top',
 }: KPICardProps) => {
   const { getContent } = useContent();
 
@@ -118,6 +120,7 @@ const KPICard = ({
         <div className={styles.kpiCardTooltip}>
           <TooltipWrapper
             trigger={'hover'}
+            placement={tooltipPlacement}
             overlay={getContent(`analytics.tooltips.${keyValue as never}`)}
           >
             <RiInformationLine size={20} />
