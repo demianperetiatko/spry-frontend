@@ -64,6 +64,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import getDateType from 'globals/utils/getDateType';
+import { useContent } from '../../../../globals/hooks/useContent';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -408,18 +409,24 @@ const AnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const renderKPI = (kpi: TeamKPI, className?: string) => {
+  const renderKPI = (
+    kpi: TeamKPI,
+    tooltipPlacement = 'top',
+    className?: string,
+  ) => {
     return (
       <KPICard
         key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        keyValue={kpi.key}
         typeValue={kpi.type_value}
         change={kpi.change}
         currency={costSettingsData?.currency}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
+        tooltipPlacement={tooltipPlacement}
       />
     );
   };
@@ -550,7 +557,12 @@ const AnalyticsPage = (): JSX.Element => {
                   ))
               : kpiForRole
                   .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
-                  .map((kpi) => renderKPI(kpi))}
+                  .map((kpi, index, arr) => {
+                    const isLast = index === arr.length - 1;
+                    const tooltipPlacement = isLast ? 'topRight' : 'top';
+
+                    return renderKPI(kpi, tooltipPlacement);
+                  })}
           </div>
 
           <div className={styles.mainChart}>
@@ -560,11 +572,13 @@ const AnalyticsPage = (): JSX.Element => {
                 {
                   label: 'Recurring',
                   value: 'recurring',
+                  key: 'recurring',
                   shouldShow: () => true,
                 },
                 {
                   label: 'One time',
                   value: 'one_time',
+                  key: 'one_time',
                   shouldShow: () => true,
                 },
               ]}
@@ -572,6 +586,7 @@ const AnalyticsPage = (): JSX.Element => {
                 {
                   label: 'Meetings time ratio',
                   value: 'ratio',
+                  key: 'meetings_time_ratio',
                   shouldShow: () => activeChartTab === 'time',
                 },
               ]}

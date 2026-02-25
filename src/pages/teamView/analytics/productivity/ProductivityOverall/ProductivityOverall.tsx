@@ -21,6 +21,9 @@ import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
 import { formatPercentage } from 'globals/utils/formatPercentage';
+import { useContent } from '../../../../../globals/hooks/useContent';
+import TooltipWrapper from '../../../../../components/Tooltip/Tooltip';
+import item from '../../../../agenda/Template/Item/Item';
 
 const chartColors = {
   meetings_time: '#264753',
@@ -57,6 +60,7 @@ const ProductivityOverallComponent = ({
   productivity,
   title = 'Productivity',
 }: ProductivityOverallProps) => {
+  const { getContent } = useContent();
   const [activeIndex, setActiveIndex] = React.useState<number | undefined>();
 
   const total =
@@ -130,27 +134,33 @@ const ProductivityOverallComponent = ({
     index: number,
   ) => {
     return (
-      <div key={`legend-item-${index}`} className={styles.legendItem}>
-        <div className={styles.legendInfo}>
-          <div
-            className={styles.legendDot}
-            style={{ backgroundColor: chartColors[legendItem.key] }}
-          />
-          <div className={styles.legendName}>{legendItem.title}</div>
-        </div>
+      <TooltipWrapper
+        key={legendItem.key}
+        trigger={'hover'}
+        overlay={getContent(`analytics.tooltips.${legendItem.key as never}`)}
+      >
+        <div className={styles.legendItem}>
+          <div className={styles.legendInfo}>
+            <div
+              className={styles.legendDot}
+              style={{ backgroundColor: chartColors[legendItem.key] }}
+            />
+            <div className={styles.legendName}>{legendItem.title}</div>
+          </div>
 
-        <div className={styles.legendData}>
-          <div
-            className={styles.legendValue}
-          >{`${formatPercentage(legendItem.value?.percent) ?? 0}`}</div>
-          <TrendValue
-            change={legendItem.change}
-            isPositive={legendItem.positive}
-            arrowSize={16}
-            className={styles.trendValue}
-          />
+          <div className={styles.legendData}>
+            <div
+              className={styles.legendValue}
+            >{`${formatPercentage(legendItem.value?.percent) ?? 0}`}</div>
+            <TrendValue
+              change={legendItem.change}
+              isPositive={legendItem.positive}
+              arrowSize={16}
+              className={styles.trendValue}
+            />
+          </div>
         </div>
-      </div>
+      </TooltipWrapper>
     );
   };
 

@@ -57,6 +57,7 @@ export const ParticipantsDistributionPieChart = <T extends string = string>({
   const legendItems: ChartLegendItem[] = data.map((item, index) => ({
     label: item.title,
     color: dataColors[index],
+    key: item.key,
   }));
 
   const onPieEnter = (_, index: number) => {

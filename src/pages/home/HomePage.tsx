@@ -16,7 +16,7 @@ import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
 import classNames from 'classnames';
-import { useNavigate } from 'react-router-dom';
+import { data, useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { toInt } from 'globals/utils/number';
@@ -301,6 +301,7 @@ const HomePage = () => {
                     <KPICard
                       key={stat.key}
                       title={stat.title}
+                      keyValue={stat.key}
                       value={stat.value}
                       typeValue={stat.type_value}
                       change={stat.change}
