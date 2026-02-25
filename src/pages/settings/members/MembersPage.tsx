@@ -26,6 +26,7 @@ import { Pagination } from 'components/Pagination';
 import { useDebounce } from 'globals/hooks/useDebounce';
 import { logEventObject } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
+import { useUserOrganizations } from '../../../globals/hooks/useUserOrganizations';
 
 const PAGE_LIMIT = 20;
 
@@ -53,6 +54,8 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
+  const { data: organizations = [] } = useUserOrganizations();
+  const organization = organizations[0] || undefined;
 
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
@@ -194,8 +197,6 @@ export default function MembersPage() {
     return q.isPending;
   });
 
-  console.log(membersList, '--------LOG---membersList-----');
-
   const costHeader = useMemo(() => {
     if (!costSettingsData?.cost_is_active) {
       return (
@@ -225,7 +226,7 @@ export default function MembersPage() {
     if (value === null) {
       return '-';
     }
-    return formatCurrency(parseFloat(value), costSettingsData?.currency);
+    return formatCurrency(parseFloat(value), costSettingsData?.currency_code);
   };
 
   const { hasPermission } = usePermissions();
@@ -245,18 +246,18 @@ export default function MembersPage() {
   };
 
   const shouldShowCost = useMemo(() => {
-    if (!profile) return false;
+    if (!organization) return false;
 
     if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) return false;
 
-    const allowedProfileTypes = PROFILE_TYPES_MAP[profile.type];
+    const allowedProfileTypes = PROFILE_TYPES_MAP[organization.role];
 
     return (
       costSettingsData?.cost_is_active &&
       costSettingsData?.cost_visibility &&
       allowedProfileTypes.includes(costSettingsData.cost_visibility)
     );
-  }, [profile, costSettingsData, hasPermission]);
+  }, [organization, costSettingsData, hasPermission]);
 
   const columns: Column<Member>[] = [
     {
