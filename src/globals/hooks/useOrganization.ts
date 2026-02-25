@@ -1,5 +1,8 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { organizationService } from '../services/organizationService';
+import {
+  CostSettings,
+  organizationService,
+} from '../services/organizationService';
 import { QUERY_STALE_TIME } from 'globals/constants';
 import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 
@@ -16,7 +19,8 @@ export default function useOrganization() {
   });
 
   const updateCostSettings = useMutation({
-    mutationFn: organizationService.updateCostSettings,
+    mutationFn: (costSettings: CostSettings) =>
+      organizationService.updateCostSettings(costSettings, organizationId),
     onSuccess: () => {
       costSettings.refetch();
     },

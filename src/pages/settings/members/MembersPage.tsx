@@ -194,6 +194,8 @@ export default function MembersPage() {
     return q.isPending;
   });
 
+  console.log(membersList, '--------LOG---membersList-----');
+
   const costHeader = useMemo(() => {
     if (!costSettingsData?.cost_is_active) {
       return (
@@ -228,7 +230,7 @@ export default function MembersPage() {
 
   const { hasPermission } = usePermissions();
 
-  const getRole = (value: string[]) => {
+  const getRole = (value: string) => {
     if (!value || value.length === 0) {
       return '-';
     }
@@ -236,11 +238,10 @@ export default function MembersPage() {
     const roleMap: Record<string, string> = {
       admin: 'Admin',
       manager: 'Team manager',
+      member: 'Team member',
     };
 
-    return value
-      .map((role) => roleMap[role] || role) // можна додати дефолт
-      .join(', ');
+    return roleMap[value] || value;
   };
 
   const shouldShowCost = useMemo(() => {
@@ -275,10 +276,10 @@ export default function MembersPage() {
       },
     },
     {
-      key: 'roles',
+      key: 'role',
       header: 'Role',
       align: 'left',
-      render: (role: string[]) => getRole(role),
+      render: (role: string) => getRole(role),
     },
     {
       key: 'teams',

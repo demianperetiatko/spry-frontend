@@ -34,10 +34,10 @@ import { getCurrencyName } from 'globals/utils/getCurrencyName';
 
 const defaultValues: CostSettings = {
   cost_is_active: false,
-  currency: 'USD',
+  currency_code: 'USD',
   cost_period: 'hour',
   cost_type: 'per_member',
-  average_cost: null,
+  cost_avg: null,
   cost_visibility: PROFILE_TYPES.admin,
 };
 
@@ -131,7 +131,7 @@ const MeetingsCostsPage = () => {
 
   const costType = watch('cost_type');
   const isActive = watch('cost_is_active');
-  const currency = watch('currency');
+  const currency = watch('currency_code');
 
   const { modal: confirmSubmitDialog, invoke: confirmSubmit } =
     useSubmitDialog();
@@ -160,7 +160,7 @@ const MeetingsCostsPage = () => {
     async (data: CostSettings, skipConfirmation = false) => {
       const hasCostAverage =
         costSettingsData?.cost_type === 'average' &&
-        costSettingsData?.average_cost !== null;
+        costSettingsData?.cost_avg !== null;
       const hasCostPerMember =
         costSettingsData?.cost_type === 'per_member' &&
         members?.some((member) => member.cost !== null);
@@ -178,7 +178,7 @@ const MeetingsCostsPage = () => {
 
         logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_MEETINGS_COSTS_EDITED, {
           Action: costSettingsData?.cost_is_active ? 'Edited' : 'Activated',
-          Currency: getCurrencyName(data?.currency),
+          Currency: getCurrencyName(data?.currency_code),
           'Cost Period': getCostPeriod(data?.cost_period),
           'Wage Type': getWageType(data?.cost_type),
         });
@@ -191,7 +191,7 @@ const MeetingsCostsPage = () => {
     },
     [
       costSettingsData?.cost_type,
-      costSettingsData?.average_cost,
+      costSettingsData?.cost_avg,
       costSettingsData?.cost_is_active,
       members,
       confirmSubmit,
@@ -277,12 +277,11 @@ const MeetingsCostsPage = () => {
       const newPeriod = option.value;
 
       if (costType === 'average') {
-        const { cost_period: oldPeriod, average_cost: averageCost } =
-          getValues();
+        const { cost_period: oldPeriod, cost_avg: averageCost } = getValues();
 
         if (averageCost && oldPeriod) {
           const newCost = convertCost(averageCost, oldPeriod, newPeriod);
-          setValue('average_cost', newCost, { shouldDirty: true });
+          setValue('cost_avg', newCost, { shouldDirty: true });
         }
       }
 
@@ -320,7 +319,7 @@ const MeetingsCostsPage = () => {
                 <>
                   <div className={styles.formRowNarrow}>
                     <Controller
-                      name="currency"
+                      name="currency_code"
                       control={control}
                       render={({ field, fieldState: { error } }) => (
                         <FieldWrapper
@@ -384,10 +383,10 @@ const MeetingsCostsPage = () => {
                     <div className={styles.averageCost}>
                       <FieldWrapper
                         label="Amount"
-                        errorMessage={errors.average_cost?.message}
+                        errorMessage={errors.cost_avg?.message}
                       >
                         <Input
-                          {...register('average_cost', {
+                          {...register('cost_avg', {
                             required: "This field can't be empty",
                             setValueAs: (value) => {
                               return value
@@ -404,7 +403,7 @@ const MeetingsCostsPage = () => {
                           })}
                           type="number"
                           min={0}
-                          value={watch('average_cost')?.toString()}
+                          value={watch('cost_avg')?.toString()}
                           placeholder="Enter"
                           prefix={
                             <span className={styles.costPrefix}>

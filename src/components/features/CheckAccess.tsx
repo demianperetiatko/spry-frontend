@@ -4,6 +4,7 @@ import { useProfile } from 'globals/hooks';
 import { ProfileType } from 'globals/constants/profile';
 import { Permission } from 'globals/constants/permissions';
 import { hasAllPermissions } from 'globals/hooks/usePermissions';
+import { useUserOrganizations } from '../../globals/hooks/useUserOrganizations';
 
 type CheckAccessProps = {
   allowedProfileTypes?: ProfileType[];
@@ -18,17 +19,18 @@ const CheckAccess = ({
   children,
   fallback = null,
 }: CheckAccessProps) => {
-  const { profile } = useProfile();
+  const { data: organizations = [] } = useUserOrganizations();
+  const organization = organizations[0] || undefined;
 
-  if (!profile) {
+  if (!organization) {
     return <Navigate to="/login" replace />;
   }
 
   const hasProfileTypeAccess =
-    allowedProfileTypes?.includes(profile.type) ?? true;
+    allowedProfileTypes?.includes(organization.role) ?? true;
 
   const hasPermissionAccess = requiredPermissions?.length
-    ? hasAllPermissions(profile, requiredPermissions)
+    ? hasAllPermissions(organization, requiredPermissions)
     : true;
 
   return hasProfileTypeAccess && hasPermissionAccess ? (
