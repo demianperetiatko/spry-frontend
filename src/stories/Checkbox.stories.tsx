@@ -44,7 +44,7 @@ export const WithoutLabel: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return (
       <Checkbox
@@ -57,7 +57,7 @@ export const Interactive: Story = {
 };
 
 export const MultipleCheckboxes: Story = {
-  render: () => {
+  render: function Render() {
     const [values, setValues] = useState({
       option1: false,
       option2: true,

@@ -21,9 +21,8 @@ import Pill from 'components/Pill/Pill';
 import TrendValue from 'components/TrendValue/TrendValue';
 import classNames from 'classnames';
 import { formatPercentage } from 'globals/utils/formatPercentage';
-import { useContent } from '../../../../../globals/hooks/useContent';
-import TooltipWrapper from '../../../../../components/Tooltip/Tooltip';
-import item from '../../../../agenda/Template/Item/Item';
+import { useContent } from 'globals/hooks/useContent';
+import TooltipWrapper from 'components/Tooltip/Tooltip';
 
 const chartColors = {
   meetings_time: '#264753',

@@ -46,7 +46,7 @@ export const NoSelection: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [value, setValue] = useState('free');
     return (
       <div>
@@ -72,7 +72,7 @@ export const Interactive: Story = {
 };
 
 export const WithDescriptions: Story = {
-  render: () => {
+  render: function Render() {
     const [value, setValue] = useState('monthly');
     const options = [
       {
@@ -120,7 +120,7 @@ export const WithDescriptions: Story = {
 };
 
 export const FormExample: Story = {
-  render: () => {
+  render: function Render() {
     const [shipping, setShipping] = useState('standard');
     const shippingOptions = [
       { value: 'standard', label: 'Standard Shipping (5-7 days)' },

@@ -123,7 +123,7 @@ export const NoOptions: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [selectedValue, setSelectedValue] = useState<string | number>('');
     return (
       <div>

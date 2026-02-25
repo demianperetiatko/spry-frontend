@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import styles from './ChartLegend.module.scss';
 import { useContent } from '../../globals/hooks/useContent';
 import TooltipWrapper from '../Tooltip/Tooltip';
-import { RiInformationLine } from '@remixicon/react';
 
 export type ChartLegendItem = {
   label: string;

@@ -158,7 +158,7 @@ export const MultiSelect: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [value, setValue] = useState<{ value: string; label: string } | null>(
       null,
     );

@@ -123,7 +123,7 @@ export const CustomMaxVisiblePages: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [offset, setOffset] = useState(0);
     const limit = 10;
     const totalCount = 100;
@@ -162,7 +162,7 @@ export const Interactive: Story = {
 };
 
 export const WithTable: Story = {
-  render: () => {
+  render: function Render() {
     const [offset, setOffset] = useState(0);
     const limit = 5;
     const totalItems = 23;

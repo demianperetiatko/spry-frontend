@@ -36,7 +36,11 @@ export const WithBorderColor: Story = {
   args: {
     items: [
       { label: 'Current Period', color: '#165dff' },
-      { label: 'Previous Period', color: 'transparent', borderColor: '#165dff' },
+      {
+        label: 'Previous Period',
+        color: 'transparent',
+        borderColor: '#165dff',
+      },
     ],
   },
 };
@@ -77,17 +81,29 @@ export const ChartColors: Story = {
 
 export const InContext: Story = {
   render: () => (
-    <div style={{ 
-      background: '#fff', 
-      padding: '20px', 
-      borderRadius: '8px',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-      width: '400px'
-    }}>
-      <div style={{ height: '200px', background: '#f8f8f9', borderRadius: '4px', marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div
+      style={{
+        background: '#fff',
+        padding: '20px',
+        borderRadius: '8px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+        width: '400px',
+      }}
+    >
+      <div
+        style={{
+          height: '200px',
+          background: '#f8f8f9',
+          borderRadius: '4px',
+          marginBottom: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <span style={{ color: '#737373' }}>Chart Area</span>
       </div>
-      <ChartLegend 
+      <ChartLegend
         items={[
           { label: 'This month', color: '#165dff' },
           { label: 'Last month', color: '#14c9c9' },
@@ -97,4 +113,3 @@ export const InContext: Story = {
     </div>
   ),
 };
-

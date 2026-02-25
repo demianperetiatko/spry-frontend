@@ -15,8 +15,8 @@ const preview: Preview = {
       options: {
         light: { name: 'light', value: '#ffffff' },
         dark: { name: 'dark', value: '#1a1a1a' },
-        gray: { name: 'gray', value: '#f8f8f9' }
-      }
+        gray: { name: 'gray', value: '#f8f8f9' },
+      },
     },
   },
 
@@ -30,10 +30,9 @@ const preview: Preview = {
 
   initialGlobals: {
     backgrounds: {
-      value: 'light'
-    }
-  }
+      value: 'light',
+    },
+  },
 };
 
 export default preview;
-

@@ -70,7 +70,7 @@ export const WithClickHandler: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [activeTab, setActiveTab] = useState('overview');
     const tabsData = [
       { id: 'overview', label: 'Overview' },
@@ -78,23 +78,27 @@ export const Interactive: Story = {
       { id: 'reports', label: 'Reports' },
       { id: 'settings', label: 'Settings' },
     ];
-    
+
     return (
       <div>
         <Tabs
-          tabs={tabsData.map(tab => ({
+          tabs={tabsData.map((tab) => ({
             label: tab.label,
             isActive: activeTab === tab.id,
             onClick: () => setActiveTab(tab.id),
           }))}
         />
-        <div style={{ 
-          marginTop: '20px', 
-          padding: '20px', 
-          background: '#f8f8f9', 
-          borderRadius: '8px' 
-        }}>
-          <h3 style={{ margin: '0 0 8px' }}>{tabsData.find(t => t.id === activeTab)?.label}</h3>
+        <div
+          style={{
+            marginTop: '20px',
+            padding: '20px',
+            background: '#f8f8f9',
+            borderRadius: '8px',
+          }}
+        >
+          <h3 style={{ margin: '0 0 8px' }}>
+            {tabsData.find((t) => t.id === activeTab)?.label}
+          </h3>
           <p style={{ margin: 0, color: '#737373' }}>
             Content for {activeTab} tab goes here.
           </p>
@@ -106,12 +110,14 @@ export const Interactive: Story = {
 
 export const InCard: Story = {
   render: () => (
-    <div style={{ 
-      background: '#fff', 
-      borderRadius: '8px', 
-      boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-      overflow: 'hidden'
-    }}>
+    <div
+      style={{
+        background: '#fff',
+        borderRadius: '8px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+        overflow: 'hidden',
+      }}
+    >
       <div style={{ borderBottom: '1px solid #e3e3e5' }}>
         <Tabs
           tabs={[
@@ -127,4 +133,3 @@ export const InCard: Story = {
     </div>
   ),
 };
-

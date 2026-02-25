@@ -44,7 +44,14 @@ export const WithSelect: Story = {
 
 export const FormLayout: Story = {
   render: () => (
-    <div style={{ width: '300px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div
+      style={{
+        width: '300px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px',
+      }}
+    >
       <FieldWrapper>
         <Input placeholder="First Name" onChange={() => {}} />
       </FieldWrapper>
@@ -68,4 +75,3 @@ export const FormLayout: Story = {
     </div>
   ),
 };
-

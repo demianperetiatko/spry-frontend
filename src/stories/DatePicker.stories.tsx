@@ -56,4 +56,3 @@ export const SameDay: Story = {
     initialEndDate: new Date(2025, 11, 25),
   },
 };
-

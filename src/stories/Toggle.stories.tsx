@@ -50,7 +50,7 @@ export const LabelLeft: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return (
       <Toggle
@@ -63,7 +63,7 @@ export const Interactive: Story = {
 };
 
 export const MultipleToggles: Story = {
-  render: () => {
+  render: function Render() {
     const [settings, setSettings] = useState({
       notifications: true,
       darkMode: false,

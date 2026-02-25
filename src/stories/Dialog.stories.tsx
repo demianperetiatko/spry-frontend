@@ -135,7 +135,7 @@ export const LongContent: Story = {
 };
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ padding: '40px' }}>

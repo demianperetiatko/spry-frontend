@@ -100,7 +100,9 @@ export const WithRichTitle: Story = {
     title: (
       <div>
         <span style={{ fontWeight: 600 }}>Q4 2025</span>
-        <span style={{ color: '#737373', marginLeft: '8px', fontSize: '14px' }}>Revenue Overview</span>
+        <span style={{ color: '#737373', marginLeft: '8px', fontSize: '14px' }}>
+          Revenue Overview
+        </span>
       </div>
     ),
     data: weeklyData,
@@ -111,4 +113,3 @@ export const WithRichTitle: Story = {
     ],
   },
 };
-
