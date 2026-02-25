@@ -4,10 +4,10 @@ import { ProfileType } from 'globals/constants/profile';
 
 export type CostSettings = {
   cost_is_active: boolean;
-  currency?: string;
+  currency_code?: string;
   cost_period?: string;
   cost_type?: string;
-  average_cost?: number | null;
+  cost_avg?: number | null;
   cost_visibility?: ProfileType;
 };
 
@@ -18,7 +18,10 @@ export const organizationService = {
       .then(({ data }) => data);
   },
 
-  updateCostSettings: (costSettings: CostSettings): Promise<AxiosResponse> => {
-    return apiClient.put('/settings/cost', costSettings);
+  updateCostSettings: (
+    costSettings: CostSettings,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
+    return apiClient.put(`/organizations/${organizationId}/cost`, costSettings);
   },
 };

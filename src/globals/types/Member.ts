@@ -1,7 +1,7 @@
 export type Member = {
   name: string | null;
   email: string;
-  roles: string[];
+  role: string;
   photo_url: string | null;
   id: number;
   teams: Array<MemberTeam>;
