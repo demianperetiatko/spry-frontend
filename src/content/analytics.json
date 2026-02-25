@@ -17,15 +17,15 @@
     "avg_daily_meetings_time": "Average meeting hours per day",
     "total_meetings_cost": "Total cost of meetings based on wages",
     "avg_daily_meetings_cost": "Average daily cost of meetings",
-    "meetings_wo_agenda": "need to add...",
-    "cancelled_meetings": "need to add...",
-    "inside_team": "need to add...",
-    "cross_team": "need to add...",
-    "external": "need to add...",
-    "one_to_one": "need to add...",
-    "three_to_five": "need to add...",
-    "more_than_five": "need to add...",
-    "one_time": "need to add...",
-    "recurring": "need to add..."
+    "meetings_wo_agenda": "Meetings without an agenda attached",
+    "cancelled_meetings": "Meetings that were cancelled",
+    "inside_team": "Meetings with only members of the same team",
+    "cross_team": "Meetings with at least one attendee from another team",
+    "external": "Meetings with participants outside the organization",
+    "one_to_one": "Meetings with exactly two attendees",
+    "three_to_five": "Meetings with three to five attendees",
+    "more_than_five": "Meetings with more than five attendees",
+    "one_time": "Non-recurring meetings",
+    "recurring": "Meetings scheduled on a recurring basis"
   }
 }
