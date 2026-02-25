@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import KPICard from '../components/features/KPICard/KPICard';
+import analyticsData from '../content/analytics.json';
 
 const meta = {
   title: 'Features/KPICard',
@@ -19,12 +20,22 @@ const meta = {
     value: { control: 'number' },
     change: { control: 'text' },
     currency: { control: 'text' },
-    keyValue: { control: 'text' },
+    keyValue: {
+      control: 'select',
+      options: Object.keys(analyticsData.tooltips),
+    },
     tooltipPlacement: {
       control: 'select',
       options: ['top', 'bottom', 'left', 'right'],
     },
   },
+  decorators: [
+    (Story) => (
+      <div style={{ width: '200px' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof KPICard>;
 
 export default meta;
@@ -32,9 +43,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    title: 'Total Users',
+    title: 'Deep work',
     value: 15420,
     typeValue: 'count',
+    keyValue: 'deep_work',
     change: '+12%',
     isPositive: true,
   },
@@ -42,7 +54,8 @@ export const Default: Story = {
 
 export const TimeValue: Story = {
   args: {
-    title: 'Average Session',
+    title: 'Meetings time',
+    keyValue: 'meetings_time',
     value: 3600,
     typeValue: 'time',
     change: '-5%',
@@ -52,7 +65,8 @@ export const TimeValue: Story = {
 
 export const CurrencyValue: Story = {
   args: {
-    title: 'Total Revenue',
+    title: 'Total Coast',
+    keyValue: 'total_cost',
     value: 45000,
     typeValue: 'currency',
     currency: 'USD',
@@ -70,6 +84,7 @@ export const Loading: Story = {
 export const NeedsSetup: Story = {
   args: {
     title: 'Meeting Costs',
+    keyValue: 'avg_cost_per_member',
     typeValue: 'currency',
   },
 };
