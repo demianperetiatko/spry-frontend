@@ -35,6 +35,7 @@ export const Default: Story = {
       count: 100,
       limit: 10,
       offset: 0,
+      results: [],
     },
   },
 };
@@ -45,6 +46,7 @@ export const MiddlePage: Story = {
       count: 100,
       limit: 10,
       offset: 40,
+      results: [],
     },
   },
 };
@@ -55,6 +57,7 @@ export const LastPage: Story = {
       count: 100,
       limit: 10,
       offset: 90,
+      results: [],
     },
   },
 };
@@ -65,6 +68,7 @@ export const FewPages: Story = {
       count: 30,
       limit: 10,
       offset: 0,
+      results: [],
     },
   },
 };
@@ -75,6 +79,7 @@ export const ManyPages: Story = {
       count: 500,
       limit: 10,
       offset: 0,
+      results: [],
     },
   },
 };
@@ -85,6 +90,7 @@ export const Loading: Story = {
       count: 100,
       limit: 10,
       offset: 0,
+      results: [],
     },
     isLoading: true,
   },
@@ -96,6 +102,7 @@ export const Disabled: Story = {
       count: 100,
       limit: 10,
       offset: 0,
+      results: [],
     },
     isDisabled: true,
   },
@@ -107,6 +114,7 @@ export const SinglePage: Story = {
       count: 5,
       limit: 10,
       offset: 0,
+      results: [],
     },
   },
 };
@@ -117,6 +125,7 @@ export const CustomMaxVisiblePages: Story = {
       count: 200,
       limit: 10,
       offset: 0,
+      results: [],
     },
     maxVisiblePages: 5,
   },
@@ -153,6 +162,7 @@ export const Interactive: Story = {
             count: totalCount,
             limit,
             offset,
+            results: [],
           }}
           onPageChange={(newOffset) => setOffset(newOffset)}
         />
@@ -226,6 +236,7 @@ export const WithTable: Story = {
             count: totalItems,
             limit,
             offset,
+            results: [],
           }}
           onPageChange={(newOffset) => setOffset(newOffset)}
         />
