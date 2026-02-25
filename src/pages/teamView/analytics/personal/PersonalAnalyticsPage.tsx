@@ -47,6 +47,9 @@ import { ProductivityOverall } from '../productivity';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 import { formatPercentage } from 'globals/utils/formatPercentage';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import { logEvent } from 'globals/utils/amplitude';
+import getDateType from 'globals/utils/getDateType';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -177,6 +180,14 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
   const handleDateRangeChange = (newDateRange: DateRangeOption) => {
+    if (newDateRange?.value !== 'custom') {
+      logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+        Type: 'Date',
+        'User Cohort': 'Member',
+        'Date Type': getDateType(newDateRange),
+      });
+    }
+
     if (newDateRange.value === 'custom') {
       setShowDatePicker(true);
       return;
@@ -194,6 +205,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       value: 'custom',
       type: 'custom',
     });
+
+    logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+      Type: 'Date',
+      'User Cohort': 'Member',
+      'Date Type': getDateType(dateRange, start, end),
+    });
   };
 
   const { refreshAllPersonalCharts } = usePersonalChartsRefresh();
@@ -206,6 +223,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const handleMemberChange = (newMember: SelectOptionProps<number> | null) => {
     setSelectedMember(newMember);
+
+    logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+      Type: 'User Cohort',
+      'User Cohort': 'Member',
+      'Date Type': getDateType(dateRange),
+    });
   };
 
   const handleSortChange = (
@@ -229,18 +252,24 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const renderKPI = (kpi: PersonalKPI, className?: string) => {
+  const renderKPI = (
+    kpi: PersonalKPI,
+    tooltipPlacement = 'top',
+    className?: string,
+  ) => {
     return (
       <KPICard
         key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        keyValue={kpi.key}
         typeValue={kpi.type_value}
         currency={costSettingsData?.currency}
         change={kpi.change}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
+        tooltipPlacement={tooltipPlacement}
       />
     );
   };
@@ -340,7 +369,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                     ))
                 : kpiForRole
                     .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
-                    .map((kpi) => renderKPI(kpi, styles.kpiCard))}
+                    .map((kpi, index, arr) => {
+                      const isLast = index === arr.length - 1;
+                      const tooltipPlacement = isLast ? 'topRight' : 'top';
+
+                      return renderKPI(kpi, tooltipPlacement, styles.kpiCard);
+                    })}
             </div>
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
@@ -352,11 +386,13 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   {
                     label: 'Recurring',
                     value: 'recurring',
+                    key: 'recurring',
                     shouldShow: () => true,
                   },
                   {
                     label: 'One time',
                     value: 'one_time',
+                    key: 'one_time',
                     shouldShow: () => true,
                   },
                 ]}
@@ -364,6 +400,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   {
                     label: 'Meetings time ratio',
                     value: 'ratio',
+                    key: 'meetings_time_ratio',
                     shouldShow: () => true,
                   },
                 ]}

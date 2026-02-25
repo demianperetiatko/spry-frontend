@@ -57,6 +57,7 @@ type ChartCategory = {
   label: string;
   value: string;
   shouldShow: () => boolean;
+  key?: string;
 };
 
 type TeamTimeAndCostChartProps = {
@@ -262,6 +263,7 @@ export const TeamTimeAndCostChart = ({
       (category, index) => ({
         label: category.label,
         color: chartColors.dataColors[index],
+        key: category.key,
       }),
     );
 
@@ -270,6 +272,7 @@ export const TeamTimeAndCostChart = ({
         label: category.label,
         color: chartColors.averageLight,
         borderColor: chartColors.average,
+        key: category.key,
       }),
     );
 
@@ -307,7 +310,7 @@ export const TeamTimeAndCostChart = ({
       styles={{
         container: (base) => ({
           ...base,
-          width: '105px',
+          width: '120px',
         }),
       }}
     />

@@ -1,9 +1,9 @@
 import React from 'react';
 import {
-  RouterProvider,
   createBrowserRouter,
-  redirect,
   Navigate,
+  redirect,
+  RouterProvider,
 } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -32,6 +32,11 @@ import OrganizationPage from 'pages/organization/OrganizationPage';
 import AnalyticsPage from 'pages/teamView/analytics/team/AnalyticsPage';
 import PersonalAnalyticsPage from 'pages/teamView/analytics/personal/PersonalAnalyticsPage';
 import HomePage from 'pages/home/HomePage';
+import { userOrganizationsService } from 'globals/services/userOrganizationsService';
+import { USER_ORGANIZATIONS_QUERY_KEY } from 'globals/hooks/useUserOrganizations';
+import { SELECTED_ORG_KEY } from 'globals/hooks/useSelectedOrganizationId';
+
+import * as amplitude from '@amplitude/unified';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -170,6 +175,11 @@ async function loginLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
+
+    if (profile?.id) {
+      amplitude.setUserId(String(profile?.id));
+    }
+
     return redirect('/');
   } catch (error) {
     return null;
@@ -179,7 +189,29 @@ async function loginLoader(): Promise<Response | null> {
 async function protectedLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
+
+    if (profile?.id) {
+      amplitude.setUserId(String(profile?.id));
+    }
+
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
+
+    // Prefetch organizations
+    const orgsResponse = await userOrganizationsService.getUserOrganizations();
+    const organizations = Array.isArray(orgsResponse)
+      ? orgsResponse
+      : orgsResponse.data;
+
+    queryClient.setQueryData([USER_ORGANIZATIONS_QUERY_KEY], orgsResponse);
+
+    // Set initial selected organization ID if not already set
+    if (organizations?.[0]?.organization_id) {
+      queryClient.setQueryData(
+        SELECTED_ORG_KEY,
+        organizations[0].organization_id,
+      );
+    }
+
     return null;
   } catch (error) {
     return redirect('/login');

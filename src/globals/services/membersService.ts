@@ -27,38 +27,53 @@ export const membersService = {
     offset = 0,
     limit = 20,
     searchQuery = '',
+    organizationId: string,
   ): Promise<Paginated<Member>> => {
     try {
-      const { data } = await apiClient.get('/members/', {
-        params: { offset, limit, search_query: searchQuery },
-      });
+      const { data } = await apiClient.get(
+        `/organizations/${organizationId}/members/`,
+        {
+          params: { offset, limit, search_query: searchQuery },
+        },
+      );
       return data;
     } catch (error) {
       return membersService._handleErrors(error);
     }
   },
 
-  sendInvitations: (values: { emails: string[] }): Promise<AxiosResponse> => {
+  sendInvitations: (
+    values: { emails: string[] },
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
     return apiClient
-      .post('/member/', values)
+      .post(`/organizations/${organizationId}/members/`, values)
       .catch(membersService._handleErrors);
   },
 
-  resendInvitation: (memberId: number): Promise<AxiosResponse> => {
+  resendInvitation: (
+    memberId: number,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
     return apiClient
-      .post(`/member/${memberId}/resend-invitation`)
+      .post(
+        `/organizations/${organizationId}/members/${memberId}/resend-invitation`,
+      )
       .catch(membersService._handleErrors);
   },
 
-  editMember: ({ id, ...rest }: EditmemberFields): Promise<AxiosResponse> => {
+  editMember: (
+    { id, ...rest }: EditmemberFields,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
     return apiClient
-      .put(`/member/${id}/`, rest)
+      .put(`/organizations/${organizationId}/members/${id}`, rest)
       .catch(membersService._handleErrors);
   },
 
-  deleteMember: (memberId: number): Promise<AxiosResponse> => {
+  deleteMember: (memberId: number, organizationId): Promise<AxiosResponse> => {
     return apiClient
-      .delete(`/member/${memberId}`)
+      .delete(`/organizations/${organizationId}/members/${memberId}`)
       .catch(membersService._handleErrors);
   },
 };

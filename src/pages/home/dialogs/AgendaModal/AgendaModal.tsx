@@ -8,6 +8,8 @@ import { Label } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 
 import styles from './AgendaModal.module.scss';
+import { logEventObject } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
 
 export type AgendaModalValues = {
   agendaContent: string;
@@ -116,11 +118,23 @@ export const useAgendaModal = () => {
       members,
       organizer,
     }) => {
+      const onCloseHandler = () => {
+        logEventObject(
+          AMPLITUDE_EVENTS.AGENDA_READINESS_ADD_AGENDA_ACTION_CANCELLED,
+        );
+
+        onDismiss();
+      };
+
       return (
         <AgendaModal
           isOpen={show}
-          onClose={onDismiss}
+          onClose={onCloseHandler}
           onSubmit={(values) => {
+            logEventObject(
+              AMPLITUDE_EVENTS.AGENDA_READINESS_ADD_AGENDA_ACTION_ADDED,
+            );
+
             onSubmit(values);
           }}
           meetingName={meetingName}

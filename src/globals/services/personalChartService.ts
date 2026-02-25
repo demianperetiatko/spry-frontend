@@ -18,19 +18,27 @@ export const personalChartService = {
 
   getPersonalKPI: async (
     params: PersonalAnalyticsParams,
+    organizationId: string,
   ): Promise<PersonalKPI[]> => {
-    const { data } = await apiClient.get('/analytic/personal/meeting/kpi', {
-      params,
-    });
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/meeting/kpi`,
+      {
+        params,
+      },
+    );
     return data.data;
   },
 
   getPersonalTimeAndCost: async (
     params: PersonalAnalyticsParams,
+    organizationId: string,
   ): Promise<PersonalTimeAndCost[]> => {
-    const { data } = await apiClient.get('/analytic/personal/meeting', {
-      params,
-    });
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/meeting`,
+      {
+        params,
+      },
+    );
     return data.data;
   },
 
@@ -45,9 +53,10 @@ export const personalChartService = {
 
   getPersonalParticipantsDistribution: async (
     params: PersonalAnalyticsParams,
+    organizationId: string,
   ): Promise<PersonalParticipantDistribution[]> => {
     const { data } = await apiClient.get(
-      '/analytic/personal/meeting/participants',
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/meeting/participants`,
       { params },
     );
     return data.data;
@@ -55,9 +64,10 @@ export const personalChartService = {
 
   getPersonalMeetingsByParticipants: async (
     params: PersonalAnalyticsParams,
+    organizationId: string,
   ): Promise<PersonalMeetingsByParticipants[]> => {
     const { data } = await apiClient.get(
-      '/analytic/personal/meeting/distribution',
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/meeting/distribution`,
       { params },
     );
     return data.data;
@@ -72,24 +82,32 @@ export const personalChartService = {
       sort_order?: string;
       type?: string;
     },
+    organizationId: string,
   ): Promise<PersonalInsightCollaboration[]> => {
-    const { data } = await apiClient.get(`/analytic/personal/meeting/table`, {
-      params: {
-        ...params,
-        sort_by: params.sort_by || 'email',
-        sort_order: params.sort_order || 'desc',
-        type: params.type || 'collaboration',
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/meeting/table`,
+      {
+        params: {
+          ...params,
+          sort_by: params.sort_by || 'email',
+          sort_order: params.sort_order || 'desc',
+          table_type: params.type || 'collaboration',
+        },
       },
-    });
+    );
     return data.data;
   },
 
   getPersonalProductivity: async (
     params: PersonalAnalyticsParams,
+    organizationId: string,
   ): Promise<PersonalProductivity> => {
-    const { data } = await apiClient.get('/analytic/personal/productivity', {
-      params,
-    });
+    const { data } = await apiClient.get(
+      `/organizations/${organizationId}/members/${params.member_id}/analytics/personal/productivity`,
+      {
+        params,
+      },
+    );
     return data;
   },
 };

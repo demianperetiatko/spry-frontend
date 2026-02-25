@@ -6,8 +6,14 @@ export type SideBarMenuItem = {
   path: string;
   separate?: boolean;
   separatorLabel?: string;
+  amplitudeEvent?: AmplitudeEvent;
   subMenu?: SideBarMenu;
   allowedProfileTypes?: ProfileType[];
+};
+
+export type AmplitudeEvent = {
+  eventName: string;
+  eventProperties?: Record<string, string>;
 };
 
 export type SideBarMenu = Array<SideBarMenuItem>;

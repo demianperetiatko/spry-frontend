@@ -1,7 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { membersService } from 'globals/services/membersService';
+import {
+  EditmemberFields,
+  membersService,
+} from 'globals/services/membersService';
 import { TEAMS_QUERY_KEY } from './useTeamsList';
 import { QUERY_STALE_TIME } from 'globals/constants';
+import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 
 export const MEMBERS_QUERY_KEY = ['members'];
 
@@ -12,26 +16,38 @@ export const useMembers = (
   searchQuery = '',
 ) => {
   const queryClient = useQueryClient();
+  const { data: organizationId } = useSelectedOrganizationId();
+
   const membersList = useQuery({
-    queryKey: [...MEMBERS_QUERY_KEY, offset, limit, searchQuery],
-    queryFn: () => membersService.getMembers(offset, limit, searchQuery),
-    enabled: fetchList,
+    queryKey: [
+      ...MEMBERS_QUERY_KEY,
+      offset,
+      limit,
+      searchQuery,
+      organizationId,
+    ],
+    queryFn: () =>
+      membersService.getMembers(offset, limit, searchQuery, organizationId),
+    enabled: !!organizationId,
     staleTime: QUERY_STALE_TIME,
   });
 
   const inviteMembers = useMutation({
-    mutationFn: membersService.sendInvitations,
+    mutationFn: (values: { emails: string[] }) =>
+      membersService.sendInvitations(values, organizationId),
     onSuccess: () => {
       fetchList && membersList.refetch();
     },
   });
 
   const resendInvitation = useMutation({
-    mutationFn: membersService.resendInvitation,
+    mutationFn: (memberId: number) =>
+      membersService.resendInvitation(memberId, organizationId),
   });
 
   const editMember = useMutation({
-    mutationFn: membersService.editMember,
+    mutationFn: (values: EditmemberFields) =>
+      membersService.editMember(values, organizationId),
     onSuccess: () => {
       fetchList && membersList.refetch();
       queryClient.invalidateQueries({
@@ -42,7 +58,8 @@ export const useMembers = (
   });
 
   const deleteMember = useMutation({
-    mutationFn: membersService.deleteMember,
+    mutationFn: (memberId: number) =>
+      membersService.deleteMember(memberId, organizationId),
     onSuccess: () => {
       fetchList && membersList.refetch();
     },

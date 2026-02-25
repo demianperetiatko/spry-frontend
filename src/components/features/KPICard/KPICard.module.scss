@@ -22,14 +22,33 @@
     background-color: $color-neutral-0;
 
     .kpiCardTitle {
+      justify-content: space-between;
       margin-bottom: 0;
+    }
+  }
+  &:hover {
+    border-color: $color-neutral-35;
+
+    .kpiCardTooltip {
+      opacity: 1;
     }
   }
 
   .kpiCardTitle {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
     color: $color-neutral-60;
     margin-bottom: 16px;
     @extend .t-body2;
+  }
+
+  .kpiCardTooltip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
   }
 
   .kpiCardValueRow {

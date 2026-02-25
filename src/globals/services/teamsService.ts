@@ -8,7 +8,8 @@ type TeamsListResponse = {
 };
 
 export type ParsedMember = {
-  member_id: number;
+  // member_id: number;
+  user_id: number;
   type: 'manager' | 'member';
 };
 
@@ -17,7 +18,7 @@ export type CreateTeamValues = {
   team_members: ParsedMember[];
 };
 
-type UpdateTeamValues = CreateTeamValues & {
+export type UpdateTeamValues = CreateTeamValues & {
   team_id: number;
 };
 
@@ -34,36 +35,51 @@ export const teamsService = {
       throw new Error(error?.response?.data?.detail || 'Something went wrong');
     }
   },
-  getTeamsList: (): Promise<TeamsListResponse> => {
+
+  getTeamsList: (organizationId: string): Promise<TeamsListResponse> => {
     return apiClient
-      .get('/team/')
+      .get(`/organizations/${organizationId}/teams`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },
 
-  getTeamDetails: (teamId: number): Promise<TeamDetails> => {
+  getTeamDetails: (
+    teamId: number,
+    organizationId: string,
+  ): Promise<TeamDetails> => {
     return apiClient
-      .get(`/team/${teamId}`)
+      .get(`/organizations/${organizationId}/teams/${teamId}`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },
 
-  createTeam: (values: CreateTeamValues): Promise<AxiosResponse> => {
-    return apiClient.post('/team/', values).catch(teamsService._handleErrors);
+  createTeam: (
+    values: CreateTeamValues,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
+    return apiClient
+      .post(`/organizations/${organizationId}/teams`, values)
+      .catch(teamsService._handleErrors);
   },
 
-  updateTeam: (values: UpdateTeamValues): Promise<AxiosResponse> => {
+  updateTeam: (
+    values: UpdateTeamValues,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
     return apiClient
-      .put(`/team/${values.team_id}`, {
+      .put(`/organizations/${organizationId}/teams/${values.team_id}`, {
         name: values.name,
         team_members: values.team_members,
       })
       .catch(teamsService._handleErrors);
   },
 
-  deleteTeam: (teamId: number): Promise<AxiosResponse> => {
+  deleteTeam: (
+    teamId: number,
+    organizationId: string,
+  ): Promise<AxiosResponse> => {
     return apiClient
-      .delete(`/team/${teamId}`)
+      .delete(`/organizations/${organizationId}/teams/${teamId}`)
       .catch(teamsService._handleErrors);
   },
 };

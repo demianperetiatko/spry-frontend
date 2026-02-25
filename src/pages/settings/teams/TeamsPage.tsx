@@ -8,21 +8,36 @@ import styles from './TeamsPage.module.scss';
 import { TeamListItem } from 'globals/types/Team';
 import { NoContentPanel, UserChip } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
+import { CreateTeamValues } from 'globals/services/teamsService';
 import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
 import { useEditTeamDialog } from './dialogs/EditTeamDialog';
-import { useConfirmDialog } from 'components/index';
+import { useConfirmDialog } from 'components';
 import { useProfile, usePermissions } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES } from 'globals/constants/profile';
+import { logEvent } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
 export default function TeamsPage() {
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
   const { profile } = useProfile();
   const { hasPermission } = usePermissions();
 
+  const saveTeam = async (values: CreateTeamValues) => {
+    try {
+      await createTeam.mutateAsync(values);
+      logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_NEW_TEAM_CREATED, {
+        'Users Number': values?.team_members?.length,
+      });
+      toast.success('Team created successfully');
+    } catch (error) {
+      toast.error('Failed to create team');
+    }
+  };
+
   const { modal: createTeamDialog, invoke: showCreateTeamDialog } =
-    useCreateTeamDialog();
+    useCreateTeamDialog(saveTeam);
   const { modal: editTeamDialog, invoke: showEditTeamDialog } =
     useEditTeamDialog();
   const { modal: confirmDeleteDialog, invoke: showConfirmDeleteDialog } =
@@ -30,7 +45,7 @@ export default function TeamsPage() {
       title: 'Delete team',
       content: 'Are you sure you want to delete this team?',
     });
-  const { data: teamsList } = teamsListQuery;
+  const { data: teamsList, isLoading: isTeamListLoading } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleDelete = async (id: number) => {
@@ -47,18 +62,8 @@ export default function TeamsPage() {
     }
   };
 
-  const handleCreateTeam = async () => {
-    const result = await showCreateTeamDialog();
-    if (result) {
-      createTeam
-        .mutateAsync(result)
-        .then(() => {
-          toast.success('Team created successfully');
-        })
-        .catch(() => {
-          toast.error('Failed to create team');
-        });
-    }
+  const handleCreateTeam = () => {
+    showCreateTeamDialog();
   };
 
   const handleEditTeam = async (id: number) => {
@@ -82,6 +87,7 @@ export default function TeamsPage() {
       editTeam
         .mutateAsync({ team_id: id, ...result })
         .then(() => {
+          logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_EDITED);
           toast.success('Team updated successfully');
         })
         .catch(() => {
@@ -167,7 +173,7 @@ export default function TeamsPage() {
     <>
       <PageHeader title="Teams" />
       <PageContainer>
-        {teamsList.length ? (
+        {teamsList.length || isTeamListLoading ? (
           <>
             <div className={styles.teamActions}>
               <div>
@@ -194,6 +200,7 @@ export default function TeamsPage() {
             <DataTable
               data={filteredTeams}
               columns={columns}
+              isLoading={isTeamListLoading}
               onRowClick={(team) => handleEditTeam(team.id)}
             />
           </>

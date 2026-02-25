@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dialog } from 'components';
 import { Button } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
@@ -12,7 +12,7 @@ import dialogStyles from 'components/Dialog/Dialog.module.scss';
 type CreateTeamDialogProps = {
   isOpen: boolean;
   onClose: () => void;
-  onCreate: (values: CreateTeamValues) => void;
+  onCreate: (values: CreateTeamValues) => Promise<void>;
 };
 
 export function CreateTeamDialog({
@@ -20,6 +20,7 @@ export function CreateTeamDialog({
   onClose,
   onCreate,
 }: CreateTeamDialogProps) {
+  const [isLoading, setIsLoading] = useState(false);
   const { membersList } = useMembers(true);
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
@@ -30,11 +31,16 @@ export function CreateTeamDialog({
   const { handleSubmit } = formData;
 
   const handleCreate = () => {
-    handleSubmit((values) => {
-      onCreate({
-        name: values.name,
-        team_members: parseTeamMembers(values.team_members),
-      });
+    handleSubmit(async (values) => {
+      setIsLoading(true);
+      try {
+        await onCreate({
+          name: values.name,
+          team_members: parseTeamMembers(values.team_members),
+        });
+      } finally {
+        setIsLoading(false);
+      }
     })();
   };
 
@@ -48,10 +54,15 @@ export function CreateTeamDialog({
       contentClassName={dialogStyles.noPaddingTop}
       dialogActions={
         <>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={handleCreate}>
+          <Button
+            variant="primary"
+            onClick={handleCreate}
+            isLoading={isLoading}
+            loadingText={'Creating...'}
+          >
             Create
           </Button>
         </>
@@ -62,14 +73,16 @@ export function CreateTeamDialog({
   );
 }
 
-// use modal as a hook (returns a promise)
-export const useCreateTeamDialog = () => {
+export const useCreateTeamDialog = (
+  saveFn: (values: CreateTeamValues) => Promise<void>,
+) => {
   return usePromiseModal<CreateTeamValues>(({ show, onDismiss, onSubmit }) => {
     return (
       <CreateTeamDialog
         isOpen={show}
         onClose={onDismiss}
-        onCreate={(values) => {
+        onCreate={async (values) => {
+          await saveFn(values);
           onSubmit(values);
         }}
       />

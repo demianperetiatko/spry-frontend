@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import {
   addWeeks,
@@ -16,13 +16,19 @@ import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
 import classNames from 'classnames';
-import { useNavigate } from 'react-router-dom';
+import { data, useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { toInt } from 'globals/utils/number';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
 import { formatTime } from 'globals/utils/formatTime';
+import { logEvent, logEventObject } from 'globals/utils/amplitude';
+import {
+  AMPLITUDE_EVENT_NAMES,
+  AMPLITUDE_EVENTS,
+} from 'globals/constants/amplitudeEvents';
+import { AgendaReadinessSceleton } from './AgendaReadinessSceleton';
 
 const periods = [
   {
@@ -50,6 +56,10 @@ const HomePage = () => {
     refreshAllHomeCharts,
   } = useHome();
 
+  useEffect(() => {
+    logEventObject(AMPLITUDE_EVENTS.ANALYTICS_OPENED_PRODUCT_LAUNCH_HOME);
+  }, []);
+
   const { modal: reserveModal, invoke: showReserveModal } = useReserveModal();
   const { modal: agendaModal, invoke: showAgendaModal } = useAgendaModal();
 
@@ -67,6 +77,8 @@ const HomePage = () => {
   };
 
   const handleReserveSlots = async () => {
+    logEventObject(AMPLITUDE_EVENTS.TIME_BLOCKING_OPENED);
+
     if (!timeSlotsQuery.data) return;
 
     const result = await showReserveModal({ timeSlots: timeSlotsQuery.data });
@@ -87,6 +99,8 @@ const HomePage = () => {
   };
 
   const handleAddAgenda = async (meeting: Meeting) => {
+    logEvent(AMPLITUDE_EVENT_NAMES.AGENDA_READINESS_ADD_AGENDA_OPENED);
+
     const result = await showAgendaModal({
       meetingName: meeting.name,
       meetingDate: meeting.date,
@@ -110,6 +124,19 @@ const HomePage = () => {
     }
   };
 
+  const handleRequestAgenda = (meetingId: number) => {
+    logEvent(AMPLITUDE_EVENT_NAMES.AGENDA_READINESS_REQUEST_AGENDA_CLICKED);
+
+    requestAgendaQuery.mutateAsync(meetingId, {
+      onSuccess: () => {
+        toast.success('Agenda requested');
+      },
+      onError: () => {
+        toast.error('Failed to request agenda');
+      },
+    });
+  };
+
   const renderAgendaStatus = (meeting: Meeting) => {
     if (!meeting.invitation_sent) {
       if (meeting.is_organizer) {
@@ -127,16 +154,7 @@ const HomePage = () => {
           <Button
             variant="secondary"
             className={styles.requestAgenda}
-            onClick={() => {
-              requestAgendaQuery.mutateAsync(meeting.id, {
-                onSuccess: () => {
-                  toast.success('Agenda requested');
-                },
-                onError: () => {
-                  toast.error('Failed to request agenda');
-                },
-              });
-            }}
+            onClick={() => handleRequestAgenda(meeting.id)}
           >
             Request agenda
           </Button>
@@ -219,6 +237,16 @@ const HomePage = () => {
     return nextWeekSlots;
   }, [timeSlotsQuery.data]);
 
+  const onMoreClickHandler = () => {
+    logEventObject(AMPLITUDE_EVENTS.ANALYTICS_OPENED_HOMEPAGE_MEMBERS);
+
+    navigate('/personal-analytics');
+  };
+
+  const hasNoMeetings =
+    meetingsQuery.data?.count_all_events === 0 ||
+    meetingsQuery.data?.meetings.length === 0;
+
   return (
     <>
       <PageHeader
@@ -250,7 +278,7 @@ const HomePage = () => {
               <Button
                 variant="tertiary"
                 size="small"
-                onClick={() => navigate('/personal-analytics')}
+                onClick={onMoreClickHandler}
                 className={styles.moreButton}
               >
                 More
@@ -273,6 +301,7 @@ const HomePage = () => {
                     <KPICard
                       key={stat.key}
                       title={stat.title}
+                      keyValue={stat.key}
                       value={stat.value}
                       typeValue={stat.type_value}
                       change={stat.change}
@@ -310,7 +339,7 @@ const HomePage = () => {
                 <div className={styles.deepWorkSlots}>
                   {`${displayTimeSlots.length} time slots (${formatTime(
                     displayTimeSlots.reduce(
-                      (acc, curr) => acc + curr.duration,
+                      (acc, curr) => +acc + +curr.duration,
                       0,
                     ) ?? 0,
                   )})`}
@@ -347,14 +376,14 @@ const HomePage = () => {
             <div
               className={classNames(styles.homeCardContent, styles.meetingList)}
             >
-              {(meetingsQuery.isFetching ||
-                !meetingsQuery.data?.count_all_events ||
-                !meetingsQuery.data?.meetings.length) && (
+              {hasNoMeetings && (
                 <div className={styles.noMeetings}>
                   Here we show the upcoming meetings that have no agenda.
                 </div>
               )}
-              {!meetingsQuery.isFetching &&
+              {meetingsQuery.isFetching ? (
+                <AgendaReadinessSceleton />
+              ) : (
                 periods.map(({ label, startDate, endDate }) => {
                   const filteredMeetings = meetingsQuery.data?.meetings.filter(
                     (meeting) => {
@@ -391,7 +420,8 @@ const HomePage = () => {
                       </div>
                     )
                   );
-                })}
+                })
+              )}
             </div>
           </div>
         </div>

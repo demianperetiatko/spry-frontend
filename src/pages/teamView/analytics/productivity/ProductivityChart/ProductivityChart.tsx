@@ -6,10 +6,12 @@ import { ProductivityOverall } from '../ProductivityOverall/ProductivityOverall'
 import { ProductivityDistribution } from '../ProductivityDistribution/ProductivityDistribution';
 import Pill from 'components/Pill/Pill';
 import { OrganizationProductivity } from 'globals/services/teamChartServiceTypes';
+import ProductivityDistributionSceleton from '../ProductivityDistribution/ProductivityDistributionSceleton';
 
 type ProductivityChartProps = {
   productivity?: OrganizationProductivity['productivity'];
   distribution?: OrganizationProductivity['data'];
+  isLoading: boolean;
   title?: React.ReactNode;
   actions?: React.ReactNode;
   productivityDistributionCustomContent?: React.ReactNode;
@@ -18,6 +20,7 @@ type ProductivityChartProps = {
 export const ProductivityChart = ({
   productivity,
   distribution,
+  isLoading = false,
   title = 'Productivity',
   actions,
   productivityDistributionCustomContent,
@@ -59,10 +62,14 @@ export const ProductivityChart = ({
         </div>
 
         <div className={styles.distributionChart}>
-          <ProductivityDistribution
-            distribution={distribution}
-            customContent={productivityDistributionCustomContent}
-          />
+          {isLoading ? (
+            <ProductivityDistributionSceleton />
+          ) : (
+            <ProductivityDistribution
+              distribution={distribution}
+              customContent={productivityDistributionCustomContent}
+            />
+          )}
         </div>
       </div>
     </ChartCard>

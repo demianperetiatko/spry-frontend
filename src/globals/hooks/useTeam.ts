@@ -1,12 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { teamsService } from 'globals/services/teamsService';
+import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 
 export const TEAM_QUERY_KEY = 'team';
 
 export const useTeam = (teamId?: number) => {
+  const { data: organizationId } = useSelectedOrganizationId();
+
   return useQuery({
-    queryKey: [TEAM_QUERY_KEY, teamId],
-    queryFn: () => teamsService.getTeamDetails(teamId!),
-    enabled: !!teamId,
+    queryKey: [TEAM_QUERY_KEY, teamId, organizationId],
+    queryFn: () => teamsService.getTeamDetails(teamId!, organizationId),
+    enabled: !!teamId && !!organizationId,
   });
 };

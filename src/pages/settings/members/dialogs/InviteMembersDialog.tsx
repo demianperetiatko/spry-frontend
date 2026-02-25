@@ -7,6 +7,8 @@ import { usePromiseModal } from '@prezly/react-promise-modal';
 import { useMembers } from 'globals/hooks/useMembers';
 import { toast } from 'react-toastify';
 import dialogStyles from 'components/Dialog/Dialog.module.scss';
+import { logEvent } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -36,6 +38,9 @@ export function InviteMembersDialog({
     inviteMembers
       .mutateAsync({ emails })
       .then(() => {
+        logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_INVITE_REQUEST_SENT, {
+          'Users Number': emails?.length,
+        });
         setInvalidEmails([]);
         onSend(emails);
       })

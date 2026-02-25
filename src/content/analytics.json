@@ -1,0 +1,31 @@
+{
+  "tooltips": {
+    "meetings_time": "Group meetings or calls",
+    "focus_time": "90+ min time blocks or blocked focus time",
+    "buffers": "10 minutes before and after meetings",
+    "transition_time": "Brief time outside focus and meetings",
+    "time_on_meeting": "Hours spent in meetings.",
+    "meetings_count": "Number of meetings attended.",
+    "time_deep_work": "Hours available for deep work from calendar.",
+    "deep_work": "Hours available for deep work from calendar.",
+    "total_time_on_meetings": "Total hours spent in meetings by all members",
+    "meetings_time_ratio": "% of meeting time vs total work hours",
+    "avg_hours_per_member": "Average meeting hours per person",
+    "total_cost": "Total meeting cost based on wages (if enabled)",
+    "avg_cost_per_member": "Average meeting cost per person",
+    "time_on_meetings": "Total hours spent in meetings",
+    "avg_daily_meetings_time": "Average meeting hours per day",
+    "total_meetings_cost": "Total cost of meetings based on wages",
+    "avg_daily_meetings_cost": "Average daily cost of meetings",
+    "meetings_wo_agenda": "Meetings without an agenda attached",
+    "cancelled_meetings": "Meetings that were cancelled",
+    "inside_team": "Meetings with only members of the same team",
+    "cross_team": "Meetings with at least one attendee from another team",
+    "external": "Meetings with participants outside the organization",
+    "one_to_one": "Meetings with exactly two attendees",
+    "three_to_five": "Meetings with three to five attendees",
+    "more_than_five": "Meetings with more than five attendees",
+    "one_time": "Non-recurring meetings",
+    "recurring": "Meetings scheduled on a recurring basis"
+  }
+}

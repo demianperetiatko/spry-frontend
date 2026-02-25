@@ -1,21 +1,24 @@
-import React, { useState, useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Dialog } from 'components';
 import Checkbox from 'components/forms/Checkbox/Checkbox';
 import Button from 'components/forms/Button/Button/Button';
 import { TimeSlot } from 'globals/services/homeService';
 import {
+  addWeeks,
+  endOfWeek,
+  format,
+  isWithinInterval,
+  parse,
   parseISO,
   startOfWeek,
-  endOfWeek,
-  isWithinInterval,
-  addWeeks,
-  format,
-  parse,
 } from 'date-fns';
 import Pill from 'components/Pill/Pill';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { formatTime } from 'globals/utils/formatTime';
 import styles from './ReserveModal.module.scss';
+import { logEvent } from 'globals/utils/amplitude';
+import getWeekStatus from 'globals/utils/getWeekStatus';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
 export type ReserveModalValues = {
   selectedSlots: string[];
@@ -74,7 +77,7 @@ export const ReserveModal = ({
       selectedSlots.includes(slot.id),
     );
     const totalHours = selectedSlotData?.reduce(
-      (total, slot) => total + slot.duration,
+      (total, slot) => +total + +slot.duration,
       0,
     );
     return typeof totalHours === 'number' ? formatTime(totalHours) : totalHours;
@@ -149,7 +152,7 @@ export const ReserveModal = ({
                         <div className={styles.slotTime}>
                           {format(parseISO(slot.date), 'EEEE, MMM d')}
                           <Pill
-                            label={formatTime(slot.duration)}
+                            label={formatTime(+slot.duration)}
                             color="default"
                             className={styles.slotDuration}
                           />
@@ -185,13 +188,33 @@ export const ReserveModal = ({
 export const useReserveModal = () => {
   return usePromiseModal<ReserveModalValues, { timeSlots: TimeSlot[] }>(
     ({ show, onDismiss, onSubmit, timeSlots }) => {
+      const onCloseHandler = () => {
+        logEvent(AMPLITUDE_EVENT_NAMES.TIME_BLOCKING_ACTION, {
+          Result: 'Cancelled',
+          'Number of Slots': '',
+          'Week Type': '',
+        });
+
+        onDismiss();
+      };
+      const onSubmitHandler = (values: ReserveModalValues) => {
+        const weekType = [
+          ...new Set(values?.selectedSlots?.map(getWeekStatus) ?? []),
+        ].join(', ');
+
+        logEvent(AMPLITUDE_EVENT_NAMES.TIME_BLOCKING_ACTION, {
+          Result: 'Time Blocked',
+          'Number of Slots': values.selectedSlots.length,
+          'Week Type': weekType,
+        });
+
+        onSubmit(values);
+      };
       return (
         <ReserveModal
           isOpen={show}
-          onClose={onDismiss}
-          onSubmit={(values) => {
-            onSubmit(values);
-          }}
+          onClose={onCloseHandler}
+          onSubmit={onSubmitHandler}
           timeSlots={timeSlots}
         />
       );

@@ -1,29 +1,34 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { Select, Button, type SelectOptionProps } from 'components/forms';
-import { DatePicker, Tooltip, PageContainer, PageHeader } from 'components';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Button,
+  Label,
+  Select,
+  type SelectOptionProps,
+} from 'components/forms';
+import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
 import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { Link, useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
-import { components, MenuListProps } from 'react-select';
+import { components, GroupBase, MenuListProps } from 'react-select';
 import {
-  useTeamKPI,
-  useTeamTimeAndCost,
-  useTeamParticipantsDistribution,
-  useTeamMemberActivity,
   useTeamChartsRefresh,
+  useTeamKPI,
   useTeamMeetingsByParticipants,
+  useTeamMemberActivity,
+  useTeamParticipantsDistribution,
   useTeamProductivity,
+  useTeamTimeAndCost,
 } from 'globals/hooks/useTeamChart';
 import { ProductivityChart } from '../productivity/ProductivityChart/ProductivityChart';
 import {
-  TeamInsightType,
   TeamInsightAttendee,
-  TeamInsightOrganizer,
   TeamInsightCollaboration,
+  TeamInsightOrganizer,
   TeamInsightRecurringMeetings,
-  TeamProductivityParams,
+  TeamInsightType,
   TeamKPI,
+  TeamProductivityParams,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { TeamInsights } from './TeamInsights/TeamInsights';
@@ -45,19 +50,21 @@ import { KeyPath } from 'components/DataTable/DataTable';
 import { useMembers } from 'globals/hooks/useMembers';
 import {
   useOrganization,
+  usePermissions,
   useProfile,
   useSettings,
-  usePermissions,
 } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
-import { GroupBase } from 'react-select';
-import { Label } from 'components/forms';
 import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
 import { formatTime } from 'globals/utils/formatTime';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { formatPercentage } from 'globals/utils/formatPercentage';
+import { logEvent } from 'globals/utils/amplitude';
+import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import getDateType from 'globals/utils/getDateType';
+import { useContent } from '../../../../globals/hooks/useContent';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -251,7 +258,7 @@ const AnalyticsPage = (): JSX.Element => {
 
   const teamActivityQuery = useTeamMemberActivity({
     team_id: selectedTeam?.value,
-    type: insightType,
+    table_type: insightType,
     sort_by: sortConfig.key,
     sort_order: sortConfig.direction,
     ...dateParams,
@@ -268,16 +275,39 @@ const AnalyticsPage = (): JSX.Element => {
 
   const { showToasts } = useUpdatingToastSequentially(!isFetching);
 
-  const handleTeamChange = useCallback((newTeam: TeamSelectOption | null) => {
-    if (newTeam === null) {
-      setSelectedTeam(entireOrganizationOption);
-    } else {
-      setSelectedTeam(newTeam);
-    }
-  }, []);
+  const handleTeamChange = useCallback(
+    (newTeam: TeamSelectOption | null) => {
+      logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+        Type: 'User Cohort',
+        'User Cohort':
+          newTeam?.label === entireOrganizationOption.label
+            ? newTeam.label
+            : 'Team',
+        'Date Type': getDateType(dateRange),
+      });
+
+      if (newTeam === null) {
+        setSelectedTeam(entireOrganizationOption);
+      } else {
+        setSelectedTeam(newTeam);
+      }
+    },
+    [dateRange],
+  );
 
   const handleDateRangeChange = useCallback(
     (newDateRange: DateRangeOption | null) => {
+      if (newDateRange?.value !== 'custom') {
+        logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+          Type: 'Date',
+          'User Cohort':
+            selectedTeam?.label === entireOrganizationOption.label
+              ? selectedTeam.label
+              : 'Team',
+          'Date Type': getDateType(newDateRange),
+        });
+      }
+
       if (!newDateRange) return;
 
       if (newDateRange.value === 'custom') {
@@ -286,7 +316,7 @@ const AnalyticsPage = (): JSX.Element => {
       }
       setDateRange(newDateRange);
     },
-    [setDateRange],
+    [setDateRange, selectedTeam?.label],
   );
 
   const handleCustomDateApply = useCallback(
@@ -299,8 +329,17 @@ const AnalyticsPage = (): JSX.Element => {
         value: 'custom',
         type: 'custom',
       });
+
+      logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
+        Type: 'Date',
+        'User Cohort':
+          selectedTeam?.label === entireOrganizationOption.label
+            ? selectedTeam.label
+            : 'Team',
+        'Date Type': getDateType(dateRange, start, end),
+      });
     },
-    [setDateRange, setStartDate, setEndDate],
+    [setDateRange, setStartDate, setEndDate, selectedTeam?.label, dateRange],
   );
 
   const { refreshAllTeamCharts } = useTeamChartsRefresh();
@@ -370,18 +409,24 @@ const AnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const renderKPI = (kpi: TeamKPI, className?: string) => {
+  const renderKPI = (
+    kpi: TeamKPI,
+    tooltipPlacement = 'top',
+    className?: string,
+  ) => {
     return (
       <KPICard
         key={kpi.key}
         title={kpi.title}
         value={kpi.value}
+        keyValue={kpi.key}
         typeValue={kpi.type_value}
         change={kpi.change}
         currency={costSettingsData?.currency}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
+        tooltipPlacement={tooltipPlacement}
       />
     );
   };
@@ -512,7 +557,12 @@ const AnalyticsPage = (): JSX.Element => {
                   ))
               : kpiForRole
                   .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
-                  .map((kpi) => renderKPI(kpi))}
+                  .map((kpi, index, arr) => {
+                    const isLast = index === arr.length - 1;
+                    const tooltipPlacement = isLast ? 'topRight' : 'top';
+
+                    return renderKPI(kpi, tooltipPlacement);
+                  })}
           </div>
 
           <div className={styles.mainChart}>
@@ -522,11 +572,13 @@ const AnalyticsPage = (): JSX.Element => {
                 {
                   label: 'Recurring',
                   value: 'recurring',
+                  key: 'recurring',
                   shouldShow: () => true,
                 },
                 {
                   label: 'One time',
                   value: 'one_time',
+                  key: 'one_time',
                   shouldShow: () => true,
                 },
               ]}
@@ -534,11 +586,12 @@ const AnalyticsPage = (): JSX.Element => {
                 {
                   label: 'Meetings time ratio',
                   value: 'ratio',
+                  key: 'meetings_time_ratio',
                   shouldShow: () => activeChartTab === 'time',
                 },
               ]}
               leftAxisFormatter={(value: number) =>
-                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(value)}`
+                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(+value)}`
               }
               rightAxisFormatter={(value: number) => formatPercentage(value)}
               chartPeriod={timeAndCostChartPeriod}
@@ -609,6 +662,7 @@ const AnalyticsPage = (): JSX.Element => {
             <ProductivityChart
               productivity={teamProductivityQuery.data?.productivity}
               distribution={teamProductivityQuery.data?.data}
+              isLoading={teamProductivityQuery.isLoading}
               productivityDistributionCustomContent={
                 orgViewType.value === 'teams' &&
                 !teamProductivityQuery.data?.data?.length ? (

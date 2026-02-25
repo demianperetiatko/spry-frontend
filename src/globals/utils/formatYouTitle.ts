@@ -58,7 +58,7 @@ const formatYouTeamMember = (
 ) => {
   return {
     ...data,
-    name: data.name + formatYouTitle(profileId, data.member_id),
+    name: data.name + formatYouTitle(profileId, data.user_id),
   };
 };
 
