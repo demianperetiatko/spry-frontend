@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChartCard } from '../components/ChartCard/ChartCard';
 import { ChartHeader } from '../components/ChartHeader/ChartHeader';
 import { ChartLegend } from '../components/ChartLegend/ChartLegend';

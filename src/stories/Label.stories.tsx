@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import Label from '../components/forms/Label/Label';
 import Input from '../components/forms/Input/Input';
 

@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import '../src/index.scss';
@@ -12,14 +12,14 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'dark', value: '#1a1a1a' },
-        { name: 'gray', value: '#f8f8f9' },
-      ],
+      options: {
+        light: { name: 'light', value: '#ffffff' },
+        dark: { name: 'dark', value: '#1a1a1a' },
+        gray: { name: 'gray', value: '#f8f8f9' }
+      }
     },
   },
+
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -27,6 +27,12 @@ const preview: Preview = {
       </MemoryRouter>
     ),
   ],
+
+  initialGlobals: {
+    backgrounds: {
+      value: 'light'
+    }
+  }
 };
 
 export default preview;

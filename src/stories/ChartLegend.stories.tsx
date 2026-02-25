@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChartLegend } from '../components/ChartLegend/ChartLegend';
 
 const meta: Meta<typeof ChartLegend> = {

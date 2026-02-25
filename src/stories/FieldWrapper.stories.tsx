@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import FieldWrapper from '../components/forms/FieldWrapper/FieldWrapper';
 import Input from '../components/forms/Input/Input';
 import Select from '../components/forms/Select/Select';

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChartHeader } from '../components/ChartHeader/ChartHeader';
 import Button from '../components/forms/Button/Button/Button';
 import Select from '../components/forms/Select/Select';

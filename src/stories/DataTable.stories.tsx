@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { DataTable, Column } from '../components/DataTable/DataTable';
 import Pill from '../components/Pill/Pill';
 import Avatar from '../components/Avatar/Avatar';
