@@ -23,7 +23,6 @@ import classNames from 'classnames';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { useContent } from '../../../../../globals/hooks/useContent';
 import TooltipWrapper from '../../../../../components/Tooltip/Tooltip';
-import item from '../../../../agenda/Template/Item/Item';
 
 const chartColors = {
   meetings_time: '#264753',

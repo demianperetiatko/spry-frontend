@@ -6,6 +6,6 @@ export const parseTeamMembers = (
 ): ParsedMember[] => {
   return teamMembers.map((member) => ({
     user_id: member.value,
-    type: member.isManager ? 'manager' : 'member',
+    role: member.isManager ? 'manager' : 'member',
   }));
 };

@@ -75,7 +75,7 @@ export const TeamInsights = ({
   const isCostActive =
     (costSettingsData?.cost_is_active ?? false) &&
     hasPermission(PERMISSIONS.FINANCE_VIEW);
-  const currency = costSettingsData?.currency ?? 'USD';
+  const currency = costSettingsData?.currency_code ?? 'USD';
 
   const columns = useMemo(() => {
     return columnsMap[insightType](isCostActive, currency);
