@@ -16,7 +16,7 @@ import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
 import classNames from 'classnames';
-import { data, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useProfile } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { toInt } from 'globals/utils/number';

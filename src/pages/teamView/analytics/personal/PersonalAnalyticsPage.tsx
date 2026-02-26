@@ -264,7 +264,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
         value={kpi.value}
         keyValue={kpi.key}
         typeValue={kpi.type_value}
-        currency={costSettingsData?.currency}
+        currency={costSettingsData?.currency_code}
         change={kpi.change}
         className={className}
         isLoading={false}

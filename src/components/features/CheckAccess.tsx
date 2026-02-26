@@ -1,6 +1,5 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { useProfile } from 'globals/hooks';
 import { ProfileType } from 'globals/constants/profile';
 import { Permission } from 'globals/constants/permissions';
 import { hasAllPermissions } from 'globals/hooks/usePermissions';

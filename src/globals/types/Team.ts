@@ -14,7 +14,7 @@ export type TeamMember = {
   email: string;
   name: string | null;
   photo_url: string | null;
-  type: 'manager' | 'member';
+  role: 'manager' | 'member';
 };
 
 export type TeamDetails = {

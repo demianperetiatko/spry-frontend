@@ -64,7 +64,6 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import getDateType from 'globals/utils/getDateType';
-import { useContent } from '../../../../globals/hooks/useContent';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -422,7 +421,7 @@ const AnalyticsPage = (): JSX.Element => {
         keyValue={kpi.key}
         typeValue={kpi.type_value}
         change={kpi.change}
-        currency={costSettingsData?.currency}
+        currency={costSettingsData?.currency_code}
         className={className}
         isLoading={false}
         isPositive={kpi.positive}
@@ -591,7 +590,7 @@ const AnalyticsPage = (): JSX.Element => {
                 },
               ]}
               leftAxisFormatter={(value: number) =>
-                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency) : formatTime(+value)}`
+                `${activeChartTab === 'cost' ? formatCurrency(value, costSettingsData?.currency_code) : formatTime(+value)}`
               }
               rightAxisFormatter={(value: number) => formatPercentage(value)}
               chartPeriod={timeAndCostChartPeriod}
