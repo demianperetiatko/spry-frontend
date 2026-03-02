@@ -7,6 +7,7 @@
   background: none;
   line-height: 14px;
   text-align: left;
+  min-width: 0;
 }
 
 .userPic {
@@ -20,6 +21,7 @@
 
 .userInfoContainer {
   width: 100%;
+  min-width: 0;
 }
 
 .title {
@@ -39,4 +41,12 @@
   @extend .t-helper;
   color: $color-neutral-60;
   line-height: 16px;
+
+  &.truncateEmail {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
 }
