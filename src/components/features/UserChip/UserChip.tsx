@@ -9,6 +9,7 @@ type UserChipProps = {
   email?: string;
   size?: 'small' | 'medium' | 'large';
   className?: string;
+  truncateEmail?: boolean;
 };
 
 export default function UserChip({
@@ -17,6 +18,7 @@ export default function UserChip({
   email,
   size = 'medium',
   className,
+  truncateEmail = true,
 }: UserChipProps): JSX.Element {
   const onlyEmail = !userName;
 
@@ -32,7 +34,15 @@ export default function UserChip({
       />
       <div className={styles.userInfoContainer}>
         <span className={styles.title}>{onlyEmail ? email : userName}</span>
-        {userName && <span className={styles.subtitle}>{email}</span>}
+        {userName && (
+          <span
+            className={classNames(styles.subtitle, {
+              [styles.truncateEmail]: truncateEmail,
+            })}
+          >
+            {email}
+          </span>
+        )}
       </div>
     </div>
   );

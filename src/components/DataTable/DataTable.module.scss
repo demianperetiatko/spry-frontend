@@ -35,6 +35,7 @@
   width: 100%;
   border-spacing: 0;
   border-radius: 8px;
+  table-layout: fixed;
 
   &.border {
     border: 1px solid $color-neutral-30;
