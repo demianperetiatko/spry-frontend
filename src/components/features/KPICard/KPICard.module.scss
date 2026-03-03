@@ -19,11 +19,10 @@
     margin: 40px auto 16px;
     text-align: center;
     min-height: auto;
-    flex-shrink: 0;
     background-color: $color-neutral-0;
 
     .kpiCardTitle {
-      justify-content: space-between;
+      display: inline;
       margin-bottom: 0;
     }
   }
