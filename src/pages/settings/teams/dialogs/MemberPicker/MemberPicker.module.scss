@@ -54,8 +54,9 @@
 }
 
 .managerPill {
+  display: inline-flex;
   padding: 1px 6px;
-  margin-left: 8px;
+  margin-left: 6px;
   margin-bottom: auto;
 
   &.centered {

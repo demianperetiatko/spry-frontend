@@ -42,17 +42,9 @@ const TeamMember = ({
         userName={member?.name}
         email={member.email}
         userPic={member.avatar}
+        isManager={isManager}
+        pillClassName={styles.managerPill}
       />
-      {isManager && (
-        <Pill
-          className={classNames(
-            styles.managerPill,
-            !member.name && styles.centered,
-          )}
-          label="Manager"
-          color="info"
-        />
-      )}
       {!readOnly && (
         <Button
           variant="tertiary"

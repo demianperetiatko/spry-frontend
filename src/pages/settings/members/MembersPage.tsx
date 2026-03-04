@@ -26,7 +26,7 @@ import { Pagination } from 'components/Pagination';
 import { useDebounce } from 'globals/hooks/useDebounce';
 import { logEventObject } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
-import { useUserOrganizations } from '../../../globals/hooks/useUserOrganizations';
+import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
 
 const PAGE_LIMIT = 20;
 
