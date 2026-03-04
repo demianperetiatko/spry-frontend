@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import Avatar from 'components/Avatar/Avatar';
 import styles from './UserChip.module.scss';
+import Pill from '../../Pill/Pill';
 
 type UserChipProps = {
   userName?: string | null;
@@ -9,16 +10,28 @@ type UserChipProps = {
   email?: string;
   size?: 'small' | 'medium' | 'large';
   className?: string;
+  isManager?: boolean;
+  pillClassName?: string;
 };
 
 export default function UserChip({
   userName,
   userPic,
   email,
-  size = 'medium',
   className,
+  pillClassName,
+  size = 'medium',
+  isManager = false,
 }: UserChipProps): JSX.Element {
   const onlyEmail = !userName;
+
+  const renderPill = () => {
+    if (isManager) {
+      return <Pill className={pillClassName} label="Manager" color="info" />;
+    }
+
+    return null;
+  };
 
   return (
     <div className={classNames(styles.userChip, className)}>
@@ -31,8 +44,14 @@ export default function UserChip({
         isRounded
       />
       <div className={styles.userInfoContainer}>
-        <span className={styles.title}>{onlyEmail ? email : userName}</span>
-        {userName && <span className={styles.subtitle}>{email}</span>}
+        <span className={styles.title}>
+          {onlyEmail ? email : userName} {renderPill()}
+        </span>
+        {userName && (
+          <span className={styles.subtitle}>
+            {email} {userName ? '' : renderPill()}
+          </span>
+        )}
       </div>
     </div>
   );
