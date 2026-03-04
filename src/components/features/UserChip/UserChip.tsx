@@ -12,6 +12,7 @@ type UserChipProps = {
   className?: string;
   isManager?: boolean;
   pillClassName?: string;
+  truncateEmail?: boolean;
 };
 
 export default function UserChip({
@@ -22,6 +23,7 @@ export default function UserChip({
   pillClassName,
   size = 'medium',
   isManager = false,
+  truncateEmail = true,
 }: UserChipProps): JSX.Element {
   const onlyEmail = !userName;
 
@@ -36,7 +38,7 @@ export default function UserChip({
   return (
     <div className={classNames(styles.userChip, className)}>
       <Avatar
-        className={classNames(styles.userPic)}
+        className={styles.userPic}
         iconClassName={styles.icon}
         size={size}
         src={userPic}
@@ -48,8 +50,12 @@ export default function UserChip({
           {onlyEmail ? email : userName} {renderPill()}
         </span>
         {userName && (
-          <span className={styles.subtitle}>
-            {email} {userName ? '' : renderPill()}
+          <span
+            className={classNames(styles.subtitle, {
+              [styles.truncateEmail]: truncateEmail,
+            })}
+          >
+            {email}
           </span>
         )}
       </div>
