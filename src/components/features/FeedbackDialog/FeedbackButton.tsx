@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from 'components/forms';
 import { toast } from 'react-toastify';
 import { useFeedbackDialog } from './useFeedbackDialog';
+import { useContent } from 'globals/hooks/useContent';
 
 type FeedbackButtonProps = {
   children: React.ReactNode;
@@ -14,13 +15,17 @@ export const FeedbackButton: React.FC<FeedbackButtonProps> = ({
   className,
   variant = 'tertiary',
 }) => {
+  const { getContent } = useContent();
+
   const mockSubmitFeedback = async (feedback: string) => {
     try {
       console.log('Feedback submitted:', feedback);
       await new Promise<void>((resolve) => setTimeout(resolve, 800));
-      toast.success('Feedback submitted successfully');
+      toast.success(
+        getContent('common.form.toast_notifications.feedback.success'),
+      );
     } catch (error) {
-      toast.error('Failed to submit feedback');
+      toast.error(getContent('common.form.toast_notifications.feedback.error'));
       throw error;
     }
   };
@@ -30,9 +35,13 @@ export const FeedbackButton: React.FC<FeedbackButtonProps> = ({
 
   const handleOpenFeedback = async () => {
     try {
-      await showFeedbackModal({});
+      await showFeedbackModal({
+        title: getContent('common.form.titles.feedback.default'),
+        subtitle: getContent('common.form.titles.feedback.subtitle'),
+        submitButtonText: getContent('common.form.actions.send'),
+      });
     } catch (e) {
-      console.log('Feedback dialog closed');
+      console.info('Feedback dialog closed');
     }
   };
 

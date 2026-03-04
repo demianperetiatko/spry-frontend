@@ -2,7 +2,8 @@ import React from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { FieldWrapper, Textarea } from 'components/forms';
 import styles from './FeedBackDialog.module.scss';
-import { useProfile } from '../../../globals/hooks';
+import { useProfile } from 'globals/hooks';
+import { useContent } from 'globals/hooks/useContent';
 
 export type FeedbackDialogFormValues = {
   feedback: string;
@@ -19,6 +20,7 @@ export function FeedbackDialogForm({
 }: FeedbackDialogFormProps) {
   const { control } = formData;
   const { profile } = useProfile();
+  const { getContent } = useContent();
 
   return (
     <form>
@@ -31,8 +33,14 @@ export function FeedbackDialogForm({
         control={control}
         name="feedback"
         rules={{
-          required: { message: 'Text field can’t be empty', value: true },
-          minLength: { message: 'Please provide more details', value: 10 },
+          required: {
+            message: getContent('common.form.validation.feedback.required'),
+            value: true,
+          },
+          minLength: {
+            message: getContent('common.form.validation.feedback.min_length'),
+            value: 10,
+          },
         }}
         render={({
           field: { onChange, value, ref },
@@ -40,13 +48,14 @@ export function FeedbackDialogForm({
         }) => (
           <FieldWrapper
             errorMessage={error?.message}
+            className={styles.feedbackFormInputWrapper}
             errorClassName={styles.feedbackDialogFormInputError}
           >
             <Textarea
               ref={ref}
               value={value}
               onChange={onChange}
-              placeholder="Share your thoughts, complaints, ideas... "
+              placeholder={getContent('common.form.placeholders.feedback')}
               isError={!!error}
             />
           </FieldWrapper>

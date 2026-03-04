@@ -7,6 +7,8 @@ import {
   FeedbackDialogForm,
   FeedbackDialogFormValues,
 } from './FeedbackDialogForm';
+import classNames from 'classnames';
+import { useContent } from '../../../globals/hooks/useContent';
 
 type FeedbackDialogProps = {
   isOpen: boolean;
@@ -21,10 +23,11 @@ export function FeedbackDialog({
   isOpen,
   onClose,
   onSubmit,
-  title = 'Give us feedback',
-  subtitle = 'We will respond to',
-  submitButtonText = 'Send',
+  title = '',
+  subtitle = '',
+  submitButtonText = '',
 }: FeedbackDialogProps) {
+  const { getContent } = useContent();
   const [isLoading, setIsLoading] = useState(false);
   const formData = useForm<FeedbackDialogFormValues>({
     defaultValues: {
@@ -57,7 +60,10 @@ export function FeedbackDialog({
       title={title}
       onDismiss={handleClose}
       contentBorderBottom={false}
-      contentClassName={dialogStyles.noPaddingTop}
+      contentClassName={classNames(
+        dialogStyles.noPaddingTop,
+        dialogStyles.noPaddingBottom,
+      )}
       dialogActions={
         <>
           <Button
@@ -65,13 +71,13 @@ export function FeedbackDialog({
             onClick={handleClose}
             disabled={isLoading}
           >
-            Cancel
+            {getContent('common.form.actions.cancel')}
           </Button>
           <Button
             variant="primary"
             onClick={handleCreate}
             isLoading={isLoading}
-            loadingText="Submitting..."
+            loadingText={getContent('common.form.actions.submitting')}
           >
             {submitButtonText}
           </Button>
