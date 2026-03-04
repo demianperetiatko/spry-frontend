@@ -26,7 +26,6 @@ export function TeamDialogForm({
   const { control, setValue, watch, getValues } = formData;
   const teamMembers = watch('team_members');
   const [isManagerSelectActive, setIsManagerSelectActive] = useState(false);
-
   const { profile } = useProfile();
 
   const formattedAllMembers = formatYouMembers(profile?.id, allMembers);

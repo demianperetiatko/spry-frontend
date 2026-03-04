@@ -18,10 +18,15 @@ import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
 
 export default function TeamsPage() {
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
   const { profile } = useProfile();
+
+  const { data: organizations = [] } = useUserOrganizations();
+  const organization = organizations[0] || undefined;
+
   const { hasPermission } = usePermissions();
 
   const saveTeam = async (values: CreateTeamValues) => {
@@ -72,7 +77,7 @@ export default function TeamsPage() {
     const hasGlobalEditPermission = hasPermission(PERMISSIONS.TEAMS_EDIT);
 
     let canEdit = false;
-    if (profile?.type === PROFILE_TYPES.manager) {
+    if (organization?.role === PROFILE_TYPES.manager) {
       canEdit = isTeamManager;
     } else {
       canEdit = hasGlobalEditPermission || isTeamManager;
@@ -149,7 +154,10 @@ export default function TeamsPage() {
       align: 'left',
       render: (_, team) => (
         <UserChip
-          userName={team.manager_name}
+          userName={
+            (team.manager_name ?? '') +
+            (profile?.id === team.manager_id ? ' (You)' : '')
+          }
           userPic={team.manager_photo}
           email={team.manager_email}
         />

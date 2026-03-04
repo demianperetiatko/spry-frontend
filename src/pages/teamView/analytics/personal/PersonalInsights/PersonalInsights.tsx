@@ -56,7 +56,7 @@ export const PersonalInsights = ({
   const isCostActive =
     (costSettingsData?.cost_is_active ?? false) &&
     hasPermission(PERMISSIONS.FINANCE_VIEW);
-  const currency = costSettingsData?.currency ?? 'USD';
+  const currency = costSettingsData?.currency_code ?? 'USD';
 
   const collaborationColumns: Column<PersonalInsightCollaboration>[] = [
     {

@@ -53,7 +53,7 @@ export function EditTeamDialog({
           avatar: member.photo_url,
           name: member.name,
           email: member.email,
-          isManager: member.type === 'manager',
+          isManager: member.role === 'manager',
         }));
 
       const manager = teamMembers.find((member) => member.isManager);

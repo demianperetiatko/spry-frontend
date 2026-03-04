@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { ProfileType } from 'globals/constants/profile';
 import { Permission } from 'globals/constants/permissions';
 import { hasAllPermissions } from 'globals/hooks/usePermissions';
-import { useUserOrganizations } from '../../globals/hooks/useUserOrganizations';
+import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
 
 type CheckAccessProps = {
   allowedProfileTypes?: ProfileType[];

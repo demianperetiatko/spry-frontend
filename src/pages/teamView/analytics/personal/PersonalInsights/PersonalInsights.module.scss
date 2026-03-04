@@ -25,8 +25,7 @@
 
   .insightsTable {
     flex: 1;
-    max-height: 340px;
-    overflow-y: auto;
+    height: 400px;
   }
 }
 
@@ -40,7 +39,7 @@
 
 .dataTableContainer {
   overflow: scroll;
-  max-height: 304px;
+  height: 347px;
 
   thead {
     white-space: nowrap;

@@ -92,7 +92,7 @@ export const teamChartService = {
           ...params,
           sort_by: params.sort_by || 'member_name',
           sort_order: params.sort_order || 'desc',
-          type: params.type || 'attendees',
+          table_type: params.table_type || 'attendees',
         },
       },
     );

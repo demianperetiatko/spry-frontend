@@ -23,7 +23,7 @@
 
   .insightsTable {
     flex: 1;
-    max-height: 400px;
+    height: 400px;
   }
 
   .teamInfo {
@@ -52,7 +52,7 @@
 
 .dataTableContainer {
   overflow: scroll;
-  max-height: 304px;
+  height: 347px;
 
   thead {
     white-space: nowrap;

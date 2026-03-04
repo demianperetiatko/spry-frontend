@@ -20,6 +20,7 @@ import {
   ChartTooltip,
   ChartTooltipPayload,
 } from '../../charts/ChartTooltip/ChartTooltip';
+import { ChartTooltipPortal } from '../../charts/ChartTooltipPortal';
 import { useProfile } from 'globals/hooks';
 
 const chartColors = {
@@ -180,13 +181,18 @@ const ProductivityDistributionComponent = ({
     );
 
     return (
-      <ChartTooltip
-        {...props}
-        payload={mappedPayload}
-        header={props.label}
-        total={formatTime(chartDataItem?.totalMeetingHours)}
-        showHoursColumn={true}
-      />
+      <ChartTooltipPortal
+        active={props.active}
+        coordinate={props.coordinate as any}
+      >
+        <ChartTooltip
+          {...props}
+          payload={mappedPayload}
+          header={props.label}
+          total={formatTime(chartDataItem?.totalMeetingHours)}
+          showHoursColumn={true}
+        />
+      </ChartTooltipPortal>
     );
   };
 
@@ -213,6 +219,8 @@ const ProductivityDistributionComponent = ({
             <Tooltip
               content={<ProductivityTooltipContent />}
               cursor={{ fill: chartColors.cursorFill }}
+              position={{ x: 0, y: 0 }}
+              wrapperStyle={{ visibility: 'hidden' }}
             />
             <Bar
               dataKey="meetingsTimePercent"

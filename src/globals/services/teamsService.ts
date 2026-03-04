@@ -10,7 +10,7 @@ type TeamsListResponse = {
 export type ParsedMember = {
   // member_id: number;
   user_id: number;
-  type: 'manager' | 'member';
+  role: 'manager' | 'member';
 };
 
 export type CreateTeamValues = {
