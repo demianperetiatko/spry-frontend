@@ -1,0 +1,17 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.feedbackDialogFormInputError {
+  text-align: left;
+}
+
+.feedbackDialogSubTitle {
+  text-align: left;
+  margin-top: 0;
+  color: $color-neutral-60;
+
+  >span {
+    font-weight: 500;
+    color: $color-neutral-80;
+  }
+}

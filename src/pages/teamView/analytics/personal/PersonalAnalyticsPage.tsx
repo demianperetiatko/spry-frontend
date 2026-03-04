@@ -50,6 +50,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { logEvent } from 'globals/utils/amplitude';
 import getDateType from 'globals/utils/getDateType';
+import { FeedbackButton } from '../../../../components/features/FeedbackDialog/FeedbackButton';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
@@ -476,9 +477,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             >
               <div className={`${kpiStyles.kpiCardTitle}`}>
                 Need more analytics? Contact us by{' '}
-                <Link to="mailto:support@spryplan.com">
+                <FeedbackButton className={kpiStyles.kpiCardButton}>
                   support@spryplan.com
-                </Link>
+                </FeedbackButton>
               </div>
             </div>
           </>

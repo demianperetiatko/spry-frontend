@@ -9,11 +9,12 @@ interface ChildProps {
 }
 
 interface FieldWrapperProps {
+  children: React.ReactElement<ChildProps>;
   label?: React.ReactNode;
   helperText?: string;
   errorMessage?: string;
   className?: string;
-  children: React.ReactElement<ChildProps>;
+  errorClassName?: string;
   size?: 'medium' | 'large';
 }
 
@@ -22,6 +23,7 @@ const FieldWrapper = ({
   helperText,
   errorMessage,
   className,
+  errorClassName,
   children,
   size,
 }: FieldWrapperProps) => {
@@ -34,7 +36,13 @@ const FieldWrapper = ({
       })}
       {helperText && <p className={styles.helperText}>{helperText}</p>}
       {errorMessage && (
-        <p className={classNames(styles.helperText, styles.errorText)}>
+        <p
+          className={classNames(
+            styles.helperText,
+            styles.errorText,
+            errorClassName,
+          )}
+        >
           {errorMessage}
         </p>
       )}

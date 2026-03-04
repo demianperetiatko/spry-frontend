@@ -6,6 +6,7 @@ export { default as ButtonWithDropDown } from './Button/ButtonWithDropDown';
 // Input Components
 export { default as Input } from './Input/Input';
 export { default as Editor } from './Input/Editor/Editor';
+export { default as Textarea } from './Textarea/Textarea';
 export {
   default as Select,
   type SelectOptionProps,

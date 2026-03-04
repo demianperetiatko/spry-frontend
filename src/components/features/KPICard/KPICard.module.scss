@@ -25,6 +25,19 @@
       display: inline;
       margin-bottom: 0;
     }
+
+    .kpiCardButton {
+      display: inline;
+      color: $color-blue-70;
+      padding-left: 0;
+      padding-right: 0;
+      &:hover {
+        background: transparent;
+      }
+      >span {
+        font-weight: normal;
+      }
+    }
   }
   &:hover {
     border-color: $color-neutral-35;
