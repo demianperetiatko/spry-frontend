@@ -6,7 +6,7 @@ import { useProfile } from 'globals/hooks';
 import { useContent } from 'globals/hooks/useContent';
 
 export type FeedbackDialogFormValues = {
-  feedback: string;
+  message: string;
 };
 
 type FeedbackDialogFormProps = {
@@ -31,7 +31,7 @@ export function FeedbackDialogForm({
       )}
       <Controller
         control={control}
-        name="feedback"
+        name="message"
         rules={{
           required: {
             message: getContent('common.form.validation.feedback.required'),

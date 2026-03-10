@@ -3,6 +3,7 @@ import { Button } from 'components/forms';
 import { toast } from 'react-toastify';
 import { useFeedbackDialog } from './useFeedbackDialog';
 import { useContent } from 'globals/hooks/useContent';
+import useFeedback from 'globals/hooks/useFeedback';
 
 type FeedbackButtonProps = {
   children: React.ReactNode;
@@ -17,21 +18,23 @@ export const FeedbackButton: React.FC<FeedbackButtonProps> = ({
 }) => {
   const { getContent } = useContent();
 
-  const mockSubmitFeedback = async (feedback: string) => {
+  const { sendFeedback } = useFeedback();
+
+  const handleSendFeedback = async (message: string) => {
     try {
-      console.log('Feedback submitted:', feedback);
-      await new Promise<void>((resolve) => setTimeout(resolve, 800));
+      await sendFeedback(message);
       toast.success(
         getContent('common.form.toast_notifications.feedback.success'),
       );
     } catch (error) {
+      console.error('Feedback submission error:', error);
       toast.error(getContent('common.form.toast_notifications.feedback.error'));
       throw error;
     }
   };
 
   const { modal, invoke: showFeedbackModal } =
-    useFeedbackDialog(mockSubmitFeedback);
+    useFeedbackDialog(handleSendFeedback);
 
   const handleOpenFeedback = async () => {
     try {

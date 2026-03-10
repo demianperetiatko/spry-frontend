@@ -31,7 +31,7 @@ export function FeedbackDialog({
   const [isLoading, setIsLoading] = useState(false);
   const formData = useForm<FeedbackDialogFormValues>({
     defaultValues: {
-      feedback: '',
+      message: '',
     },
   });
   const { handleSubmit, reset } = formData;
@@ -45,7 +45,7 @@ export function FeedbackDialog({
     handleSubmit(async (values) => {
       setIsLoading(true);
       try {
-        await onSubmit(values.feedback);
+        await onSubmit(values.message);
         reset();
       } finally {
         setIsLoading(false);
