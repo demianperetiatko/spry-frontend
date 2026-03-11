@@ -64,6 +64,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import getDateType from 'globals/utils/getDateType';
+import { FeedbackButton } from '../../../../components/features/FeedbackDialog/FeedbackButton';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -762,7 +763,9 @@ const AnalyticsPage = (): JSX.Element => {
           <div className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}>
             <div className={`${kpiStyles.kpiCardTitle}`}>
               Need more analytics? Contact us by{' '}
-              <Link to="mailto:support@spryplan.com">support@spryplan.com</Link>
+              <FeedbackButton className={kpiStyles.kpiCardButton}>
+                support@spryplan.com
+              </FeedbackButton>
             </div>
           </div>
         </>

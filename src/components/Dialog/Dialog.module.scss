@@ -60,6 +60,10 @@ $dialog-spacing: 58px;
   padding-top: 0;
 }
 
+.noPaddingBottom {
+  padding-bottom: 0;
+}
+
 .dialogControl {
   display: flex;
   justify-content: flex-end;

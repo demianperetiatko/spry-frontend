@@ -1,0 +1,76 @@
+@use 'styles/colors' as *;
+@use 'styles/typography';
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.textareaContainer {
+  position: relative;
+  width: 100%;
+  border: 1px solid $color-neutral-40;
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-height: 80px;
+
+  &:has(textarea:disabled) {
+    border: 1px solid $color-neutral-25;
+  }
+
+  .textarea {
+    width: 100%;
+    border: none;
+    background: none;
+    outline: none;
+    resize: vertical;
+    min-height: 105px;
+    @extend .t-body2;
+
+    &::placeholder {
+      color: $color-neutral-50;
+    }
+
+    &::-webkit-input-placeholder {
+      color: $color-neutral-50;
+    }
+
+    &::-moz-placeholder {
+      color: $color-neutral-50;
+    }
+
+    &:-ms-input-placeholder {
+      color: $color-neutral-50;
+    }
+
+    &:disabled {
+      color: GrayText;
+    }
+  }
+
+  &:hover:not(.disabled) {
+    background-color: $color-neutral-15;
+  }
+
+  &:focus-within:not(.disabled) {
+    border-color: $color-neutral-60;
+    background-color: $color-neutral-0;
+  }
+
+  &.disabled {
+    background-color: $color-neutral-15;
+    cursor: not-allowed;
+  }
+
+  &.hasError {
+    border-color: $color-red-60;
+  }
+
+  &.large {
+    padding: 12px 14px;
+    .textarea {
+      @extend .t-body1;
+    }
+  }
+}

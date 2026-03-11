@@ -2,7 +2,30 @@
   "form": {
     "actions": {
       "loading": "Loading...",
-      "error": "Error!"
+      "submitting": "Submitting...",
+      "send": "Send",
+      "cancel": "Cancel"
+    },
+    "toast_notifications": {
+      "feedback": {
+        "error": "Error sending feedback",
+        "success": "Feedback sent successfully"
+      }
+    },
+    "titles": {
+      "feedback": {
+        "default": "Give us feedback",
+        "subtitle": "We will respond to"
+      }
+    },
+    "placeholders": {
+      "feedback": "Share your thoughts, complaints, ideas... "
+    },
+    "validation": {
+      "feedback": {
+        "required": "Text field can’t be empty",
+        "min_length": "Please provide more details"
+      }
     }
   }
 }
