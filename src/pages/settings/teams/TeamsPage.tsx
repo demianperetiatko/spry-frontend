@@ -142,6 +142,7 @@ export default function TeamsPage() {
       key: 'name',
       header: `Teams (${filteredTeams.length})`,
       align: 'left',
+      sortable: true,
     },
     {
       key: 'members_count',

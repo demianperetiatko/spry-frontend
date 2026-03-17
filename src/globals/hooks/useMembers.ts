@@ -6,6 +6,7 @@ import {
 import { TEAMS_QUERY_KEY } from './useTeamsList';
 import { QUERY_STALE_TIME } from 'globals/constants';
 import { useSelectedOrganizationId } from './useSelectedOrganizationId';
+import { MembersSettingsTableParams } from '../services/membersSettinsServiceTypes';
 
 export const MEMBERS_QUERY_KEY = ['members'];
 
@@ -14,6 +15,7 @@ export const useMembers = (
   offset = 0,
   limit = 20,
   searchQuery = '',
+  params?: MembersSettingsTableParams,
 ) => {
   const queryClient = useQueryClient();
   const { data: organizationId } = useSelectedOrganizationId();
@@ -25,9 +27,16 @@ export const useMembers = (
       limit,
       searchQuery,
       organizationId,
+      params,
     ],
     queryFn: () =>
-      membersService.getMembers(offset, limit, searchQuery, organizationId),
+      membersService.getMembers(
+        offset,
+        limit,
+        searchQuery,
+        organizationId,
+        params,
+      ),
     enabled: !!organizationId,
     staleTime: QUERY_STALE_TIME,
   });

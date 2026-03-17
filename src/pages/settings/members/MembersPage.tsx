@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
-import { Column, DataTable } from 'components/DataTable/DataTable';
+import { Column, DataTable, KeyPath } from 'components/DataTable/DataTable';
 import { RowActions } from 'components/DataTable/RowActions';
 import { UserChip } from 'components/features';
 import Pill from 'components/Pill/Pill';
@@ -27,6 +27,7 @@ import { useDebounce } from 'globals/hooks/useDebounce';
 import { logEventObject } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
 import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
+import { SortDirection } from 'components/DataTable/useSortedData';
 
 const PAGE_LIMIT = 20;
 
@@ -39,6 +40,15 @@ export default function MembersPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [offset, setOffset] = useState(0);
 
+  // TODO move to sort hook
+  const [sortConfig, setSortConfig] = useState<{
+    key: KeyPath<Member>;
+    direction: Exclude<SortDirection, null>;
+  }>({
+    key: 'email',
+    direction: 'desc',
+  });
+
   const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 300);
 
   const {
@@ -47,7 +57,11 @@ export default function MembersPage() {
     inviteMembers,
     resendInvitation,
     editMember,
-  } = useMembers(true, offset, PAGE_LIMIT, debouncedSearchQuery);
+  } = useMembers(true, offset, PAGE_LIMIT, debouncedSearchQuery, {
+    //TODO create correct types for sort_by
+    sort_by: sortConfig.key as never,
+    sort_order: sortConfig.direction,
+  });
   const { data: members, paginatedData: membersListData } = membersList;
 
   const { costSettings } = useOrganization();
@@ -264,6 +278,7 @@ export default function MembersPage() {
       key: 'email',
       header: `Members (${membersListData?.count})`,
       align: 'left',
+      sortable: true,
       render: (_, user: Member) => {
         return (
           <UserChip
@@ -280,18 +295,21 @@ export default function MembersPage() {
       key: 'role',
       header: 'Role',
       align: 'left',
+      sortable: true,
       render: (role: string) => getRole(role),
     },
     {
       key: 'teams',
       header: 'Team',
       align: 'left',
+      sortable: true,
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
       key: 'cost',
       header: costHeader,
       align: 'right',
+      sortable: true,
       render: (value: string | null) => getCostValue(value),
       hidden: !shouldShowCost,
     },
@@ -300,6 +318,7 @@ export default function MembersPage() {
       width: '128px',
       header: 'Status',
       align: 'left',
+      sortable: true,
       render: (value: string) => (
         <Pill
           label={value}
@@ -325,6 +344,23 @@ export default function MembersPage() {
   const onSearchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
     setOffset(0);
     setSearchQuery(e.target.value);
+  };
+
+  // TODO move to sort hook
+  const handleSortChange = (key: KeyPath<Member>, direction: SortDirection) => {
+    setSortConfig((current) => {
+      // If clicking on a different column, start with ascending sort
+      if (current.key !== key) {
+        return { key, direction: 'asc' };
+      }
+
+      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
+
+      return {
+        key,
+        direction: nextDirection,
+      };
+    });
   };
 
   return (
@@ -354,6 +390,9 @@ export default function MembersPage() {
           columns={columns}
           isLoading={isTableLoading}
           onRowClick={handleEdit}
+          defaultSortConfig={sortConfig}
+          onSort={handleSortChange}
+          useLocalSort={false}
         />
         <Pagination data={membersListData} onPageChange={handlePageChange} />
         {inviteMembersDialog}
