@@ -46,8 +46,25 @@ export default function MembersPage() {
     direction: Exclude<SortDirection, null>;
   }>({
     key: 'email',
-    direction: 'desc',
+    direction: 'asc',
   });
+
+  // TODO move to sort hook
+  const handleSortChange = (key: KeyPath<Member>, direction: SortDirection) => {
+    setSortConfig((current) => {
+      // If clicking on a different column, start with ascending sort
+      if (current.key !== key) {
+        return { key, direction: 'asc' };
+      }
+
+      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
+
+      return {
+        key,
+        direction: nextDirection,
+      };
+    });
+  };
 
   const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 300);
 
@@ -344,23 +361,6 @@ export default function MembersPage() {
   const onSearchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
     setOffset(0);
     setSearchQuery(e.target.value);
-  };
-
-  // TODO move to sort hook
-  const handleSortChange = (key: KeyPath<Member>, direction: SortDirection) => {
-    setSortConfig((current) => {
-      // If clicking on a different column, start with ascending sort
-      if (current.key !== key) {
-        return { key, direction: 'asc' };
-      }
-
-      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
-
-      return {
-        key,
-        direction: nextDirection,
-      };
-    });
   };
 
   return (
