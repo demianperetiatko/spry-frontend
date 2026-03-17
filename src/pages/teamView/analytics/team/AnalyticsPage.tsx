@@ -8,7 +8,7 @@ import {
 import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
 import { KPICard } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
 import { components, GroupBase, MenuListProps } from 'react-select';
 import {
@@ -64,7 +64,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import getDateType from 'globals/utils/getDateType';
-import { FeedbackButton } from '../../../../components/features/FeedbackDialog/FeedbackButton';
+import { FeedbackButton } from 'components/features/FeedbackDialog/FeedbackButton';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
 const entireOrganizationOption: TeamSelectOption = {
@@ -102,6 +102,7 @@ const productivitySortOptions: ProductivitySortOption[] = [
 ];
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
+
 const AnalyticsPage = (): JSX.Element => {
   const navigate = useNavigate();
   const { costSettings } = useOrganization();
