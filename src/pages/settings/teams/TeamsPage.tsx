@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
-import { Column, DataTable } from 'components/DataTable/DataTable';
+import { Column, DataTable, KeyPath } from 'components/DataTable/DataTable';
 import { RowActions } from 'components/DataTable/RowActions';
 import { Input, Button } from 'components/forms';
 import styles from './TeamsPage.module.scss';
@@ -19,9 +19,44 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
+import { Member } from '../../../globals/types';
+import { SortDirection } from '../../../components/DataTable/useSortedData';
+import { TeamListSettingsTableParams } from '../../../globals/services/teamsSettinsServiceTypes';
 
 export default function TeamsPage() {
-  const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList();
+  // TODO move to sort hook
+  const [sortConfig, setSortConfig] = useState<{
+    key: KeyPath<TeamListItem>;
+    direction: Exclude<SortDirection, null>;
+  }>({
+    key: 'name',
+    direction: 'asc',
+  });
+
+  // TODO move to sort hook
+  const handleSortChange = (
+    key: KeyPath<TeamListItem>,
+    direction: SortDirection,
+  ) => {
+    setSortConfig((current) => {
+      // If clicking on a different column, start with ascending sort
+      if (current.key !== key) {
+        return { key, direction: 'asc' };
+      }
+
+      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
+
+      return {
+        key,
+        direction: nextDirection,
+      };
+    });
+  };
+
+  const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList({
+    sort_by: sortConfig.key as never,
+    sort_order: sortConfig.direction,
+  });
   const { profile } = useProfile();
 
   const { data: organizations = [] } = useUserOrganizations();
@@ -142,26 +177,35 @@ export default function TeamsPage() {
       key: 'name',
       header: `Teams (${filteredTeams.length})`,
       align: 'left',
+      sortable: true,
     },
     {
       key: 'members_count',
       header: 'Members',
       align: 'center',
+      sortable: true,
     },
     {
-      key: 'manager_id',
+      key: 'manager_email',
       header: 'Manager',
       align: 'left',
-      render: (_, team) => (
-        <UserChip
-          userName={
-            (team.manager_name ?? '') +
-            (profile?.id === team.manager_id ? ' (You)' : '')
-          }
-          userPic={team.manager_photo}
-          email={team.manager_email}
-        />
-      ),
+      sortable: true,
+      render: (_, team) => {
+        if (!team.manager_name && !team.manager_email) {
+          return '-';
+        }
+
+        return (
+          <UserChip
+            userName={
+              (team.manager_name ?? '') +
+              (profile?.id === team.manager_id ? ' (You)' : '')
+            }
+            userPic={team.manager_photo}
+            email={team.manager_email}
+          />
+        );
+      },
     },
     {
       key: 'actions',
@@ -210,6 +254,9 @@ export default function TeamsPage() {
               columns={columns}
               isLoading={isTeamListLoading}
               onRowClick={(team) => handleEditTeam(team.id)}
+              onSort={handleSortChange}
+              defaultSortConfig={sortConfig}
+              useLocalSort={false}
             />
           </>
         ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
