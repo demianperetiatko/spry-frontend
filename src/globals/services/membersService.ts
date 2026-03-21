@@ -30,6 +30,7 @@ export const membersService = {
     searchQuery = '',
     organizationId: string,
     params?: MembersSettingsTableParams,
+    all = false,
   ): Promise<Paginated<Member>> => {
     try {
       const { data } = await apiClient.get(
@@ -42,6 +43,7 @@ export const membersService = {
             search_query: searchQuery,
             sort_by: params?.sort_by || 'email',
             sort_order: params?.sort_order || 'asc',
+            ...(all && { all: true }),
           },
         },
       );

@@ -100,7 +100,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const [selectedMember, setSelectedMember] =
     useState<SelectOptionProps<number> | null>(null);
-  const { membersList } = useMembers();
+  const { membersList } = useMembers(true, 0, 20, '', undefined, true);
   const memberOptions = useMemo(() => {
     return membersList?.data
       ?.filter((member) => member.status !== 'pending')
