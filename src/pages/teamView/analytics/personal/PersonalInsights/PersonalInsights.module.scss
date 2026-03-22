@@ -1,4 +1,5 @@
 @use 'styles/colors' as *;
+@use 'styles/utils';
 
 .insights {
   display: flex;
@@ -34,12 +35,15 @@
 }
 
 .header {
-  min-width: 572px;
+  min-width: 100%;
+  overflow-x: scroll;
+  @extend .customScrollbar;
 }
 
 .dataTableContainer {
   overflow: scroll;
   height: 347px;
+  @extend .customScrollbar;
 
   thead {
     white-space: nowrap;

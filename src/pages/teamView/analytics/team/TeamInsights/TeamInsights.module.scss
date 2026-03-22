@@ -8,6 +8,7 @@
 
   .header {
     overflow-x: scroll;
+    @extend .customScrollbar;
 
     div {
       white-space: nowrap;

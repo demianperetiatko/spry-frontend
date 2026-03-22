@@ -7,30 +7,15 @@ $container-width: 648px;
   border: 1px solid $color-neutral-30;
 }
 
-.customScrollbar {
-  scrollbar-width: thin;
+@mixin custom-scrollbar {
+  scrollbar-width: auto;
   scrollbar-color: $color-neutral-35 transparent;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: $color-neutral-35;
-    border-radius: 10px;
-    border: 2px solid transparent;
-    background-clip: content-box;
-
-    &:hover {
-      background-color: $color-neutral-40;
-    }
-  }
 }
+
+.customScrollbar {
+  @include custom-scrollbar;
+}
+
 
 @mixin truncate-text {
   display: block;
