@@ -43,14 +43,20 @@
   }
 
   thead th, tbody td {
-    max-width: 182px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    &:first-child {
-      max-width: 600px;
-      width: auto;
+    &.firstColumn {
+      min-width: 206px;
+      width: 100%;
+      max-width: 0;
+    }
+
+    &.standardColumn {
+      min-width: 182px;
+      max-width: 182px;
+      width: 182px;
     }
   }
 
@@ -149,22 +155,38 @@
 }
 
 .cell {
-  display: flex;
-  align-items: center;
+  padding: 12px 16px 12px 16px;
+  display: block;
   @extend .t-body2;
   color: $color-neutral-75;
+  width: 100%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncateText {
+  @include utils.truncate-text;
 }
 
 .align-left {
+  text-align: left;
   justify-content: flex-start;
 }
 
 .align-center {
+  text-align: center;
   justify-content: center;
 }
 
 .align-right {
+  text-align: right;
   justify-content: flex-end;
+  
+  > * {
+    margin-left: auto;
+  }
 }
 
 .sortIndicator {

@@ -5,11 +5,11 @@ import styles from './MembersPage.module.scss';
 
 export default function MemberTeams({ teams }: { teams: MemberTeam[] }) {
   if (!teams || teams.length === 0) {
-    return <>-</>;
+    return <span className={styles.truncateText}>-</span>;
   }
 
   if (teams.length === 1) {
-    return <>{teams[0].team_name}</>;
+    return <span className={styles.truncateText}>{teams[0].team_name}</span>;
   }
 
   const tooltipContent = () => (

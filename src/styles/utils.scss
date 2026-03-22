@@ -9,7 +9,7 @@ $container-width: 648px;
 
 .customScrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  scrollbar-color: $color-neutral-35 transparent;
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -21,13 +21,25 @@ $container-width: 648px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: $color-neutral-35;
     border-radius: 10px;
     border: 2px solid transparent;
     background-clip: content-box;
 
     &:hover {
-      background-color: rgba(0, 0, 0, 0.4);
+      background-color: $color-neutral-40;
     }
   }
+}
+
+@mixin truncate-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.truncate-text {
+  @include truncate-text;
 }
