@@ -54,6 +54,11 @@
   text-transform: capitalize;
 }
 
+.dataTableContainer {
+  overflow: scroll;
+  @extend .customScrollbar;
+}
+
 .truncateText {
   @include utils.truncate-text;
 }

@@ -64,3 +64,8 @@
     position: sticky;
   }
 }
+
+.truncateText {
+  @include utils.truncate-text;
+}
+

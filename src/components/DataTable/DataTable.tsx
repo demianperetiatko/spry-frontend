@@ -105,12 +105,16 @@ export const DataTable = <TData extends Record<string, any>>({
             {visibleColumns.map((column, index) => (
               <th
                 key={String(column.key)}
-                style={{ width: column.width }}
+                style={{
+                  width: column.width,
+                  minWidth: column.width,
+                  maxWidth: column.width,
+                }}
                 className={classNames({
                   [styles.firstColumn]: index === 0,
                   [styles.actionsColumn]: column.key === 'actions',
                   [styles.standardColumn]:
-                    index !== 0 && column.key !== 'actions',
+                    index !== 0 && column.key !== 'actions' && !column.width,
                 })}
                 onClick={() =>
                   column.sortable &&
@@ -212,11 +216,18 @@ export const DataTable = <TData extends Record<string, any>>({
                   return (
                     <td
                       key={String(column.key)}
+                      style={{
+                        width: column.width,
+                        minWidth: column.width,
+                        maxWidth: column.width,
+                      }}
                       className={classNames({
                         [styles.firstColumn]: colIndex === 0,
                         [styles.actionsColumn]: column.key === 'actions',
                         [styles.standardColumn]:
-                          colIndex !== 0 && column.key !== 'actions',
+                          colIndex !== 0 &&
+                          column.key !== 'actions' &&
+                          !column.width,
                       })}
                     >
                       <div

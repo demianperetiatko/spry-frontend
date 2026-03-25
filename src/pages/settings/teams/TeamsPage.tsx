@@ -142,6 +142,7 @@ export default function TeamsPage() {
       key: 'name',
       header: `Teams (${filteredTeams.length})`,
       align: 'left',
+      render: (value) => <span className={styles.truncateText}>{value}</span>,
     },
     {
       key: 'members_count',
@@ -151,6 +152,7 @@ export default function TeamsPage() {
     {
       key: 'manager_id',
       header: 'Manager',
+      width: '300px',
       align: 'left',
       render: (_, team) => (
         <UserChip
@@ -205,12 +207,14 @@ export default function TeamsPage() {
                 </Button>
               )}
             </div>
-            <DataTable
-              data={filteredTeams}
-              columns={columns}
-              isLoading={isTeamListLoading}
-              onRowClick={(team) => handleEditTeam(team.id)}
-            />
+            <div className={styles.dataTableContainer}>
+              <DataTable
+                data={filteredTeams}
+                columns={columns}
+                isLoading={isTeamListLoading}
+                onRowClick={(team) => handleEditTeam(team.id)}
+              />
+            </div>
           </>
         ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
           <NoContentPanel

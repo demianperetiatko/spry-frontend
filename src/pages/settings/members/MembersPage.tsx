@@ -286,6 +286,7 @@ export default function MembersPage() {
       key: 'teams',
       header: 'Team',
       align: 'left',
+      width: '280px',
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
@@ -349,12 +350,14 @@ export default function MembersPage() {
             </Button>
           )}
         </div>
-        <DataTable
-          data={members}
-          columns={columns}
-          isLoading={isTableLoading}
-          onRowClick={handleEdit}
-        />
+        <div className={styles.dataTableContainer}>
+          <DataTable
+            data={members}
+            columns={columns}
+            isLoading={isTableLoading}
+            onRowClick={handleEdit}
+          />
+        </div>
         <Pagination data={membersListData} onPageChange={handlePageChange} />
         {inviteMembersDialog}
         {confirmDeleteDialog}
