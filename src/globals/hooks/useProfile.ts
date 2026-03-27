@@ -33,6 +33,7 @@ export default function useProfile() {
     onSuccess: () => {
       queryClient.cancelQueries();
       queryClient.setQueryData(PROFILE_QUERY_KEY, null);
+      sessionStorage.clear();
     },
     onError: (error: CancellableError) => {
       if (!error.cancelled) {

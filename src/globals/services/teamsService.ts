@@ -1,6 +1,7 @@
 import { AxiosResponse } from 'axios';
 import apiClient from 'globals/apiClient';
 import { TeamDetails, TeamListItem } from 'globals/types/Team';
+import { TeamListSettingsTableParams } from './teamsSettinsServiceTypes';
 
 type TeamsListResponse = {
   data: TeamListItem[];
@@ -36,9 +37,18 @@ export const teamsService = {
     }
   },
 
-  getTeamsList: (organizationId: string): Promise<TeamsListResponse> => {
+  getTeamsList: (
+    organizationId: string,
+    params?: TeamListSettingsTableParams,
+  ): Promise<TeamsListResponse> => {
     return apiClient
-      .get(`/organizations/${organizationId}/teams`)
+      .get(`/organizations/${organizationId}/teams`, {
+        params: {
+          ...params,
+          sort_by: params?.sort_by || 'name',
+          sort_order: params?.sort_order || 'asc',
+        },
+      })
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },

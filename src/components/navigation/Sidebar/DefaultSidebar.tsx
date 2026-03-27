@@ -3,12 +3,13 @@ import classNames from 'classnames';
 import SidebarItem from './SidebarItem/SidebarItem';
 import { Icon, Button } from 'components/forms';
 import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
+import useSettings from 'globals/hooks/useSettings';
 import ProfileItem from './ProfileItem/ProfileItem';
 
 import styles from './Sidebar.module.scss';
 
 const DefaultSidebar = (): JSX.Element => {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useSettings('SIDEBAR_EXPANDED', true);
   const [isHoveredSideBar, setIsHoveredSideBar] = useState(false);
 
   const toggleSideBar = () => {

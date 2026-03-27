@@ -10,6 +10,7 @@ export const SETTINGS_KEYS = {
   PERSONAL_TIME_COST_PERIOD: 'personal_analytics_time_cost_period',
   PERSONAL_START_DATE: 'personal_analytics_start_date',
   PERSONAL_END_DATE: 'personal_analytics_end_date',
+  SIDEBAR_EXPANDED: 'sidebar_expanded',
 } as const;
 
 function useSettings<T>(
