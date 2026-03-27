@@ -1,4 +1,5 @@
 @use 'styles/colors' as *;
+@use 'styles/utils';
 @use 'styles/typography';
 
 .userChip {
@@ -28,13 +29,7 @@
   color: $color-neutral-75;
   @extend .t-body2;
   font-weight: 500;
-  display: block;
-
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  width: 100%;
+  @include utils.truncate-text;
 }
 
 .subtitle {
@@ -43,10 +38,6 @@
   line-height: 16px;
 
   &.truncateEmail {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    width: 100%;
+    @include utils.truncate-text;
   }
 }

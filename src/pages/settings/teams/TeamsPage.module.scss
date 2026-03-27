@@ -1,3 +1,5 @@
+@use 'styles/utils';
+
 .teamActions {
   display: flex;
   justify-content: space-between;
@@ -6,4 +8,12 @@
 
 .searchInput {
   width: 240px;
+}
+.truncateText {
+  @include utils.truncate-text;
+}
+
+.dataTableContainer {
+  overflow: scroll;
+  @extend .customScrollbar;
 }

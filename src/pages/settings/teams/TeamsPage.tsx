@@ -19,9 +19,7 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
-import { Member } from '../../../globals/types';
-import { SortDirection } from '../../../components/DataTable/useSortedData';
-import { TeamListSettingsTableParams } from '../../../globals/services/teamsSettinsServiceTypes';
+import { SortDirection } from 'components/DataTable/useSortedData';
 
 export default function TeamsPage() {
   // TODO move to sort hook
@@ -178,6 +176,7 @@ export default function TeamsPage() {
       header: `Teams (${filteredTeams.length})`,
       align: 'left',
       sortable: true,
+      render: (value) => <span className={styles.truncateText}>{value}</span>,
     },
     {
       key: 'members_count',
@@ -188,6 +187,7 @@ export default function TeamsPage() {
     {
       key: 'manager_email',
       header: 'Manager',
+      width: '300px',
       align: 'left',
       sortable: true,
       render: (_, team) => {
@@ -249,15 +249,17 @@ export default function TeamsPage() {
                 </Button>
               )}
             </div>
-            <DataTable
-              data={filteredTeams}
-              columns={columns}
-              isLoading={isTeamListLoading}
-              onRowClick={(team) => handleEditTeam(team.id)}
-              onSort={handleSortChange}
-              defaultSortConfig={sortConfig}
-              useLocalSort={false}
-            />
+            <div className={styles.dataTableContainer}>
+              <DataTable
+                data={filteredTeams}
+                columns={columns}
+                isLoading={isTeamListLoading}
+                onRowClick={(team) => handleEditTeam(team.id)}
+                onSort={handleSortChange}
+                defaultSortConfig={sortConfig}
+                useLocalSort={false}
+              />
+            </div>
           </>
         ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
           <NoContentPanel

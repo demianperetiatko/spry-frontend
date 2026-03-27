@@ -320,6 +320,7 @@ export default function MembersPage() {
       header: 'Team',
       align: 'left',
       sortable: true,
+      width: '280px',
       render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
     },
     {
@@ -385,15 +386,17 @@ export default function MembersPage() {
             </Button>
           )}
         </div>
-        <DataTable
-          data={members}
-          columns={columns}
-          isLoading={isTableLoading}
-          onRowClick={handleEdit}
-          defaultSortConfig={sortConfig}
-          onSort={handleSortChange}
-          useLocalSort={false}
-        />
+        <div className={styles.dataTableContainer}>
+          <DataTable
+            data={members}
+            columns={columns}
+            isLoading={isTableLoading}
+            onRowClick={handleEdit}
+            defaultSortConfig={sortConfig}
+            onSort={handleSortChange}
+            useLocalSort={false}
+          />
+        </div>
         <Pagination data={membersListData} onPageChange={handlePageChange} />
         {inviteMembersDialog}
         {confirmDeleteDialog}
