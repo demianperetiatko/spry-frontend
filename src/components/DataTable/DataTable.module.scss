@@ -42,7 +42,8 @@
     border: 1px solid $color-neutral-30;
   }
 
-  thead th, tbody td {
+  thead th,
+  tbody td {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -182,7 +183,7 @@
 .align-right {
   text-align: right;
   justify-content: flex-end;
-  
+
   > * {
     margin-left: auto;
   }

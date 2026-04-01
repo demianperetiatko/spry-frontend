@@ -45,12 +45,11 @@ import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity';
 import classNames from 'classnames';
-import { Link } from 'react-router-dom';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { logEvent } from 'globals/utils/amplitude';
 import getDateType from 'globals/utils/getDateType';
-import { FeedbackButton } from '../../../../components/features/FeedbackDialog/FeedbackButton';
+import { FeedbackButton } from 'components/features/FeedbackDialog/FeedbackButton';
 
 const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
