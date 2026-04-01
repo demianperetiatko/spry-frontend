@@ -16,7 +16,6 @@ $container-width: 648px;
   @include custom-scrollbar;
 }
 
-
 @mixin truncate-text {
   display: block;
   overflow: hidden;

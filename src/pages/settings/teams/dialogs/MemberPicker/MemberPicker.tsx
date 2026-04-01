@@ -3,8 +3,6 @@ import { Member } from 'globals/types/Member';
 import React, { useMemo, useState, useEffect } from 'react';
 import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
-import Pill from 'components/Pill/Pill';
-import classNames from 'classnames';
 import { formatYouTitle } from 'globals/utils/formatYouTitle';
 import { useProfile } from 'globals/hooks';
 
