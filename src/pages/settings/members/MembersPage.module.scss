@@ -55,7 +55,8 @@
 }
 
 .dataTableContainer {
-  overflow: scroll;
+  overflow-x: scroll;
+  padding-bottom: 100px;
   @extend .customScrollbar;
 }
 
