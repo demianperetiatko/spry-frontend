@@ -1,0 +1,103 @@
+{
+  "teams": {
+    "title": "Teams",
+    "searchPlaceholder": "Search by name or email",
+    "createBtn": "Create team",
+    "columns": {
+      "name": "Teams",
+      "members": "Members",
+      "manager": "Manager"
+    },
+    "noTeams": {
+      "title": "You don't have any Teams created",
+      "subtitle": "Create a new team to get started"
+    },
+    "toast": {
+      "created": "Team created successfully",
+      "deleted": "Team deleted successfully",
+      "updated": "Team updated successfully",
+      "errorCreate": "Failed to create team",
+      "errorDelete": "Failed to delete team",
+      "errorUpdate": "Failed to update team"
+    },
+    "deleteDialog": {
+      "title": "Delete team",
+      "content": "Are you sure you want to delete this team?"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "searchPlaceholder": "Search by name or email",
+    "inviteBtn": "Invite members",
+    "columns": {
+      "email": "Members",
+      "role": "Role",
+      "teams": "Team",
+      "cost": "Cost (Disabled)",
+      "status": "Status"
+    },
+    "toast": {
+      "deleted": "Member deleted successfully",
+      "invited": "Invitations sent successfully",
+      "resent": "Invitation resent successfully",
+      "updated": "Member updated successfully",
+      "errorInvite": "Failed to send invitation"
+    },
+    "deleteDialog": {
+      "title": "Delete Member",
+      "content": "Are you sure you want to delete this member?"
+    },
+    "roles": {
+      "admin": "Admin",
+      "manager": "Team manager",
+      "member": "Team member"
+    },
+    "costTooltip": "You can activate this feature in Meetings costs settings"
+  },
+  "meetingsCosts": {
+    "title": "Meetings costs settings",
+    "headerTitle": "Meetings costs",
+    "headerDescription": "Enable cost tracking, set rates per member or average, choose currency and time unit, and control visibility.",
+    "description": "Calculate the meetings cost based on the members' hourly wage to track your investments in internal and external collaboration.",
+    "activateLabel": "Activate meetings cost",
+    "enableCosts": "Enable meeting costs",
+    "currencyLabel": "Currency",
+    "currencyTooltip": "Select currency. You can adjust the wage for every user on the Members page afterwards.",
+    "periodLabel": "Cost period",
+    "periodTooltip": "Select the period.",
+    "typeLabel": "Cost type",
+    "typePerMemberTitle": "Cost per member",
+    "typePerMemberDesc": "You can set the unique cost for each member. Go to",
+    "typeAverageTitle": "Average cost for all members",
+    "typeAverageDesc": "The average cost will be applied for all members.",
+    "averageCostLabel": "Average cost",
+    "visibilityLabel": "Visibility",
+    "visibilityTooltip": "Select who can view the Meetings costs",
+    "validation": {
+      "amountEmpty": "Please enter the amount",
+      "amountInvalid": "Please enter a valid amount",
+      "saveFailed": "Failed to save meeting costs"
+    },
+    "toast": {
+      "updated": "Meetings costs updated",
+      "deactivated": "Meetings costs deactivated"
+    },
+    "dialogs": {
+      "saveTitle": "Save changes?",
+      "saveContent": "Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?",
+      "saveButton": "Save",
+      "discardButton": "Discard changes",
+      "deactivateTitle": "Deactivate Meeting Costs?",
+      "deactivateContent": "Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.",
+      "deactivateButton": "Deactivate"
+    },
+    "options": {
+      "year": "Year",
+      "month": "Month",
+      "hour": "Hour",
+      "admin": "Space admin",
+      "manager": "Team managers",
+      "all": "All members"
+    }
+  }
+}

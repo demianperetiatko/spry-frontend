@@ -19,13 +19,33 @@
       }
     },
     "placeholders": {
-      "feedback": "Share your thoughts, complaints, ideas... "
+      "feedback": "Share your thoughts, complaints, ideas... ",
+      "enter": "Enter"
     },
     "validation": {
       "feedback": {
         "required": "Text field can’t be empty",
         "min_length": "Please provide more details"
       }
+    }
+  },
+  "global": {
+    "buttons": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "create": "Create",
+      "done": "Done",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "actions": {
+      "seeDetails": "See details",
+      "delete": "Delete",
+      "edit": "Edit",
+      "resendInvite": "Resend invite"
+    },
+    "table": {
+      "empty": "No data available"
     }
   }
 }

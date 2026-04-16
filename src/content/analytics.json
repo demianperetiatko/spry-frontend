@@ -27,5 +27,62 @@
     "more_than_five": "Meetings with more than five attendees",
     "one_time": "Non-recurring meetings",
     "recurring": "Meetings scheduled on a recurring basis"
+  },
+  "team": {
+    "title": "Organization",
+    "refreshTooltip": "Refresh data",
+    "filters": {
+      "entireOrg": "Entire organization",
+      "teamPlaceholder": "[Team name]",
+      "yourTeams": "Your teams",
+      "otherTeams": "Other teams",
+      "noTeams": "You have no teams created",
+      "setUpTeamsBtn": "Set up teams"
+    },
+    "charts": {
+      "time": "Time",
+      "cost": "Cost",
+      "recurring": "Recurring",
+      "oneTime": "One time",
+      "ratio": "Meetings time ratio",
+      "meetingsByParticipants": "Meetings by participants",
+      "meetingsDistribution": "Meetings distribution"
+    },
+    "productivity": {
+      "listOptions": {
+        "teams": "Teams",
+        "members": "Members"
+      },
+      "sortOptions": {
+        "mostDeepWork": "Most deep work",
+        "leastDeepWork": "Least deep work",
+        "mostMeetingsTime": "Most meetings time",
+        "leastMeetingsTime": "Least meetings time"
+      },
+      "noTeamsTitle": "Get the power of team-based analytics",
+      "noTeamsMessage": "Group members into teams to unlock more organized and insightful analytics.",
+      "listLabel": "List:",
+      "sortLabel": "Sort by:"
+    },
+    "support": {
+      "text": "Need more analytics? Contact us by",
+      "email": "support@spryplan.com"
+    }
+  },
+  "personal": {
+    "title": "Member",
+    "refreshTooltip": "Refresh data",
+    "filters": {
+      "memberPlaceholder": "[Member name]",
+      "emptyState": "No member selected to view analytics"
+    },
+    "charts": {
+      "meetingsTime": "Meetings time",
+      "recurring": "Recurring",
+      "oneTime": "One time",
+      "ratio": "Meetings time ratio",
+      "meetingsByParticipants": "Meetings by participants",
+      "meetingsDistribution": "Meetings distribution"
+    }
   }
 }

@@ -1,11 +1,15 @@
 import { useCallback } from 'react';
 import common from '../../content/common.json';
 import analytics from '../../content/analytics.json';
+import settings from '../../content/settings.json';
+import home from '../../content/home.json';
 import { NestedKeys } from '../types/nestedKeys';
 
 const translations = {
   common,
   analytics,
+  settings,
+  home,
 };
 
 export type TranslationKey = NestedKeys<typeof translations>;
