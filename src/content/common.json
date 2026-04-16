@@ -46,6 +46,7 @@
     },
     "table": {
       "empty": "No data available"
-    }
+    },
+    "you": " (You)"
   }
 }
