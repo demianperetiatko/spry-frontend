@@ -14,7 +14,8 @@ import {
   FieldWrapper,
 } from 'components/forms';
 import { Tooltip } from 'components';
-import { useConfirmDialog } from 'components/Dialog/ConfirmDialog';
+import { useMeetingsCostsDialogs } from './useMeetingsCostsDialogs';
+import { useContent } from 'globals/hooks/useContent';
 import { CostSettings } from 'globals/services/organizationService';
 import { useOrganization, useNavigationPrompt } from 'globals/hooks';
 import { currencyOptions } from 'globals/constants/currency';
@@ -41,16 +42,19 @@ const defaultValues: CostSettings = {
   cost_visibility: PROFILE_TYPES.admin,
 };
 
-const periodOptions = [
-  { label: 'Year', value: 'year' },
-  { label: 'Month', value: 'month' },
-  { label: 'Hour', value: 'hour' },
+const getPeriodOptions = (getContent: any) => [
+  { label: getContent('settings.meetingsCosts.options.year'), value: 'year' },
+  { label: getContent('settings.meetingsCosts.options.month'), value: 'month' },
+  { label: getContent('settings.meetingsCosts.options.hour'), value: 'hour' },
 ];
 
-const visibilityOptions = [
-  { label: 'Space admin', value: 'admin' },
-  { label: 'Team managers', value: 'manager' },
-  { label: 'All members', value: 'all' },
+const getVisibilityOptions = (getContent: any) => [
+  { label: getContent('settings.meetingsCosts.options.admin'), value: 'admin' },
+  {
+    label: getContent('settings.meetingsCosts.options.manager'),
+    value: 'manager',
+  },
+  { label: getContent('settings.meetingsCosts.options.all'), value: 'all' },
 ];
 
 const HOURS_PER_MONTH = 168;
@@ -72,6 +76,7 @@ const periodConversionRates: Record<string, Record<string, number>> = {
 };
 
 const MeetingsCostsPage = () => {
+  const { getContent } = useContent();
   const {
     handleSubmit,
     formState: { isDirty, errors },
@@ -103,13 +108,14 @@ const MeetingsCostsPage = () => {
       value: 'per_member',
       children: (
         <div className={styles.costType}>
-          <div className={styles.costTypeTitle}>Cost per member</div>
+          <div className={styles.costTypeTitle}>
+            {getContent('settings.meetingsCosts.typePerMemberTitle')}
+          </div>
           <div className={styles.costTypeDescription}>
-            You can set the unique cost for each member. Go to{' '}
+            {getContent('settings.meetingsCosts.typePerMemberDesc')}{' '}
             <Link to="/settings/members" className={styles.costTypeLink}>
-              Members
+              {getContent('settings.members.title')}
             </Link>{' '}
-            to set up the costs.
           </div>
         </div>
       ),
@@ -119,10 +125,10 @@ const MeetingsCostsPage = () => {
       children: (
         <div className={styles.costType}>
           <div className={styles.costTypeTitle}>
-            Average cost for all members
+            {getContent('settings.meetingsCosts.typeAverageTitle')}
           </div>
           <div className={styles.costTypeDescription}>
-            The average cost will be applied for all members.
+            {getContent('settings.meetingsCosts.typeAverageDesc')}
           </div>
         </div>
       ),
@@ -133,8 +139,10 @@ const MeetingsCostsPage = () => {
   const isActive = watch('cost_is_active');
   const currency = watch('currency_code');
 
-  const { modal: confirmSubmitDialog, invoke: confirmSubmit } =
-    useSubmitDialog();
+  const { submitDialog, deactivateDialog } = useMeetingsCostsDialogs();
+  const { modal: confirmSubmitDialog, invoke: confirmSubmit } = submitDialog;
+  const { modal: confirmDeactivateDialog, invoke: confirmDeactivate } =
+    deactivateDialog;
 
   const handleValidationError = useCallback(
     (error: { status: number; errors?: Record<string, string> }) => {
@@ -146,10 +154,10 @@ const MeetingsCostsPage = () => {
           });
         });
       } else {
-        toast.error('Failed to save meeting costs');
+        toast.error(getContent('settings.meetingsCosts.validation.saveFailed'));
       }
     },
-    [setError],
+    [setError, getContent],
   );
 
   const handleCancel = useCallback(() => {
@@ -183,7 +191,7 @@ const MeetingsCostsPage = () => {
           'Wage Type': getWageType(data?.cost_type),
         });
 
-        toast.success('Meetings costs updated');
+        toast.success(getContent('settings.meetingsCosts.toast.updated'));
       } catch (error) {
         handleValidationError(error);
         throw error;
@@ -219,12 +227,8 @@ const MeetingsCostsPage = () => {
     shouldBlock: isDirty,
     onConfirm: handleNavigationConfirm,
     onDismiss: handleCancel,
-    content:
-      'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
+    content: getContent('settings.meetingsCosts.dialogs.saveContent'),
   });
-
-  const { modal: confirmDeactivateDialog, invoke: confirmDeactivate } =
-    useDeactivateDialog();
 
   const handleCostIsActiveChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -242,7 +246,9 @@ const MeetingsCostsPage = () => {
               AMPLITUDE_EVENTS.SETTINGS_MEETINGS_COSTS_EDITED_DEACTIVATED,
             );
 
-            toast.success('Meetings costs deactivated');
+            toast.success(
+              getContent('settings.meetingsCosts.toast.deactivated'),
+            );
             reset({ ...costSettingsData, cost_is_active: newValue });
           } catch (error) {
             handleValidationError(error);
@@ -292,12 +298,11 @@ const MeetingsCostsPage = () => {
 
   return (
     <>
-      <PageHeader title="Meetings costs" />
+      <PageHeader title={getContent('settings.meetingsCosts.headerTitle')} />
       <PageContainer>
         <div className={styles.container}>
           <div className={styles.description}>
-            Enable cost tracking, set rates per member or average, choose
-            currency and time unit, and control visibility.
+            {getContent('settings.meetingsCosts.headerDescription')}
           </div>
           <div className={styles.formContainer}>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -306,7 +311,7 @@ const MeetingsCostsPage = () => {
                 control={control}
                 render={({ field }) => (
                   <Toggle
-                    label="Enable meeting costs"
+                    label={getContent('settings.meetingsCosts.enableCosts')}
                     className={styles.enableMeetingCosts}
                     direction="left"
                     checked={field.value}
@@ -323,7 +328,9 @@ const MeetingsCostsPage = () => {
                       control={control}
                       render={({ field, fieldState: { error } }) => (
                         <FieldWrapper
-                          label="Currency"
+                          label={getContent(
+                            'settings.meetingsCosts.currencyLabel',
+                          )}
                           errorMessage={error?.message}
                           className={styles.inputFieldWrapper}
                         >
@@ -348,13 +355,15 @@ const MeetingsCostsPage = () => {
                       control={control}
                       render={({ field, fieldState: { error } }) => (
                         <FieldWrapper
-                          label="Cost period"
+                          label={getContent(
+                            'settings.meetingsCosts.periodLabel',
+                          )}
                           errorMessage={error?.message}
                           className={styles.inputFieldWrapper}
                         >
                           <Select
-                            options={periodOptions}
-                            value={periodOptions.find(
+                            options={getPeriodOptions(getContent)}
+                            value={getPeriodOptions(getContent).find(
                               (option) => option.value === field.value,
                             )}
                             onChange={handlePeriodChange}
@@ -382,12 +391,16 @@ const MeetingsCostsPage = () => {
                   {costType === 'average' && (
                     <div className={styles.averageCost}>
                       <FieldWrapper
-                        label="Amount"
+                        label={getContent(
+                          'settings.meetingsCosts.averageCostLabel',
+                        )}
                         errorMessage={errors.cost_avg?.message}
                       >
                         <Input
                           {...register('cost_avg', {
-                            required: "This field can't be empty",
+                            required: getContent(
+                              'settings.meetingsCosts.validation.amountEmpty',
+                            ),
                             setValueAs: (value) => {
                               return value
                                 ? parseFloat(String(value).replace(',', '.'))
@@ -395,16 +408,22 @@ const MeetingsCostsPage = () => {
                             },
                             validate: (value: number) => {
                               if (value < 0)
-                                return 'The amount must be at least 0';
+                                return getContent(
+                                  'settings.meetingsCosts.validation.amountInvalid',
+                                );
                               if (!/^\d*\.?\d{0,2}$/.test(String(value)))
-                                return 'Please enter a valid amount';
+                                return getContent(
+                                  'settings.meetingsCosts.validation.amountInvalid',
+                                );
                               return true;
                             },
                           })}
                           type="number"
                           min={0}
                           value={watch('cost_avg')?.toString()}
-                          placeholder="Enter"
+                          placeholder={getContent(
+                            'common.form.placeholders.enter',
+                          )}
                           prefix={
                             <span className={styles.costPrefix}>
                               {getCurrencySign(currency)}
@@ -424,9 +443,13 @@ const MeetingsCostsPage = () => {
                           errorMessage={error?.message}
                           label={
                             <div className={styles.visibilityLabel}>
-                              Visibility
+                              {getContent(
+                                'settings.meetingsCosts.visibilityLabel',
+                              )}
                               <Tooltip
-                                overlay="Select who can view the Meetings costs"
+                                overlay={getContent(
+                                  'settings.meetingsCosts.visibilityTooltip',
+                                )}
                                 placement="top"
                                 rootClassName={styles.visibilityTooltip}
                               >
@@ -441,8 +464,8 @@ const MeetingsCostsPage = () => {
                           className={styles.inputFieldWrapper}
                         >
                           <Select
-                            options={visibilityOptions}
-                            value={visibilityOptions.find(
+                            options={getVisibilityOptions(getContent)}
+                            value={getVisibilityOptions(getContent).find(
                               (option) => option.value === field.value,
                             )}
                             onChange={(option: {
@@ -458,13 +481,13 @@ const MeetingsCostsPage = () => {
                   {isDirty && (
                     <div className={styles.buttonGroup}>
                       <Button variant="secondary" onClick={handleCancel}>
-                        Cancel
+                        {getContent('common.global.buttons.cancel')}
                       </Button>
                       <Button
                         variant="primary"
                         onClick={handleSubmit(onSubmit)}
                       >
-                        Save changes
+                        {getContent('common.global.buttons.save')}
                       </Button>
                     </div>
                   )}
@@ -479,26 +502,6 @@ const MeetingsCostsPage = () => {
       </PageContainer>
     </>
   );
-};
-
-const useSubmitDialog = () => {
-  return useConfirmDialog({
-    title: 'Save changes?',
-    content:
-      'Please note that some members already have costs specified. Updating the Meetings cost settings may affect the existing configuration. Do you want to save changes?',
-    confirmButtonText: 'Save',
-    cancelButtonText: 'Discard changes',
-  });
-};
-
-const useDeactivateDialog = () => {
-  return useConfirmDialog({
-    title: 'Deactivate Meeting Costs?',
-    content:
-      'Are you sure that you want to deactivate this feature? Cost-related analytics will not be visible.',
-    confirmButtonText: 'Deactivate',
-    cancelButtonText: 'Cancel',
-  });
 };
 
 export default MeetingsCostsPage;
