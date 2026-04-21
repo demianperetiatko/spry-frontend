@@ -6,7 +6,8 @@ import {
   type SelectOptionProps,
 } from 'components/forms';
 import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
-import { KPICard } from 'components/features';
+import { useContent } from 'globals/hooks/useContent';
+import { AnalyticsKPIs } from './AnalyticsKPIs';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { useNavigate } from 'react-router-dom';
 import { RiArrowRightLine } from '@remixicon/react';
@@ -27,7 +28,6 @@ import {
   TeamInsightOrganizer,
   TeamInsightRecurringMeetings,
   TeamInsightType,
-  TeamKPI,
   TeamProductivityParams,
 } from 'globals/services/teamChartServiceTypes';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
@@ -55,7 +55,6 @@ import {
   useSettings,
 } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
-import classNames from 'classnames';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import NoItemsCallout from '../emptyStates/NoItemsCallout/NoItemsCallout';
 import { formatTime } from 'globals/utils/formatTime';
@@ -67,46 +66,101 @@ import getDateType from 'globals/utils/getDateType';
 import { FeedbackButton } from 'components/features/FeedbackDialog/FeedbackButton';
 
 type TeamSelectOption = SelectOptionProps<number | null>;
-const entireOrganizationOption: TeamSelectOption = {
-  label: 'Entire organization',
-  value: null,
-};
-
 type OrgViewTypeOption = SelectOptionProps<TeamProductivityParams['list_type']>;
-const orgViewTypeOptions: OrgViewTypeOption[] = [
-  { label: 'Teams', value: 'teams' },
-  { label: 'Members', value: 'members' },
-];
-
 type ProductivitySortOption = SelectOptionProps<{
   sort_by: TeamProductivityParams['sort_by'];
   sort_order: TeamProductivityParams['sort_order'];
 }>;
-const productivitySortOptions: ProductivitySortOption[] = [
-  {
-    label: 'Most deep work',
-    value: { sort_by: 'deep_work', sort_order: 'desc' },
-  },
-  {
-    label: 'Least deep work',
-    value: { sort_by: 'deep_work', sort_order: 'asc' },
-  },
-  {
-    label: 'Most meetings time',
-    value: { sort_by: 'meetings_time', sort_order: 'desc' },
-  },
-  {
-    label: 'Least meetings time',
-    value: { sort_by: 'meetings_time', sort_order: 'asc' },
-  },
-];
-
-const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
 
 const AnalyticsPage = (): JSX.Element => {
+  const { getContent } = useContent();
   const navigate = useNavigate();
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
+  const { teamsListQuery } = useTeamsList();
+  const { data: teamsList = [] } = teamsListQuery;
+  const { membersList } = useMembers();
+  const { data: members } = membersList;
+  const { profile } = useProfile();
+  const { hasPermission } = usePermissions();
+  const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
+  const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption | null>(
+    null,
+  );
+
+  const [productivitySortBy, setProductivitySortBy] = useState<{
+    sort_by: TeamProductivityParams['sort_by'];
+    sort_order: TeamProductivityParams['sort_order'];
+  }>({ sort_by: 'deep_work', sort_order: 'desc' });
+
+  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
+    useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
+
+  const [sortConfig, setSortConfig] = useState<{
+    key:
+      | KeyPath<TeamInsightAttendee>
+      | KeyPath<TeamInsightOrganizer>
+      | KeyPath<TeamInsightCollaboration>
+      | KeyPath<TeamInsightRecurringMeetings>;
+    direction: Exclude<SortDirection, null>;
+  }>({
+    key: 'time',
+    direction: 'desc',
+  });
+
+  const entireOrganizationOption: TeamSelectOption = useMemo(
+    () => ({
+      label: getContent('analytics.team.filters.entireOrg'),
+      value: null,
+    }),
+    [getContent],
+  );
+
+  const orgViewTypeOptions: OrgViewTypeOption[] = useMemo(
+    () => [
+      {
+        label: getContent('analytics.team.productivity.listOptions.teams'),
+        value: 'teams',
+      },
+      {
+        label: getContent('analytics.team.productivity.listOptions.members'),
+        value: 'members',
+      },
+    ],
+    [getContent],
+  );
+
+  const productivitySortOptions: ProductivitySortOption[] = useMemo(
+    () => [
+      {
+        label: getContent(
+          'analytics.team.productivity.sortOptions.mostDeepWork',
+        ),
+        value: { sort_by: 'deep_work', sort_order: 'desc' },
+      },
+      {
+        label: getContent(
+          'analytics.team.productivity.sortOptions.leastDeepWork',
+        ),
+        value: { sort_by: 'deep_work', sort_order: 'asc' },
+      },
+      {
+        label: getContent(
+          'analytics.team.productivity.sortOptions.mostMeetingsTime',
+        ),
+        value: { sort_by: 'meetings_time', sort_order: 'desc' },
+      },
+      {
+        label: getContent(
+          'analytics.team.productivity.sortOptions.leastMeetingsTime',
+        ),
+        value: { sort_by: 'meetings_time', sort_order: 'asc' },
+      },
+    ],
+    [getContent],
+  );
 
   const [selectedTeam, setSelectedTeam] = useState<TeamSelectOption | null>(
     entireOrganizationOption,
@@ -123,31 +177,8 @@ const AnalyticsPage = (): JSX.Element => {
     'TEAM_END_DATE',
     null,
   );
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [timeAndCostChartPeriod, setTimeAndCostChartPeriod] =
-    useSettings<PeriodOption>('TEAM_TIME_COST_PERIOD', periodOptions[0]);
 
-  const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
-  const [sortConfig, setSortConfig] = useState<{
-    key:
-      | KeyPath<TeamInsightAttendee>
-      | KeyPath<TeamInsightOrganizer>
-      | KeyPath<TeamInsightCollaboration>
-      | KeyPath<TeamInsightRecurringMeetings>;
-    direction: Exclude<SortDirection, null>;
-  }>({
-    key: 'time',
-    direction: 'desc',
-  });
-  const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
-
-  const { teamsListQuery } = useTeamsList();
-  const { data: teamsList = [] } = teamsListQuery;
-
-  const { membersList } = useMembers();
-  const { data: members } = membersList;
-  const { profile } = useProfile();
-  const { hasPermission } = usePermissions();
+  const currentOrgViewType = orgViewType || orgViewTypeOptions[1];
 
   useEffect(() => {
     if (!hasPermission(PERMISSIONS.FINANCE_VIEW) && activeChartTab === 'cost') {
@@ -155,23 +186,14 @@ const AnalyticsPage = (): JSX.Element => {
     }
   }, [hasPermission, activeChartTab]);
 
-  const [orgViewType, setOrgViewType] = useState<OrgViewTypeOption>(
-    orgViewTypeOptions[1],
-  );
-
-  const [productivitySortBy, setProductivitySortBy] = useState<{
-    sort_by: TeamProductivityParams['sort_by'];
-    sort_order: TeamProductivityParams['sort_order'];
-  }>({ sort_by: 'deep_work', sort_order: 'desc' });
-
-  useEffect(() => {
-    if (teamsList[0] && !selectedTeam) {
-      setSelectedTeam({
-        label: teamsList[0].name,
-        value: teamsList[0].id,
-      });
-    }
-  }, [teamsList, selectedTeam]);
+  // useEffect(() => {
+  //   if (teamsList[0] && !selectedTeam) {
+  //     setSelectedTeam({
+  //       label: teamsList[0].name,
+  //       value: teamsList[0].id,
+  //     });
+  //   }
+  // }, [teamsList, selectedTeam]);
 
   const teamOptions = useMemo(() => {
     const currentMember = members.find((member) => member.id === profile?.id);
@@ -196,7 +218,7 @@ const AnalyticsPage = (): JSX.Element => {
       ...(!!yourTeams?.length
         ? [
             {
-              label: 'Your teams',
+              label: getContent('analytics.team.filters.yourTeams'),
               options: yourTeams,
             },
           ]
@@ -204,7 +226,7 @@ const AnalyticsPage = (): JSX.Element => {
       ...(!!otherTeams.length
         ? [
             {
-              label: 'Other teams',
+              label: getContent('analytics.team.filters.otherTeams'),
               options: otherTeams,
             },
           ]
@@ -228,37 +250,40 @@ const AnalyticsPage = (): JSX.Element => {
     );
   }, [dateRange, startDate, endDate]);
 
+  const selectedTeamValue =
+    selectedTeam?.value ?? entireOrganizationOption.value;
+
   const teamKpiQuery = useTeamKPI({
-    team_id: selectedTeam?.value,
+    team_id: selectedTeamValue,
     ...dateParams,
   });
 
   const timeAndCostQuery = useTeamTimeAndCost({
-    team_id: selectedTeam?.value,
+    team_id: selectedTeamValue,
     type: activeChartTab === 'time' ? 'time' : 'cost',
     ...dateParams,
   });
 
   const teamProductivityQuery = useTeamProductivity({
-    team_id: selectedTeam?.value,
-    list_type: orgViewType.value,
+    team_id: selectedTeamValue,
+    list_type: currentOrgViewType.value,
     sort_by: productivitySortBy.sort_by,
     sort_order: productivitySortBy.sort_order,
     ...dateParams,
   });
 
   const teamParticipantsDistributionQuery = useTeamParticipantsDistribution({
-    team_id: selectedTeam?.value,
+    team_id: selectedTeamValue,
     ...dateParams,
   });
 
   const teamMeetingsByParticipantsQuery = useTeamMeetingsByParticipants({
-    team_id: selectedTeam?.value,
+    team_id: selectedTeamValue,
     ...dateParams,
   });
 
   const teamActivityQuery = useTeamMemberActivity({
-    team_id: selectedTeam?.value,
+    team_id: selectedTeamValue,
     table_type: insightType,
     sort_by: sortConfig.key,
     sort_order: sortConfig.direction,
@@ -302,8 +327,8 @@ const AnalyticsPage = (): JSX.Element => {
         logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
           Type: 'Date',
           'User Cohort':
-            selectedTeam?.label === entireOrganizationOption.label
-              ? selectedTeam.label
+            selectedTeamValue === entireOrganizationOption.value
+              ? selectedTeam?.label
               : 'Team',
           'Date Type': getDateType(newDateRange),
         });
@@ -334,8 +359,8 @@ const AnalyticsPage = (): JSX.Element => {
       logEvent(AMPLITUDE_EVENT_NAMES.ANALYTICS_FILTERS_ENGAGED, {
         Type: 'Date',
         'User Cohort':
-          selectedTeam?.label === entireOrganizationOption.label
-            ? selectedTeam.label
+          selectedTeamValue === entireOrganizationOption.value
+            ? selectedTeam?.label
             : 'Team',
         'Date Type': getDateType(dateRange, start, end),
       });
@@ -410,40 +435,6 @@ const AnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const renderKPI = (
-    kpi: TeamKPI,
-    tooltipPlacement = 'top',
-    className?: string,
-  ) => {
-    return (
-      <KPICard
-        key={kpi.key}
-        title={kpi.title}
-        value={kpi.value}
-        keyValue={kpi.key}
-        typeValue={kpi.type_value}
-        change={kpi.change}
-        currency={costSettingsData?.currency_code}
-        className={className}
-        isLoading={false}
-        isPositive={kpi.positive}
-        tooltipPlacement={tooltipPlacement}
-      />
-    );
-  };
-
-  const kpiForRole = useMemo(() => {
-    if (!teamKpiQuery.data) return [];
-
-    if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) {
-      return teamKpiQuery.data.filter(
-        (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
-      );
-    }
-
-    return teamKpiQuery.data;
-  }, [teamKpiQuery.data, hasPermission]);
-
   const hasTeams = teamOptions.length > 1;
 
   const CustomMenuList = useMemo(() => {
@@ -459,7 +450,7 @@ const AnalyticsPage = (): JSX.Element => {
         {!hasTeams && (
           <div className={styles.organizationSelectEmpty}>
             <span className={styles.organizationSelectEmptyText}>
-              You have no teams created
+              {getContent('analytics.team.filters.noTeams')}
             </span>
             <Button
               variant="secondary"
@@ -467,7 +458,7 @@ const AnalyticsPage = (): JSX.Element => {
               size="small"
               tabIndex={-1}
             >
-              Set up teams
+              {getContent('analytics.team.filters.setUpTeamsBtn')}
               <RiArrowRightLine size={16} />
             </Button>
           </div>
@@ -479,10 +470,10 @@ const AnalyticsPage = (): JSX.Element => {
   return (
     <>
       <PageHeader
-        title="Organization"
+        title={getContent('analytics.team.title')}
         actions={
           <div className={styles.headerActions}>
-            <Tooltip overlay="Refresh data">
+            <Tooltip overlay={getContent('analytics.team.refreshTooltip')}>
               <Button
                 variant="tertiary"
                 onClick={handleRefresh}
@@ -502,7 +493,7 @@ const AnalyticsPage = (): JSX.Element => {
               options={teamOptions}
               value={selectedTeam}
               onChange={handleTeamChange}
-              placeholder="[Team name]"
+              placeholder={getContent('analytics.team.filters.teamPlaceholder')}
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}
@@ -549,35 +540,25 @@ const AnalyticsPage = (): JSX.Element => {
         </div>
 
         <>
-          <div className={styles.kpiGrid}>
-            {teamKpiQuery.isFetching
-              ? Array(hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
-                  .fill({})
-                  .map((_, index) => (
-                    <KPICard key={`skeleton-${index}`} isLoading={true} />
-                  ))
-              : kpiForRole
-                  .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 5 : 3)
-                  .map((kpi, index, arr) => {
-                    const isLast = index === arr.length - 1;
-                    const tooltipPlacement = isLast ? 'topRight' : 'top';
-
-                    return renderKPI(kpi, tooltipPlacement);
-                  })}
-          </div>
+          <AnalyticsKPIs
+            data={teamKpiQuery.data}
+            isFetching={teamKpiQuery.isFetching}
+            hasFinanceView={hasPermission(PERMISSIONS.FINANCE_VIEW)}
+            currencyCode={costSettingsData?.currency_code}
+          />
 
           <div className={styles.mainChart}>
             <TeamTimeAndCostChart
               data={timeAndCostQuery.data || []}
               barChartCategories={[
                 {
-                  label: 'Recurring',
+                  label: getContent('analytics.team.charts.recurring'),
                   value: 'recurring',
                   key: 'recurring',
                   shouldShow: () => true,
                 },
                 {
-                  label: 'One time',
+                  label: getContent('analytics.team.charts.oneTime'),
                   value: 'one_time',
                   key: 'one_time',
                   shouldShow: () => true,
@@ -585,7 +566,7 @@ const AnalyticsPage = (): JSX.Element => {
               ]}
               lineChartCategories={[
                 {
-                  label: 'Meetings time ratio',
+                  label: getContent('analytics.team.charts.ratio'),
                   value: 'ratio',
                   key: 'meetings_time_ratio',
                   shouldShow: () => activeChartTab === 'time',
@@ -605,14 +586,14 @@ const AnalyticsPage = (): JSX.Element => {
                   className={styles.timeCostTabs}
                   tabs={[
                     {
-                      label: 'Time',
+                      label: getContent('analytics.team.charts.time'),
                       onClick: () => setActiveChartTab('time'),
                       isActive: activeChartTab === 'time',
                     },
                     ...(hasPermission(PERMISSIONS.FINANCE_VIEW)
                       ? [
                           {
-                            label: 'Cost',
+                            label: getContent('analytics.team.charts.cost'),
                             onClick: () => setActiveChartTab('cost'),
                             isActive: activeChartTab === 'cost',
                           },
@@ -626,28 +607,22 @@ const AnalyticsPage = (): JSX.Element => {
 
           <div className={styles.smallChartsRow}>
             <div className={styles.smallChart}>
-              <div
-                className={classNames(styles.kpiGrid, styles.additionalKpiGrid)}
-              >
-                {teamKpiQuery.isFetching
-                  ? Array(2)
-                      .fill(0)
-                      .map((_, index) => (
-                        <KPICard
-                          key={`skeleton-small-${index}`}
-                          title=""
-                          isLoading={true}
-                        />
-                      ))
-                  : kpiForRole.slice(-2).map((kpi) => renderKPI(kpi))}
-              </div>
+              <AnalyticsKPIs
+                data={teamKpiQuery.data}
+                isFetching={teamKpiQuery.isFetching}
+                hasFinanceView={hasPermission(PERMISSIONS.FINANCE_VIEW)}
+                currencyCode={costSettingsData?.currency_code}
+                isSmall={true}
+              />
             </div>
             <div className={styles.smallChart}>
               <MeetingsByParticipantsPieChart<
                 'inside_team' | 'cross_team' | 'external'
               >
                 data={(teamMeetingsByParticipantsQuery.data as any) || []}
-                title="Meetings by participants"
+                title={getContent(
+                  'analytics.team.charts.meetingsByParticipants',
+                )}
               />
             </div>
             <div className={styles.smallChart}>
@@ -655,7 +630,7 @@ const AnalyticsPage = (): JSX.Element => {
                 'one_to_one' | 'three_to_five' | 'more_than_five'
               >
                 data={(teamParticipantsDistributionQuery.data as any) || []}
-                title="Meetings distribution"
+                title={getContent('analytics.team.charts.meetingsDistribution')}
               />
             </div>
           </div>
@@ -665,14 +640,18 @@ const AnalyticsPage = (): JSX.Element => {
               distribution={teamProductivityQuery.data?.data}
               isLoading={teamProductivityQuery.isLoading}
               productivityDistributionCustomContent={
-                orgViewType.value === 'teams' &&
+                currentOrgViewType.value === 'teams' &&
                 !teamProductivityQuery.data?.data?.length ? (
                   <NoItemsCallout
                     className={styles.noTeamsCallout}
-                    title="Get the power of team-based analytics"
-                    message="Group members into teams to unlock more organized and insightful analytics."
+                    title={getContent(
+                      'analytics.team.productivity.noTeamsTitle',
+                    )}
+                    message={getContent(
+                      'analytics.team.productivity.noTeamsMessage',
+                    )}
                     button={{
-                      text: 'Set up teams',
+                      text: `${getContent(`analytics.team.filters.setUpTeamsBtn`)}`,
                       onClick: () => {
                         navigate('/settings/teams');
                       },
@@ -685,13 +664,15 @@ const AnalyticsPage = (): JSX.Element => {
                   {selectedTeam?.value === null && (
                     <div className={styles.productivityActionsSelect}>
                       <Label
-                        text="List:"
+                        text={getContent(
+                          'analytics.team.productivity.listLabel',
+                        )}
                         size="large"
                         className={styles.productivityActionsLabel}
                       />
                       <Select<TeamProductivityParams['list_type']>
                         options={orgViewTypeOptions}
-                        value={orgViewType}
+                        value={currentOrgViewType}
                         onChange={handleOrgViewTypeChange}
                         menuPlacement="bottom"
                         menuPosition="fixed"
@@ -707,7 +688,7 @@ const AnalyticsPage = (): JSX.Element => {
                   )}
                   <div className={styles.productivityActionsSelect}>
                     <Label
-                      text="Sort by:"
+                      text={getContent('analytics.team.productivity.sortLabel')}
                       size="large"
                       className={styles.productivityActionsLabel}
                     />
@@ -746,10 +727,14 @@ const AnalyticsPage = (): JSX.Element => {
                     render: (
                       <NoItemsCallout
                         className={styles.noTeamsCalloutInsights}
-                        title="Get the power of team-based analytics"
-                        message="Group members into teams to unlock more organized and insightful analytics."
+                        title={getContent(
+                          'analytics.team.productivity.noTeamsTitle',
+                        )}
+                        message={getContent(
+                          'analytics.team.productivity.noTeamsMessage',
+                        )}
                         button={{
-                          text: 'Set up teams',
+                          text: `${getContent(`analytics.team.filters.setUpTeamsBtn`)}`,
                           onClick: () => {
                             navigate('/settings/teams');
                           },
@@ -763,9 +748,9 @@ const AnalyticsPage = (): JSX.Element => {
           />
           <div className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}>
             <div className={`${kpiStyles.kpiCardTitle}`}>
-              Need more analytics? Contact us by{' '}
+              {getContent('analytics.team.support.text')}{' '}
               <FeedbackButton className={kpiStyles.kpiCardButton}>
-                support@spryplan.com
+                {getContent('analytics.team.support.email')}
               </FeedbackButton>
             </div>
           </div>
