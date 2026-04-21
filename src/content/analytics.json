@@ -1,88 +1,31 @@
 {
   "tooltips": {
-    "meetings_time": "Group meetings or calls",
-    "focus_time": "90+ min time blocks or blocked focus time",
-    "buffers": "10 minutes before and after meetings",
-    "transition_time": "Brief time outside focus and meetings",
-    "time_on_meeting": "Hours spent in meetings.",
-    "meetings_count": "Number of meetings attended.",
-    "time_deep_work": "Hours available for deep work from calendar.",
-    "deep_work": "Hours available for deep work from calendar.",
-    "total_time_on_meetings": "Total hours spent in meetings by all members",
-    "meetings_time_ratio": "% of meeting time vs total work hours",
-    "avg_hours_per_member": "Average meeting hours per person",
-    "total_cost": "Total meeting cost based on wages (if enabled)",
-    "avg_cost_per_member": "Average meeting cost per person",
-    "time_on_meetings": "Total hours spent in meetings",
-    "avg_daily_meetings_time": "Average meeting hours per day",
-    "total_meetings_cost": "Total cost of meetings based on wages",
-    "avg_daily_meetings_cost": "Average daily cost of meetings",
-    "meetings_wo_agenda": "Meetings without an agenda attached",
-    "cancelled_meetings": "Meetings that were cancelled",
-    "inside_team": "Meetings with only members of the same team",
-    "cross_team": "Meetings with at least one attendee from another team",
-    "external": "Meetings with participants outside the organization",
-    "one_to_one": "Meetings with exactly two attendees",
-    "three_to_five": "Meetings with three to five attendees",
-    "more_than_five": "Meetings with more than five attendees",
-    "one_time": "Non-recurring meetings",
-    "recurring": "Meetings scheduled on a recurring basis"
-  },
-  "team": {
-    "title": "Organization",
-    "refreshTooltip": "Refresh data",
-    "filters": {
-      "entireOrg": "Entire organization",
-      "teamPlaceholder": "[Team name]",
-      "yourTeams": "Your teams",
-      "otherTeams": "Other teams",
-      "noTeams": "You have no teams created",
-      "setUpTeamsBtn": "Set up teams"
-    },
-    "charts": {
-      "time": "Time",
-      "cost": "Cost",
-      "recurring": "Recurring",
-      "oneTime": "One time",
-      "ratio": "Meetings time ratio",
-      "meetingsByParticipants": "Meetings by participants",
-      "meetingsDistribution": "Meetings distribution"
-    },
-    "productivity": {
-      "listOptions": {
-        "teams": "Teams",
-        "members": "Members"
-      },
-      "sortOptions": {
-        "mostDeepWork": "Most deep work",
-        "leastDeepWork": "Least deep work",
-        "mostMeetingsTime": "Most meetings time",
-        "leastMeetingsTime": "Least meetings time"
-      },
-      "noTeamsTitle": "Get the power of team-based analytics",
-      "noTeamsMessage": "Group members into teams to unlock more organized and insightful analytics.",
-      "listLabel": "List:",
-      "sortLabel": "Sort by:"
-    },
-    "support": {
-      "text": "Need more analytics? Contact us by",
-      "email": "support@spryplan.com"
-    }
-  },
-  "personal": {
-    "title": "Member",
-    "refreshTooltip": "Refresh data",
-    "filters": {
-      "memberPlaceholder": "[Member name]",
-      "emptyState": "No member selected to view analytics"
-    },
-    "charts": {
-      "meetingsTime": "Meetings time",
-      "recurring": "Recurring",
-      "oneTime": "One time",
-      "ratio": "Meetings time ratio",
-      "meetingsByParticipants": "Meetings by participants",
-      "meetingsDistribution": "Meetings distribution"
-    }
+    "meetings_time": "Total participant time spent in meetings",
+    "focus_time": "Scheduled focus time blocks (90+ minutes or manually blocked)",
+    "buffers": "Buffer time reserved before and after meetings",
+    "transition_time": "Time between meetings and focus blocks, excluding buffers",
+    "time_on_meeting": "Total participant time spent in meetings",
+    "meetings_count": "Total number of meetings attended",
+    "time_deep_work": "Time available for deep work based on calendar availability",
+    "deep_work": "Time available for deep work based on calendar availability",
+    "total_time_on_meetings": "Total participant time spent in meetings",
+    "time_on_meetings": "Total meeting time scheduled (calendar time)",
+    "meetings_time_ratio": "Percentage of work time spent in meetings",
+    "avg_hours_per_member": "Average meeting time per person",
+    "total_cost": "Total meeting cost based on participants' wages (if enabled)",
+    "avg_cost_per_member": "Average meeting cost per person (if enabled)",
+    "avg_daily_meetings_time": "Average amount of time spent in meetings per day",
+    "total_meetings_cost": "Total cost of all meetings based on participants' wages (if enabled)",
+    "avg_daily_meetings_cost": "Average daily meeting cost based on participants' wages (if enabled)",
+    "meetings_wo_agenda": "Number of meetings without an agenda",
+    "cancelled_meetings": "Number of meetings that were cancelled",
+    "inside_team": "Meetings with participants from the same team only",
+    "cross_team": "Meetings with participants from multiple teams",
+    "external": "Meetings with at least one external participant",
+    "one_to_one": "Meetings with exactly two participants",
+    "three_to_five": "Meetings with three to five participants",
+    "more_than_five": "Meetings with six or more participants",
+    "one_time": "One-time (non-recurring) meetings",
+    "recurring": "Recurring meetings scheduled regularly"
   }
 }
