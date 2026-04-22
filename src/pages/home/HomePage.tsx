@@ -249,6 +249,7 @@ const HomePage = () => {
 
   return (
     <>
+      <div className={'text-red-500'}>test tailwind</div>
       <PageHeader
         title={`Hi ${profile?.name}`}
         actions={
