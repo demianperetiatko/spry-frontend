@@ -10,6 +10,7 @@ import {
 import { toast } from 'react-toastify';
 import { PageContainer, PageHeader, Pill, Tooltip } from 'components';
 import { Button } from 'components/forms';
+// import { Button } from 'components/ui/button'; TODO switch for shadcn component
 import { KPICard } from 'components/features';
 import MeetingSlot from './MeetingSlot/MeetingSlot';
 import { useHome } from 'globals/hooks/useHome';
