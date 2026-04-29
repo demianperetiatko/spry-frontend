@@ -1,12 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
-import { Column, DataTable, KeyPath } from 'components/DataTable/DataTable';
-import { RowActions } from 'components/DataTable/RowActions';
+import { DataTable } from 'components/DataTable/DataTable';
 import { Input, Button } from 'components/forms';
 import styles from './TeamsPage.module.scss';
 import { TeamListItem } from 'globals/types/Team';
-import { NoContentPanel, UserChip } from 'components/features';
+import { NoContentPanel } from 'components/features';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { CreateTeamValues } from 'globals/services/teamsService';
 import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
@@ -19,37 +18,17 @@ import { PROFILE_TYPES } from 'globals/constants/profile';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
-import { SortDirection } from 'components/DataTable/useSortedData';
+import { useContent } from 'globals/hooks/useContent';
+import { getTeamsColumns } from './TeamsTableColumns';
 
+import { useTableSort } from 'components/DataTable/useTableSort';
 export default function TeamsPage() {
-  // TODO move to sort hook
-  const [sortConfig, setSortConfig] = useState<{
-    key: KeyPath<TeamListItem>;
-    direction: Exclude<SortDirection, null>;
-  }>({
-    key: 'name',
-    direction: 'asc',
-  });
+  const { getContent } = useContent();
 
-  // TODO move to sort hook
-  const handleSortChange = (
-    key: KeyPath<TeamListItem>,
-    direction: SortDirection,
-  ) => {
-    setSortConfig((current) => {
-      // If clicking on a different column, start with ascending sort
-      if (current.key !== key) {
-        return { key, direction: 'asc' };
-      }
-
-      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
-
-      return {
-        key,
-        direction: nextDirection,
-      };
-    });
-  };
+  const { sortConfig, handleSortChange } = useTableSort<TeamListItem>(
+    'name',
+    'asc',
+  );
 
   const { createTeam, editTeam, teamsListQuery, deleteTeam } = useTeamsList({
     sort_by: sortConfig.key as never,
@@ -68,9 +47,9 @@ export default function TeamsPage() {
       logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_NEW_TEAM_CREATED, {
         'Users Number': values?.team_members?.length,
       });
-      toast.success('Team created successfully');
+      toast.success(getContent('settings.teams.toast.created'));
     } catch (error) {
-      toast.error('Failed to create team');
+      toast.error(getContent('settings.teams.toast.errorCreate'));
     }
   };
 
@@ -80,85 +59,73 @@ export default function TeamsPage() {
     useEditTeamDialog();
   const { modal: confirmDeleteDialog, invoke: showConfirmDeleteDialog } =
     useConfirmDialog({
-      title: 'Delete team',
-      content: 'Are you sure you want to delete this team?',
+      title: getContent('settings.teams.deleteDialog.title'),
+      content: getContent('settings.teams.deleteDialog.content'),
     });
   const { data: teamsList, isLoading: isTeamListLoading } = teamsListQuery;
   const [searchQuery, setSearchQuery] = useState('');
 
-  const handleDelete = async (id: number) => {
-    const result = await showConfirmDeleteDialog();
-    if (result) {
-      deleteTeam
-        .mutateAsync(id)
-        .then(() => {
-          toast.success('Team deleted successfully');
-        })
-        .catch(() => {
-          toast.error('Failed to delete team');
-        });
-    }
+  const handleCreateTeam = async () => {
+    await showCreateTeamDialog();
   };
 
-  const handleCreateTeam = () => {
-    showCreateTeamDialog();
-  };
+  const handleDelete = useCallback(
+    async (id: number) => {
+      const result = await showConfirmDeleteDialog();
+      if (result) {
+        deleteTeam
+          .mutateAsync(id)
+          .then(() => {
+            toast.success(getContent('settings.teams.toast.deleted'));
+          })
+          .catch(() => {
+            toast.error(getContent('settings.teams.toast.errorDelete'));
+          });
+      }
+    },
+    [showConfirmDeleteDialog, deleteTeam, getContent],
+  );
 
-  const handleEditTeam = async (id: number) => {
-    const team = teamsList.find((t) => t.id === id);
-    const isTeamManager = team ? team.manager_id === profile?.id : false;
-    const hasGlobalEditPermission = hasPermission(PERMISSIONS.TEAMS_EDIT);
+  const handleEditTeam = useCallback(
+    async (id: number) => {
+      const team = teamsList.find((t) => t.id === id);
+      const isTeamManager = team ? team.manager_id === profile?.id : false;
+      const hasGlobalEditPermission = hasPermission(PERMISSIONS.TEAMS_EDIT);
 
-    let canEdit = false;
-    if (organization?.role === PROFILE_TYPES.manager) {
-      canEdit = isTeamManager;
-    } else {
-      canEdit = hasGlobalEditPermission || isTeamManager;
-    }
+      let canEdit = false;
+      if (organization?.role === PROFILE_TYPES.manager) {
+        canEdit = isTeamManager;
+      } else {
+        canEdit = hasGlobalEditPermission || isTeamManager;
+      }
 
-    const result = await showEditTeamDialog({
-      teamId: id,
-      readOnly: !canEdit,
-    });
-
-    if (result && canEdit) {
-      editTeam
-        .mutateAsync({ team_id: id, ...result })
-        .then(() => {
-          logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_EDITED);
-          toast.success('Team updated successfully');
-        })
-        .catch(() => {
-          toast.error('Failed to update team');
-        });
-    }
-  };
-
-  const getRowActions = (team: TeamListItem) => {
-    const actions: Array<{
-      label: string;
-      handler: (team: TeamListItem) => void;
-    }> = [];
-
-    // Always show See details action
-    actions.push({
-      label: 'See details',
-      handler: (team: TeamListItem) => {
-        handleEditTeam(team.id);
-      },
-    });
-
-    if (hasPermission(PERMISSIONS.TEAMS_DELETE)) {
-      actions.push({
-        label: 'Delete',
-        handler: (team: TeamListItem) => {
-          handleDelete(team.id);
-        },
+      const result = await showEditTeamDialog({
+        teamId: id,
+        readOnly: !canEdit,
       });
-    }
 
-    return actions;
-  };
+      if (result && canEdit) {
+        editTeam
+          .mutateAsync({ team_id: id, ...result })
+          .then(() => {
+            logEvent(AMPLITUDE_EVENT_NAMES.SETTINGS_TEAM_EDITED);
+            toast.success(getContent('settings.teams.toast.updated'));
+          })
+          .catch(() => {
+            toast.error(getContent('settings.teams.toast.errorUpdate'));
+          });
+      }
+    },
+    [
+      teamsList,
+      profile?.id,
+      hasPermission,
+      organization?.role,
+      showEditTeamDialog,
+      editTeam,
+      getContent,
+    ],
+  );
 
   const filteredTeams = useMemo(() => {
     if (!searchQuery) {
@@ -170,67 +137,36 @@ export default function TeamsPage() {
     });
   }, [teamsList, searchQuery]);
 
-  const columns: Column<TeamListItem>[] = [
-    {
-      key: 'name',
-      header: `Teams (${filteredTeams.length})`,
-      align: 'left',
-      sortable: true,
-      render: (value) => <span className={styles.truncateText}>{value}</span>,
-    },
-    {
-      key: 'members_count',
-      header: 'Members',
-      align: 'center',
-      sortable: true,
-    },
-    {
-      key: 'manager_email',
-      header: 'Manager',
-      width: '300px',
-      align: 'left',
-      sortable: true,
-      render: (_, team) => {
-        if (!team.manager_name && !team.manager_email) {
-          return '-';
-        }
-
-        return (
-          <UserChip
-            userName={
-              (team.manager_name ?? '') +
-              (profile?.id === team.manager_id ? ' (You)' : '')
-            }
-            userPic={team.manager_photo}
-            email={team.manager_email}
-          />
-        );
-      },
-    },
-    {
-      key: 'actions',
-      header: '',
-      width: '100px',
-      align: 'right',
-      render: (_, team) => {
-        const actions = getRowActions(team);
-        return actions.length > 0 ? (
-          <RowActions item={team} actions={actions} />
-        ) : null;
-      },
-    },
-  ];
+  const columns = useMemo(
+    () =>
+      getTeamsColumns({
+        teamsLength: filteredTeams.length,
+        profile,
+        hasDeletePermission: hasPermission(PERMISSIONS.TEAMS_DELETE),
+        onEdit: handleEditTeam,
+        onDelete: handleDelete,
+        getContent,
+      }),
+    [
+      filteredTeams.length,
+      profile,
+      hasPermission,
+      handleEditTeam,
+      handleDelete,
+      getContent,
+    ],
+  );
 
   return (
     <>
-      <PageHeader title="Teams" />
+      <PageHeader title={getContent('settings.teams.title')} />
       <PageContainer>
         {teamsList.length || isTeamListLoading ? (
           <>
             <div className={styles.teamActions}>
               <div>
                 <Input
-                  placeholder="Search by name or email"
+                  placeholder={getContent('settings.teams.searchPlaceholder')}
                   type="text"
                   size="medium"
                   containerClassName={styles.searchInput}
@@ -245,7 +181,7 @@ export default function TeamsPage() {
                   variant="primary"
                   onClick={handleCreateTeam}
                 >
-                  Create team
+                  {getContent('settings.teams.createBtn')}
                 </Button>
               )}
             </div>
@@ -263,9 +199,9 @@ export default function TeamsPage() {
           </>
         ) : hasPermission(PERMISSIONS.TEAMS_CREATE) ? (
           <NoContentPanel
-            title={"You don't have any Teams created"}
-            subtitle={'Create a new team to get started'}
-            buttonTitle="Create team"
+            title={getContent('settings.teams.noTeams.title')}
+            subtitle={getContent('settings.teams.noTeams.subtitle')}
+            buttonTitle={getContent('settings.teams.createBtn')}
             action={handleCreateTeam}
           />
         ) : null}
