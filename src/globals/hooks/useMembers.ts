@@ -18,7 +18,7 @@ export const useMembers = (
   params?: MembersSettingsTableParams,
 ) => {
   const queryClient = useQueryClient();
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const membersList = useQuery({
     queryKey: [

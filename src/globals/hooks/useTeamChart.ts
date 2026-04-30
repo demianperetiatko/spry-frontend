@@ -51,7 +51,7 @@ export const useTeamChartsRefresh = () => {
 };
 
 export const useTeamKPI = (params: TeamAnalyticsParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
     params.start_date && params.end_date && organizationId,
@@ -66,7 +66,7 @@ export const useTeamKPI = (params: TeamAnalyticsParams) => {
 };
 
 export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
     params.start_date && params.end_date && params.type && organizationId,
@@ -83,7 +83,7 @@ export const useTeamTimeAndCost = (params: TeamAnalyticsTimeAndCostParams) => {
 export const useTeamParticipantsDistribution = (
   params: TeamAnalyticsParams,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
     params.start_date && params.end_date && organizationId,
@@ -102,7 +102,7 @@ export const useTeamParticipantsDistribution = (
 };
 
 export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
     params.start_date && params.end_date && organizationId,
@@ -122,7 +122,7 @@ export const useTeamMeetingsByParticipants = (params: TeamAnalyticsParams) => {
 };
 
 export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
     params.start_date &&
@@ -145,7 +145,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
 export const useTeamProductivity = (
   params: TeamAnalyticsParams & TeamProductivityParams,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isListTypeValid = Boolean(
     (params.list_type === 'teams' && params.team_id !== undefined) ||

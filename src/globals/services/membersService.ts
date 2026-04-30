@@ -1,5 +1,5 @@
 import { AxiosResponse } from 'axios';
-import apiClient from 'globals/apiClient';
+import apiClient, { getGlobalOrganizationId } from 'globals/apiClient';
 import { Member } from 'globals/types/Member';
 import { Paginated } from 'globals/types';
 import { MembersSettingsTableParams } from './membersSettinsServiceTypes';
@@ -28,23 +28,21 @@ export const membersService = {
     offset = 0,
     limit = 20,
     searchQuery = '',
-    organizationId: string,
+    organizationId?: string,
     params?: MembersSettingsTableParams,
   ): Promise<Paginated<Member>> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     try {
-      const { data } = await apiClient.get(
-        `/organizations/${organizationId}/members/`,
-        {
-          params: {
-            ...params,
-            offset,
-            limit,
-            search_query: searchQuery,
-            sort_by: params?.sort_by || 'email',
-            sort_order: params?.sort_order || 'asc',
-          },
+      const { data } = await apiClient.get(`/organizations/${orgId}/members/`, {
+        params: {
+          ...params,
+          offset,
+          limit,
+          search_query: searchQuery,
+          sort_by: params?.sort_by || 'email',
+          sort_order: params?.sort_order || 'asc',
         },
-      );
+      });
       return data;
     } catch (error) {
       return membersService._handleErrors(error);
@@ -53,36 +51,41 @@ export const membersService = {
 
   sendInvitations: (
     values: { emails: string[] },
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .post(`/organizations/${organizationId}/members/`, values)
+      .post(`/organizations/${orgId}/members/`, values)
       .catch(membersService._handleErrors);
   },
 
   resendInvitation: (
     memberId: number,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .post(
-        `/organizations/${organizationId}/members/${memberId}/resend-invitation`,
-      )
+      .post(`/organizations/${orgId}/members/${memberId}/resend-invitation`)
       .catch(membersService._handleErrors);
   },
 
   editMember: (
     { id, ...rest }: EditmemberFields,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .put(`/organizations/${organizationId}/members/${id}`, rest)
+      .put(`/organizations/${orgId}/members/${id}`, rest)
       .catch(membersService._handleErrors);
   },
 
-  deleteMember: (memberId: number, organizationId): Promise<AxiosResponse> => {
+  deleteMember: (
+    memberId: number,
+    organizationId?: string,
+  ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .delete(`/organizations/${organizationId}/members/${memberId}`)
+      .delete(`/organizations/${orgId}/members/${memberId}`)
       .catch(membersService._handleErrors);
   },
 };

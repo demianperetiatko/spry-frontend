@@ -1,5 +1,11 @@
 import axios, { AxiosError } from 'axios';
 
+declare module 'axios' {
+  export interface AxiosRequestConfig {
+    skipRedirect?: boolean;
+  }
+}
+
 const getBaseUrl = () => {
   const env = import.meta.env.VITE_APP_ENV;
 
@@ -22,6 +28,22 @@ const apiClient = axios.create({
   },
 });
 
+let _selectedOrganizationId: string | undefined =
+  (sessionStorage.getItem('selected_organization_id') as string | undefined) ??
+  undefined;
+
+export const getGlobalOrganizationId = (): string | undefined =>
+  _selectedOrganizationId || undefined;
+
+export const setGlobalOrganizationId = (id: string | undefined) => {
+  _selectedOrganizationId = id;
+  if (id) {
+    sessionStorage.setItem('selected_organization_id', id);
+  } else {
+    sessionStorage.removeItem('selected_organization_id');
+  }
+};
+
 type CustomErrorType = {
   detail: Array<{
     loc: [string];
@@ -37,8 +59,9 @@ export type DetailedErrors = {
 
 apiClient.interceptors.response.use(null, (error: AxiosError) => {
   const status = error.response?.status;
+  const skipRedirect = error.config?.skipRedirect;
 
-  if (status === 401) {
+  if (status === 401 && !skipRedirect) {
     const publicPaths = ['/login', '/signup'];
     const isPublicPath = publicPaths.some((path) =>
       window.location.pathname.startsWith(path),

@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { ProfileType } from 'globals/constants/profile';
 import { Permission } from 'globals/constants/permissions';
 import { hasAllPermissions } from 'globals/hooks/usePermissions';
-import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
+import { useUser } from 'globals/hooks/useUser';
 
 type CheckAccessProps = {
   allowedProfileTypes?: ProfileType[];
@@ -18,11 +18,17 @@ const CheckAccess = ({
   children,
   fallback = null,
 }: CheckAccessProps) => {
-  const { data: organizations = [] } = useUserOrganizations();
+  const { data: userResponse, isLoading } = useUser();
+  const userData = (userResponse as any)?.data || userResponse;
+  const organizations = userData?.organizations || [];
   const organization = organizations[0] || undefined;
 
+  if (isLoading) {
+    return null;
+  }
+
   if (!organization) {
-    return <Navigate to="/login" replace />;
+    return <>{fallback}</>;
   }
 
   const hasProfileTypeAccess =
