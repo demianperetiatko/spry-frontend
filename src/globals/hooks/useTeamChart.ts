@@ -134,7 +134,7 @@ export const useTeamMemberActivity = (params: TeamAnalyticsInsightsParams) => {
   );
 
   return useQuery({
-    queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params],
+    queryKey: [...TEAM_CHART_QUERY_KEYS.memberActivity, params, organizationId],
     queryFn: () =>
       teamChartService.getTeamMemberActivity(params, organizationId),
     enabled: isParamsValid,

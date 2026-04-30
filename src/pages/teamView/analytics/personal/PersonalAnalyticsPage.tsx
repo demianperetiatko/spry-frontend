@@ -28,6 +28,7 @@ import {
   usePermissions,
   useProfile,
   useSettings,
+  useSelectedOrganizationId,
 } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import {
@@ -107,6 +108,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       }));
   }, [membersList, profile]);
 
+  const { selectedOrgId } = useSelectedOrganizationId();
+
+  useEffect(() => {
+    setSelectedMember(null);
+  }, [selectedOrgId]);
+
   useEffect(() => {
     const currentMember =
       memberOptions.find((member) => member.value === profile?.id) ??
@@ -130,41 +137,62 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     );
   }, [dateRange, startDate, endDate]);
 
-  const personalKpiQuery = usePersonalKPI({
-    member_id: selectedMember?.value ?? memberOptions[0]?.value,
-    ...dateParams,
-  });
+  const isSelectedMemberValid = useMemo(() => {
+    if (!selectedMember || !memberOptions.length) return false;
+    return memberOptions.some((opt) => opt.value === selectedMember.value);
+  }, [selectedMember, memberOptions]);
 
-  const personalTimeAndCostQuery = usePersonalTimeAndCost({
-    member_id: selectedMember?.value ?? memberOptions[0]?.value,
-    ...dateParams,
-  });
-
-  const personalParticipantsDistributionQuery =
-    usePersonalParticipantsDistribution({
+  const personalKpiQuery = usePersonalKPI(
+    {
       member_id: selectedMember?.value ?? memberOptions[0]?.value,
       ...dateParams,
-    });
+    },
+    isSelectedMemberValid,
+  );
+
+  const personalTimeAndCostQuery = usePersonalTimeAndCost(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
+
+  const personalParticipantsDistributionQuery =
+    usePersonalParticipantsDistribution(
+      {
+        member_id: selectedMember?.value ?? memberOptions[0]?.value,
+        ...dateParams,
+      },
+      isSelectedMemberValid,
+    );
 
   const personalMeetingsByParticipantsQuery = usePersonalMeetingsByParticipants(
     {
       member_id: selectedMember?.value ?? memberOptions[0]?.value,
       ...dateParams,
     },
+    isSelectedMemberValid,
   );
 
-  const personalActivityQuery = usePersonalMemberActivity({
-    member_id: selectedMember?.value ?? memberOptions[0]?.value,
-    type: insightType,
-    sort_by: sortConfig.key as any,
-    sort_order: sortConfig.direction || 'desc',
-    ...dateParams,
-  });
+  const personalActivityQuery = usePersonalMemberActivity(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      type: insightType,
+      sort_by: sortConfig.key as any,
+      sort_order: sortConfig.direction || 'desc',
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
 
-  const personalProductivityQuery = usePersonalProductivity({
-    member_id: selectedMember?.value ?? memberOptions[0]?.value,
-    ...dateParams,
-  });
+  const personalProductivityQuery = usePersonalProductivity(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
 
   const isFetching = [
     membersList.isFetching && !membersList.isLoading,
