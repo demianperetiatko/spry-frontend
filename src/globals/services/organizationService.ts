@@ -1,5 +1,5 @@
 import { AxiosResponse } from 'axios';
-import apiClient from 'globals/apiClient';
+import apiClient, { getGlobalOrganizationId } from 'globals/apiClient';
 import { ProfileType } from 'globals/constants/profile';
 
 export type CostSettings = {
@@ -12,16 +12,18 @@ export type CostSettings = {
 };
 
 export const organizationService = {
-  getCostSettings: (organizationId: string): Promise<CostSettings> => {
+  getCostSettings: (organizationId?: string): Promise<CostSettings> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .get(`/organizations/${organizationId}/cost`)
+      .get(`/organizations/${orgId}/cost`)
       .then(({ data }) => data);
   },
 
   updateCostSettings: (
     costSettings: CostSettings,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
-    return apiClient.put(`/organizations/${organizationId}/cost`, costSettings);
+    const orgId = organizationId || getGlobalOrganizationId();
+    return apiClient.put(`/organizations/${orgId}/cost`, costSettings);
   },
 };

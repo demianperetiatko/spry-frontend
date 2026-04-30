@@ -9,7 +9,7 @@ import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 export const COST_SETTINGS_QUERY_KEY = ['costSettings'];
 
 export default function useOrganization() {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const costSettings = useQuery({
     queryKey: COST_SETTINGS_QUERY_KEY,

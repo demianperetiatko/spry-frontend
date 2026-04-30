@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from 'components/forms';
 import SidebarItem from './SidebarItem/SidebarItem';
 import CheckAccess from 'components/features/CheckAccess';
+import OrganizationSelect from './OrganizationSelect/OrganizationSelect';
 
 import styles from './Sidebar.module.scss';
 
@@ -27,6 +28,7 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
         />
         <h4>{selectedItem.label}</h4>
       </div>
+      <OrganizationSelect isExpanded={true} />
       <div className={classNames(styles.menu, styles.expanded)}>
         {selectedItem.subMenu?.map((item) => (
           <Fragment key={item.path}>
@@ -46,7 +48,7 @@ const SubmenuSidebar = ({ selectedItem }: SubmenuSidebarProps): JSX.Element => {
             <CheckAccess allowedProfileTypes={item.allowedProfileTypes}>
               <SidebarItem
                 icon={item.icon}
-                linkTo={`${selectedItem.path}/${item.path}`}
+                linkTo={`/${selectedItem.path}/${item.path}`}
                 label={item.label}
                 expanded={true}
                 amplitudeEvent={item?.amplitudeEvent}

@@ -1,5 +1,5 @@
 import { AxiosResponse } from 'axios';
-import apiClient from 'globals/apiClient';
+import apiClient, { getGlobalOrganizationId } from 'globals/apiClient';
 import { TeamDetails, TeamListItem } from 'globals/types/Team';
 import { TeamListSettingsTableParams } from './teamsSettinsServiceTypes';
 
@@ -38,11 +38,12 @@ export const teamsService = {
   },
 
   getTeamsList: (
-    organizationId: string,
+    organizationId?: string,
     params?: TeamListSettingsTableParams,
   ): Promise<TeamsListResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .get(`/organizations/${organizationId}/teams`, {
+      .get(`/organizations/${orgId}/teams`, {
         params: {
           ...params,
           sort_by: params?.sort_by || 'name',
@@ -55,29 +56,32 @@ export const teamsService = {
 
   getTeamDetails: (
     teamId: number,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<TeamDetails> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .get(`/organizations/${organizationId}/teams/${teamId}`)
+      .get(`/organizations/${orgId}/teams/${teamId}`)
       .then(({ data }) => data)
       .catch(teamsService._handleErrors);
   },
 
   createTeam: (
     values: CreateTeamValues,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .post(`/organizations/${organizationId}/teams`, values)
+      .post(`/organizations/${orgId}/teams`, values)
       .catch(teamsService._handleErrors);
   },
 
   updateTeam: (
     values: UpdateTeamValues,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .put(`/organizations/${organizationId}/teams/${values.team_id}`, {
+      .put(`/organizations/${orgId}/teams/${values.team_id}`, {
         name: values.name,
         team_members: values.team_members,
       })
@@ -86,10 +90,11 @@ export const teamsService = {
 
   deleteTeam: (
     teamId: number,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<AxiosResponse> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     return apiClient
-      .delete(`/organizations/${organizationId}/teams/${teamId}`)
+      .delete(`/organizations/${orgId}/teams/${teamId}`)
       .catch(teamsService._handleErrors);
   },
 };

@@ -1,17 +1,8 @@
 import apiClient from '../apiClient';
+import { Organization } from '../types/Organization';
 
-type OrganizationstResponse = {
+type OrganizationsResponse = {
   data: Organization[];
-};
-
-export type Organization = {
-  organization_id: string;
-  organization_name: string;
-  role: string;
-  status: string;
-  member_id: string;
-  type: string;
-  permissions: string[];
 };
 
 export const userOrganizationsService = {
@@ -28,7 +19,7 @@ export const userOrganizationsService = {
     }
   },
 
-  getUserOrganizations: async (): Promise<OrganizationstResponse> => {
+  getUserOrganizations: async (): Promise<OrganizationsResponse> => {
     try {
       const { data } = await apiClient.get('/users/organizations');
       return data;

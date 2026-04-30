@@ -13,7 +13,7 @@ export const TEAMS_QUERY_KEY = ['teams'];
 
 export const useTeamsList = (params?: TeamListSettingsTableParams) => {
   const queryClient = useQueryClient();
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const teamsListQuery = useQuery({
     queryKey: [...TEAMS_QUERY_KEY, organizationId, params],

@@ -56,7 +56,11 @@ export const HomeAgendaWidget = ({
       }
     }
     if (meeting.invitation_sent) {
-      return <span className={styles.agendaRequested}>{getContent('home.agenda.requested')}</span>;
+      return (
+        <span className={styles.agendaRequested}>
+          {getContent('home.agenda.requested')}
+        </span>
+      );
     }
   };
 
