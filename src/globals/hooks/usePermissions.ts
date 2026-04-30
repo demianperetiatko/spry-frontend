@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Permission } from 'globals/constants/permissions';
-import { useUserOrganizations } from './useUserOrganizations';
-import { Organization } from '../services/userOrganizationsService';
+import { useUser } from './useUser';
+import { Organization } from '../types/Organization';
 
 export const hasPermission = (
   organization: Organization | undefined,
@@ -20,8 +20,7 @@ export const hasAllPermissions = (
 };
 
 export function usePermissions() {
-  const { data: organizations = [] } = useUserOrganizations();
-  const organization = organizations[0] || undefined;
+  const { organization } = useUser();
 
   const check = useMemo(
     () => ({
@@ -37,8 +36,8 @@ export function usePermissions() {
 }
 
 export function useHasPermission(permission: Permission): boolean {
-  const { data: organizations = [] } = useUserOrganizations();
-  const organization = organizations[0] || undefined;
+  const { organization } = useUser();
+
   return useMemo(
     () => hasPermission(organization, permission),
     [organization, permission],

@@ -5,14 +5,13 @@ import Select from 'components/forms/Select/Select';
 import styles from './OrganizationSelect.module.scss';
 
 const OrganizationSelect = ({ isExpanded }: { isExpanded: boolean }) => {
-  const { data: userResponse, isLoading } = useUser();
+  const { data: userData, isLoading } = useUser();
 
   const { selectedOrgId, setSelectedOrgId } = useSelectedOrganizationId();
 
   if (isLoading || !isExpanded) return null;
 
-  const userData = (userResponse as any)?.data || userResponse;
-  const rawOrganizations = (userData as any)?.organizations || [];
+  const rawOrganizations = userData?.organizations || [];
 
   // Normalize organizations for the select options
   const organizations: Organization[] = rawOrganizations.map((org: any) => ({

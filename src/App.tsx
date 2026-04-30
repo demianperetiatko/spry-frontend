@@ -199,11 +199,10 @@ async function protectedLoader(): Promise<Response | null> {
 
     // Prefetch user data and organizations safely
     try {
-      const userResponse = await userService.getUser();
-      const userData = userResponse?.data || userResponse;
+      const userData = await userService.getUser();
       const organizations = userData?.organizations || [];
 
-      queryClient.setQueryData([USER_QUERY_KEY], userResponse);
+      queryClient.setQueryData([USER_QUERY_KEY], userData);
 
       // Set initial selected organization ID if not already set
       const savedOrgId = sessionStorage.getItem('selected_organization_id');
