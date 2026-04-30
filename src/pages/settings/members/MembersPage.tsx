@@ -9,7 +9,12 @@ import { Button, Input } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
 import { useConfirmDialog } from 'components';
-import { useOrganization, usePermissions, useProfile, useUser } from 'globals/hooks';
+import {
+  useOrganization,
+  usePermissions,
+  useProfile,
+  useUser,
+} from 'globals/hooks';
 import { useContent } from 'globals/hooks/useContent';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
