@@ -12,11 +12,11 @@ const avatarVariants = cva(
       size: {
         small: 'h-5 w-5',
         medium: 'h-7 w-7',
-        large: 'h-[34px] w-[34px]',
+        large: 'h-8 w-8',
       },
       isRounded: {
         true: 'rounded-full',
-        false: 'rounded-[8px]',
+        false: 'rounded-lg',
       },
     },
     defaultVariants: {
@@ -43,19 +43,19 @@ const getFirstLetter = (name?: string | null) => {
 const getIconClass = (size: AvatarProps['size']) => {
   switch (size) {
     case 'small':
-      return 'h-[14px] w-[14px] text-neutral-70';
+      return 'h-3.5 w-3.5 text-neutral-70';
     case 'medium':
       return 'h-4 w-4 text-neutral-70';
     case 'large':
     default:
-      return 'h-[18px] w-[18px] text-neutral-70';
+      return 'h-5 w-5 text-neutral-70';
   }
 };
 
 const getTextClass = (size: AvatarProps['size']) => {
   switch (size) {
     case 'small':
-      return 'text-[10px] text-neutral-60 select-none';
+      return 'text-xs text-neutral-60 select-none';
     case 'medium':
       return 'text-xs text-neutral-60 select-none';
     case 'large':

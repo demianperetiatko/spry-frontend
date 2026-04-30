@@ -20,9 +20,9 @@ const buttonVariants = cva(
         dark: 'bg-neutral-80 text-neutral-15 hover:bg-neutral-70 disabled:bg-neutral-20 disabled:text-neutral-50',
       },
       size: {
-        small: 'h-6 px-2 py-1 rounded-[4px] t-subheader2',
-        medium: 'h-8 px-3 py-[7px] rounded-[6px] t-subheader1',
-        large: 'h-10 px-4 py-[11px] rounded-[8px] t-subheader1',
+        small: 'h-6 px-2 py-1 rounded-sm text-xs',
+        medium: 'h-8 px-3 py-2 rounded-md text-sm',
+        large: 'h-10 px-4 py-3 rounded-lg text-sm',
       },
       isIconOnly: {
         true: '',
@@ -31,8 +31,8 @@ const buttonVariants = cva(
     },
     compoundVariants: [
       { size: 'small', isIconOnly: true, className: 'p-1' },
-      { size: 'medium', isIconOnly: true, className: 'p-[7px]' },
-      { size: 'large', isIconOnly: true, className: 'p-[11px]' },
+      { size: 'medium', isIconOnly: true, className: 'p-2' },
+      { size: 'large', isIconOnly: true, className: 'p-3' },
     ],
     defaultVariants: {
       variant: 'primary',
@@ -73,7 +73,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isIconOnly = !children;
     const content =
       typeof children === 'string' ? (
-        <span className="t-subheader1">{children}</span>
+        <span>{children}</span>
       ) : (
         children
       );
@@ -100,8 +100,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {isLoading ? (
           <>
-            <LoadingRipples className="w-5 h-5" />
-            <span className="t-subheader1">{loadingText}</span>
+            <LoadingRipples className="h-5 w-5" />
+            <span>{loadingText}</span>
           </>
         ) : (
           <>
