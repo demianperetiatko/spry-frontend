@@ -33,18 +33,27 @@ export const usePersonalChartsRefresh = () => {
   return { refreshAllPersonalCharts };
 };
 
-export const usePersonalKPI = (params: PersonalAnalyticsParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+export const usePersonalKPI = (
+  params: PersonalAnalyticsParams,
+  enabled = true,
+) => {
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalKPI, params],
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalKPI,
+      params,
+      organizationId,
+    ],
     queryFn: () => personalChartService.getPersonalKPI(params, organizationId),
     enabled: isParamsValid,
     staleTime: QUERY_STALE_TIME,
@@ -53,18 +62,25 @@ export const usePersonalKPI = (params: PersonalAnalyticsParams) => {
 
 export const usePersonalTimeAndCost = (
   params: PersonalAnalyticsInsightsParams,
+  enabled = true,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalTimeAndCost, params],
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalTimeAndCost,
+      params,
+      organizationId,
+    ],
     queryFn: () =>
       personalChartService.getPersonalTimeAndCost(params, organizationId),
     enabled: isParamsValid,
@@ -74,18 +90,25 @@ export const usePersonalTimeAndCost = (
 
 export const usePersonalParticipantsDistribution = (
   params: PersonalAnalyticsInsightsParams,
+  enabled = true,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalParticipants, params],
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalParticipants,
+      params,
+      organizationId,
+    ],
     queryFn: () =>
       personalChartService.getPersonalParticipantsDistribution(
         params,
@@ -98,20 +121,24 @@ export const usePersonalParticipantsDistribution = (
 
 export const usePersonalMeetingsByParticipants = (
   params: PersonalAnalyticsInsightsParams,
+  enabled = true,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      organizationId,
   );
 
   return useQuery({
     queryKey: [
       ...PERSONAL_CHART_QUERY_KEYS.personalMeetingsByParticipants,
       params,
+      organizationId,
     ],
     queryFn: () =>
       personalChartService.getPersonalMeetingsByParticipants(
@@ -125,21 +152,28 @@ export const usePersonalMeetingsByParticipants = (
 
 export const usePersonalMemberActivity = (
   params: PersonalAnalyticsInsightsParams,
+  enabled = true,
 ) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
       params.end_date &&
       params.type &&
       params.sort_by &&
-      params.sort_order,
+      params.sort_order &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalMemberStats, params],
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalMemberStats,
+      params,
+      organizationId,
+    ],
     queryFn: () =>
       personalChartService.getPersonalActivity(params, organizationId),
     enabled: isParamsValid,
@@ -147,18 +181,27 @@ export const usePersonalMemberActivity = (
   });
 };
 
-export const usePersonalProductivity = (params: PersonalAnalyticsParams) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+export const usePersonalProductivity = (
+  params: PersonalAnalyticsParams,
+  enabled = true,
+) => {
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const isParamsValid = Boolean(
-    params.member_id !== null &&
+    enabled &&
+      params.member_id !== null &&
       params.member_id !== undefined &&
       params.start_date &&
-      params.end_date,
+      params.end_date &&
+      organizationId,
   );
 
   return useQuery({
-    queryKey: [...PERSONAL_CHART_QUERY_KEYS.personalProductivity, params],
+    queryKey: [
+      ...PERSONAL_CHART_QUERY_KEYS.personalProductivity,
+      params,
+      organizationId,
+    ],
     queryFn: () =>
       personalChartService.getPersonalProductivity(params, organizationId),
     enabled: isParamsValid,
