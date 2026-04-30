@@ -1,14 +1,12 @@
 import apiClient from '../apiClient';
 import { Organization } from '../types/Organization';
 
-type OrganizationsResponse = {
-  data: {
-    id: string;
-    photo_url: string;
-    email: string;
-    name: string;
-    organizations: Organization[];
-  };
+export type UserData = {
+  id: string;
+  photo_url: string;
+  email: string;
+  name: string;
+  organizations: Organization[];
 };
 
 export const userService = {
@@ -25,13 +23,20 @@ export const userService = {
     }
   },
 
-  getUser: async (): Promise<OrganizationsResponse> => {
+  getUser: async (): Promise<UserData> => {
     try {
-      const { data } = await apiClient.get('/users/me', {
-        skipRedirect: true,
-      });
+      const { data } = await apiClient.get<UserData | { data: UserData }>(
+        '/users/me',
+        {
+          skipRedirect: true,
+        },
+      );
 
-      return data;
+      if ('data' in data && data.data) {
+        return data.data;
+      }
+
+      return data as UserData;
     } catch (error) {
       return userService._handleErrors(error);
     }

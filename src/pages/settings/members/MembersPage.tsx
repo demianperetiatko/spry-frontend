@@ -9,7 +9,7 @@ import { Button, Input } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
 import { useConfirmDialog } from 'components';
-import { useOrganization, usePermissions, useProfile } from 'globals/hooks';
+import { useOrganization, usePermissions, useProfile, useUser } from 'globals/hooks';
 import { useContent } from 'globals/hooks/useContent';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
@@ -18,7 +18,6 @@ import { optionsToMemberTeams } from './utils';
 
 import { Pagination } from 'components/Pagination';
 import { useDebounce } from 'globals/hooks/useDebounce';
-import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
 import { useTableSort } from 'components/DataTable/useTableSort';
 import { getMembersColumns } from './MembersTableColumns';
 
@@ -50,8 +49,7 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
-  const { data: organizations = [] } = useUserOrganizations();
-  const organization = organizations[0] || undefined;
+  const { data: userData, organization } = useUser();
 
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();

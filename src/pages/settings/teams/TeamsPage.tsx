@@ -12,12 +12,11 @@ import { useCreateTeamDialog } from './dialogs/CreateTeamDialog';
 import { toast } from 'react-toastify';
 import { useEditTeamDialog } from './dialogs/EditTeamDialog';
 import { useConfirmDialog } from 'components';
-import { useProfile, usePermissions } from 'globals/hooks';
+import { useProfile, usePermissions, useUser } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import { PROFILE_TYPES } from 'globals/constants/profile';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
-import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
 import { useContent } from 'globals/hooks/useContent';
 import { getTeamsColumns } from './TeamsTableColumns';
 
@@ -35,9 +34,7 @@ export default function TeamsPage() {
     sort_order: sortConfig.direction,
   });
   const { profile } = useProfile();
-
-  const { data: organizations = [] } = useUserOrganizations();
-  const organization = organizations[0] || undefined;
+  const { data: userData, organization } = useUser();
 
   const { hasPermission } = usePermissions();
 

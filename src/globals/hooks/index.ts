@@ -7,3 +7,4 @@ export { default as useSettings } from './useSettings';
 export { default as usePermissions } from './usePermissions';
 export { useSelectedOrganizationId } from './useSelectedOrganizationId';
 export { useTooltipPortal } from './useTooltipPortal';
+export { useUser } from './useUser';
