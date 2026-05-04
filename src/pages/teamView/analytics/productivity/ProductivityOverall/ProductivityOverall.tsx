@@ -91,7 +91,7 @@ const ProductivityOverallComponent = ({
   };
 
   const ProductivityTooltipContent = (
-    props: TooltipProps<number, string> & {
+    props: Omit<TooltipProps<number, string>, 'payload'> & {
       payload?: ChartTooltipPayload[];
     },
   ) => {
@@ -99,8 +99,9 @@ const ProductivityOverallComponent = ({
       return null;
     }
 
-    const mappedPayload = props.payload?.flatMap(
-      (item: ChartTooltipPayload) => {
+    const mappedPayload = props.payload
+      ?.filter((item): item is ChartTooltipPayload => Boolean(item))
+      .flatMap((item: ChartTooltipPayload) => {
         const productivityItem = chartData?.find(
           (productivityItem) => productivityItem.key === item.name,
         );

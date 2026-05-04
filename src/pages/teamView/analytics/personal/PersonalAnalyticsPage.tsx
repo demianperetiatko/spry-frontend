@@ -101,7 +101,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const { membersList } = useMembers();
   const memberOptions = useMemo(() => {
     return membersList?.data
-      ?.filter((member) => member.status !== 'pending')
+      ?.filter((member) => Boolean(member) && member.status !== 'pending')
       .map((member) => ({
         label: `${member.name}${member.id === profile?.id ? ' (You)' : ''}`,
         value: member.id,

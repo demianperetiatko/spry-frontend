@@ -15,31 +15,37 @@ const formatYouTeamInsightMembers = (
   profileId: number | string | undefined,
   data: TeamInsightMember[] | TeamInsightAttendee[] | TeamInsightOrganizer[],
 ) => {
-  return data.map((item) => ({
-    ...item,
-    member_profile: {
-      ...item.member_profile,
-      name:
-        item.member_profile.name +
-        formatYouTitle(profileId, item.member_profile.id),
-    },
-  }));
+  return data.map((item) => {
+    if (!item.member_profile) return item;
+    return {
+      ...item,
+      member_profile: {
+        ...item.member_profile,
+        name:
+          item.member_profile.name +
+          formatYouTitle(profileId, item.member_profile.id),
+      },
+    };
+  });
 };
 
 const formatYouTeamInsightCollaboration = (
   profileId: number | string | undefined,
   data: TeamInsightCollaboration[],
 ) => {
-  return data.map((item) => ({
-    ...item,
-    team_manager_profile: {
-      ...item.team_manager_profile,
-      name: item.team_manager_profile.name
-        ? item.team_manager_profile.name +
-          formatYouTitle(profileId, item.team_manager_profile.id)
-        : 'Manager not set',
-    },
-  }));
+  return data.map((item) => {
+    if (!item.team_manager_profile) return item;
+    return {
+      ...item,
+      team_manager_profile: {
+        ...item.team_manager_profile,
+        name: item.team_manager_profile.name
+          ? item.team_manager_profile.name +
+            formatYouTitle(profileId, item.team_manager_profile.id)
+          : 'Manager not set',
+      },
+    };
+  });
 };
 
 const formatYouMembers = (

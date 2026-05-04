@@ -180,7 +180,7 @@ export const TeamTimeAndCostChart = ({
   };
 
   const TeamTimeAndCostTooltipContent = (
-    props: TooltipProps<number, string> & {
+    props: Omit<TooltipProps<number, string>, 'payload'> & {
       payload?: ChartTooltipPayload[];
     },
   ) => {
@@ -221,7 +221,8 @@ export const TeamTimeAndCostChart = ({
     const mappedPayload = useMemo(
       () =>
         props.payload
-          ?.flatMap((item: ChartTooltipPayload) => {
+          ?.filter((item): item is ChartTooltipPayload => Boolean(item))
+          .flatMap((item: ChartTooltipPayload) => {
             if (!item.dataKey || !legendNamesMap[item.dataKey]) {
               return [];
             }
