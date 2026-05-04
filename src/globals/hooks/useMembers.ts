@@ -16,6 +16,7 @@ export const useMembers = (
   limit = 20,
   searchQuery = '',
   params?: MembersSettingsTableParams,
+  all = false,
 ) => {
   const queryClient = useQueryClient();
   const { selectedOrgId: organizationId } = useSelectedOrganizationId();
@@ -28,6 +29,7 @@ export const useMembers = (
       searchQuery,
       organizationId,
       params,
+      all,
     ],
     queryFn: () =>
       membersService.getMembers(
@@ -36,6 +38,7 @@ export const useMembers = (
         searchQuery,
         organizationId,
         params,
+        all,
       ),
     enabled: !!organizationId,
     staleTime: QUERY_STALE_TIME,
