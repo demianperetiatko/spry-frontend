@@ -99,11 +99,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
   const [selectedMember, setSelectedMember] =
     useState<SelectOptionProps<number> | null>(null);
   const { membersList } = useMembers(true, 0, 20, '', undefined, true);
+
   const memberOptions = useMemo(() => {
     return membersList?.data
       ?.filter((member) => member.status !== 'pending')
       .map((member) => ({
-        label: `${member.name}${member.id === profile?.id ? ' (You)' : ''}`,
+        label: `${member.name || member.email}${member.id === profile?.id ? ' (You)' : ''}`,
         value: member.id,
       }));
   }, [membersList, profile]);
