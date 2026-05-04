@@ -54,7 +54,7 @@ const formatYouMembers = (
 ) => {
   return data.map((item) => ({
     ...item,
-    name: item.name + formatYouTitle(profileId, item.id),
+    name: (item.name || '') + formatYouTitle(profileId, item.id),
   }));
 };
 
@@ -64,7 +64,7 @@ const formatYouTeamMember = (
 ) => {
   return {
     ...data,
-    name: data.name + formatYouTitle(profileId, data.user_id),
+    name: (data.name || '') + formatYouTitle(profileId, data.user_id),
   };
 };
 

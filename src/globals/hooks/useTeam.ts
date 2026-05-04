@@ -5,7 +5,7 @@ import { useSelectedOrganizationId } from './useSelectedOrganizationId';
 export const TEAM_QUERY_KEY = 'team';
 
 export const useTeam = (teamId?: number) => {
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   return useQuery({
     queryKey: [TEAM_QUERY_KEY, teamId, organizationId],
