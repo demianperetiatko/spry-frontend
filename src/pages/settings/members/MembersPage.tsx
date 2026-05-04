@@ -166,7 +166,7 @@ export default function MembersPage() {
 
     const allowedProfileTypes = PROFILE_TYPES_MAP[organization.role];
 
-    return (
+    return !!(
       costSettingsData?.cost_is_active &&
       costSettingsData?.cost_visibility &&
       allowedProfileTypes.includes(costSettingsData.cost_visibility)
