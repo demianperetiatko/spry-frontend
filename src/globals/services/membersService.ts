@@ -42,7 +42,7 @@ export const membersService = {
           search_query: searchQuery,
           sort_by: params?.sort_by || 'email',
           sort_order: params?.sort_order || 'asc',
-            ...(all && { all: true }),
+          ...(all && { all: true }),
         },
       });
       return data;
