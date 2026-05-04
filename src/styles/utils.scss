@@ -6,3 +6,24 @@ $container-width: 648px;
   border-radius: 8px;
   border: 1px solid $color-neutral-30;
 }
+
+@mixin custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: $color-neutral-35 transparent;
+}
+
+.customScrollbar {
+  @include custom-scrollbar;
+}
+
+@mixin truncate-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.truncate-text {
+  @include truncate-text;
+}

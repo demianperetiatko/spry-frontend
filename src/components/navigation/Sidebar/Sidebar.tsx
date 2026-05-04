@@ -11,7 +11,6 @@ const Sidebar = (): JSX.Element => {
   const itemWithSubmenu = sidebarMenuConfig.find(
     (item) => item.subMenu && item.path === currentPath,
   );
-
   return itemWithSubmenu ? (
     <SubmenuSidebar selectedItem={itemWithSubmenu} />
   ) : (

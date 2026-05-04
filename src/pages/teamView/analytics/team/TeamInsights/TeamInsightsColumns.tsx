@@ -118,11 +118,15 @@ const getCollaborationColumns = (
       header: 'Team',
       align: 'left',
       sortable: true,
+      render: (value: string) => (
+        <span className={styles.truncateText}>{value}</span>
+      ),
     },
     {
       key: 'team_manager_profile.email',
       header: 'Manager',
       align: 'left',
+      width: '280px',
       sortable: true,
       render: (_, collaboration) => (
         <UserChip

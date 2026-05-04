@@ -5,6 +5,7 @@ import { Icon, Button } from 'components/forms';
 import sidebarMenuConfig from 'globals/configs/sidebarMenuConfig';
 import useSettings from 'globals/hooks/useSettings';
 import ProfileItem from './ProfileItem/ProfileItem';
+import OrganizationSelect from './OrganizationSelect/OrganizationSelect';
 
 import styles from './Sidebar.module.scss';
 
@@ -38,6 +39,7 @@ const DefaultSidebar = (): JSX.Element => {
           />
         )}
       </div>
+      <OrganizationSelect isExpanded={isExpanded} />
       <div
         className={classNames(styles.menu, { [styles.expanded]: isExpanded })}
       >

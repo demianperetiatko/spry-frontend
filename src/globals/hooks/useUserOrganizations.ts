@@ -1,17 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
-import { QUERY_STALE_TIME } from '../constants';
-import { userOrganizationsService } from '../services/userOrganizationsService';
+import { userOrganizationsService } from 'globals/services/userOrganizationsService';
 
 export const USER_ORGANIZATIONS_QUERY_KEY = 'user_organizations';
 
 export const useUserOrganizations = () => {
-  return useQuery({
+  const userOrganizationsQuery = useQuery({
     queryKey: [USER_ORGANIZATIONS_QUERY_KEY],
     queryFn: () => userOrganizationsService.getUserOrganizations(),
-    staleTime: QUERY_STALE_TIME,
-    select: (response) => {
-      return Array.isArray(response) ? response : response.data;
-    },
-    enabled: true,
   });
+
+  return {
+    ...userOrganizationsQuery,
+    data: userOrganizationsQuery.data?.data || [],
+  };
 };

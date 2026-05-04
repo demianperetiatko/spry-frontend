@@ -19,7 +19,7 @@ export const useMembers = (
   all = false,
 ) => {
   const queryClient = useQueryClient();
-  const { data: organizationId } = useSelectedOrganizationId();
+  const { selectedOrgId: organizationId } = useSelectedOrganizationId();
 
   const membersList = useQuery({
     queryKey: [

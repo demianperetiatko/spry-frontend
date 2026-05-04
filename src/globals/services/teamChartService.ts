@@ -1,4 +1,4 @@
-import apiClient from 'globals/apiClient';
+import apiClient, { getGlobalOrganizationId } from 'globals/apiClient';
 
 import {
   TeamAnalyticsPeriodParams,
@@ -30,10 +30,11 @@ export const teamChartService = {
 
   getTeamKPI: async (
     params: TeamAnalyticsParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<TeamKPI[]> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/meeting/kpi`,
+      `/organizations/${orgId}/analytics/organization/meeting/kpi`,
       {
         params,
       },
@@ -43,10 +44,11 @@ export const teamChartService = {
 
   getTeamTimeAndCost: async (
     params: TeamAnalyticsParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<TeamTimeAndCost[]> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/meeting`,
+      `/organizations/${orgId}/analytics/organization/meeting`,
       {
         params,
       },
@@ -56,10 +58,11 @@ export const teamChartService = {
 
   getTeamParticipantsDistribution: async (
     params: TeamAnalyticsParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<TeamParticipantDistribution[]> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/meeting/participants`,
+      `/organizations/${orgId}/analytics/organization/meeting/participants`,
       { params },
     );
     return data.data;
@@ -67,10 +70,11 @@ export const teamChartService = {
 
   getTeamMeetingsByParticipants: async (
     params: TeamAnalyticsParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<TeamMeetingsByParticipants[]> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/meeting/distribution`,
+      `/organizations/${orgId}/analytics/organization/meeting/distribution`,
       { params },
     );
     return data.data;
@@ -78,15 +82,16 @@ export const teamChartService = {
 
   getTeamMemberActivity: async (
     params: TeamAnalyticsInsightsParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<
     | TeamInsightAttendee[]
     | TeamInsightOrganizer[]
     | TeamInsightCollaboration[]
     | TeamInsightRecurringMeetings[]
   > => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/meeting/table`,
+      `/organizations/${orgId}/analytics/organization/meeting/table`,
       {
         params: {
           ...params,
@@ -101,10 +106,11 @@ export const teamChartService = {
 
   getTeamProductivity: async (
     params: TeamAnalyticsParams & TeamProductivityParams,
-    organizationId: string,
+    organizationId?: string,
   ): Promise<OrganizationProductivity> => {
+    const orgId = organizationId || getGlobalOrganizationId();
     const { data } = await apiClient.get(
-      `/organizations/${organizationId}/analytics/organization/productivity`,
+      `/organizations/${orgId}/analytics/organization/productivity`,
       {
         params,
       },

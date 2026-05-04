@@ -2,69 +2,38 @@ import React, { useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import PageHeader from 'components/layout/PageHeader/PageHeader';
 import PageContainer from 'components/layout/PageContainer/PageContainer';
-import { Column, DataTable, KeyPath } from 'components/DataTable/DataTable';
-import { RowActions } from 'components/DataTable/RowActions';
-import { UserChip } from 'components/features';
-import Pill from 'components/Pill/Pill';
+import { DataTable } from 'components/DataTable/DataTable';
 import { useMembers } from 'globals/hooks/useMembers';
-import { Member, MemberTeam } from 'globals/types/Member';
+import { Member } from 'globals/types/Member';
 import { Button, Input } from 'components/forms';
 import styles from './MembersPage.module.scss';
 import { useInviteMembersDialog } from './dialogs/InviteMembersDialog';
-import { Tooltip, useConfirmDialog } from 'components';
-import { useOrganization, usePermissions, useProfile } from 'globals/hooks';
+import { useConfirmDialog } from 'components';
+import {
+  useOrganization,
+  usePermissions,
+  useProfile,
+  useUser,
+} from 'globals/hooks';
+import { useContent } from 'globals/hooks/useContent';
 import { PERMISSIONS } from 'globals/constants/permissions';
-import { RiInformationLine } from '@remixicon/react';
 import { PROFILE_TYPES, PROFILE_TYPES_MAP } from 'globals/constants/profile';
-import MemberTeams from './MemberTeams';
 import { useEditMemberDialog } from './dialogs/EditMemberDialog';
-import { getCostLabel } from 'globals/utils/getCostLabel';
 import { optionsToMemberTeams } from './utils';
 
-import { formatCurrency } from 'globals/utils/formatCurrency';
 import { Pagination } from 'components/Pagination';
 import { useDebounce } from 'globals/hooks/useDebounce';
-import { logEventObject } from 'globals/utils/amplitude';
-import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
-import { useUserOrganizations } from 'globals/hooks/useUserOrganizations';
-import { SortDirection } from 'components/DataTable/useSortedData';
+import { useTableSort } from 'components/DataTable/useTableSort';
+import { getMembersColumns } from './MembersTableColumns';
 
 const PAGE_LIMIT = 20;
 
-const statusMapping = {
-  active: 'success',
-  pending: 'info',
-};
-
 export default function MembersPage() {
+  const { getContent } = useContent();
   const [searchQuery, setSearchQuery] = useState('');
   const [offset, setOffset] = useState(0);
 
-  // TODO move to sort hook
-  const [sortConfig, setSortConfig] = useState<{
-    key: KeyPath<Member>;
-    direction: Exclude<SortDirection, null>;
-  }>({
-    key: 'email',
-    direction: 'asc',
-  });
-
-  // TODO move to sort hook
-  const handleSortChange = (key: KeyPath<Member>, direction: SortDirection) => {
-    setSortConfig((current) => {
-      // If clicking on a different column, start with ascending sort
-      if (current.key !== key) {
-        return { key, direction: 'asc' };
-      }
-
-      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
-
-      return {
-        key,
-        direction: nextDirection,
-      };
-    });
-  };
+  const { sortConfig, handleSortChange } = useTableSort<Member>('email', 'asc');
 
   const { debounceValue: debouncedSearchQuery } = useDebounce(searchQuery, 300);
 
@@ -85,15 +54,14 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
-  const { data: organizations = [] } = useUserOrganizations();
-  const organization = organizations[0] || undefined;
+  const { data: userData, organization } = useUser();
 
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();
   const { modal: confirmDeleteDialog, invoke: openConfirmDeleteDialog } =
     useConfirmDialog({
-      title: 'Delete Member',
-      content: 'Are you sure you want to delete this member?',
+      title: getContent('settings.members.deleteDialog.title'),
+      content: getContent('settings.members.deleteDialog.content'),
     });
   const { modal: editMemberDialog, invoke: openEditMemberDialog } =
     useEditMemberDialog();
@@ -108,7 +76,7 @@ export default function MembersPage() {
       deleteMember
         .mutateAsync(id)
         .then(() => {
-          toast.success('Member deleted successfully');
+          toast.success(getContent('settings.members.toast.deleted'));
         })
         .catch((error) => {
           toast.error(error.message);
@@ -119,7 +87,7 @@ export default function MembersPage() {
   const handleSendInvitations = async () => {
     const emails = await openInviteMembersDialog();
     if (emails) {
-      toast.success('Invitations sent successfully');
+      toast.success(getContent('settings.members.toast.invited'));
     }
   };
 
@@ -127,7 +95,7 @@ export default function MembersPage() {
     resendInvitation
       .mutateAsync(id)
       .then(() => {
-        toast.success('Invitation resent successfully');
+        toast.success(getContent('settings.members.toast.resent'));
       })
       .catch((error) => {
         toast.error(error.message);
@@ -167,51 +135,12 @@ export default function MembersPage() {
       editMember
         .mutateAsync(editValues)
         .then(() => {
-          toast.success('Member updated successfully');
+          toast.success(getContent('settings.members.toast.updated'));
         })
         .catch((error) => {
           toast.error(error.message);
         });
     }
-  };
-
-  const getRowActions = (item: Member) => {
-    const actions: Array<{
-      label: string;
-      handler: (item: Member) => void;
-    }> = [];
-
-    if (item.status === 'pending') {
-      actions.push({
-        label: 'Resend invite',
-        handler: (item: Member) => {
-          logEventObject(
-            AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_RESEND_INVITE,
-          );
-          handleResendInvitation(item.id);
-        },
-      });
-    }
-
-    actions.push({
-      label: 'See details',
-      handler: (item: Member) => {
-        logEventObject(AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_SEE_DETAILS);
-        handleEdit(item);
-      },
-    });
-
-    if (hasPermission(PERMISSIONS.MEMBERS_DELETE)) {
-      actions.push({
-        label: 'Delete',
-        handler: (item: Member) => {
-          logEventObject(AMPLITUDE_EVENTS.SETTINGS_MEMBERS_DETAILS_DELETE);
-          handleDelete(item.id);
-        },
-      });
-    }
-
-    return actions;
   };
 
   const isTableLoading = [
@@ -228,53 +157,7 @@ export default function MembersPage() {
     return q.isPending;
   });
 
-  const costHeader = useMemo(() => {
-    if (!costSettingsData?.cost_is_active) {
-      return (
-        <div className={styles.costTooltip}>
-          Cost (Disabled)
-          <Tooltip
-            overlay="You can activate this feature it in Meetings costs settings"
-            placement="top"
-            rootClassName={styles.costTooltipRoot}
-          >
-            <div className={styles.costTooltipIcon}>
-              <RiInformationLine />
-            </div>
-          </Tooltip>
-        </div>
-      );
-    }
-
-    return getCostLabel(costSettingsData);
-  }, [costSettingsData]);
-
-  const getCostValue = (value: string | null) => {
-    if (!costSettingsData?.cost_is_active) {
-      return '-';
-    }
-
-    if (value === null) {
-      return '-';
-    }
-    return formatCurrency(parseFloat(value), costSettingsData?.currency_code);
-  };
-
   const { hasPermission } = usePermissions();
-
-  const getRole = (value: string) => {
-    if (!value || value.length === 0) {
-      return '-';
-    }
-
-    const roleMap: Record<string, string> = {
-      admin: 'Admin',
-      manager: 'Team manager',
-      member: 'Team member',
-    };
-
-    return roleMap[value] || value;
-  };
 
   const shouldShowCost = useMemo(() => {
     if (!organization) return false;
@@ -290,73 +173,30 @@ export default function MembersPage() {
     );
   }, [organization, costSettingsData, hasPermission]);
 
-  const columns: Column<Member>[] = [
-    {
-      key: 'email',
-      header: `Members (${membersListData?.count})`,
-      align: 'left',
-      sortable: true,
-      render: (_, user: Member) => {
-        return (
-          <UserChip
-            userName={
-              (user.name ?? '') + (profile?.id === user.id ? ' (You)' : '')
-            }
-            userPic={user.photo_url}
-            email={user.email}
-          />
-        );
-      },
-    },
-    {
-      key: 'role',
-      header: 'Role',
-      align: 'left',
-      sortable: true,
-      render: (role: string) => getRole(role),
-    },
-    {
-      key: 'teams',
-      header: 'Team',
-      align: 'left',
-      sortable: true,
-      render: (teams: MemberTeam[]) => <MemberTeams teams={teams} />,
-    },
-    {
-      key: 'cost',
-      header: costHeader,
-      align: 'right',
-      sortable: true,
-      render: (value: string | null) => getCostValue(value),
-      hidden: !shouldShowCost,
-    },
-    {
-      key: 'status',
-      width: '128px',
-      header: 'Status',
-      align: 'left',
-      sortable: true,
-      render: (value: string) => (
-        <Pill
-          label={value}
-          color={statusMapping[value]}
-          className={styles.statusPill}
-        />
-      ),
-    },
-    {
-      key: 'actions',
-      header: '',
-      width: '100px',
-      align: 'right',
-      render: (_, item) => {
-        const actions = getRowActions(item);
-        return actions.length > 0 ? (
-          <RowActions item={item} actions={actions} />
-        ) : null;
-      },
-    },
-  ];
+  const columns = useMemo(
+    () =>
+      getMembersColumns({
+        membersCount: membersListData?.count,
+        profile,
+        costSettingsData,
+        shouldShowCost,
+        hasDeletePermission: hasPermission(PERMISSIONS.MEMBERS_DELETE),
+        onEdit: handleEdit,
+        onDelete: handleDelete,
+        onResendInvite: handleResendInvitation,
+        getContent,
+      }),
+    [
+      membersListData?.count,
+      profile,
+      costSettingsData,
+      shouldShowCost,
+      hasPermission,
+      handleEdit,
+      handleDelete,
+      getContent,
+    ],
+  );
 
   const onSearchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
     setOffset(0);
@@ -365,12 +205,12 @@ export default function MembersPage() {
 
   return (
     <>
-      <PageHeader title="Members" />
+      <PageHeader title={getContent('settings.members.title')} />
       <PageContainer>
         <div className={styles.membersActions}>
           <div>
             <Input
-              placeholder="Search by name or email"
+              placeholder={getContent('settings.members.searchPlaceholder')}
               type="text"
               size="medium"
               containerClassName={styles.membersSearch}
@@ -381,19 +221,21 @@ export default function MembersPage() {
           </div>
           {hasPermission(PERMISSIONS.MEMBERS_CREATE) && (
             <Button variant="primary" onClick={handleSendInvitations}>
-              Invite members
+              {getContent('settings.members.inviteBtn')}
             </Button>
           )}
         </div>
-        <DataTable
-          data={members}
-          columns={columns}
-          isLoading={isTableLoading}
-          onRowClick={handleEdit}
-          defaultSortConfig={sortConfig}
-          onSort={handleSortChange}
-          useLocalSort={false}
-        />
+        <div className={styles.dataTableContainer}>
+          <DataTable
+            data={members}
+            columns={columns}
+            isLoading={isTableLoading}
+            onRowClick={handleEdit}
+            defaultSortConfig={sortConfig}
+            onSort={handleSortChange}
+            useLocalSort={false}
+          />
+        </div>
         <Pagination data={membersListData} onPageChange={handlePageChange} />
         {inviteMembersDialog}
         {confirmDeleteDialog}

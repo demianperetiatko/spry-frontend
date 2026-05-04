@@ -102,10 +102,20 @@ export const DataTable = <TData extends Record<string, any>>({
       >
         <thead>
           <tr>
-            {visibleColumns.map((column) => (
+            {visibleColumns.map((column, index) => (
               <th
                 key={String(column.key)}
-                style={{ width: column.width }}
+                style={{
+                  width: column.width,
+                  minWidth: column.width,
+                  maxWidth: column.width,
+                }}
+                className={classNames({
+                  [styles.firstColumn]: index === 0,
+                  [styles.actionsColumn]: column.key === 'actions',
+                  [styles.standardColumn]:
+                    index !== 0 && column.key !== 'actions' && !column.width,
+                })}
                 onClick={() =>
                   column.sortable &&
                   handleSort?.(column.key, sortConfig?.direction || 'asc')
@@ -128,7 +138,7 @@ export const DataTable = <TData extends Record<string, any>>({
                           sortConfig?.direction === 'desc'),
                     })}
                   >
-                    <span>{column.header}</span>
+                    <span className={styles.truncateText}>{column.header}</span>
                     {column.sortable && (
                       <div className={styles.sortIndicator}>
                         {(sortConfig?.direction === 'asc' ||
@@ -197,9 +207,29 @@ export const DataTable = <TData extends Record<string, any>>({
                 })}
                 onClick={() => onRowClick?.(item)}
               >
-                {visibleColumns.map((column) => {
+                {visibleColumns.map((column, colIndex) => {
+                  const rawValue = getNestedValue(item, column.key);
+                  const renderedValue = column.render
+                    ? column.render(rawValue, item)
+                    : rawValue;
+
                   return (
-                    <td key={String(column.key)}>
+                    <td
+                      key={String(column.key)}
+                      style={{
+                        width: column.width,
+                        minWidth: column.width,
+                        maxWidth: column.width,
+                      }}
+                      className={classNames({
+                        [styles.firstColumn]: colIndex === 0,
+                        [styles.actionsColumn]: column.key === 'actions',
+                        [styles.standardColumn]:
+                          colIndex !== 0 &&
+                          column.key !== 'actions' &&
+                          !column.width,
+                      })}
+                    >
                       <div
                         className={classNames(
                           styles.cell,
@@ -209,12 +239,7 @@ export const DataTable = <TData extends Record<string, any>>({
                           },
                         )}
                       >
-                        {column.render
-                          ? column.render(
-                              getNestedValue(item, column.key),
-                              item,
-                            )
-                          : getNestedValue(item, column.key)}
+                        {renderedValue as React.ReactNode}
                       </div>
                     </td>
                   );

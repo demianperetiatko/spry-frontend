@@ -32,9 +32,10 @@ import OrganizationPage from 'pages/organization/OrganizationPage';
 import AnalyticsPage from 'pages/teamView/analytics/team/AnalyticsPage';
 import PersonalAnalyticsPage from 'pages/teamView/analytics/personal/PersonalAnalyticsPage';
 import HomePage from 'pages/home/HomePage';
-import { userOrganizationsService } from 'globals/services/userOrganizationsService';
-import { USER_ORGANIZATIONS_QUERY_KEY } from 'globals/hooks/useUserOrganizations';
+import { userService } from 'globals/services/userService';
+import { USER_QUERY_KEY } from 'globals/hooks/useUser';
 import { SELECTED_ORG_KEY } from 'globals/hooks/useSelectedOrganizationId';
+import { setGlobalOrganizationId } from 'globals/apiClient';
 
 import * as amplitude from '@amplitude/unified';
 
@@ -196,20 +197,37 @@ async function protectedLoader(): Promise<Response | null> {
 
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
 
-    // Prefetch organizations
-    const orgsResponse = await userOrganizationsService.getUserOrganizations();
-    const organizations = Array.isArray(orgsResponse)
-      ? orgsResponse
-      : orgsResponse.data;
+    // Prefetch user data and organizations safely
+    try {
+      const userData = await userService.getUser();
+      const organizations = userData?.organizations || [];
 
-    queryClient.setQueryData([USER_ORGANIZATIONS_QUERY_KEY], orgsResponse);
+      queryClient.setQueryData([USER_QUERY_KEY], userData);
 
-    // Set initial selected organization ID if not already set
-    if (organizations?.[0]?.organization_id) {
-      queryClient.setQueryData(
-        SELECTED_ORG_KEY,
-        organizations[0].organization_id,
-      );
+      // Set initial selected organization ID if not already set
+      const savedOrgId = sessionStorage.getItem('selected_organization_id');
+
+      // Try to find the best candidate for initial ID
+      let initialOrgId: string | undefined = undefined;
+
+      if (savedOrgId) {
+        const exists = organizations.some(
+          (o: any) => (o.organization_id || o.id) === savedOrgId,
+        );
+        if (exists) initialOrgId = savedOrgId;
+      }
+
+      if (!initialOrgId && organizations.length > 0) {
+        const firstOrg = organizations[0] as any;
+        initialOrgId = firstOrg.organization_id || firstOrg.id;
+      }
+
+      if (initialOrgId) {
+        queryClient.setQueryData(SELECTED_ORG_KEY, initialOrgId);
+        setGlobalOrganizationId(initialOrgId);
+      }
+    } catch (e) {
+      console.error('Error loading user data:', e);
     }
 
     return null;

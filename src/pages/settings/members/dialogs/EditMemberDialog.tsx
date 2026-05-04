@@ -197,7 +197,8 @@ export function EditMemberDialog({
                         min={0}
                         prefix={
                           <span>
-                            {getCurrencySign(costSettingsData!.currency_code)}
+                            {getCurrencySign(costSettingsData?.currency_code) ||
+                              '$'}
                           </span>
                         }
                       />

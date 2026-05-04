@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Select, SelectOptionProps } from 'components/forms';
 import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
-import { KPICard } from 'components/features';
+import { useContent } from 'globals/hooks/useContent';
+import { AnalyticsKPIs } from '../team/AnalyticsKPIs';
+import { useTableSort } from 'components/DataTable/useTableSort';
 import { TeamTimeAndCostChart } from '../charts/TimeAndCostChart';
 import { PeriodOption, periodOptions } from '../charts/chartHelpers';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
@@ -10,7 +12,6 @@ import {
   PersonalInsightCollaboration,
   PersonalInsightRecurringMeetings,
   PersonalInsightType,
-  PersonalKPI,
 } from 'globals/services/personalChartServiceTypes';
 import { PersonalInsights } from './PersonalInsights/PersonalInsights';
 import {
@@ -27,6 +28,7 @@ import {
   usePermissions,
   useProfile,
   useSettings,
+  useSelectedOrganizationId,
 } from 'globals/hooks';
 import { PERMISSIONS } from 'globals/constants/permissions';
 import {
@@ -40,21 +42,17 @@ import kpiStyles from 'components/features/KPICard/KPICard.module.scss';
 import styles from './PersonalAnalyticsPage.module.scss';
 import { ParticipantsDistributionPieChart } from '../charts/ParticipantsDistributionPieChart';
 import { MeetingsByParticipantsPieChart } from '../charts/MeetingsByParticipantsPieChart';
-import { SortDirection } from 'components/DataTable/useSortedData';
 import { KeyPath } from 'components/DataTable/DataTable';
 import { toDecimal } from 'globals/utils/number';
 import { ProductivityOverall } from '../productivity';
-import classNames from 'classnames';
-import { Link } from 'react-router-dom';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { logEvent } from 'globals/utils/amplitude';
 import getDateType from 'globals/utils/getDateType';
-import { FeedbackButton } from '../../../../components/features/FeedbackDialog/FeedbackButton';
-
-const SET_UP_COST_KPI = ['total_meetings_cost', 'avg_daily_meetings_cost'];
+import { FeedbackButton } from 'components/features/FeedbackDialog/FeedbackButton';
 
 const PersonalAnalyticsPage = (): JSX.Element => {
+  const { getContent } = useContent();
   const { costSettings } = useOrganization();
   const { data: costSettingsData } = costSettings;
 
@@ -76,22 +74,22 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const [insightType, setInsightType] =
     useState<PersonalInsightType>('collaboration');
-  const [sortConfig, setSortConfig] = useState<{
-    key:
-      | KeyPath<PersonalInsightCollaboration>
-      | KeyPath<PersonalInsightRecurringMeetings>;
-    direction: SortDirection;
-  }>({
-    key: 'collab_time',
-    direction: 'desc',
-  });
+  const { sortConfig, handleSortChange, setSortConfig } = useTableSort<
+    PersonalInsightCollaboration & PersonalInsightRecurringMeetings
+  >('collab_time', 'desc');
 
   const handleTypeChange = (type: PersonalInsightType) => {
     setInsightType(type);
     if (type === 'collaboration') {
-      setSortConfig({ key: 'collab_time', direction: 'desc' });
+      setSortConfig({
+        key: 'collab_time' as KeyPath<PersonalInsightCollaboration>,
+        direction: 'desc',
+      });
     } else {
-      setSortConfig({ key: 'total_time', direction: 'desc' });
+      setSortConfig({
+        key: 'total_time' as KeyPath<PersonalInsightRecurringMeetings>,
+        direction: 'desc',
+      });
     }
   };
 
@@ -109,6 +107,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
         value: member.id,
       }));
   }, [membersList, profile]);
+
+  const { selectedOrgId } = useSelectedOrganizationId();
+
+  useEffect(() => {
+    setSelectedMember(null);
+  }, [selectedOrgId]);
 
   useEffect(() => {
     const currentMember =
@@ -133,41 +137,62 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     );
   }, [dateRange, startDate, endDate]);
 
-  const personalKpiQuery = usePersonalKPI({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
+  const isSelectedMemberValid = useMemo(() => {
+    if (!selectedMember || !memberOptions.length) return false;
+    return memberOptions.some((opt) => opt.value === selectedMember.value);
+  }, [selectedMember, memberOptions]);
 
-  const personalTimeAndCostQuery = usePersonalTimeAndCost({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
+  const personalKpiQuery = usePersonalKPI(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
+
+  const personalTimeAndCostQuery = usePersonalTimeAndCost(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
 
   const personalParticipantsDistributionQuery =
-    usePersonalParticipantsDistribution({
-      member_id: selectedMember?.value,
-      ...dateParams,
-    });
+    usePersonalParticipantsDistribution(
+      {
+        member_id: selectedMember?.value ?? memberOptions[0]?.value,
+        ...dateParams,
+      },
+      isSelectedMemberValid,
+    );
 
   const personalMeetingsByParticipantsQuery = usePersonalMeetingsByParticipants(
     {
-      member_id: selectedMember?.value,
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
       ...dateParams,
     },
+    isSelectedMemberValid,
   );
 
-  const personalActivityQuery = usePersonalMemberActivity({
-    member_id: selectedMember?.value,
-    type: insightType,
-    sort_by: sortConfig.key,
-    sort_order: sortConfig.direction || 'desc',
-    ...dateParams,
-  });
+  const personalActivityQuery = usePersonalMemberActivity(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      type: insightType,
+      sort_by: sortConfig.key as any,
+      sort_order: sortConfig.direction || 'desc',
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
 
-  const personalProductivityQuery = usePersonalProductivity({
-    member_id: selectedMember?.value,
-    ...dateParams,
-  });
+  const personalProductivityQuery = usePersonalProductivity(
+    {
+      member_id: selectedMember?.value ?? memberOptions[0]?.value,
+      ...dateParams,
+    },
+    isSelectedMemberValid,
+  );
 
   const isFetching = [
     membersList.isFetching && !membersList.isLoading,
@@ -232,68 +257,13 @@ const PersonalAnalyticsPage = (): JSX.Element => {
     });
   };
 
-  const handleSortChange = (
-    key: KeyPath<
-      PersonalInsightCollaboration | PersonalInsightRecurringMeetings
-    >,
-    direction: SortDirection,
-  ) => {
-    setSortConfig((current) => {
-      // If clicking on a different column, start with ascending sort
-      if (current.key !== key) {
-        return { key, direction: 'asc' };
-      }
-
-      const nextDirection = current.direction === 'asc' ? 'desc' : 'asc';
-
-      return {
-        key,
-        direction: nextDirection,
-      };
-    });
-  };
-
-  const renderKPI = (
-    kpi: PersonalKPI,
-    tooltipPlacement = 'top',
-    className?: string,
-  ) => {
-    return (
-      <KPICard
-        key={kpi.key}
-        title={kpi.title}
-        value={kpi.value}
-        keyValue={kpi.key}
-        typeValue={kpi.type_value}
-        currency={costSettingsData?.currency_code}
-        change={kpi.change}
-        className={className}
-        isLoading={false}
-        isPositive={kpi.positive}
-        tooltipPlacement={tooltipPlacement}
-      />
-    );
-  };
-
-  const kpiForRole = useMemo(() => {
-    if (!personalKpiQuery.data) return [];
-
-    if (!hasPermission(PERMISSIONS.FINANCE_VIEW)) {
-      return personalKpiQuery.data.filter(
-        (kpi) => !SET_UP_COST_KPI.includes(kpi.key),
-      );
-    }
-
-    return personalKpiQuery.data;
-  }, [personalKpiQuery.data, hasPermission]);
-
   return (
     <>
       <PageHeader
-        title="Member"
+        title={getContent('analytics.personal.title')}
         actions={
           <div className={styles.headerActions}>
-            <Tooltip overlay="Refresh data">
+            <Tooltip overlay={getContent('analytics.personal.refreshTooltip')}>
               <Button
                 variant="tertiary"
                 onClick={handleRefresh}
@@ -313,7 +283,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               options={memberOptions}
               value={selectedMember}
               onChange={handleMemberChange}
-              placeholder="[Member name]"
+              placeholder={getContent(
+                'analytics.personal.filters.memberPlaceholder',
+              )}
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}
@@ -352,46 +324,34 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
         {!selectedMember ? (
           <div className={styles.emptyState}>
-            <p>No member selected to view analytics</p>
+            <p>{getContent('analytics.personal.filters.emptyState')}</p>
           </div>
         ) : (
           <>
-            <div className={styles.kpiGrid}>
-              {personalKpiQuery.isFetching
-                ? Array(hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
-                    .fill(0)
-                    .map((_, index) => (
-                      <KPICard
-                        key={`skeleton-${index}`}
-                        title=""
-                        className={styles.kpiCard}
-                        isLoading={true}
-                      />
-                    ))
-                : kpiForRole
-                    .slice(0, hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2)
-                    .map((kpi, index, arr) => {
-                      const isLast = index === arr.length - 1;
-                      const tooltipPlacement = isLast ? 'topRight' : 'top';
-
-                      return renderKPI(kpi, tooltipPlacement, styles.kpiCard);
-                    })}
-            </div>
+            <AnalyticsKPIs
+              data={personalKpiQuery.data}
+              isFetching={personalKpiQuery.isFetching}
+              hasFinanceView={hasPermission(PERMISSIONS.FINANCE_VIEW)}
+              currencyCode={costSettingsData?.currency_code}
+              maxCards={hasPermission(PERMISSIONS.FINANCE_VIEW) ? 4 : 2}
+            />
             <div className={styles.mainChart}>
               <TeamTimeAndCostChart
                 data={personalTimeAndCostQuery.data || []}
                 title={
-                  <div className={styles.teamChartTitle}>Meetings time</div>
+                  <div className={styles.teamChartTitle}>
+                    {getContent('analytics.personal.charts.meetingsTime')}
+                  </div>
                 }
                 barChartCategories={[
                   {
-                    label: 'Recurring',
+                    label: getContent('analytics.personal.charts.recurring'),
                     value: 'recurring',
                     key: 'recurring',
                     shouldShow: () => true,
                   },
                   {
-                    label: 'One time',
+                    label: getContent('analytics.personal.charts.oneTime'),
                     value: 'one_time',
                     key: 'one_time',
                     shouldShow: () => true,
@@ -399,7 +359,7 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                 ]}
                 lineChartCategories={[
                   {
-                    label: 'Meetings time ratio',
+                    label: getContent('analytics.personal.charts.ratio'),
                     value: 'ratio',
                     key: 'meetings_time_ratio',
                     shouldShow: () => true,
@@ -417,31 +377,22 @@ const PersonalAnalyticsPage = (): JSX.Element => {
             </div>
             <div className={styles.smallChartsRow}>
               <div className={styles.smallChart}>
-                <div
-                  className={classNames(
-                    styles.kpiGrid,
-                    styles.additionalKpiGrid,
-                  )}
-                >
-                  {personalKpiQuery.isFetching
-                    ? Array(2)
-                        .fill(0)
-                        .map((_, index) => (
-                          <KPICard
-                            key={`skeleton-small-${index}`}
-                            title=""
-                            isLoading={true}
-                          />
-                        ))
-                    : kpiForRole.slice(-2).map((kpi) => renderKPI(kpi))}
-                </div>
+                <AnalyticsKPIs
+                  data={personalKpiQuery.data}
+                  isFetching={personalKpiQuery.isFetching}
+                  hasFinanceView={hasPermission(PERMISSIONS.FINANCE_VIEW)}
+                  currencyCode={costSettingsData?.currency_code}
+                  isSmall={true}
+                />
               </div>
               <div className={styles.smallChart}>
                 <MeetingsByParticipantsPieChart<
                   'inside_team' | 'cross_team' | 'external'
                 >
                   data={(personalMeetingsByParticipantsQuery.data as any) || []}
-                  title="Meetings by participants"
+                  title={getContent(
+                    'analytics.personal.charts.meetingsByParticipants',
+                  )}
                 />
               </div>
               <div className={styles.smallChart}>
@@ -451,7 +402,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
                   data={
                     (personalParticipantsDistributionQuery.data as any) || []
                   }
-                  title="Meetings distribution"
+                  title={getContent(
+                    'analytics.personal.charts.meetingsDistribution',
+                  )}
                 />
               </div>
             </div>
@@ -476,9 +429,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               className={`${kpiStyles.kpiCard} ${kpiStyles.kpiCardMoreKPI} `}
             >
               <div className={`${kpiStyles.kpiCardTitle}`}>
-                Need more analytics? Contact us by{' '}
+                {getContent('analytics.team.support.text')}{' '}
                 <FeedbackButton className={kpiStyles.kpiCardButton}>
-                  support@spryplan.com
+                  {getContent('analytics.team.support.email')}
                 </FeedbackButton>
               </div>
             </div>
