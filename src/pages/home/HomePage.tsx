@@ -6,7 +6,7 @@ import { HomeInsightsWidget } from './widgets/HomeInsightsWidget';
 import { HomeDeepWorkWidget } from './widgets/HomeDeepWorkWidget';
 import { HomeAgendaWidget } from './widgets/HomeAgendaWidget';
 import { Button } from 'components/forms';
-
+// import { Button } from 'components/ui/button'; TODO switch for shadcn component
 import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
