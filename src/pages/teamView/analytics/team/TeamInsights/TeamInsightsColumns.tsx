@@ -24,9 +24,9 @@ const getAttendeeColumns = (
       sortable: true,
       render: (_, attendee) => (
         <UserChip
-          userName={attendee.member_profile.name}
-          userPic={attendee.member_profile.photo_url}
-          email={attendee.member_profile.email}
+          userName={attendee.member_profile?.name}
+          userPic={attendee.member_profile?.photo_url}
+          email={attendee.member_profile?.email}
         />
       ),
     },
@@ -67,9 +67,9 @@ const getOrganizerColumns = (): Column<TeamInsightOrganizer>[] => [
     sortable: true,
     render: (_, organizer) => (
       <UserChip
-        userName={organizer.member_profile.name}
-        userPic={organizer.member_profile.photo_url}
-        email={organizer.member_profile.email}
+        userName={organizer.member_profile?.name}
+        userPic={organizer.member_profile?.photo_url}
+        email={organizer.member_profile?.email}
       />
     ),
   },
@@ -130,9 +130,9 @@ const getCollaborationColumns = (
       sortable: true,
       render: (_, collaboration) => (
         <UserChip
-          userName={collaboration.team_manager_profile.name}
-          userPic={collaboration.team_manager_profile.photo_url}
-          email={collaboration.team_manager_profile.email}
+          userName={collaboration.team_manager_profile?.name}
+          userPic={collaboration.team_manager_profile?.photo_url}
+          email={collaboration.team_manager_profile?.email}
         />
       ),
     },
@@ -172,12 +172,12 @@ const getRecurringColumns = (
       render: (_, recurring) => (
         <div className={styles.teamInfo}>
           <span className={styles.teamName}>
-            {recurring.meeting_profile.name}
+            {recurring.meeting_profile?.name}
           </span>
           <span className={styles.meetingDetails}>
-            {recurring.meeting_profile.recurring_type}
+            {recurring.meeting_profile?.recurring_type}
             {recurring.meeting_profile.duration &&
-              ` • ${recurring.meeting_profile.duration}`}
+              ` • ${recurring.meeting_profile?.duration}`}
           </span>
         </div>
       ),
