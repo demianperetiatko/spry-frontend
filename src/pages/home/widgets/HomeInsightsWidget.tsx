@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { RiArrowRightLine } from '@remixicon/react';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import { KPICard } from 'components/features';
 import styles from '../HomePage.module.scss';
 import { useContent } from 'globals/hooks/useContent';

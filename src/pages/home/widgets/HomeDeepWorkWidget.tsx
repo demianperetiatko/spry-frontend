@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import classNames from 'classnames';
 import { isWithinInterval, parseISO } from 'date-fns';
 import { Pill } from 'components';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import { formatTime } from 'globals/utils/formatTime';
 import styles from '../HomePage.module.scss';
 import { useContent } from 'globals/hooks/useContent';

@@ -5,13 +5,12 @@ import { PageContainer, PageHeader, Tooltip } from 'components';
 import { HomeInsightsWidget } from './widgets/HomeInsightsWidget';
 import { HomeDeepWorkWidget } from './widgets/HomeDeepWorkWidget';
 import { HomeAgendaWidget } from './widgets/HomeAgendaWidget';
-import { Button } from 'components/forms';
-// import { Button } from 'components/ui/button'; TODO switch for shadcn component
+import { Button } from 'components/ui/button';
 import { useHome } from 'globals/hooks/useHome';
 import { useReserveModal } from 'pages/home/dialogs/ReserveModal/ReserveModal';
 import { useAgendaModal } from 'pages/home/dialogs/AgendaModal/AgendaModal';
 import { useNavigate } from 'react-router-dom';
-import { useProfile } from 'globals/hooks';
+import { useProfile, useContent } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
 import styles from './HomePage.module.scss';
@@ -21,22 +20,26 @@ import {
   AMPLITUDE_EVENTS,
 } from 'globals/constants/amplitudeEvents';
 
-const periods = [
-  {
-    label: 'THIS WEEK',
-    startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
-    endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
-  },
-  {
-    label: 'NEXT WEEK',
-    startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-    endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
-  },
-];
-
 const HomePage = () => {
+  const { getContent } = useContent();
   const navigate = useNavigate();
   const { profile } = useProfile();
+
+  const periods = useMemo(
+    () => [
+      {
+        label: getContent('home.periods.thisWeek'),
+        startDate: startOfWeek(new Date(), { weekStartsOn: 1 }),
+        endDate: endOfWeek(new Date(), { weekStartsOn: 1 }),
+      },
+      {
+        label: getContent('home.periods.nextWeek'),
+        startDate: startOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+        endDate: endOfWeek(addWeeks(new Date(), 1), { weekStartsOn: 1 }),
+      },
+    ],
+    [getContent],
+  );
   const {
     homeKPIQuery,
     timeSlotsQuery,
@@ -81,10 +84,10 @@ const HomePage = () => {
       reserveSlotsQuery
         .mutateAsync(selectedTimeSlots)
         .then(() => {
-          toast.success('Time slots reserved');
+          toast.success(getContent('home.deepWork.reserveSuccess'));
         })
         .catch(() => {
-          toast.error('Failed to reserve time slots');
+          toast.error(getContent('home.deepWork.reserveError'));
         });
     }
   };
@@ -107,10 +110,10 @@ const HomePage = () => {
           agendaContent: result.agendaContent,
         })
         .then(() => {
-          toast.success('Agenda added');
+          toast.success(getContent('home.agenda.addAgendaSuccess'));
         })
         .catch(() => {
-          toast.error('Failed to add agenda');
+          toast.error(getContent('home.agenda.addAgendaError'));
         });
     }
   };
@@ -120,10 +123,10 @@ const HomePage = () => {
 
     requestAgendaQuery.mutateAsync(meetingId, {
       onSuccess: () => {
-        toast.success('Agenda requested');
+        toast.success(getContent('home.agenda.requestAgendaSuccess'));
       },
       onError: () => {
-        toast.error('Failed to request agenda');
+        toast.error(getContent('home.agenda.requestAgendaError'));
       },
     });
   };
@@ -137,15 +140,15 @@ const HomePage = () => {
   return (
     <>
       <PageHeader
-        title={`Hi ${profile?.name}`}
+        title={`${getContent('home.title.welcome')} ${profile?.name}`}
         actions={
           <div className={styles.headerActions}>
-            <Tooltip overlay="Refresh data">
+            <Tooltip overlay={getContent('home.header.refresh')}>
               <Button
                 variant="tertiary"
                 onClick={handleRefresh}
                 icon="RiLoopRightLine"
-                aria-label="Refresh data"
+                aria-label={getContent('home.header.refresh')}
                 disabled={isFetching}
               />
             </Tooltip>

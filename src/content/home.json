@@ -1,4 +1,14 @@
 {
+  "title": {
+    "welcome": "Hi"
+  },
+  "header": {
+    "refresh": "Refresh data"
+  },
+  "periods": {
+    "thisWeek": "THIS WEEK",
+    "nextWeek": "NEXT WEEK"
+  },
   "insights": {
     "title": "Insights this week",
     "moreBtn": "More"
@@ -11,16 +21,23 @@
     "reserveBtn": "Reserve in",
     "availableThisWeek": "available for deep work this week",
     "availableNextWeek": "available for deep work next week",
-    "timeSlots": "time slots"
+    "timeSlots": "time slots",
+    "reserveSuccess": "Time slots reserved",
+    "reserveError": "Failed to reserve time slots"
   },
   "agenda": {
     "title": "Agenda readiness",
     "pillEmpty": "You have no upcoming meetings.",
     "pillFull": "100% upcoming meetings with agenda!",
+    "pillPartial": "% upcoming meetings w/o agenda",
     "noMeetingsContent": "Here we show the upcoming meetings that have no agenda.",
     "addBtn": "Add agenda",
     "requestBtn": "Request agenda",
     "requested": "Agenda requested!",
+    "addAgendaSuccess": "Agenda added",
+    "addAgendaError": "Failed to add agenda",
+    "requestAgendaSuccess": "Agenda requested",
+    "requestAgendaError": "Failed to request agenda",
     "betaPill": "beta"
   }
 }

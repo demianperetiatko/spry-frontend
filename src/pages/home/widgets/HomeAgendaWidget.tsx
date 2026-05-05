@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import { isWithinInterval, parseISO } from 'date-fns';
 import { Pill } from 'components';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import MeetingSlot from '../MeetingSlot/MeetingSlot';
 import { AgendaReadinessSceleton } from '../AgendaReadinessSceleton';
 import styles from '../HomePage.module.scss';
@@ -90,7 +90,7 @@ export const HomeAgendaWidget = ({
 
     return (
       <Pill
-        label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
+        label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}${getContent('home.agenda.pillPartial')}`}
         color="error"
         className={styles.agendaPill}
       />
