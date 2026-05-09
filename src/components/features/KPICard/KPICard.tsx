@@ -1,16 +1,16 @@
 import React from 'react';
-import classNames from 'classnames';
 import TrendValue from 'components/TrendValue/TrendValue';
-import styles from './KPICard.module.scss';
+import { cn } from 'globals/utils/cn';
 import { formatTime } from 'globals/utils/formatTime';
 import { formatPercentage } from 'globals/utils/formatPercentage';
 import { formatCount } from 'globals/utils/formatCount';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { Button } from 'components/forms';
 import { RiArrowRightLine } from '@remixicon/react';
-import { useContent } from '../../../globals/hooks/useContent';
 import { RiInformationLine } from '@remixicon/react';
+import { useContent } from 'globals/hooks/useContent';
 import TooltipWrapper from '../../Tooltip/Tooltip';
+
 type TypeValue = 'time' | 'percent' | 'count' | 'currency';
 
 type KPICardProps = {
@@ -85,26 +85,28 @@ const KPICard = ({
 
   if (isLoading) {
     return (
-      <div className={classNames(styles.kpiCard, className)}>
+      <div
+        className={cn(
+          ' bg-neutral-0 rounded-[8px] px-4 py-3 flex-1 min-h-23 border border-neutral-30 flex flex-col justify-between',
+          className,
+        )}
+      >
         <div
-          className={classNames(
-            styles.kpiCardTitle,
-            styles.skeleton,
+          className={cn(
+            'w-[60%] h-4 shimmer-light rounded-lg',
             skeletonClassName,
           )}
         ></div>
-        <div className={styles.kpiCardValueRow}>
+        <div className="flex justify-start items-end gap-2">
           <div
-            className={classNames(
-              styles.kpiCardValue,
-              styles.skeleton,
+            className={cn(
+              'w-[40%] h-6 shimmer-light rounded-lg',
               skeletonClassName,
             )}
           ></div>
           <div
-            className={classNames(
-              styles.kpiCardChange,
-              styles.skeleton,
+            className={cn(
+              'w-[20%] h-5 shimmer-light rounded-lg',
               skeletonClassName,
             )}
           ></div>
@@ -114,10 +116,15 @@ const KPICard = ({
   }
 
   return (
-    <div className={classNames(styles.kpiCard, className)}>
-      <div className={styles.kpiCardTitle}>
+    <div
+      className={cn(
+        'group bg-neutral-0 rounded-[8px] px-4 py-3 flex-1 min-h-23 border border-neutral-30 flex flex-col justify-between hover:border-neutral-35 transition-colors',
+        className,
+      )}
+    >
+      <div className="flex items-start justify-between text-neutral-60 mb-4 t-body2">
         <div>{title}</div>
-        <div className={styles.kpiCardTooltip}>
+        <div className="flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
           <TooltipWrapper
             trigger={'hover'}
             placement={tooltipPlacement}
@@ -127,8 +134,8 @@ const KPICard = ({
           </TooltipWrapper>
         </div>
       </div>
-      <div className={classNames(styles.kpiCardValueRow)}>
-        <div className={classNames(styles.kpiCardValue)}>
+      <div className="flex justify-start items-end gap-2">
+        <div className="text-neutral-75 font-roboto text-[24px] font-medium leading-7 tracking-[0.015em] mb-0">
           {formatValue(value, typeValue, currency)}
         </div>
         {change && (

@@ -1,7 +1,6 @@
 import React from 'react';
 import { RiArrowRightUpLine, RiArrowRightDownLine } from '@remixicon/react';
-import classNames from 'classnames';
-import styles from './TrendValue.module.scss';
+import { cn } from 'globals/utils/cn';
 
 type TrendValueProps = {
   change?: string;
@@ -32,24 +31,23 @@ function TrendValue({
 
   const getTrendClassName = () => {
     if (Number(formattedChange.replace('%', '')) === 0) {
-      return styles.neutral;
+      return 'text-neutral-50/70';
     }
     if (isPositive) {
-      return positiveClassName || styles.positive;
+      return positiveClassName || 'text-green-60';
     }
-    return negativeClassName || styles.negative;
+    return negativeClassName || 'text-red-50';
   };
 
   return (
     <div
-      className={classNames(
-        'trendValue',
-        styles.trendValue,
+      className={cn(
+        'flex items-center gap-0.5 pl-0.5 pr-1 rounded font-medium! t-body2',
         className,
         getTrendClassName(),
       )}
     >
-      <span className={styles.arrow}>{arrow}</span>
+      <span className="flex">{arrow}</span>
       {formattedChange}
     </div>
   );
