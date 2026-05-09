@@ -38,6 +38,7 @@
     "addAgendaError": "Failed to add agenda",
     "requestAgendaSuccess": "Agenda requested",
     "requestAgendaError": "Failed to request agenda",
-    "betaPill": "beta"
+    "betaPill": "beta",
+    "moreMembers": "and {{count}} more..."
   }
 }
