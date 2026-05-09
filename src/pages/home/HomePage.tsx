@@ -13,7 +13,6 @@ import { useNavigate } from 'react-router-dom';
 import { useProfile, useContent } from 'globals/hooks';
 import { Meeting } from 'globals/services/homeService';
 import { useUpdatingToastSequentially } from 'globals/hooks/useUpdatingToastSequentially';
-import styles from './HomePage.module.scss';
 import { logEvent, logEventObject } from 'globals/utils/amplitude';
 import {
   AMPLITUDE_EVENT_NAMES,
@@ -142,7 +141,7 @@ const HomePage = () => {
       <PageHeader
         title={`${getContent('home.title.welcome')} ${profile?.name}`}
         actions={
-          <div className={styles.headerActions}>
+          <div className="flex mr-2">
             <Tooltip overlay={getContent('home.header.refresh')}>
               <Button
                 variant="tertiary"
@@ -156,7 +155,7 @@ const HomePage = () => {
         }
       />
       <PageContainer>
-        <div className={styles.homeCards}>
+        <div className="w-container mx-auto flex flex-col gap-6">
           <HomeInsightsWidget
             isFetching={homeKPIQuery.isFetching}
             data={homeKPIQuery.data || []}
