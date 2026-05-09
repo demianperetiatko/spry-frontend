@@ -66,7 +66,7 @@ export const HomeAgendaWidget = ({
         <Pill
           label={getContent('home.agenda.pillEmpty')}
           color="info"
-          className="px-2 py-0.75 t-body2 font-medium"
+          className="px-2 py-0.75 t-body2! font-medium"
         />
       );
     }
@@ -76,7 +76,7 @@ export const HomeAgendaWidget = ({
         <Pill
           label={getContent('home.agenda.pillFull')}
           color="success"
-          className="px-2 py-0.75 t-body2 font-medium"
+          className="px-2 py-0.75 t-body2! font-medium"
         />
       );
     }
@@ -85,7 +85,7 @@ export const HomeAgendaWidget = ({
       <Pill
         label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}${getContent('home.agenda.pillPartial')}`}
         color="error"
-        className="px-2 py-0.75 t-body2 font-medium"
+        className="px-2 py-0.75 t-body2! font-medium"
       />
     );
   };
