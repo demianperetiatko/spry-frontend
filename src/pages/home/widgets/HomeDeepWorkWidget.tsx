@@ -60,7 +60,7 @@ export const HomeDeepWorkWidget = ({
           <Pill
             label={getContent('home.deepWork.noSlots')}
             color="info"
-            className="px-2 py-0.75 t-body2 font-medium"
+            className="px-2 py-0.75 t-body2! font-medium"
           />
         )}
       </div>

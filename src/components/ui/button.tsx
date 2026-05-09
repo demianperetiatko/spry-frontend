@@ -18,11 +18,13 @@ const buttonVariants = cva(
         tertiary:
           'bg-transparent text-neutral-70 hover:bg-neutral-25 disabled:bg-transparent disabled:text-neutral-50',
         dark: 'bg-neutral-80 text-neutral-15 hover:bg-neutral-70 disabled:bg-neutral-20 disabled:text-neutral-50',
+        unstyled: 'bg-transparent text-inherit',
       },
       size: {
         small: 'h-6 px-2 py-1 rounded-sm text-xs',
         medium: 'h-8 px-3 py-2 rounded-md text-sm',
         large: 'h-10 px-4 py-3 rounded-lg text-sm',
+        unstyled: 'p-0 h-auto',
       },
       isIconOnly: {
         true: '',
