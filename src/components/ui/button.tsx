@@ -74,11 +74,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const isIconOnly = !children;
     const content =
-      typeof children === 'string' ? (
-        <span>{children}</span>
-      ) : (
-        children
-      );
+      typeof children === 'string' ? <span>{children}</span> : children;
 
     if (asChild) {
       return (
