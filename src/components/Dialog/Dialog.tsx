@@ -1,8 +1,14 @@
-import React, { useEffect } from 'react';
-import { Button } from 'components/forms';
-import styles from './Dialog.module.scss';
-import classNames from 'classnames';
+import React from 'react';
+import { cn } from 'globals/utils/cn';
 import { useContentOverflow } from 'globals/utils/useContentOverflow';
+import {
+  Dialog as DialogRoot,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogClose,
+} from 'components/ui/dialog';
+import { Button } from 'components/ui/button';
 
 export type DialogProps = {
   isOpen: boolean;
@@ -28,49 +34,44 @@ const Dialog = ({
   const contentRef = React.useRef<HTMLDivElement>(null);
   const { hasOverflowTop, hasOverflowBottom } = useContentOverflow(contentRef);
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onDismiss();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onDismiss]);
-
-  const dialogContentClassNames = classNames(
-    styles.dialogContent,
-    contentClassName,
-    {
-      [styles.borderTop]: hasOverflowTop,
-      [styles.borderBottom]: hasOverflowBottom || contentBorderBottom,
-    },
-  );
-
-  if (!isOpen) return null;
-
   return (
-    <div className={styles.overlay}>
-      <div className={styles.dialogBox} style={{ width }}>
-        <div className={styles.dialogTitle}>
-          <h4>{title}</h4>
-          <Button
-            icon="RiCloseLine"
-            variant="tertiary"
-            size="small"
-            onClick={onDismiss}
-          />
-        </div>
-        <div className={dialogContentClassNames} ref={contentRef}>
+    <DialogRoot open={isOpen} onOpenChange={(open) => !open && onDismiss()}>
+      <DialogContent
+        className={cn('p-0', width !== 'auto' && `w-[${width}] max-w-none`)}
+        style={width !== 'auto' ? { width } : undefined}
+      >
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogClose asChild>
+            <Button
+              variant="tertiary"
+              size="small"
+              icon="RiCloseLine"
+              onClick={onDismiss}
+            />
+          </DialogClose>
+        </DialogHeader>
+
+        <div
+          ref={contentRef}
+          className={cn(
+            'px-6 py-4 overflow-y-auto max-h-[calc(100vh-250px)]',
+            hasOverflowTop && 'border-t border-neutral-25',
+            (hasOverflowBottom || contentBorderBottom) &&
+              'border-b border-neutral-25',
+            contentClassName,
+          )}
+        >
           {children}
         </div>
+
         {dialogActions && (
-          <div className={styles.dialogControl}>{dialogActions}</div>
+          <div className="flex justify-end gap-3 p-4 px-6 bg-neutral-0 shrink-0">
+            {dialogActions}
+          </div>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </DialogRoot>
   );
 };
 

@@ -45,7 +45,8 @@
       "resendInvite": "Resend invite"
     },
     "table": {
-      "empty": "No data available"
+      "empty": "No data available",
+      "total": "Total"
     },
     "you": " (You)"
   }

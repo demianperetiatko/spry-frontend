@@ -83,7 +83,9 @@ export const HomeAgendaWidget = ({
 
     return (
       <Pill
-        label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}${getContent('home.agenda.pillPartial')}`}
+        label={getContent('home.agenda.pillPartial', {
+          percent: toInt((meetingsWithoutAgenda / allMeetings) * 100),
+        })}
         color="error"
         className="px-2 py-0.75 t-body2! font-medium"
       />

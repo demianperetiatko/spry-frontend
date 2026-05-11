@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Dialog } from 'components';
 import Checkbox from 'components/forms/Checkbox/Checkbox';
-import Button from 'components/forms/Button/Button/Button';
+import { Button } from 'components/ui/button';
 import { TimeSlot } from 'globals/services/homeService';
 import {
   addWeeks,
@@ -15,10 +15,11 @@ import {
 import Pill from 'components/Pill/Pill';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { formatTime } from 'globals/utils/formatTime';
-import styles from './ReserveModal.module.scss';
 import { logEvent } from 'globals/utils/amplitude';
 import getWeekStatus from 'globals/utils/getWeekStatus';
+import { useContent } from 'globals/hooks';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import { cn } from 'globals/utils/cn';
 
 export type ReserveModalValues = {
   selectedSlots: string[];
@@ -50,6 +51,7 @@ export const ReserveModal = ({
   onSubmit,
   timeSlots,
 }: ReserveModalProps) => {
+  const { getContent } = useContent();
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
 
   const handleSlotChange = useCallback((slotId: string) => {
@@ -90,24 +92,25 @@ export const ReserveModal = ({
   const dialogButtons = (
     <>
       {selectedSlots.length > 0 && (
-        <div className={styles.totalTime}>
-          Total:
-          <span className={styles.totalTimeValue}>
+        <div className="flex items-center gap-1 t-body2 text-neutral-60 mr-auto">
+          {getContent('common.global.table.total')}:
+          <span className="font-medium text-neutral-75">
             {calculateTotalSelectedTime()}
           </span>
         </div>
       )}
-      <div className={styles.buttonGroup}>
+      <div className="flex items-center gap-3">
         <Button variant="secondary" onClick={onClose}>
-          Cancel
+          {getContent('common.form.actions.cancel')}
         </Button>
         <Button
           variant="primary"
           onClick={handleSubmit}
           disabled={selectedSlots.length === 0}
-          className={styles.reserveButton}
+          className="flex items-center gap-2"
         >
-          Reserve in <img src="/calendar.svg" alt="calendar" />
+          {getContent('home.deepWork.reserveBtn')}{' '}
+          <img src="/calendar.svg" alt="calendar" className="w-4 h-4" />
         </Button>
       </div>
     </>
@@ -117,14 +120,14 @@ export const ReserveModal = ({
     <Dialog
       isOpen={isOpen}
       onDismiss={onClose}
-      title="Reserve time slots"
+      title={getContent('home.deepWork.modalTitle')}
       dialogActions={dialogButtons}
       width="480px"
-      contentClassName={styles.reserveModal}
+      contentClassName="pt-2 pb-6"
     >
-      <div className={styles.reserveModalContainer}>
-        <div className={styles.reserveModalDescription}>
-          Specify which time slots will be reserved in your Google Calendar.
+      <div className="flex flex-col gap-6">
+        <div className="t-body2 text-neutral-60">
+          {getContent('home.deepWork.modalDescription')}
         </div>
 
         {periods.map(({ label, startDate, endDate }) => {
@@ -139,25 +142,33 @@ export const ReserveModal = ({
 
           return (
             <div key={label}>
-              <div className={styles.timeSlotWeekLabel}>{label}</div>
-              <div className={styles.timeSlotWeekContent}>
+              <div className="t-helper font-medium uppercase text-neutral-50 mb-2">
+                {getContent(
+                  `home.periods.${label === 'THIS WEEK' ? 'thisWeek' : 'nextWeek'}`,
+                )}
+              </div>
+              <div className="flex flex-col gap-3">
                 {filteredSlots.length > 0 ? (
                   filteredSlots.map((slot) => (
                     <div
                       key={slot.id}
-                      className={`${styles.slotItem} ${selectedSlots.includes(slot.id) ? styles.checked : ''}`}
+                      className={cn(
+                        'flex items-center justify-between py-3.5 px-4 border border-neutral-25 rounded-lg cursor-pointer transition-colors hover:bg-neutral-15',
+                        selectedSlots.includes(slot.id) &&
+                          'border-neutral-40 bg-neutral-15',
+                      )}
                       onClick={() => handleSlotClick(slot.id)}
                     >
-                      <div className={styles.slotInfo}>
-                        <div className={styles.slotTime}>
+                      <div className="flex flex-col gap-1">
+                        <div className="t-body2 font-medium! text-neutral-75 flex items-center gap-1.5">
                           {format(parseISO(slot.date), 'EEEE, MMM d')}
                           <Pill
                             label={formatTime(+slot.duration)}
                             color="default"
-                            className={styles.slotDuration}
+                            className="bg-neutral-30 text-neutral-70! px-1.5 py-px"
                           />
                         </div>
-                        <div className={styles.slotInterval}>
+                        <div className="t-helper text-neutral-60">
                           {formatSlotTime(
                             slot.startTime,
                             slot.endTime,
@@ -172,8 +183,10 @@ export const ReserveModal = ({
                     </div>
                   ))
                 ) : (
-                  <div className={`${styles.slotItem} ${styles.emptySlotItem}`}>
-                    No available slots {label.toLowerCase()}.
+                  <div className="flex items-center justify-between py-3.5 px-4 border border-neutral-30 rounded-lg bg-neutral-15 cursor-default t-body2 text-neutral-60">
+                    {getContent('home.deepWork.modalNoSlots', {
+                      week: label.toLowerCase(),
+                    })}
                   </div>
                 )}
               </div>
