@@ -1,6 +1,6 @@
 import React from 'react';
 import { Editor } from '@tiptap/react';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 import TooltipWrapper from 'components/Tooltip/Tooltip';
 import {
   RiBold,
@@ -10,15 +10,14 @@ import {
   RiListUnordered,
   RiListOrdered2,
 } from '@remixicon/react';
+
 import {
   getSelection,
-  findAndUpdateExistingLink,
   updateSelectedText,
   insertNewLink,
   LinkData,
+  findAndUpdateExistingLink,
 } from './EditorHelpers';
-
-import styles from './EditorToolbar.module.scss';
 
 type EditorToolbarProps = {
   editor: Editor | null;
@@ -64,15 +63,20 @@ const EditorToolbar = ({ editor, onEditLink }: EditorToolbarProps) => {
     }
   };
 
+  const buttonClasses = (isActive: boolean) =>
+    cn(
+      'rounded-[6px] border-none bg-transparent p-[6px] flex items-center justify-center cursor-pointer transition-colors',
+      'hover:bg-neutral-25 [&>svg]:w-4 [&>svg]:h-4 [&>svg]:text-neutral-60',
+      isActive && 'bg-neutral-25 [&>svg]:text-neutral-80',
+    );
+
   return (
-    <div className={styles.toolbar}>
+    <div className="flex gap-1.5 p-1.5">
       <TooltipWrapper overlay="Bold">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: editor.isActive('bold'),
-          })}
+          className={buttonClasses(editor.isActive('bold'))}
         >
           <RiBold />
         </button>
@@ -82,9 +86,7 @@ const EditorToolbar = ({ editor, onEditLink }: EditorToolbarProps) => {
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: editor.isActive('italic'),
-          })}
+          className={buttonClasses(editor.isActive('italic'))}
         >
           <RiItalic />
         </button>
@@ -94,23 +96,19 @@ const EditorToolbar = ({ editor, onEditLink }: EditorToolbarProps) => {
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleStrike().run()}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: editor.isActive('strike'),
-          })}
+          className={buttonClasses(editor.isActive('strike'))}
         >
           <RiStrikethrough />
         </button>
       </TooltipWrapper>
 
-      <div className={styles.toolbarDivider} />
+      <div className="w-px h-5 bg-neutral-30 my-1 mx-1.5" />
 
       <TooltipWrapper overlay="Bullet List">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: editor.isActive('bulletList'),
-          })}
+          className={buttonClasses(editor.isActive('bulletList'))}
         >
           <RiListUnordered />
         </button>
@@ -120,23 +118,19 @@ const EditorToolbar = ({ editor, onEditLink }: EditorToolbarProps) => {
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: editor.isActive('orderedList'),
-          })}
+          className={buttonClasses(editor.isActive('orderedList'))}
         >
           <RiListOrdered2 />
         </button>
       </TooltipWrapper>
 
-      <div className={styles.toolbarDivider} />
+      <div className="w-px h-5 bg-neutral-30 my-1 mx-1.5" />
 
       <TooltipWrapper overlay={isLinkActive ? 'Edit Link' : 'Add Link'}>
         <button
           type="button"
           onClick={handleLinkOperation}
-          className={classNames(styles.toolbarButton, {
-            [styles.isActive]: isLinkActive,
-          })}
+          className={buttonClasses(isLinkActive)}
         >
           <RiLink />
         </button>

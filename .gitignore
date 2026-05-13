@@ -4,3 +4,4 @@ build
 .env
 dist
 storybook-static
+tailwind_migration.md
