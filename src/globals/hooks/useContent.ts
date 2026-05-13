@@ -16,7 +16,11 @@ export type TranslationKey = NestedKeys<typeof translations>;
 
 export const useContent = () => {
   const getContent = useCallback(
-    (key: TranslationKey, fallback?: string): string => {
+    (
+      key: TranslationKey,
+      variables?: Record<string, string | number>,
+      fallback?: string,
+    ): string => {
       const keys = key.split('.');
 
       const result = keys.reduce((acc: any, currentKey: string) => {
@@ -30,7 +34,18 @@ export const useContent = () => {
         return fallback || key;
       }
 
-      return String(result);
+      let translated = String(result);
+
+      if (variables) {
+        Object.entries(variables).forEach(([varKey, varValue]) => {
+          translated = translated.replace(
+            new RegExp(`{{${varKey}}}`, 'g'),
+            String(varValue),
+          );
+        });
+      }
+
+      return translated;
     },
     [],
   );

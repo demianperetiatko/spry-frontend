@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Dialog } from 'components';
-import Button from 'components/forms/Button/Button/Button';
+import { Button } from 'components/ui/button';
 import Editor from 'components/forms/Input/Editor/Editor';
 import MeetingSlot from '../../MeetingSlot/MeetingSlot';
 import { Member } from 'globals/types/Member';
 import { Label } from 'components/forms';
+import { useContent } from 'globals/hooks';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 
-import styles from './AgendaModal.module.scss';
 import { logEventObject } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENTS } from 'globals/constants/amplitudeEvents';
 
@@ -38,6 +38,7 @@ export const AgendaModal = ({
   members = [],
   organizer,
 }: AgendaModalProps) => {
+  const { getContent } = useContent();
   const [agendaContent, setAgendaContent] = useState('');
 
   const handleSubmit = () => {
@@ -49,16 +50,16 @@ export const AgendaModal = ({
   };
 
   const dialogButtons = (
-    <div className={styles.buttonGroup}>
+    <div className="flex justify-end items-center gap-3">
       <Button variant="secondary" onClick={onClose}>
-        Cancel
+        {getContent('common.form.actions.cancel')}
       </Button>
       <Button
         variant="primary"
         onClick={handleSubmit}
         disabled={!agendaContent.trim()}
       >
-        Add
+        {getContent('home.agenda.modalAddBtn')}
       </Button>
     </div>
   );
@@ -67,12 +68,12 @@ export const AgendaModal = ({
     <Dialog
       isOpen={isOpen}
       onDismiss={onClose}
-      title="Add Agenda"
+      title={getContent('home.agenda.modalAddTitle')}
       dialogActions={dialogButtons}
       width="560px"
-      contentClassName={styles.agendaModal}
+      contentClassName="pt-2 pb-6"
     >
-      <div className={styles.agendaModalContainer}>
+      <div className="flex flex-col">
         <MeetingSlot
           name={meetingName}
           date={meetingDate}
@@ -80,9 +81,13 @@ export const AgendaModal = ({
           endTime={endTime}
           members={members}
           organizer={organizer}
-          className={styles.agendaMeetingSlot}
+          className="bg-neutral-15 mb-5"
         />
-        <Label text="Agenda" className={styles.editorLabel} />
+
+        <Label
+          text={getContent('home.agenda.modalEditorLabel')}
+          className="mb-2"
+        />
         <Editor
           value={agendaContent}
           onChange={setAgendaContent}

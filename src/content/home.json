@@ -1,4 +1,14 @@
 {
+  "title": {
+    "welcome": "Hi"
+  },
+  "header": {
+    "refresh": "Refresh data"
+  },
+  "periods": {
+    "thisWeek": "THIS WEEK",
+    "nextWeek": "NEXT WEEK"
+  },
   "insights": {
     "title": "Insights this week",
     "moreBtn": "More"
@@ -6,21 +16,35 @@
   "deepWork": {
     "title": "Deep work time management",
     "noSlots": "No available time slots",
+    "modalNoSlots": "No available slots {{week}}.",
     "description": "Reserve the nearest free time slots in Google Calendar to ensure time for Deep work.",
     "descriptionEmpty": "Here we will show the nearest time slots that can be reserved for Deep work.",
+    "modalDescription": "Specify which time slots will be reserved in your Google Calendar.",
     "reserveBtn": "Reserve in",
+    "modalTitle": "Reserve time slots",
     "availableThisWeek": "available for deep work this week",
     "availableNextWeek": "available for deep work next week",
-    "timeSlots": "time slots"
+    "timeSlots": "time slots",
+    "reserveSuccess": "Time slots reserved",
+    "reserveError": "Failed to reserve time slots"
   },
   "agenda": {
     "title": "Agenda readiness",
     "pillEmpty": "You have no upcoming meetings.",
     "pillFull": "100% upcoming meetings with agenda!",
+    "pillPartial": "{{percent}}% upcoming meetings w/o agenda",
     "noMeetingsContent": "Here we show the upcoming meetings that have no agenda.",
     "addBtn": "Add agenda",
+    "modalAddTitle": "Add Agenda",
+    "modalAddBtn": "Add",
+    "modalEditorLabel": "Agenda",
     "requestBtn": "Request agenda",
     "requested": "Agenda requested!",
-    "betaPill": "beta"
+    "addAgendaSuccess": "Agenda added",
+    "addAgendaError": "Failed to add agenda",
+    "requestAgendaSuccess": "Agenda requested",
+    "requestAgendaError": "Failed to request agenda",
+    "betaPill": "beta",
+    "moreMembers": "and {{count}} more..."
   }
 }
