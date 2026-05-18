@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
-import styles from './RadioButton.module.scss';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 import { RiRadioButtonLine, RiCheckboxBlankCircleLine } from '@remixicon/react';
 
 type RadioButtonProps = {
@@ -19,11 +18,11 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
     ref,
   ) => {
     return (
-      <label className={classNames(styles.radioLabel, className)}>
-        <div className={styles.radioContainer}>
+      <label className={cn('flex items-center cursor-pointer', className)}>
+        <div className="flex items-center">
           <input
             type="radio"
-            className={styles.radioInput}
+            className="peer sr-only"
             name={name}
             value={value}
             checked={checked}
@@ -31,17 +30,21 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
             ref={ref}
             {...rest}
           />
-          {checked ? (
-            <RiRadioButtonLine className={styles.radioIcon} size={20} />
-          ) : (
-            <RiCheckboxBlankCircleLine className={styles.radioIcon} size={20} />
-          )}
+          <div className="w-5 h-5 flex items-center justify-center text-neutral-40 transition-colors peer-hover:text-neutral-50 peer-checked:text-neutral-70 peer-checked:peer-hover:text-neutral-80">
+            {checked ? (
+              <RiRadioButtonLine size={20} />
+            ) : (
+              <RiCheckboxBlankCircleLine size={20} />
+            )}
+          </div>
         </div>
-        {label && <span className={styles.radioText}>{label}</span>}
+        {label && <span className="ml-2">{label}</span>}
         {children}
       </label>
     );
   },
 );
+
+RadioButton.displayName = 'RadioButton';
 
 export default RadioButton;

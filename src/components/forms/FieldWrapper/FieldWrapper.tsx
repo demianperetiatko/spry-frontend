@@ -1,7 +1,6 @@
 import React from 'react';
 import Label from '../Label/Label';
-import styles from './FieldWrapper.module.scss';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 
 interface ChildProps {
   isError?: boolean;
@@ -28,21 +27,17 @@ const FieldWrapper = ({
   size,
 }: FieldWrapperProps) => {
   return (
-    <div className={classNames(styles.fieldContainer, className)}>
+    <div className={cn('flex flex-col w-full mb-6', className)}>
       <Label text={label} size={size} />
       {React.cloneElement(children, {
         isError: !!errorMessage,
         size: size,
       })}
-      {helperText && <p className={styles.helperText}>{helperText}</p>}
+      {helperText && (
+        <p className="mt-1 mb-0 text-neutral-60 t-helper">{helperText}</p>
+      )}
       {errorMessage && (
-        <p
-          className={classNames(
-            styles.helperText,
-            styles.errorText,
-            errorClassName,
-          )}
-        >
+        <p className={cn('mt-1 mb-0 t-helper text-red-60', errorClassName)}>
           {errorMessage}
         </p>
       )}
