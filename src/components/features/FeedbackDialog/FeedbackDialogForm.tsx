@@ -52,6 +52,7 @@ export function FeedbackDialogForm({
             errorClassName={styles.feedbackDialogFormInputError}
           >
             <Textarea
+              name="message"
               ref={ref}
               value={value}
               onChange={onChange}
