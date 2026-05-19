@@ -36,6 +36,7 @@ export function EditTeamDialog({
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
       name: '',
+      team_manager: null,
       team_members: [],
     },
   });
@@ -59,8 +60,8 @@ export function EditTeamDialog({
       const manager = teamMembers.find((member) => member.isManager);
 
       reset({
-        name: teamDetails.name + formatYouTitle(profile?.id, teamDetails.id),
-        team_manager: manager,
+        name: teamDetails.name,
+        team_manager: manager || null,
         team_members: teamMembers,
       });
     }
@@ -101,7 +102,7 @@ export function EditTeamDialog({
       contentClassName={dialogStyles.noPaddingTop}
       dialogActions={dialogActions()}
     >
-      {teamId && isFetching ? (
+      {teamId && !teamDetails ? (
         <Loading isLoading overlay={false} />
       ) : (
         <>

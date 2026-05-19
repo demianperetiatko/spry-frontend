@@ -103,7 +103,7 @@ export default function MemberPicker({
   }, [isSelectActive]);
 
   const sortedMembers = useMemo(() => {
-    return selectedMembers.sort((a, b) => {
+    return [...selectedMembers].sort((a, b) => {
       if (a.isManager) return -1;
       if (b.isManager) return 1;
       return 0;

@@ -25,6 +25,7 @@ export function CreateTeamDialog({
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
       name: '',
+      team_manager: null,
       team_members: [],
     },
   });
