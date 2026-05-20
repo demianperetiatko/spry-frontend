@@ -1,5 +1,4 @@
 import React from 'react';
-import styles from './Divider.module.scss';
 import classNames from 'classnames';
 
 type DividerProps = {
@@ -7,7 +6,9 @@ type DividerProps = {
 };
 
 const Divider = ({ className }: DividerProps) => {
-  return <hr className={classNames(styles.divider, className)} />;
+  return (
+    <hr className={classNames('h-px bg-neutral-30 border-none', className)} />
+  );
 };
 
 export default Divider;
