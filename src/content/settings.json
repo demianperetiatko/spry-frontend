@@ -77,6 +77,18 @@
         "resendSuccess": "Invitation sent successfully",
         "resendError": "Failed to send invitation"
       }
+    },
+    "inviteDialog": {
+      "title": "Invite Members",
+      "cancelBtn": "Cancel",
+      "sendBtn": "Send invitations",
+      "tooltip": "Please add valid emails to send invitations",
+      "form": {
+        "placeholder": "Enter emails",
+        "tooltip": "Enter emails first",
+        "addBtn": "Add",
+        "helperText": "Enter emails separated by comma, space or just paste a copied list."
+      }
     }
   },
   "meetingsCosts": {
