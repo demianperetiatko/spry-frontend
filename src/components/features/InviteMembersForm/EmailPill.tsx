@@ -1,9 +1,9 @@
 import React from 'react';
-import styles from './EmailPill.module.scss';
 import classNames from 'classnames';
 import TooltipWrapper from 'components/Tooltip/Tooltip';
 import Pill from 'components/Pill/Pill';
 import validateEmail from 'globals/utils/validateEmail';
+import { useContent } from 'globals/hooks/useContent';
 
 type EmailPillProps = {
   email: string;
@@ -20,14 +20,20 @@ export default function EmailPill({
   className,
   invalidEmails = [],
 }: EmailPillProps) {
+  const { getContent } = useContent();
+
   const getTooltipMessage = () => {
     if (!validateEmail(email)) {
-      return 'Email format is invalid!';
+      return getContent(
+        'settings.members.inviteDialog.form.emailFormatInvalid',
+      );
     }
     if (invalidEmails.includes(email)) {
-      return 'Email already exist either in your organization or in another organization!';
+      return getContent(
+        'settings.members.inviteDialog.form.emailAlreadyExists',
+      );
     }
-    return 'Email is invalid!';
+    return getContent('settings.members.inviteDialog.form.emailInvalid');
   };
 
   const validPill = (
@@ -35,8 +41,8 @@ export default function EmailPill({
       label={email}
       color="default"
       className={classNames(
-        styles.emailPill,
-        !isValid && styles.invalid,
+        'border border-transparent',
+        !isValid && 'border-red-60 bg-transparent text-red-80 hover:bg-red-10',
         className,
       )}
       onDelete={() => removeEmail(email)}

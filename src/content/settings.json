@@ -87,7 +87,10 @@
         "placeholder": "Enter emails",
         "tooltip": "Enter emails first",
         "addBtn": "Add",
-        "helperText": "Enter emails separated by comma, space or just paste a copied list."
+        "helperText": "Enter emails separated by comma, space or just paste a copied list.",
+        "emailFormatInvalid": "Email format is invalid!",
+        "emailAlreadyExists": "Email already exist either in your organization or in another organization!",
+        "emailInvalid": "Email is invalid!"
       }
     }
   },
