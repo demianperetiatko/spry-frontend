@@ -36,7 +36,12 @@ const getOptionsCount = (options: any): number => {
   if (!options) return 0;
   if (!Array.isArray(options)) return 0;
   return options.reduce((count, option) => {
-    if (option && typeof option === 'object' && 'options' in option && Array.isArray(option.options)) {
+    if (
+      option &&
+      typeof option === 'object' &&
+      'options' in option &&
+      Array.isArray(option.options)
+    ) {
       return count + option.options.length;
     }
     return count + 1;
@@ -97,7 +102,7 @@ function Select<
       const customMenuList = customStyles.menuList;
       const baseWithOverrides = {
         ...base,
-        maxHeight: shouldScroll ? (props.maxMenuHeight || '400px') : 'none',
+        maxHeight: shouldScroll ? props.maxMenuHeight || '400px' : 'none',
       };
       return customMenuList
         ? customMenuList(baseWithOverrides, state)
@@ -122,18 +127,18 @@ function Select<
         container: () => 'relative w-full',
         control: ({ isFocused }) =>
           classNames(
-            'flex min-h-[32px] w-full items-center justify-between rounded-md border border-neutral-40 bg-transparent px-3 py-1 text-[13px] leading-[18px] shadow-sm transition-colors',
+            'flex min-h-[32px] w-full items-center justify-between rounded-md border border-neutral-40 bg-transparent px-2 py-0.5 t-body2 shadow-sm transition-colors',
             isFocused && 'border-neutral-60 bg-neutral-0 outline-none',
             props.isError && 'border-red-60',
             !isFocused && 'hover:bg-neutral-15',
           ),
-        placeholder: () => 'text-neutral-50',
-        valueContainer: () => 'flex flex-wrap gap-1',
-        input: () => 'm-0 p-0',
-        singleValue: () => 'text-neutral-90',
+        placeholder: () => 't-body2 text-neutral-50',
+        valueContainer: () => 'flex flex-wrap gap-1.5',
+        input: () => 'm-0 p-0 t-body2',
+        singleValue: () => 't-body2 text-neutral-90',
         menu: () =>
           classNames(
-            'absolute z-50 min-w-full mt-1 overflow-hidden rounded-lg border border-neutral-20 bg-neutral-0 shadow-[0_2px_8px_rgba(0,0,0,0.2)] text-[13px] leading-[18px]',
+            'absolute z-50 min-w-full mt-1 overflow-hidden rounded-lg border border-neutral-20 bg-neutral-0 shadow-[0_2px_8px_rgba(0,0,0,0.2)] t-body2',
             props.menuAlign === 'right' ? 'right-0' : 'left-0',
           ),
         menuList: () =>
@@ -147,14 +152,14 @@ function Select<
           'text-[11px] leading-[16px] font-medium m-0 px-2 text-neutral-50',
         option: ({ isSelected }) =>
           classNames(
-            'flex cursor-pointer select-none items-center rounded px-2 py-1.5 text-[13px] leading-[18px] outline-none transition-colors w-full mb-1 last:mb-0',
+            'flex cursor-pointer select-none items-center rounded px-2 py-1.5 t-body2 outline-none transition-colors w-full mb-1 last:mb-0',
             isSelected
               ? 'bg-neutral-20 text-neutral-80'
               : 'text-neutral-70 hover:bg-neutral-20 hover:text-neutral-90',
           ),
         multiValue: () =>
-          'flex items-center rounded bg-neutral-25 px-1 py-0.5 text-neutral-70',
-        multiValueLabel: () => 'font-medium px-1',
+          'flex items-center rounded bg-neutral-25 px-0.5 py-0.5 text-neutral-70 text-[12px] leading-[16px]',
+        multiValueLabel: () => 'font-medium px-1 text-[12px] leading-[16px]',
         multiValueRemove: () =>
           'flex items-center opacity-60 hover:opacity-100 cursor-pointer ml-1',
       }}
@@ -229,7 +234,7 @@ function Select<
           );
         },
         DropdownIndicator: () => (
-          <div className="flex items-center pl-2 text-neutral-50">
+          <div className="flex items-center pl-2 text-border">
             <RiArrowDownSLine size={18} />
           </div>
         ),

@@ -8,13 +8,13 @@ import { getCurrencySign } from 'globals/utils/getCurrencySign';
 import { useOrganization } from 'globals/hooks';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
 import { UserChip } from 'components/features';
-import styles from './EditMemberDialog.module.scss';
 import { useMembers } from 'globals/hooks/useMembers';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
 import { getCostLabel } from 'globals/utils/getCostLabel';
 import { memberTeamsToOptions } from '../utils';
 import { DefaultOptionProps } from 'components/forms/Select/DefaultOption';
+import { useContent } from 'globals/hooks/useContent';
 
 type EditMemberFormValues = {
   cost: number;
@@ -36,6 +36,7 @@ export function EditMemberDialog({
   onEdit,
   readOnly = false,
 }: EditMemberDialogProps) {
+  const { getContent } = useContent();
   const { costSettings } = useOrganization();
   const { teamsListQuery } = useTeamsList();
   const { resendInvitation } = useMembers(false);
@@ -61,15 +62,21 @@ export function EditMemberDialog({
     resendInvitation
       .mutateAsync(member.id)
       .then(() => {
-        toast.success('Invitation sent successfully');
+        toast.success(
+          getContent('settings.members.editDialog.toast.resendSuccess'),
+        );
       })
       .catch((error) => {
-        toast.error(error.message || 'Failed to send invitation');
+        toast.error(
+          error.message ||
+            getContent('settings.members.editDialog.toast.resendError'),
+        );
       });
   };
 
   const validateCost = (value: number) => {
-    if (value < 0) return 'The amount must be at least 0';
+    if (value < 0)
+      return getContent('settings.members.editDialog.validation.costMin');
     return true;
   };
 
@@ -83,11 +90,13 @@ export function EditMemberDialog({
     return (
       <>
         <Button variant="secondary" onClick={onClose}>
-          {isDirty && !readOnly ? 'Cancel' : 'Done'}
+          {isDirty && !readOnly
+            ? getContent('settings.members.editDialog.cancelBtn')
+            : getContent('settings.members.editDialog.doneBtn')}
         </Button>
         {isDirty && !readOnly && (
           <Button variant="primary" onClick={handleEdit}>
-            Save
+            {getContent('settings.members.editDialog.saveBtn')}
           </Button>
         )}
       </>
@@ -103,17 +112,17 @@ export function EditMemberDialog({
     <Dialog
       isOpen={isOpen}
       width="500px"
-      title={'Details'}
+      title={getContent('settings.members.editDialog.title')}
       onDismiss={onClose}
-      contentClassName={styles.dialogContent}
+      contentClassName="pt-0 pb-0 border-b border-neutral-30"
       dialogActions={dialogActions()}
     >
       {isLoading ? (
         <Loading isLoading overlay={false} />
       ) : (
         <>
-          <div className={styles.memberPanel}>
-            <div className={styles.panelSection}>
+          <div className="flex flex-col bg-neutral-15 border border-neutral-30 rounded-[6px] mb-6">
+            <div className="p-4 border-b border-neutral-30 last:border-b-0">
               <UserChip
                 userName={member.name}
                 email={member.email}
@@ -121,17 +130,19 @@ export function EditMemberDialog({
               />
             </div>
             {member.status !== 'active' && (
-              <div className={styles.panelSection}>
-                <p className={styles.panelText}>
-                  This member hasn’t accepted the invite yet.
+              <div className="p-4 border-b border-neutral-30 last:border-b-0">
+                <p className="t-helper text-neutral-70 mt-0 mb-4">
+                  {getContent('settings.members.editDialog.statusPillText')}
                 </p>
                 <Button
                   isLoading={resendInvitation.isPending}
-                  loadingText="Sending..."
+                  loadingText={getContent(
+                    'settings.members.editDialog.sending',
+                  )}
                   variant="secondary"
                   onClick={handleResendInvitation}
                 >
-                  Resend invite
+                  {getContent('settings.members.editDialog.resendInviteBtn')}
                 </Button>
               </div>
             )}
@@ -144,12 +155,17 @@ export function EditMemberDialog({
                 field: { onChange, value },
                 fieldState: { error },
               }) => (
-                <FieldWrapper errorMessage={error?.message} label="Team">
+                <FieldWrapper
+                  errorMessage={error?.message}
+                  label={getContent('settings.members.editDialog.teamLabel')}
+                >
                   {isNoTeams ? (
-                    <p className={styles.noFieldMessage}>
-                      No teams created. Go to{' '}
-                      <Link to="/settings/teams">Teams settings</Link> to set up
-                      this feature.
+                    <p className="t-body2 mt-0">
+                      {getContent('settings.members.editDialog.noTeamsMessage')}{' '}
+                      <Link to="/settings/teams">
+                        {getContent('settings.members.editDialog.noTeamsLink')}
+                      </Link>{' '}
+                      {getContent('settings.members.editDialog.noTeamsSuffix')}
                     </p>
                   ) : (
                     <Select
@@ -159,7 +175,9 @@ export function EditMemberDialog({
                       value={value}
                       isClearable={false}
                       onChange={onChange}
-                      placeholder="Select team"
+                      placeholder={getContent(
+                        'settings.members.editDialog.placeholder',
+                      )}
                       isDisabled={readOnly}
                     />
                   )}
@@ -179,19 +197,25 @@ export function EditMemberDialog({
                   errorMessage={error?.message}
                 >
                   {isCostDisabled ? (
-                    <p className={styles.noFieldMessage}>
-                      Go to{' '}
+                    <p className="t-body2 mt-0">
+                      {getContent(
+                        'settings.members.editDialog.costDisabledMessage',
+                      )}{' '}
                       <Link to={'/settings/meetings-costs'}>
-                        Meetings cost settings
+                        {getContent(
+                          'settings.members.editDialog.costDisabledLink',
+                        )}
                       </Link>{' '}
-                      to activate this functionality.
+                      {getContent(
+                        'settings.members.editDialog.costDisabledSuffix',
+                      )}
                     </p>
                   ) : (
                     <>
                       <Input
                         type="number"
                         value={value}
-                        containerClassName={styles.costField}
+                        containerClassName="w-[150px]"
                         disabled={isAverageCost || readOnly}
                         onChange={onChange}
                         min={0}
@@ -202,9 +226,12 @@ export function EditMemberDialog({
                           </span>
                         }
                       />
+
                       {isAverageCost && (
-                        <p className={styles.averageCostMessage}>
-                          The average cost can’t be edited at member level.
+                        <p className="t-helper text-neutral-60 mt-1">
+                          {getContent(
+                            'settings.members.editDialog.averageCostMessage',
+                          )}
                         </p>
                       )}
                     </>

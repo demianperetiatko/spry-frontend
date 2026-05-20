@@ -8,7 +8,6 @@ import { CreateTeamValues } from 'globals/services/teamsService';
 import { useTeam } from 'globals/hooks/useTeam';
 import { TeamDialogForm, TeamDialogFormValues } from './TeamDialogForm';
 import { parseTeamMembers } from '../utils';
-import dialogStyles from 'components/Dialog/Dialog.module.scss';
 import { useProfile } from 'globals/hooks';
 import {
   formatYouTeamMember,
@@ -99,7 +98,7 @@ export function EditTeamDialog({
       title={'Details'}
       onDismiss={onClose}
       contentBorderBottom={true}
-      contentClassName={dialogStyles.noPaddingTop}
+      contentClassName="pt-0"
       dialogActions={dialogActions()}
     >
       {teamId && !teamDetails ? (

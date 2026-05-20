@@ -1,7 +1,6 @@
 import { Button, Select } from 'components/forms';
 import { Member } from 'globals/types/Member';
 import React, { useMemo, useState, useEffect } from 'react';
-import styles from './MemberPicker.module.scss';
 import { UserChip } from 'components/features';
 import { formatYouTitle } from 'globals/utils/formatYouTitle';
 import { useProfile } from 'globals/hooks';
@@ -35,18 +34,21 @@ const TeamMember = ({
   readOnly?: boolean;
 }) => {
   return (
-    <div key={member.value} className={styles.member}>
+    <div
+      key={member.value}
+      className="group flex items-center px-3 py-2 border-t border-neutral-30 h-13.5 hover:bg-neutral-15 last:rounded-b-[6px]"
+    >
       <UserChip
         userName={member?.name}
         email={member.email}
         userPic={member.avatar}
         isManager={isManager}
-        pillClassName={styles.managerPill}
+        pillClassName="inline-flex px-1.5 py-[1px] ml-1.5 mb-auto"
       />
       {!readOnly && (
         <Button
           variant="tertiary"
-          className={styles.removeButton}
+          className="ml-auto my-auto invisible group-hover:visible"
           size="medium"
           icon="RiCloseLine"
           onClick={() => onRemove && onRemove(member.value)}
@@ -112,10 +114,12 @@ export default function MemberPicker({
 
   return (
     <div>
-      <p className={styles.title}>Members ({selectedMembers.length})</p>
-      <div className={styles.memberPicker}>
+      <p className="font-roboto text-[14px] font-medium leading-[20px] tracking-[0.0085em] mb-3 mt-0 p-0">
+        Members ({selectedMembers.length})
+      </p>
+      <div className="rounded-[6px] border border-neutral-30">
         {!readOnly && (
-          <div className={styles.header}>
+          <div className="p-3">
             {!isSelectActive ? (
               <Button
                 variant="secondary"
@@ -161,7 +165,7 @@ export default function MemberPicker({
             )}
           </div>
         )}
-        <ul className={styles.membersList}>
+        <ul className="m-0 p-0 list-none flex flex-col">
           {sortedMembers.map((member) => (
             <TeamMember
               key={member.value}

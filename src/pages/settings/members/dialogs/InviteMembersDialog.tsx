@@ -6,7 +6,6 @@ import { Tooltip as TooltipWrapper } from 'components';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { useMembers } from 'globals/hooks/useMembers';
 import { toast } from 'react-toastify';
-import dialogStyles from 'components/Dialog/Dialog.module.scss';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 
@@ -81,7 +80,7 @@ export function InviteMembersDialog({
       width="570px"
       title="Invite Members"
       onDismiss={onClose}
-      contentClassName={dialogStyles.noPaddingTop}
+      contentClassName="pt-0"
       dialogActions={dialogButtons}
     >
       <InviteMembersForm
