@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import styles from './PageHeader.module.scss';
 import React from 'react';
 
 type PageHeaderProps = {
@@ -16,12 +15,17 @@ const PageHeader = ({
   className,
 }: PageHeaderProps) => {
   return (
-    <div className={classNames(styles.pageHeader, className)}>
-      <div className={styles.headerMain}>
-        <h3 className={styles.pageTitle}>{title}</h3>
+    <div
+      className={classNames(
+        'flex justify-between items-center px-6 py-5 border-b border-neutral-30',
+        className,
+      )}
+    >
+      <div className="flex items-center gap-4">
+        <h3 className="m-0">{title}</h3>
         {children}
       </div>
-      {actions && <div className={styles.headerActions}>{actions}</div>}
+      {actions && <div className="flex items-center gap-4">{actions}</div>}
     </div>
   );
 };
