@@ -14,7 +14,7 @@ const NotFound = (): JSX.Element => {
     >
       <div
         className={
-          'flex items-center justify-center rounded-full bg-neutral-15 w-[52px] h-[52px] mb-2'
+          'flex items-center justify-center rounded-full font-semibold! bg-neutral-15 w-13 h-13 mb-2'
         }
       >
         <span className={'t-body2 font-bold text-neutral-50'}>
@@ -25,7 +25,7 @@ const NotFound = (): JSX.Element => {
         {getContent(`common.fallback.notFound.title`)}
       </h1>
       <Button asChild className={'h-10 px-4 py-3'}>
-        <Link to="/" className={'text-neutral-80! font-bold! t-body1'}>
+        <Link to="/" className={'text-neutral-80! font-semibold! t-body1'}>
           {getContent(`common.fallback.actions.home`)}
         </Link>
       </Button>

@@ -56,7 +56,7 @@
       "title": "This page could not be found."
     },
     "error": {
-      "logo": "Error",
+      "logo": "",
       "title": "Something went wrong",
       "subtitle": "We couldn’t complete your request. Please try again."
     },
