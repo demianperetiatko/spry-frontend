@@ -1,11 +1,9 @@
 import React from 'react';
-import classNames from 'classnames';
 import { isWithinInterval, parseISO } from 'date-fns';
 import { Pill } from 'components';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import MeetingSlot from '../MeetingSlot/MeetingSlot';
 import { AgendaReadinessSceleton } from '../AgendaReadinessSceleton';
-import styles from '../HomePage.module.scss';
 import { useContent } from 'globals/hooks/useContent';
 import { Meeting } from 'globals/services/homeService';
 import { toInt } from 'globals/utils/number';
@@ -35,11 +33,7 @@ export const HomeAgendaWidget = ({
     if (!meeting.invitation_sent) {
       if (meeting.is_organizer) {
         return (
-          <Button
-            variant="primary"
-            className={styles.addAgenda}
-            onClick={() => onAddAgenda(meeting)}
-          >
+          <Button variant="primary" onClick={() => onAddAgenda(meeting)}>
             {getContent('home.agenda.addBtn')}
           </Button>
         );
@@ -47,7 +41,6 @@ export const HomeAgendaWidget = ({
         return (
           <Button
             variant="secondary"
-            className={styles.requestAgenda}
             onClick={() => onRequestAgenda(meeting.id)}
           >
             {getContent('home.agenda.requestBtn')}
@@ -57,7 +50,7 @@ export const HomeAgendaWidget = ({
     }
     if (meeting.invitation_sent) {
       return (
-        <span className={styles.agendaRequested}>
+        <span className="t-body2 text-neutral-60 p-1">
           {getContent('home.agenda.requested')}
         </span>
       );
@@ -73,7 +66,7 @@ export const HomeAgendaWidget = ({
         <Pill
           label={getContent('home.agenda.pillEmpty')}
           color="info"
-          className={styles.agendaPill}
+          className="px-2 py-0.75 t-body2! font-medium"
         />
       );
     }
@@ -83,23 +76,25 @@ export const HomeAgendaWidget = ({
         <Pill
           label={getContent('home.agenda.pillFull')}
           color="success"
-          className={styles.agendaPill}
+          className="px-2 py-0.75 t-body2! font-medium"
         />
       );
     }
 
     return (
       <Pill
-        label={`${toInt((meetingsWithoutAgenda / allMeetings) * 100)}% upcoming meetings w/o agenda`}
+        label={getContent('home.agenda.pillPartial', {
+          percent: toInt((meetingsWithoutAgenda / allMeetings) * 100),
+        })}
         color="error"
-        className={styles.agendaPill}
+        className="px-2 py-0.75 t-body2! font-medium"
       />
     );
   };
 
   return (
-    <div className={classNames(styles.homeCard, styles.agendaSection)}>
-      <div className={classNames(styles.homeCardHeader, styles.agendaHeader)}>
+    <div className="p-5 flex flex-col border border-neutral-25 rounded-xl gap-5">
+      <div className="flex items-center gap-3 text-neutral-75">
         <h4>{getContent('home.agenda.title')}</h4>
         {!isFetching && renderAgendaPill()}
         <Pill
@@ -107,12 +102,12 @@ export const HomeAgendaWidget = ({
           color="default"
           variant="outline"
           rounded
-          className={styles.betaPill}
+          className="ml-auto"
         />
       </div>
-      <div className={classNames(styles.homeCardContent, styles.meetingList)}>
+      <div className="flex flex-col gap-6">
         {hasNoMeetings && (
-          <div className={styles.noMeetings}>
+          <div className="t-helper text-neutral-60">
             {getContent('home.agenda.noMeetingsContent')}
           </div>
         )}
@@ -134,8 +129,10 @@ export const HomeAgendaWidget = ({
               filteredMeetings &&
               !!filteredMeetings.length && (
                 <div key={label}>
-                  <div className={styles.meetingWeekLabel}>{label}</div>
-                  <div className={styles.meetingWeekContent}>
+                  <div className="t-helper font-medium! uppercase text-neutral-50 mb-2">
+                    {label}
+                  </div>
+                  <div className="flex flex-col gap-3">
                     {filteredMeetings.map((meeting: Meeting, index: number) => (
                       <MeetingSlot
                         key={index}

@@ -69,23 +69,25 @@ export const MeetingsByParticipantsPieChart = <T extends string = string>({
   };
 
   const MeetingsByParticipantsTooltipContent = (
-    props: TooltipProps<number, string> & {
+    props: Omit<TooltipProps<number, string>, 'payload'> & {
       payload?: ChartTooltipPayload[];
     },
   ) => {
     const mappedPayload =
-      props.payload?.map((item: ChartTooltipPayload) => {
-        const index = chartData.findIndex((d) => d.title === item.name);
-        const isNoMeetings = chartData[index]?.key === 'no-meetings';
-        return {
-          value: [item?.payload?.value?.percent, item?.payload?.value?.hours],
-          dataKey: item.dataKey,
-          formatter: (value: number) =>
-            isNoMeetings ? '' : `${formatPercentage(value)}`,
-          color: chartColors[index],
-          name: chartData[index]?.title,
-        };
-      }) || [];
+      props.payload
+        ?.filter((item): item is ChartTooltipPayload => Boolean(item))
+        .map((item: ChartTooltipPayload) => {
+          const index = chartData.findIndex((d) => d.title === item.name);
+          const isNoMeetings = chartData[index]?.key === 'no-meetings';
+          return {
+            value: [item?.payload?.value?.percent, item?.payload?.value?.hours],
+            dataKey: item.dataKey,
+            formatter: (value: number) =>
+              isNoMeetings ? '' : `${formatPercentage(value)}`,
+            color: chartColors[index],
+            name: chartData[index]?.title,
+          };
+        }) || [];
 
     return (
       <ChartTooltip {...props} payload={mappedPayload} showHoursColumn={true} />

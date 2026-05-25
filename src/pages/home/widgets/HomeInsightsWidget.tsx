@@ -1,9 +1,7 @@
 import React from 'react';
-import classNames from 'classnames';
 import { RiArrowRightLine } from '@remixicon/react';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import { KPICard } from 'components/features';
-import styles from '../HomePage.module.scss';
 import { useContent } from 'globals/hooks/useContent';
 
 type HomeInsightsWidgetProps = {
@@ -20,20 +18,20 @@ export const HomeInsightsWidget = ({
   const { getContent } = useContent();
 
   return (
-    <div className={styles.homeCard}>
-      <div className={classNames(styles.homeCardHeader, styles.insightsHeader)}>
+    <div className="p-5 flex flex-col border border-neutral-25 rounded-xl">
+      <div className="flex justify-between mb-5 text-neutral-75">
         <h4>{getContent('home.insights.title')}</h4>
         <Button
           variant="tertiary"
           size="small"
           onClick={onMoreClick}
-          className={styles.moreButton}
+          className="text-neutral-70"
         >
           {getContent('home.insights.moreBtn')}
           <RiArrowRightLine size={14} />
         </Button>
       </div>
-      <div className={styles.kpiGrid}>
+      <div className="flex gap-4">
         {isFetching
           ? Array(3)
               .fill({})
@@ -41,8 +39,8 @@ export const HomeInsightsWidget = ({
                 <KPICard
                   key={`skeleton-${index}`}
                   isLoading={true}
-                  className={styles.kpiCard}
-                  skeletonClassName={styles.kpiCardSkeleton}
+                  className="bg-neutral-15"
+                  skeletonClassName="shimmer-medium"
                 />
               ))
           : data?.map((stat: any) => (
@@ -55,7 +53,7 @@ export const HomeInsightsWidget = ({
                 change={stat.change}
                 isLoading={false}
                 isPositive={stat.positive}
-                className={styles.kpiCard}
+                className="bg-neutral-15"
               />
             ))}
       </div>

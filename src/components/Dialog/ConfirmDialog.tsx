@@ -1,8 +1,7 @@
 import React from 'react';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import Dialog, { DialogProps } from './Dialog';
 import { usePromiseModal } from '@prezly/react-promise-modal';
-import styles from './Dialog.module.scss';
 
 type ConfirmDialogProps = Omit<DialogProps, 'dialogActions'> & {
   onConfirm: () => void;
@@ -21,13 +20,17 @@ export const ConfirmDialog = ({
     <Dialog
       {...props}
       width={width}
-      contentClassName={styles.confirmContent}
+      contentClassName="t-body2 text-neutral-60 pb-2 pt-0"
       dialogActions={
         <>
-          <Button variant="tertiary" onClick={props.onDismiss}>
+          <Button
+            variant="secondary"
+            onClick={props.onDismiss}
+            className="text-neutral-70"
+          >
             {cancelButtonText}
           </Button>
-          <Button variant="dark" onClick={onConfirm}>
+          <Button variant="dark" onClick={onConfirm} className="px-6">
             {confirmButtonText}
           </Button>
         </>

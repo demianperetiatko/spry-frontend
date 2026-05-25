@@ -11,10 +11,10 @@ type ValueType = number | string | Array<number | string>;
 type NameType = string;
 
 export type ChartTooltipPayload = {
-  value: ValueType;
-  name: NameType;
-  dataKey?: string;
-  type?: string;
+  value?: ValueType;
+  name?: NameType;
+  dataKey?: string | number;
+  type?: Payload<ValueType, NameType>['type'];
   formatter?: Formatter<ValueType, NameType>;
   color?: string;
   stroke?: string;
