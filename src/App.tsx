@@ -162,6 +162,7 @@ const router = createBrowserRouter([
       },
     ],
   },
+  { path: '*', element: <NotFound /> },
 ]);
 
 const App = (): JSX.Element => {
