@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 import Avatar from 'components/Avatar/Avatar';
-import styles from './UserChip.module.scss';
 import Pill from '../../Pill/Pill';
 
 type UserChipProps = {
@@ -36,23 +35,28 @@ export default function UserChip({
   };
 
   return (
-    <div className={classNames(styles.userChip, className)}>
+    <div
+      className={classNames(
+        'flex items-center bg-transparent leading-3.5 text-left min-w-0',
+        className,
+      )}
+    >
       <Avatar
-        className={styles.userPic}
-        iconClassName={styles.icon}
+        className="bg-neutral-30 mr-2"
+        iconClassName="fill-neutral-70"
         size={size}
         src={userPic}
         name={userName}
         isRounded
       />
-      <div className={styles.userInfoContainer}>
-        <span className={styles.title}>
+      <div className="w-full min-w-0">
+        <span className="t-body2 font-medium! text-neutral-75 truncate w-full block">
           {onlyEmail ? email : userName} {renderPill()}
         </span>
         {userName && (
           <span
-            className={classNames(styles.subtitle, {
-              [styles.truncateEmail]: truncateEmail,
+            className={classNames('t-helper text-neutral-60 leading-4!', {
+              'truncate w-full block': truncateEmail,
             })}
           >
             {email}
