@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import classNames from 'classnames';
 import { Outlet } from 'react-router-dom';
 import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react';
 import ToastNotifications from 'components/ToastNotifications/ToastNotifications';
-
-import styles from './LogInLayout.module.scss';
 
 const commentsData = [
   {
@@ -42,20 +39,25 @@ const LogInLayout = (): JSX.Element => {
   };
 
   return (
-    <div className={styles.mainContainer}>
-      <div className={styles.leftBox}>
-        <div className={styles.contentContainer}>
-          <div className={classNames(styles.ellipse, styles.ellipseTop)} />
-          <div className={styles.leftButton} onClick={handleLeftClick}>
+    <div className="w-screen h-screen overflow-hidden flex flex-row relative">
+      <div className="h-auto w-1/2 relative bg-[#140027] flex flex-col justify-center items-center">
+        <div className="flex flex-row items-center justify-between p-8 w-full max-lg:flex-col max-lg:h-full">
+          <div className="absolute right-[10%] top-[-50%] blur-[150px] border-158 border-transparent [border-image:linear-gradient(180deg,rgba(152,103,228,0.45)_0%,rgba(255,188,5,0.45)_100%)_1]" />
+          <div
+            className="w-10 h-10 flex justify-center items-center rounded-lg border border-white/40 text-neutral-15 transition-[border-color,color] duration-300 cursor-pointer select-none hover:text-white/80 hover:border-white/80"
+            onClick={handleLeftClick}
+          >
             <RiArrowLeftLine size={18} />
           </div>
-          <div className={styles.commentsContainer}>
-            <div className={styles.bigText}>
+          <div className="flex flex-col items-center justify-center w-116">
+            <div className="font-[SharpGrotesk-Medium20,Inter,sans-serif] text-[64px] tracking-[0.03em] text-neutral-0 font-medium leading-20.5">
               {commentsData[currentIndex].bigText}
             </div>
-            <div className={styles.text}>{commentsData[currentIndex].text}</div>
+            <div className="text-center font-normal text-[18px] leading-7 font-inter text-neutral-0 mt-2 tracking-[0.01em]">
+              {commentsData[currentIndex].text}
+            </div>
             <a
-              className={classNames(styles.linkWithIcon, styles.link)}
+              className="no-underline text-[14px] leading-5.25 text-neutral-0! mr-2 flex items-center mt-4 hover:text-[#ffcf40] [&_svg]:ml-2"
               href={commentsData[currentIndex].link}
               target="_blank"
               rel="noreferrer"
@@ -64,13 +66,16 @@ const LogInLayout = (): JSX.Element => {
               <RiArrowRightLine size={18} />
             </a>
           </div>
-          <div className={styles.rightButton} onClick={handleRightClick}>
+          <div
+            className="w-10 h-10 flex justify-center items-center rounded-lg border border-white/40 text-neutral-15 transition-[border-color,color] duration-300 cursor-pointer select-none hover:text-white/80 hover:border-white/80"
+            onClick={handleRightClick}
+          >
             <RiArrowRightLine size={18} />
           </div>
-          <div className={classNames(styles.ellipse, styles.ellipseBottom)} />
+          <div className="absolute left-[-10%] bottom-[-30%] blur-[150px] border-158 border-transparent [border-image:linear-gradient(180deg,rgba(152,103,228,0.45)_0%,rgba(255,188,5,0.45)_100%)_1]" />
         </div>
       </div>
-      <div className={styles.rightBox}>
+      <div className="w-1/2 overflow-hidden flex justify-center items-center h-auto">
         <Outlet />
       </div>
       <ToastNotifications />
