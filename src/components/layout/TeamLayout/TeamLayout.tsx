@@ -2,8 +2,6 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Tabs } from 'components/navigation';
 
-import styles from './TeamLayout.module.scss';
-
 const TeamLayout = (): JSX.Element => {
   const tabs = [
     { label: 'Overview', linkTo: '/team-view/overview' },
@@ -11,10 +9,10 @@ const TeamLayout = (): JSX.Element => {
   ];
   return (
     <>
-      <div className={styles.contentHeader}>
+      <div className="px-8 pt-4 border-b border-neutral-30">
         <Tabs tabs={tabs} />
       </div>
-      <div className={styles.contentMain}>
+      <div className="flex-1 p-8">
         <Outlet />
       </div>
     </>

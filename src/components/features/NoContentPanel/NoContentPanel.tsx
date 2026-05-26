@@ -1,5 +1,4 @@
 import React from 'react';
-import styles from './NoContentPanel.module.scss';
 import { Button } from 'components/forms';
 
 type NoContentPanelProps = {
@@ -17,11 +16,11 @@ export default function NoContentPanel({
 }: NoContentPanelProps): JSX.Element {
   const showButton = buttonTitle && typeof action === 'function';
   return (
-    <div className={styles.container}>
-      <p className={styles.title}>{title}</p>
-      <p className={styles.subtitle}>{subtitle}</p>
+    <div className="max-w-118 p-8 rounded-lg mx-auto text-center box-border border border-neutral-30 flex flex-col items-center justify-around">
+      <p className="t-body1 font-medium m-0">{title}</p>
+      <p className="t-body2 text-neutral-60 mt-2 mb-0">{subtitle}</p>
       {showButton && (
-        <Button className={styles.button} variant="primary" onClick={action}>
+        <Button className="mt-6" variant="primary" onClick={action}>
           {buttonTitle}
         </Button>
       )}
