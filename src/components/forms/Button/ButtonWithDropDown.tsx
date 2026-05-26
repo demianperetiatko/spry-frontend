@@ -1,6 +1,6 @@
 import React, { ReactNode, useState } from 'react';
 import classNames from 'classnames';
-import { Button } from 'components/forms';
+import { Button } from 'components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -79,7 +79,6 @@ const ButtonWithDropDown = ({
           <DropdownMenuItem
             key={option.value}
             onSelect={() => handleSelect(option.value)}
-            className="cursor-pointer"
           >
             {option.label}
           </DropdownMenuItem>
