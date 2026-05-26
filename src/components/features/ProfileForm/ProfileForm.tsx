@@ -6,8 +6,6 @@ import { ImageEdit } from 'components/features';
 import { Input, Button, FieldWrapper } from 'components/forms';
 import { Profile } from 'globals/services/profileService';
 
-import styles from './ProfileForm.module.scss';
-
 type ProfileFormProps = {
   profile: Profile | undefined;
   isPending: boolean;
@@ -87,9 +85,9 @@ const ProfileForm = ({
         onPhotoChange={handlePhotoChange}
         name={watch('name')}
       />
-      <div className={styles.formContainer}>
-        <div className={styles.nameRow}>
-          <div className={styles.nameInput}>
+      <div className="flex flex-col">
+        <div className="flex flex-row gap-3">
+          <div className="w-72.5">
             <FieldWrapper label="Full name">
               <Input type="text" {...register('name')} />
             </FieldWrapper>
@@ -99,19 +97,19 @@ const ProfileForm = ({
               variant="secondary"
               disabled={isPending}
               onClick={handleSubmit(onSubmit)}
-              className={styles.saveButton}
+              className="mt-5.25"
             >
               Save
             </Button>
           )}
         </div>
 
-        <FieldWrapper label="Email" className={styles.emailField}>
+        <FieldWrapper label="Email" className="mb-0">
           <Input
             type="email"
             value={watch('email')}
             readOnly
-            containerClassName={styles.emailContainer}
+            containerClassName="pl-0 border-transparent focus-within:border-transparent hover:bg-transparent"
           />
         </FieldWrapper>
       </div>
