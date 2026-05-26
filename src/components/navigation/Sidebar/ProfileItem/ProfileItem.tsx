@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import ButtonWithDropDown from 'components/forms/Button/ButtonWithDropDown';
 import { UserChip } from 'components/features';
 import { useProfile } from 'globals/hooks';
-import styles from './ProfileItem.module.scss';
 
 const ProfileItem = () => {
   const { profile, logout } = useProfile();
@@ -27,7 +26,7 @@ const ProfileItem = () => {
         { value: 'Logout', label: 'Logout' },
       ]}
       onSelect={handleSelect}
-      className={styles.profileItem}
+      className="h-9.5 pr-2.5 pl-2 w-47 flex justify-start bg-transparent max-w-full hover:bg-neutral-25 hover:rounded-lg"
       align="left"
       direction="up"
       menuMinWidth={192}
@@ -36,7 +35,7 @@ const ProfileItem = () => {
         userName={profile?.name}
         userPic={profile?.photo_url}
         size="small"
-        className={styles.userChip}
+        className="w-full pr-5"
       />
     </ButtonWithDropDown>
   );

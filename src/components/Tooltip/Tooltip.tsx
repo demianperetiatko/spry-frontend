@@ -67,7 +67,9 @@ const TooltipWrapper = ({
     <TooltipProvider>
       <Tooltip delayDuration={mouseEnterDelay * 1000}>
         <TooltipTrigger asChild>
-          <span className="inline-block max-w-full">{children}</span>
+          {/*<span className="inline-block max-w-full"> TODO check and remove if everything is ok*/}
+          {children}
+          {/*</span>*/}
         </TooltipTrigger>
         <TooltipContent side={side} align={align} className={rootClassName}>
           {resolvedOverlay}

@@ -2,7 +2,6 @@ import { useUser } from 'globals/hooks/useUser';
 import { Organization } from 'globals/types/Organization';
 import { useSelectedOrganizationId } from 'globals/hooks/useSelectedOrganizationId';
 import Select from 'components/forms/Select/Select';
-import styles from './OrganizationSelect.module.scss';
 
 const OrganizationSelect = ({ isExpanded }: { isExpanded: boolean }) => {
   const { data: userData, isLoading } = useUser();
@@ -30,7 +29,7 @@ const OrganizationSelect = ({ isExpanded }: { isExpanded: boolean }) => {
   const selectedOption = options.find((opt) => opt.value === selectedOrgId);
 
   return (
-    <div className={styles.container}>
+    <div className="m-4 w-[calc(100%-32px)]">
       <Select
         options={options}
         value={selectedOption}
