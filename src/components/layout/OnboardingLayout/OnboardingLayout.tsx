@@ -1,8 +1,6 @@
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { Button } from 'components/forms';
 import Logo from 'assets/images/logo_image.svg?react';
-import styles from './OnboardingLayout.module.scss';
-
 const buttonMap = {
   '/onboarding/invite-members': {
     text: 'Back to previous step',
@@ -22,16 +20,16 @@ const OnboardingLayout = () => {
     buttonMap[location.pathname] || buttonMap['/onboarding/profile'];
 
   return (
-    <div className={styles.pageContainer}>
-      <div className={styles.header}>
+    <div className="flex flex-col min-h-screen relative">
+      <div className="flex items-center justify-between px-6 pt-6 pb-16">
         <Button
-          className={styles.signOutButton}
+          className="absolute left-6"
           onClick={() => navigate(link)}
           variant="tertiary"
         >
           {text}
         </Button>
-        <div className={styles.logo}>
+        <div className="mx-auto">
           <Logo />
         </div>
       </div>
