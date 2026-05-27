@@ -6,8 +6,7 @@ import { formatPercentage } from 'globals/utils/formatPercentage';
 import { formatCount } from 'globals/utils/formatCount';
 import { formatCurrency } from 'globals/utils/formatCurrency';
 import { Button } from 'components/forms';
-import { RiArrowRightLine } from '@remixicon/react';
-import { RiInformationLine } from '@remixicon/react';
+import { RiInformationLine, RiArrowRightLine } from '@remixicon/react';
 import { useContent } from 'globals/hooks/useContent';
 import TooltipWrapper from '../../Tooltip/Tooltip';
 

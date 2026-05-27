@@ -49,5 +49,20 @@
       "total": "Total"
     },
     "you": " (You)"
+  },
+  "fallback": {
+    "notFound": {
+      "logo": "404",
+      "title": "This page could not be found."
+    },
+    "error": {
+      "logo": "",
+      "title": "Something went wrong",
+      "subtitle": "We couldn’t complete your request. Please try again."
+    },
+    "actions": {
+      "home": "Go to Home",
+      "reload": "Try again"
+    }
   }
 }
