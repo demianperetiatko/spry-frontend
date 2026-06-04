@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { Dialog } from 'components';
 import { Button } from 'components/forms';
 import { useForm } from 'react-hook-form';
-import dialogStyles from 'components/Dialog/Dialog.module.scss';
 import {
   FeedbackDialogForm,
   FeedbackDialogFormValues,
 } from './FeedbackDialogForm';
-import classNames from 'classnames';
-import { useContent } from '../../../globals/hooks/useContent';
+import { useContent } from '../../../globals/hooks';
 
 type FeedbackDialogProps = {
   isOpen: boolean;
@@ -60,10 +58,7 @@ export function FeedbackDialog({
       title={title}
       onDismiss={handleClose}
       contentBorderBottom={false}
-      contentClassName={classNames(
-        dialogStyles.noPaddingTop,
-        dialogStyles.noPaddingBottom,
-      )}
+      contentClassName="pt-0 pb-0"
       dialogActions={
         <>
           <Button

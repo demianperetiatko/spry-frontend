@@ -1,7 +1,6 @@
 import React from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { FieldWrapper, Textarea } from 'components/forms';
-import styles from './FeedBackDialog.module.scss';
 import { useProfile } from 'globals/hooks';
 import { useContent } from 'globals/hooks/useContent';
 
@@ -25,7 +24,7 @@ export function FeedbackDialogForm({
   return (
     <form>
       {subtitle && (
-        <p className={styles.feedbackDialogSubTitle}>
+        <p className="text-left mt-0 mb-4 text-neutral-60 [&>span]:font-medium [&>span]:text-neutral-80">
           {subtitle} <span>{profile?.email || ''}</span>
         </p>
       )}
@@ -48,8 +47,8 @@ export function FeedbackDialogForm({
         }) => (
           <FieldWrapper
             errorMessage={error?.message}
-            className={styles.feedbackFormInputWrapper}
-            errorClassName={styles.feedbackDialogFormInputError}
+            className="mb-0"
+            errorClassName="text-left"
           >
             <Textarea
               name="message"

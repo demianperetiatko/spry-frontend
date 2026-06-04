@@ -12,7 +12,7 @@ const textareaContainerVariants = cva(
         large: 'py-3 px-3.5',
       },
       isError: {
-        true: 'border-red-60',
+        true: 'border-red-60!',
       },
       disabled: {
         true: 'bg-neutral-15 cursor-not-allowed border-neutral-25',
