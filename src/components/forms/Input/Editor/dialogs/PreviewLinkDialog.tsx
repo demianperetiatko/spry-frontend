@@ -4,7 +4,6 @@ import { Button } from 'components/forms';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { LinkData } from '../EditorHelpers';
 
-import styles from '../Editor.module.scss';
 
 type PreviewLinkDialogProps = {
   isOpen: boolean;
@@ -38,7 +37,7 @@ export function PreviewLinkDialog({
       onDismiss={onClose}
       dialogActions={dialogActions}
     >
-      <div className={styles.previewContent}>
+      <div>
         <a href={url} target="_blank" rel="noopener noreferrer">
           {url}
         </a>
