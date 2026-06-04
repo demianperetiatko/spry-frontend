@@ -1,7 +1,5 @@
 import React, { ReactElement } from 'react';
 import { DropDownItemProps } from './DropDownItem';
-import styles from './DropDownMenu.module.scss';
-
 type DropDownGroupProps = {
   children?:
     | ReactElement<DropDownItemProps>
@@ -13,7 +11,11 @@ const DropDownGroup = ({
   children,
 }: DropDownGroupProps): JSX.Element | null => {
   if (!children) return null;
-  return <div className={styles.dropdownGroup}>{children}</div>;
+  return (
+    <div className="after:content-[''] after:border-b after:border-neutral-30 after:block after:m-2 last:after:hidden">
+      {children}
+    </div>
+  );
 };
 
 export default DropDownGroup;
