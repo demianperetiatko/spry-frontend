@@ -34,7 +34,7 @@ const formatYouTeamInsightCollaboration = (
     ...item,
     team_manager_profile: {
       ...item.team_manager_profile,
-      name: item.team_manager_profile.name
+      name: item?.team_manager_profile?.name
         ? item.team_manager_profile.name +
           formatYouTitle(profileId, item.team_manager_profile.id)
         : 'Manager not set',
