@@ -5,8 +5,6 @@ import { usePromiseModal } from '@prezly/react-promise-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { LinkData } from '../../EditorHelpers';
 
-import styles from './EditLinkDialog.module.scss';
-
 export type EditLinkFormValues = {
   text: string;
   url: string;
@@ -67,7 +65,7 @@ export function EditLinkDialog({
       onDismiss={onClose}
       dialogActions={dialogActions}
     >
-      <form className={styles.form}>
+      <form className="-mt-4 **:last:mb-0">
         <Controller
           control={control}
           name="text"
