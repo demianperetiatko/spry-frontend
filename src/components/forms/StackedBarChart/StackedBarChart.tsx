@@ -1,5 +1,4 @@
 import React from 'react';
-import classNames from 'classnames';
 import {
   Bar,
   BarChart,
@@ -10,8 +9,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-
-import styles from './StackedBarChart.module.scss';
 
 type CustomCursorProps = {
   x?: number;
@@ -34,7 +31,8 @@ const CustomCursor = ({
         y1={y}
         x2={midX}
         y2={y + height}
-        className={styles.cursorLine}
+        stroke="var(--color-neutral-40)"
+        strokeWidth={1}
       />
     </g>
   );
@@ -60,20 +58,18 @@ const CustomTooltip = ({
 }: CustomTooltipProps): JSX.Element | null => {
   if (active && payload && payload.length) {
     return (
-      <div className={styles.tooltipContainer}>
-        <div className={styles.tooltipLabel}>{label}</div>
+      <div className="box-border bg-neutral-0 rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.2)] p-2 w-33.75">
+        <div className="t-body1">{label}</div>
         {payload.map((info, index) => (
-          <div className={styles.tooltipInfo} key={index}>
-            <div className={styles.legendEntry}>
+          <div className="flex justify-between items-center" key={index}>
+            <div className="flex items-center text-neutral-70 t-helper">
               <div
-                className={styles.legendColorBox}
-                style={
-                  { '--legend-bg-color': info.fill } as React.CSSProperties
-                }
+                className="w-3 h-3 rounded-[10px] mr-1.25"
+                style={{ backgroundColor: info.fill }}
               />
-              <div className={styles.legendDataKey}>{info.dataKey}</div>
+              <div className="t-helper">{info.dataKey}</div>
             </div>
-            <div className={styles.legendValue}>{info.value}</div>
+            <div className="t-helper">{info.value}</div>
           </div>
         ))}
       </div>
@@ -114,6 +110,7 @@ const CustomXAxisLabel = ({
   payload,
   activeXAxisLabel,
 }: CustomXAxisLabelProps): React.ReactElement<any> => {
+  const isActive = payload.value === activeXAxisLabel;
   return (
     <g>
       <text
@@ -121,9 +118,7 @@ const CustomXAxisLabel = ({
         y={y}
         dy={15}
         textAnchor="middle"
-        className={classNames(styles.xAxisLabel, {
-          [styles.active]: payload.value === activeXAxisLabel,
-        })}
+        fill={isActive ? 'var(--color-neutral-80)' : 'var(--color-neutral-50)'}
         fontSize={12}
         fontFamily="Roboto"
       >
@@ -161,7 +156,7 @@ const StackedBarChart = ({
       return (
         <ReferenceLine
           x={activeLabel}
-          className={styles.referenceLine}
+          stroke="var(--color-neutral-40)"
           strokeWidth={1}
         />
       );
@@ -171,17 +166,20 @@ const StackedBarChart = ({
   };
 
   return (
-    <div className={styles.chartContainer}>
-      <div className={styles.chartHeader}>
-        <div className={styles.chartTitle}>{title}</div>
-        <div className={styles.legendContainer}>
+    <div className="w-full rounded-lg border border-neutral-30">
+      <div className="py-4 px-7 pl-5 flex justify-between items-center">
+        <div className="flex justify-between items-center">{title}</div>
+        <div className="flex flex-row items-center gap-4">
           {bars.map((bar, index) => (
-            <div className={styles.legendEntry} key={index}>
+            <div
+              key={index}
+              className="flex items-center text-neutral-70 t-helper"
+            >
               <div
-                className={styles.legendColorBox}
-                style={{ '--legend-bg-color': bar.fill } as React.CSSProperties}
+                className="w-3 h-3 rounded-[10px] mr-[5px]"
+                style={{ backgroundColor: bar.fill }}
               />
-              <div className={styles.legendDataKey}>{bar.dataKey}</div>
+              <div className="t-helper">{bar.dataKey}</div>
             </div>
           ))}
         </div>
@@ -193,7 +191,7 @@ const StackedBarChart = ({
         >
           <CartesianGrid
             strokeDasharray="3 3"
-            className={styles.gridLine}
+            stroke="var(--color-neutral-40)"
             height={1}
             vertical={false}
           />
@@ -205,14 +203,14 @@ const StackedBarChart = ({
                 activeXAxisLabel={activeXAxisLabel}
               />
             )}
-            axisLine={{ className: styles.axisLine }}
-            tickLine={{ className: styles.tickLine }}
+            axisLine={{ stroke: 'var(--color-neutral-40)' }}
+            tickLine={{ stroke: 'var(--color-neutral-40)' }}
           />
           <YAxis
             tick={{
               fontSize: 12,
               fontFamily: 'Roboto',
-              className: styles.yAxisTick,
+              fill: 'var(--color-neutral-50)',
             }}
             interval={0}
             tickCount={6}
@@ -230,7 +228,7 @@ const StackedBarChart = ({
             />
           ))}
           <Tooltip content={<CustomTooltip />} cursor={<CustomCursor />} />
-          <ReferenceLine y={0} className={styles.zeroLine} height={1} />
+          <ReferenceLine y={0} stroke="var(--color-neutral-40)" height={1} />
         </BarChart>
       </ResponsiveContainer>
     </div>
