@@ -1,10 +1,17 @@
 import React from 'react';
-import styles from './DataTable.module.scss';
 import { RiArrowDownLine, RiArrowUpLine } from '@remixicon/react';
 import classNames from 'classnames';
 import { SortDirection, useSortedData } from './useSortedData';
 import { Loading } from 'components/forms';
 import TransparentButton from 'components/TransparentButton/TransparentButton';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from 'components/ui/table';
 
 type NestedPaths<T> = {
   [K in keyof T & string]: T[K] extends Record<string, any>
@@ -58,6 +65,12 @@ function getNestedValue<T extends Record<string, any>>(
   );
 }
 
+const alignClass = {
+  left: 'text-left justify-start',
+  center: 'text-center justify-center',
+  right: 'text-right justify-end [&>*]:ml-auto',
+};
+
 export const DataTable = <TData extends Record<string, any>>({
   data,
   columns,
@@ -86,24 +99,27 @@ export const DataTable = <TData extends Record<string, any>>({
       };
 
   const visibleColumns = columns.filter((column) => !column.hidden);
+  const isEmpty = sortedData.length === 0;
+
   return (
-    <div
-      className={classNames(styles.tableContainer, {
-        [styles.noData]: sortedData.length === 0,
-      })}
-    >
+    <div className={classNames('relative', { 'h-full min-h-55': isEmpty })}>
       {isLoading && (
-        <Loading isLoading={isLoading} wrapperClassName={styles.loading} />
+        <Loading
+          isLoading={isLoading}
+          wrapperClassName="absolute top-0 left-0 w-full h-full rounded-lg bg-white/50 backdrop-blur-sm z-10"
+        />
       )}
-      <table
-        className={classNames(styles.dataTable, className, {
-          [styles.border]: border,
-        })}
+      <Table
+        className={classNames(
+          'table-auto min-w-173 rounded-lg',
+          { 'border border-neutral-30': border },
+          className,
+        )}
       >
-        <thead>
-          <tr>
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
             {visibleColumns.map((column, index) => (
-              <th
+              <TableHead
                 key={String(column.key)}
                 style={{
                   width: column.width,
@@ -111,9 +127,9 @@ export const DataTable = <TData extends Record<string, any>>({
                   maxWidth: column.width,
                 }}
                 className={classNames({
-                  [styles.firstColumn]: index === 0,
-                  [styles.actionsColumn]: column.key === 'actions',
-                  [styles.standardColumn]:
+                  'min-w-51.5 w-full max-w-0': index === 0,
+                  'overflow-visible': column.key === 'actions',
+                  'min-w-30.5 max-w-45.5':
                     index !== 0 && column.key !== 'actions' && !column.width,
                 })}
                 onClick={() =>
@@ -123,88 +139,92 @@ export const DataTable = <TData extends Record<string, any>>({
               >
                 <div
                   className={classNames(
-                    {
-                      [styles.headerCell]: true,
-                      [styles.sortable]: Boolean(column.sortable),
-                    },
-                    styles[`align-${column.align || 'left'}`],
+                    'flex items-center select-none t-subheader2 py-1.5 px-2.5 min-w-0',
+                    alignClass[column.align || 'left'],
+                    { 'cursor-pointer': column.sortable },
                   )}
                 >
                   <div
-                    className={classNames(styles.headerCellContent, {
-                      [styles.active]:
-                        sortConfig?.key === column.key &&
-                        (sortConfig?.direction === 'asc' ||
-                          sortConfig?.direction === 'desc'),
-                    })}
+                    className={classNames(
+                      'bg-neutral-0 text-neutral-60 py-1 px-1.5 pl-2 rounded-[4px] flex items-center leading-5 hover:bg-neutral-20 hover:[&_svg]:text-neutral-50',
+                      {
+                        'bg-neutral-20 text-neutral-70 [&_svg]:text-neutral-70 hover:bg-neutral-30':
+                          sortConfig?.key === column.key &&
+                          (sortConfig?.direction === 'asc' ||
+                            sortConfig?.direction === 'desc'),
+                      },
+                    )}
                   >
-                    <span className={styles.truncateText}>{column.header}</span>
+                    <span className="truncate w-full block">
+                      {column.header}
+                    </span>
                     {column.sortable && (
-                      <div className={styles.sortIndicator}>
+                      <div className="flex ml-1.5 w-4">
                         {(sortConfig?.direction === 'asc' ||
                           sortConfig?.direction === null) && (
                           <TransparentButton
-                            className={classNames(styles.sortButton, {
-                              [styles.active]:
-                                sortConfig?.key === column.key &&
+                            className={classNames(
+                              'bg-none p-0 flex items-center justify-center w-4 h-4',
+                              sortConfig?.key === column.key &&
                                 (sortConfig?.direction === 'asc' ||
-                                  sortConfig?.direction === null),
-                            })}
+                                  sortConfig?.direction === null)
+                                ? 'text-neutral-70'
+                                : 'text-neutral-15',
+                            )}
                             onClick={(e) => {
                               e.stopPropagation();
                               handleSort?.(column.key);
                             }}
                             aria-label="Sort ascending"
                           >
-                            {(sortConfig?.direction === 'asc' ||
-                              sortConfig?.direction === null) && (
-                              <RiArrowUpLine size={16} />
-                            )}
+                            <RiArrowUpLine size={16} />
                           </TransparentButton>
                         )}
                         {sortConfig?.direction === 'desc' && (
                           <TransparentButton
-                            className={classNames(styles.sortButton, {
-                              [styles.active]:
-                                sortConfig?.key === column.key &&
-                                sortConfig?.direction === 'desc',
-                            })}
+                            className={classNames(
+                              'bg-none p-0 flex items-center justify-center w-4 h-4',
+                              sortConfig?.key === column.key &&
+                                sortConfig?.direction === 'desc'
+                                ? 'text-neutral-70'
+                                : 'text-neutral-15',
+                            )}
                             onClick={(e) => {
                               e.stopPropagation();
                               handleSort?.(column.key, 'desc');
                             }}
                             aria-label="Sort descending"
                           >
-                            {sortConfig?.direction === 'desc' && (
-                              <RiArrowDownLine size={16} />
-                            )}
+                            <RiArrowDownLine size={16} />
                           </TransparentButton>
                         )}
                       </div>
                     )}
                   </div>
                 </div>
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          {sortedData.length === 0 ? (
-            <tr>
-              <td
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {isEmpty ? (
+            <TableRow className="hover:bg-transparent">
+              <TableCell
                 colSpan={visibleColumns.length}
-                className={styles.noDataContainer}
+                className="overflow-visible"
               >
-                <div className={styles.noDataMessage}>{noDataMessage}</div>
-              </td>
-            </tr>
+                <div className="flex items-center justify-center absolute top-10.5 left-0 right-0 bottom-0">
+                  <div className="t-body2 box text-neutral-60 py-6 px-8 inline-block">
+                    {noDataMessage}
+                  </div>
+                </div>
+              </TableCell>
+            </TableRow>
           ) : (
             sortedData.map((item, index) => (
-              <tr
+              <TableRow
                 key={index}
-                className={classNames(styles.row, {
-                  [styles.clickable]: onRowClick,
-                })}
+                className={classNames({ 'cursor-pointer': onRowClick })}
                 onClick={() => onRowClick?.(item)}
               >
                 {visibleColumns.map((column, colIndex) => {
@@ -214,7 +234,7 @@ export const DataTable = <TData extends Record<string, any>>({
                     : rawValue;
 
                   return (
-                    <td
+                    <TableCell
                       key={String(column.key)}
                       style={{
                         width: column.width,
@@ -222,9 +242,9 @@ export const DataTable = <TData extends Record<string, any>>({
                         maxWidth: column.width,
                       }}
                       className={classNames({
-                        [styles.firstColumn]: colIndex === 0,
-                        [styles.actionsColumn]: column.key === 'actions',
-                        [styles.standardColumn]:
+                        'min-w-51.5 w-full max-w-0': colIndex === 0,
+                        'overflow-visible': column.key === 'actions',
+                        'min-w-30.5 max-w-45.5':
                           colIndex !== 0 &&
                           column.key !== 'actions' &&
                           !column.width,
@@ -232,23 +252,23 @@ export const DataTable = <TData extends Record<string, any>>({
                     >
                       <div
                         className={classNames(
-                          styles.cell,
-                          styles[`align-${column.align || 'left'}`],
+                          'py-3 px-4 flex t-body2 text-neutral-75 w-full',
+                          alignClass[column.align || 'left'],
                           {
-                            [styles.sortable]: column.sortable,
+                            'pr-9': column.align === 'right' && column.sortable,
                           },
                         )}
                       >
                         {renderedValue as React.ReactNode}
                       </div>
-                    </td>
+                    </TableCell>
                   );
                 })}
-              </tr>
+              </TableRow>
             ))
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 };

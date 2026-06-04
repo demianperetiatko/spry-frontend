@@ -1,5 +1,4 @@
 import React from 'react';
-import styles from './DataTable.module.scss';
 import ButtonWithDropDown from 'components/forms/Button/ButtonWithDropDown';
 
 type RowActionsProps<T> = {
@@ -27,10 +26,7 @@ export const RowActions = <T extends Record<string, any>>({
   };
 
   return (
-    <div
-      className={styles.rowActionsContainer}
-      onClick={(e) => e.stopPropagation()}
-    >
+    <div onClick={(e) => e.stopPropagation()}>
       <ButtonWithDropDown
         icon="RiMore2Fill"
         variant="tertiary"
