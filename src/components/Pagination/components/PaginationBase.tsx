@@ -1,6 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
-import styles from 'components/Pagination/Pagination.module.scss';
+import { cn } from 'globals/utils/cn';
 
 export const PaginationBase = ({
   className,
@@ -11,7 +10,7 @@ export const PaginationBase = ({
       role="navigation"
       aria-label="pagination"
       data-slot="pagination"
-      className={classNames(styles.pagination, className)}
+      className={cn('mx-auto flex w-full justify-center py-4', className)}
       {...props}
     />
   );

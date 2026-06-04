@@ -1,8 +1,7 @@
 import React from 'react';
 import { RiArrowLeftSLine } from '@remixicon/react';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 import { PaginationLink, type PaginationLinkProps } from './PaginationLink';
-import styles from 'components/Pagination/Pagination.module.scss';
 
 export const PaginationPrevious = ({
   className,
@@ -14,11 +13,11 @@ export const PaginationPrevious = ({
       aria-label="Go to previous page"
       size="default"
       disabled={disabled}
-      className={classNames(styles.paginationPrevious, className)}
+      className={cn('gap-1 px-2.5', className)}
       {...props}
     >
       <RiArrowLeftSLine />
-      <span className={styles.previousText}>Previous</span>
+      <span className="hidden">Previous</span>
     </PaginationLink>
   );
 };

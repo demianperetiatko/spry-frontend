@@ -1,7 +1,6 @@
 import React from 'react';
 import { RiMoreLine } from '@remixicon/react';
-import classNames from 'classnames';
-import styles from 'components/Pagination/Pagination.module.scss';
+import { cn } from 'globals/utils/cn';
 
 export const PaginationEllipsis = ({
   className,
@@ -11,11 +10,11 @@ export const PaginationEllipsis = ({
     <span
       aria-hidden
       data-slot="pagination-ellipsis"
-      className={classNames(styles.paginationEllipsis, className)}
+      className={cn('flex w-9 h-9 items-center justify-center', className)}
       {...props}
     >
-      <RiMoreLine className={styles.paginationEllipsisIcon} />
-      <span className={styles.srOnly}>More pages</span>
+      <RiMoreLine className="w-4 h-4" />
+      <span className="sr-only">More pages</span>
     </span>
   );
 };
