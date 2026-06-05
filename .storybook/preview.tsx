@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import '../src/index.scss';
+import '../src/index.css';
 
 const preview: Preview = {
   parameters: {
