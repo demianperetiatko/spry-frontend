@@ -1,9 +1,11 @@
 import React from 'react';
 import {
   createBrowserRouter,
+  isRouteErrorResponse,
   Navigate,
   redirect,
   RouterProvider,
+  useRouteError,
 } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -20,6 +22,7 @@ import FeedbackLoop from 'pages/FeedbackLoop';
 import MembersPage from 'pages/settings/members/MembersPage';
 import TeamsPage from 'pages/settings/teams/TeamsPage';
 import NotFound from 'pages/NotFound';
+import ErrorPage from 'pages/ErrorPage';
 import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
@@ -39,11 +42,26 @@ import { setGlobalOrganizationId } from 'globals/apiClient';
 
 import * as amplitude from '@amplitude/unified';
 
+const RouterErrorElement = (): JSX.Element => {
+  const error = useRouteError();
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFound />;
+  }
+
+  return (
+    <ErrorPage
+      error={error as Error}
+      resetErrorBoundary={() => window.location.reload()}
+    />
+  );
+};
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
       retry: false,
+      throwOnError: (error: any) => error?.status >= 500,
     },
   },
 });
@@ -68,7 +86,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     loader: protectedLoader,
-    errorElement: <NotFound />,
+    errorElement: <RouterErrorElement />,
     hydrateFallbackElement: <></>,
     children: [
       {
@@ -162,6 +180,7 @@ const router = createBrowserRouter([
       },
     ],
   },
+  { path: '*', element: <NotFound /> },
 ]);
 
 const App = (): JSX.Element => {

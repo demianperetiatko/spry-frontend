@@ -15,15 +15,18 @@ const formatYouTeamInsightMembers = (
   profileId: number | string | undefined,
   data: TeamInsightMember[] | TeamInsightAttendee[] | TeamInsightOrganizer[],
 ) => {
-  return data.map((item) => ({
-    ...item,
-    member_profile: {
-      ...item.member_profile,
-      name:
-        item.member_profile.name +
-        formatYouTitle(profileId, item.member_profile.id),
-    },
-  }));
+  return data.map((item) => {
+    if (!item.member_profile) return item;
+    return {
+      ...item,
+      member_profile: {
+        ...item.member_profile,
+        name:
+          item.member_profile.name +
+          formatYouTitle(profileId, item.member_profile.id),
+      },
+    };
+  });
 };
 
 const formatYouTeamInsightCollaboration = (
@@ -48,7 +51,7 @@ const formatYouMembers = (
 ) => {
   return data.map((item) => ({
     ...item,
-    name: item.name + formatYouTitle(profileId, item.id),
+    name: (item.name || '') + formatYouTitle(profileId, item.id),
   }));
 };
 
@@ -58,7 +61,7 @@ const formatYouTeamMember = (
 ) => {
   return {
     ...data,
-    name: data.name + formatYouTitle(profileId, data.user_id),
+    name: (data.name || '') + formatYouTitle(profileId, data.user_id),
   };
 };
 
