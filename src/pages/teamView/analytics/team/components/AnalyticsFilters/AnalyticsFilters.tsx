@@ -94,9 +94,9 @@ export const AnalyticsFilters: React.FC<AnalyticsFiltersProps> = ({
           formatGroupLabel={() => null}
           isSearchable={false}
           styles={{
-            menu: (base) => ({
+            container: (base) => ({
               ...base,
-              width: '226px',
+              width: '148px',
             }),
           }}
         />

@@ -52,7 +52,47 @@
       "manager": "Team manager",
       "member": "Team member"
     },
-    "costTooltip": "You can activate this feature in Meetings costs settings"
+    "costTooltip": "You can activate this feature in Meetings costs settings",
+    "editDialog": {
+      "title": "Details",
+      "statusPillText": "This member hasn’t accepted the invite yet.",
+      "resendInviteBtn": "Resend invite",
+      "sending": "Sending...",
+      "teamLabel": "Team",
+      "noTeamsMessage": "No teams created. Go to",
+      "noTeamsLink": "Teams settings",
+      "noTeamsSuffix": "to set up this feature.",
+      "placeholder": "Select team",
+      "costDisabledMessage": "Go to",
+      "costDisabledLink": "Meetings cost settings",
+      "costDisabledSuffix": "to activate this functionality.",
+      "averageCostMessage": "The average cost can’t be edited at member level.",
+      "cancelBtn": "Cancel",
+      "doneBtn": "Done",
+      "saveBtn": "Save",
+      "validation": {
+        "costMin": "The amount must be at least 0"
+      },
+      "toast": {
+        "resendSuccess": "Invitation sent successfully",
+        "resendError": "Failed to send invitation"
+      }
+    },
+    "inviteDialog": {
+      "title": "Invite Members",
+      "cancelBtn": "Cancel",
+      "sendBtn": "Send invitations",
+      "tooltip": "Please add valid emails to send invitations",
+      "form": {
+        "placeholder": "Enter emails",
+        "tooltip": "Enter emails first",
+        "addBtn": "Add",
+        "helperText": "Enter emails separated by comma, space or just paste a copied list.",
+        "emailFormatInvalid": "Email format is invalid!",
+        "emailAlreadyExists": "Email already exist either in your organization or in another organization!",
+        "emailInvalid": "Email is invalid!"
+      }
+    }
   },
   "meetingsCosts": {
     "title": "Meetings costs settings",

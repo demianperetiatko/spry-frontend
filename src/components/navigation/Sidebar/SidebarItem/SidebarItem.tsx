@@ -2,7 +2,6 @@ import React from 'react';
 import classNames from 'classnames';
 import { Icon } from 'components/forms';
 import { useNavigate, useLocation } from 'react-router-dom';
-import styles from './SidebarItem.module.scss';
 import { logEventObject } from 'globals/utils/amplitude';
 import { AmplitudeEvent } from '../types';
 
@@ -44,16 +43,13 @@ const SidebarItem = ({
   return (
     <div
       className={classNames(
-        styles.item,
-        {
-          [styles.active]: isActive,
-        },
-        't-subheader1',
+        'flex items-center cursor-pointer h-9.5 rounded-md px-2.5 mb-1 text-neutral-70 hover:text-neutral-80 hover:bg-neutral-25 t-subheader1',
+        { 'text-neutral-80 bg-neutral-30': isActive },
       )}
       onClick={onClickHandler}
     >
       {renderIcon()}
-      {expanded && <span className={styles.itemLabel}>{label}</span>}
+      {expanded && <span className="ml-2 w-36.25">{label}</span>}
     </div>
   );
 };

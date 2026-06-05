@@ -1,20 +1,16 @@
 import React, { useState, useRef } from 'react';
-import { format, isSameDay } from 'date-fns';
-import { enUS } from 'date-fns/locale';
-import ReactDatePicker, {
-  DatePickerProps as ReactDatePickerProps,
-} from 'react-datepicker';
+import { format, isSameDay, addMonths } from 'date-fns';
+import { DateRange } from 'react-day-picker';
 import {
   RiCloseLine,
   RiArrowLeftSLine,
   RiArrowRightSLine,
 } from '@remixicon/react';
 import { Button } from 'components/forms';
+import { Calendar } from 'components/ui/calendar';
 import useOnClickOutside from 'globals/hooks/useOnClickOutside';
 
-import styles from './DatePicker.module.scss';
-
-type DatePickerProps = ReactDatePickerProps & {
+type DatePickerProps = {
   onApply: (startDate: Date, endDate: Date) => void;
   onCancel: () => void;
   initialStartDate?: Date;
@@ -26,134 +22,91 @@ const DatePicker = ({
   onCancel,
   initialStartDate = new Date(),
   initialEndDate = new Date(),
-  selectsMultiple,
-  selectsRange = true,
-  ...datePickerProps
 }: DatePickerProps) => {
-  const [startDate, setStartDate] = useState<Date | null>(initialStartDate);
-  const [endDate, setEndDate] = useState<Date | null>(initialEndDate);
-  const datePickerRef = useRef<ReactDatePicker>(null);
-  const datePickerContainerRef = useRef<HTMLDivElement>(null);
+  const [range, setRange] = useState<DateRange>({
+    from: initialStartDate,
+    to: initialEndDate,
+  });
+  const [month, setMonth] = useState<Date>(initialStartDate);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const customLocale = {
-    ...enUS,
-    localize: {
-      ...enUS.localize,
-      day: (day: number) => {
-        const days = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
-        return days[day];
-      },
-    },
-  };
+  useOnClickOutside(containerRef, onCancel);
 
-  useOnClickOutside(datePickerContainerRef, onCancel);
-
-  const formatDate = (date: Date | null) => {
+  const formatDate = (date: Date | undefined) => {
     if (!date) return '';
     return format(date, 'MMM dd, yyyy');
   };
 
   const handleApply = () => {
-    if (startDate) {
-      onApply(startDate, endDate || startDate);
-    }
-  };
-
-  const handleDateChange = (dates: [Date | null, Date | null]) => {
-    const [start, end] = dates;
-    setStartDate(start);
-    setEndDate(end);
-  };
-
-  const handleNextMonth = () => {
-    if (datePickerRef.current && datePickerRef.current.calendar) {
-      datePickerRef.current.calendar.increaseMonth();
-    }
-  };
-
-  const handlePrevMonth = () => {
-    if (datePickerRef.current && datePickerRef.current.calendar) {
-      datePickerRef.current.calendar.decreaseMonth();
+    if (range.from) {
+      onApply(range.from, range.to ?? range.from);
     }
   };
 
   return (
-    <div className={styles.datePickerContainer} ref={datePickerContainerRef}>
-      <div className={styles.datePickerHeader}>
-        <div className={styles.datePickerTitle}>Select custom period</div>
+    <div
+      ref={containerRef}
+      className="w-129 flex flex-col bg-neutral-0 rounded-lg shadow-[0px_3px_14px_0px_rgba(0,0,0,0.12)]"
+    >
+      <div className="flex justify-between items-center px-3 py-2.5 border-b border-neutral-30">
+        {/*TODO replace with useContent*/}
+        <div className="t-body2 font-medium!">Select custom period</div>
         <Button
           onClick={onCancel}
           variant="tertiary"
           size="small"
-          className={styles.datePickerCloseButton}
+          className="w-6 h-6 p-1"
         >
           <RiCloseLine size={16} />
         </Button>
       </div>
 
-      <div className={styles.datePickerCalendarContainer}>
-        <div className={styles.datePickerNavigation}>
-          <Button
-            className={styles.datePickerNavigationPrev}
-            onClick={handlePrevMonth}
-            variant="tertiary"
-            size="small"
-          >
-            <RiArrowLeftSLine size={18} />
-          </Button>
-          <Button
-            className={styles.datePickerNavigationNext}
-            onClick={handleNextMonth}
-            variant="tertiary"
-            size="small"
-          >
-            <RiArrowRightSLine size={18} />
-          </Button>
-        </div>
-        <ReactDatePicker
-          {...datePickerProps}
-          ref={datePickerRef}
-          selected={startDate}
-          onChange={handleDateChange}
-          startDate={startDate}
-          endDate={endDate}
-          selectsRange={selectsRange}
-          inline
-          monthsShown={2}
-          calendarStartDay={1}
-          swapRange={true}
-          locale={customLocale}
-          renderDayContents={(day: number, date: Date): JSX.Element => {
-            return <span>{date.getDate()}</span>;
-          }}
+      <div className="flex items-center justify-center px-3 py-2 relative">
+        <Button
+          className="absolute z-1 top-2 left-3 w-8 h-8 p-0"
+          onClick={() => setMonth((m) => addMonths(m, -1))}
+          variant="tertiary"
+          size="small"
+        >
+          <RiArrowLeftSLine size={18} />
+        </Button>
+
+        <Calendar
+          mode="range"
+          selected={range}
+          onSelect={(r) => r && setRange(r)}
+          month={month}
+          onMonthChange={setMonth}
+          numberOfMonths={2}
+          weekStartsOn={1}
+          showOutsideDays={false}
         />
+
+        <Button
+          className="absolute z-1 top-2 right-3 w-8 h-8 p-0"
+          onClick={() => setMonth((m) => addMonths(m, 1))}
+          variant="tertiary"
+          size="small"
+        >
+          <RiArrowRightSLine size={18} />
+        </Button>
       </div>
 
-      <div className={styles.datePickerFooter}>
-        <div className={styles.selectedDateLabel}>
+      <div className="flex justify-between items-center px-3 py-2.5 border-t border-neutral-30">
+        <div className="t-helper text-neutral-50">
           Selected period:{' '}
-          <span className={styles.selectedDateValue}>
-            {formatDate(startDate)}
-            {endDate && startDate && !isSameDay(startDate, endDate)
-              ? ` - ${formatDate(endDate)}`
+          <span className="t-helper text-neutral-80 font-medium">
+            {formatDate(range.from)}
+            {range.to && range.from && !isSameDay(range.from, range.to)
+              ? ` - ${formatDate(range.to)}`
               : ''}
           </span>
         </div>
-        <div className={styles.buttonGroup}>
-          <Button
-            onClick={onCancel}
-            variant="secondary"
-            size="medium"
-            className={styles.cancelButton}
-          >
+        <div className="flex gap-3">
+          <Button onClick={onCancel} variant="secondary" size="medium">
             Cancel
           </Button>
-          <Button
-            onClick={handleApply}
-            variant="primary"
-            size="medium"
-            className={styles.applyButton}
-          >
+          <Button onClick={handleApply} variant="primary" size="medium">
             Apply
           </Button>
         </div>

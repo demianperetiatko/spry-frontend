@@ -54,7 +54,7 @@ export default function MembersPage() {
   const { data: costSettingsData } = costSettings;
 
   const { profile } = useProfile();
-  const { data: userData, organization } = useUser();
+  const { organization } = useUser();
 
   const { modal: inviteMembersDialog, invoke: openInviteMembersDialog } =
     useInviteMembersDialog();

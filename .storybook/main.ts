@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 import path, { dirname } from 'path';
+import tailwindcss from '@tailwindcss/vite';
+import tsconfigPaths from 'vite-tsconfig-paths';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -17,6 +19,7 @@ const config: StorybookConfig = {
   docs: {},
   viteFinal: async (config) => {
     return mergeConfig(config, {
+      plugins: [tailwindcss(), tsconfigPaths()],
       resolve: {
         alias: {
           styles: path.resolve(__dirname, '../src/styles'),

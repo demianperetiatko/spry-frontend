@@ -1,6 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
-import styles from 'components/Pagination/Pagination.module.scss';
+import { cn } from 'globals/utils/cn';
 
 export const PaginationContent = ({
   className,
@@ -9,7 +8,10 @@ export const PaginationContent = ({
   return (
     <ul
       data-slot="pagination-content"
-      className={classNames(styles.paginationContent, className)}
+      className={cn(
+        'flex flex-row items-center gap-1 list-none m-0 p-0',
+        className,
+      )}
       {...props}
     />
   );

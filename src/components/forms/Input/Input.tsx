@@ -1,21 +1,46 @@
 import React, { forwardRef } from 'react';
-import classNames from 'classnames';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from 'globals/utils/cn';
 import { Icon } from 'components/forms';
-import styles from './Input.module.scss';
+import { Input as BaseInput } from 'components/ui/input';
+
+const inputContainerVariants = cva(
+  'relative w-full flex items-center border border-neutral-40 rounded-[6px] transition-colors gap-[2px] px-2',
+  {
+    variants: {
+      size: {
+        medium: 'h-8 py-1.5',
+        large: 'h-10 p-2',
+      },
+      isError: {
+        true: 'border-red-60',
+      },
+      disabled: {
+        true: 'bg-neutral-15 cursor-not-allowed border-neutral-25',
+        false:
+          'bg-neutral-0 hover:bg-neutral-15 focus-within:border-neutral-60 focus-within:bg-neutral-0',
+      },
+    },
+    defaultVariants: {
+      size: 'medium',
+      isError: false,
+      disabled: false,
+    },
+  },
+);
 
 type HTMLInputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   'size' | 'prefix'
 >;
-type InputProps = HTMLInputProps & {
-  icon?: string;
-  iconPosition?: 'left' | 'right';
-  prefix?: React.ReactNode;
-  size?: 'medium' | 'large';
-  isError?: boolean;
-  className?: string;
-  containerClassName?: string;
-};
+
+type InputProps = HTMLInputProps &
+  VariantProps<typeof inputContainerVariants> & {
+    icon?: string;
+    iconPosition?: 'left' | 'right';
+    prefix?: React.ReactNode;
+    containerClassName?: string;
+  };
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (
@@ -26,7 +51,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       icon,
       iconPosition = 'left',
       prefix,
-      size = 'medium',
+      size,
       isError,
       className,
       containerClassName,
@@ -37,22 +62,28 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
   ) => {
     return (
       <div
-        className={classNames(
-          styles.inputContainer,
-          styles[size],
-          {
-            [styles[`withIcon-${iconPosition}`]]: icon,
-            [styles.disabled]: disabled,
-            [styles.hasError]: isError,
-          },
+        className={cn(
+          inputContainerVariants({ size, isError, disabled }),
+          iconPosition === 'right' ? 'flex-row-reverse' : 'flex-row',
           containerClassName,
         )}
       >
-        {icon && <Icon name={icon} size={18} className={styles.icon} />}
-        {prefix && <span className={styles.prefix}>{prefix}</span>}
-        <input
+        {icon && (
+          <Icon name={icon} size={18} className="text-neutral-50 shrink-0" />
+        )}
+        {prefix && (
+          <span
+            className={cn(
+              't-body2 shrink-0',
+              disabled ? 'text-neutral-40' : 'text-neutral-60',
+            )}
+          >
+            {prefix}
+          </span>
+        )}
+        <BaseInput
           ref={ref}
-          className={classNames(styles.input, className)}
+          className={cn(size === 'large' && 't-body1', className)}
           value={value}
           placeholder={placeholder}
           onChange={onChange}
@@ -63,5 +94,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     );
   },
 );
+
+Input.displayName = 'Input';
 
 export default Input;

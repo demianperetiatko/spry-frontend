@@ -1,6 +1,6 @@
 import { RiCheckLine } from '@remixicon/react';
 import { components, OptionProps, GroupBase } from 'react-select';
-import styles from './Select.module.scss';
+
 import Icon from '../Icon';
 import Avatar from 'components/Avatar/Avatar';
 
@@ -27,21 +27,21 @@ function DefaultOption<
 
   return (
     <components.Option {...props}>
-      <div className={styles.defaultOption}>
-        <div className={styles.label}>
-          {icon && <Icon name={icon} className={styles.icon} size={18} />}
+      <div className="flex items-center justify-between min-h-5.5">
+        <div className="flex items-center">
+          {icon && <Icon name={icon} className="mr-2" size={18} />}
           {showAvatar && (
             <Avatar
               size="small"
               isRounded={true}
-              className={styles.avatar}
+              className="mr-2"
               src={avatar}
               name={data.label}
             />
           )}
           {props.label}
         </div>
-        {props.isSelected && <RiCheckLine className={styles.check} size={18} />}
+        {props.isSelected && <RiCheckLine className="ml-3" size={18} />}
       </div>
     </components.Option>
   );

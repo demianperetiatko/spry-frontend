@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import classNames from 'classnames';
 import EmailPill from './EmailPill';
 import { Input, Button } from 'components/forms';
 import validateEmail from 'globals/utils/validateEmail';
-import styles from './InviteMembersForm.module.scss';
 import TooltipWrapper from 'components/Tooltip/Tooltip';
+import { useContent } from 'globals/hooks/useContent';
 
 type InviteMembersFormProps = {
   onEmailsChange: (isEmailsValid: boolean, emails: string[]) => void;
@@ -17,6 +16,7 @@ const InviteMembersForm = ({
 }: InviteMembersFormProps) => {
   const [emailsInput, setEmailsInput] = useState<string>('');
   const [parsedEmails, setParsedEmails] = useState<string[]>([]);
+  const { getContent } = useContent();
 
   const parseEmails = () => {
     const newEmails = emailsInput
@@ -52,39 +52,40 @@ const InviteMembersForm = ({
 
   return (
     <>
-      <div className={styles.emailsContainer}>
-        <div className={styles.inputWrapper}>
+      <div className="h-auto p-5 border border-neutral-30 rounded-lg flex flex-col box-border">
+        <div className="flex flex-row gap-3 items-center">
           <Input
             value={emailsInput}
             onChange={(e) => setEmailsInput(e.target.value)}
             size="medium"
             onKeyDown={handleKeyDown}
-            placeholder="Enter emails"
+            placeholder={getContent(
+              'settings.members.inviteDialog.form.placeholder',
+            )}
             autoFocus
           />
-          <TooltipWrapper overlay="Enter emails first" disabled={!!emailsInput}>
-            <Button
-              className={styles.addButton}
-              disabled={!emailsInput}
-              onClick={parseEmails}
-            >
-              Add
+          <TooltipWrapper
+            overlay={getContent('settings.members.inviteDialog.form.tooltip')}
+            disabled={!!emailsInput}
+          >
+            <Button disabled={!emailsInput} onClick={parseEmails}>
+              {getContent('settings.members.inviteDialog.form.addBtn')}
             </Button>
           </TooltipWrapper>
         </div>
         {parsedEmails.length === 0 ? (
-          <p className={classNames(styles.text, styles.helperText, 't-body2')}>
-            Enter emails separated by comma, space or just paste a copied list.
+          <p className="text-neutral-60 mt-5 mb-0 t-body2">
+            {getContent('settings.members.inviteDialog.form.helperText')}
           </p>
         ) : (
-          <div className={styles.emailsList}>
+          <div className="flex flex-row flex-wrap gap-2 mt-4">
             {parsedEmails.map((email, index) => (
               <EmailPill
                 key={index}
                 email={email}
                 isValid={isEmailValid(email)}
                 removeEmail={removeEmail(email)}
-                className={styles.emailPill}
+                className="max-w-full"
                 invalidEmails={invalidEmails}
               />
             ))}

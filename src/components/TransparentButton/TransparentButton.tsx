@@ -1,6 +1,5 @@
 import React from 'react';
 import cx from 'classnames';
-import styles from './TransparentButton.module.scss';
 
 type TransparentButtonProps = {
   onClick?: (event?: React.MouseEvent<HTMLElement>) => void;
@@ -18,7 +17,10 @@ function TransparentButton({
     <button
       type="button"
       onClick={onClick}
-      className={cx(styles.button, className)}
+      className={cx(
+        'bg-transparent border-0 p-0 outline-none cursor-pointer appearance-none text-inherit font-inherit',
+        className,
+      )}
       {...rest}
     >
       {children}

@@ -1,8 +1,7 @@
 import React from 'react';
 import { RiArrowRightSLine } from '@remixicon/react';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 import { PaginationLink, type PaginationLinkProps } from './PaginationLink';
-import styles from 'components/Pagination/Pagination.module.scss';
 
 export const PaginationNext = ({
   className,
@@ -14,10 +13,10 @@ export const PaginationNext = ({
       aria-label="Go to next page"
       size="default"
       disabled={disabled}
-      className={classNames(styles.paginationNext, className)}
+      className={cn('gap-1 px-2.5', className)}
       {...props}
     >
-      <span className={styles.nextText}>Next</span>
+      <span className="hidden">Next</span>
       <RiArrowRightSLine />
     </PaginationLink>
   );

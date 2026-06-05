@@ -8,7 +8,6 @@ import { CreateTeamValues } from 'globals/services/teamsService';
 import { useTeam } from 'globals/hooks/useTeam';
 import { TeamDialogForm, TeamDialogFormValues } from './TeamDialogForm';
 import { parseTeamMembers } from '../utils';
-import dialogStyles from 'components/Dialog/Dialog.module.scss';
 import { useProfile } from 'globals/hooks';
 import {
   formatYouTeamMember,
@@ -36,6 +35,7 @@ export function EditTeamDialog({
   const formData = useForm<TeamDialogFormValues>({
     defaultValues: {
       name: '',
+      team_manager: null,
       team_members: [],
     },
   });
@@ -59,8 +59,8 @@ export function EditTeamDialog({
       const manager = teamMembers.find((member) => member.isManager);
 
       reset({
-        name: teamDetails.name + formatYouTitle(profile?.id, teamDetails.id),
-        team_manager: manager,
+        name: teamDetails.name,
+        team_manager: manager || null,
         team_members: teamMembers,
       });
     }
@@ -98,10 +98,10 @@ export function EditTeamDialog({
       title={'Details'}
       onDismiss={onClose}
       contentBorderBottom={true}
-      contentClassName={dialogStyles.noPaddingTop}
+      contentClassName="pt-0"
       dialogActions={dialogActions()}
     >
-      {teamId && isFetching ? (
+      {teamId && !teamDetails ? (
         <Loading isLoading overlay={false} />
       ) : (
         <>

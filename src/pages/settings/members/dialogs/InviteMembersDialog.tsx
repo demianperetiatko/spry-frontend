@@ -6,9 +6,9 @@ import { Tooltip as TooltipWrapper } from 'components';
 import { usePromiseModal } from '@prezly/react-promise-modal';
 import { useMembers } from 'globals/hooks/useMembers';
 import { toast } from 'react-toastify';
-import dialogStyles from 'components/Dialog/Dialog.module.scss';
 import { logEvent } from 'globals/utils/amplitude';
 import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
+import { useContent } from 'globals/hooks/useContent';
 
 type InviteMembersDialogProps = {
   isOpen: boolean;
@@ -25,6 +25,7 @@ export function InviteMembersDialog({
   const [isValid, setIsValid] = useState<boolean>(false);
   const [invalidEmails, setInvalidEmails] = useState<string[]>([]);
   const { inviteMembers } = useMembers();
+  const { getContent } = useContent();
 
   const onEmailsChange = (isValid: boolean, emails: string[]) => {
     setIsValid(isValid);
@@ -58,10 +59,10 @@ export function InviteMembersDialog({
   const dialogButtons = (
     <>
       <Button variant="secondary" onClick={onClose}>
-        Cancel
+        {getContent('settings.members.inviteDialog.cancelBtn')}
       </Button>
       <TooltipWrapper
-        overlay="Please add valid emails to send invitations"
+        overlay={getContent('settings.members.inviteDialog.tooltip')}
         disabled={isValid}
       >
         <Button
@@ -69,7 +70,7 @@ export function InviteMembersDialog({
           onClick={handleSendInvitations}
           disabled={!isValid}
         >
-          Send invitations
+          {getContent('settings.members.inviteDialog.sendBtn')}
         </Button>
       </TooltipWrapper>
     </>
@@ -79,9 +80,9 @@ export function InviteMembersDialog({
     <Dialog
       isOpen={isOpen}
       width="570px"
-      title="Invite Members"
+      title={getContent('settings.members.inviteDialog.title')}
       onDismiss={onClose}
-      contentClassName={dialogStyles.noPaddingTop}
+      contentClassName="pt-0"
       dialogActions={dialogButtons}
     >
       <InviteMembersForm

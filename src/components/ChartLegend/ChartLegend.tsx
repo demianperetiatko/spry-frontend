@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import styles from './ChartLegend.module.scss';
 import { useContent } from '../../globals/hooks/useContent';
 import TooltipWrapper from '../Tooltip/Tooltip';
 
@@ -20,25 +19,24 @@ export const ChartLegend = ({ items, className }: ChartLegendProps) => {
   const { getContent } = useContent();
 
   return (
-    <div className={classNames(styles.chartLegend, className)}>
-      {items.map((item, index) => (
+    <div className={classNames('flex items-center', className)}>
+      {items.map((item) => (
         <TooltipWrapper
           key={item.key}
           trigger={'hover'}
           overlay={getContent(`analytics.tooltips.${item.key as never}`)}
         >
-          <div className={styles.legendItem}>
+          <div className="flex items-center mr-6 last:mr-3 cursor-pointer t-body2">
             <div
-              className={`${styles.legendDot}`}
+              className="w-3 min-w-3 h-3 min-h-3 rounded-full mr-1.5"
               style={{
-                backgroundColor: item.borderColor ? 'transparent' : item.color,
+                backgroundColor: item.borderColor ? item.color : item.color,
                 ...(item.borderColor && {
-                  backgroundColor: item.color,
                   border: `2px solid ${item.borderColor}`,
                 }),
               }}
             />
-            <span>{item.label}</span>
+            <span className="text-neutral-70">{item.label}</span>
           </div>
         </TooltipWrapper>
       ))}

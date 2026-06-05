@@ -302,9 +302,9 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               formatGroupLabel={() => null}
               isSearchable={false}
               styles={{
-                menu: (base) => ({
+                container: (base) => ({
                   ...base,
-                  width: '226px',
+                  width: '148px',
                 }),
               }}
             />

@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
-import classNames from 'classnames';
+import { cn } from 'globals/utils/cn';
 import EditorToolbar from './EditorToolbar';
-import styles from './Editor.module.scss';
 import { useEditLinkDialog } from './dialogs/EditLinkDialog/EditLinkDialog';
 import { usePreviewLinkDialog } from './dialogs/PreviewLinkDialog';
 import {
@@ -44,7 +43,8 @@ const Editor = ({
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: styles.editorLink,
+          class:
+            'text-blue-70 no-underline cursor-default hover:text-blue-60 hover:underline',
         },
       }),
     ],
@@ -115,9 +115,10 @@ const Editor = ({
   return (
     <>
       <div
-        className={classNames(styles.editorContainer, {
-          [styles.error]: isError,
-        })}
+        className={cn(
+          'group border border-neutral-40 rounded-[6px] transition-colors',
+          isError ? 'border-red-60' : 'focus-within:border-neutral-80',
+        )}
         style={
           {
             '--editor-max-height': `${maxHeight}px`,
@@ -125,8 +126,26 @@ const Editor = ({
           } as React.CSSProperties
         }
       >
-        <EditorContent editor={editor} className={styles.editorContent} />
-        <div className={styles.editorToolbar} tabIndex={0} role="toolbar">
+        <EditorContent
+          editor={editor}
+          className={cn(
+            'p-2 h-full overflow-y-auto outline-none',
+            'min-h-(--editor-min-height) max-h-[calc(var(--editor-max-height)-40px)]',
+            '[&_.ProseMirror]:outline-none [&_.ProseMirror]:flex [&_.ProseMirror]:flex-col [&_.ProseMirror]:h-full [&_.ProseMirror]:min-h-inherit [&_.ProseMirror]:overflow-auto',
+            '[&_.ProseMirror]:max-h-[calc(var(--editor-max-height)-16px)]',
+            'group-focus-within:[&_.ProseMirror]:max-h-[calc(var(--editor-max-height)-40px-16px)]',
+            '[&_.ProseMirror_p]:t-body2 [&_.ProseMirror_ul]:t-body2 [&_.ProseMirror_ol]:t-body2 [&_.ProseMirror_li]:t-body2',
+            '[&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ol]:list-decimal',
+            '[&_.ProseMirror_ul]:pl-4.5 [&_.ProseMirror_ol]:pl-4.5',
+            '[&_.ProseMirror_>p:last-child]:flex-1',
+            '[&_.ProseMirror[data-placeholder]:not(:focus):before]:content-[attr(data-placeholder)] [&_.ProseMirror[data-placeholder]:not(:focus):before]:absolute [&_.ProseMirror[data-placeholder]:not(:focus):before]:text-neutral-50 [&_.ProseMirror[data-placeholder]:not(:focus):before]:pointer-events-none',
+          )}
+        />
+        <div
+          className="border-t border-neutral-40 invisible group-focus-within:visible"
+          tabIndex={0}
+          role="toolbar"
+        >
           <EditorToolbar editor={editor} onEditLink={handleEditLink} />
         </div>
       </div>

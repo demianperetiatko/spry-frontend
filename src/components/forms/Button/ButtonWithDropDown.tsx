@@ -1,10 +1,12 @@
-import React, { ReactNode, useRef, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import classNames from 'classnames';
-import { Button, Select } from 'components/forms';
-import { SelectOptionProps } from 'components/forms/Select/Select';
-import { useOnClickOutside } from 'globals/hooks';
-
-import styles from './ButtonWithDropDown.module.scss';
+import { Button } from 'components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from 'components/ui/dropdown-menu';
 
 type Option = {
   label: string;
@@ -40,89 +42,50 @@ const ButtonWithDropDown = ({
   menuWidth,
   menuMinWidth = 200,
 }: ButtonWithDropDownProps) => {
-  const selectOptions: SelectOptionProps<string | number>[] = options.map(
-    (option) => ({
-      label: option.label,
-      value: option.value,
-    }),
-  );
-
   const [menuIsOpen, setMenuIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  useOnClickOutside(containerRef, () => {
-    if (menuIsOpen) {
-      setMenuIsOpen(false);
-    }
-  });
-
-  const handleChange = (
-    selectedOption: SelectOptionProps<string | number> | null,
-  ) => {
-    if (selectedOption) {
-      onSelect(selectedOption.value);
-      setMenuIsOpen(false);
-    }
+  const handleSelect = (value: string | number) => {
+    onSelect(value);
+    setMenuIsOpen(false);
   };
 
   return (
-    <div ref={containerRef}>
-      <Select
-        options={selectOptions}
-        onChange={handleChange}
-        value={null}
-        isDisabled={disabled}
-        className={className}
-        components={{
-          Control: ({ innerProps, selectProps, ...props }) => {
-            return (
-              <Button
-                icon={icon}
-                variant={variant}
-                size={size}
-                disabled={disabled}
-                className={classNames(
-                  className,
-                  menuIsOpen && styles.menuActive,
-                )}
-                onClick={() => setMenuIsOpen(!menuIsOpen)}
-              >
-                {children}
-              </Button>
-            );
-          },
-          DropdownIndicator: null,
-          IndicatorSeparator: null,
+    <DropdownMenu open={menuIsOpen} onOpenChange={setMenuIsOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button
+          icon={icon}
+          variant={variant}
+          size={size}
+          disabled={disabled}
+          onClick={() => {}}
+          className={classNames(
+            className,
+            menuIsOpen && 'bg-neutral-20 hover:bg-neutral-30',
+          )}
+        >
+          {children}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        side={direction === 'up' ? 'top' : 'bottom'}
+        align={align === 'left' ? 'start' : 'end'}
+        style={{
+          width: menuWidth || 'auto',
+          minWidth: menuMinWidth,
         }}
-        isSearchable={false}
-        controlShouldRenderValue={false}
-        menuPlacement={direction === 'up' ? 'top' : 'bottom'}
-        menuPosition="absolute"
-        menuIsOpen={menuIsOpen}
-        onMenuOpen={() => {
-          setMenuIsOpen(true);
-        }}
-        onMenuClose={() => {
-          setMenuIsOpen(false);
-        }}
-        styles={{
-          menu: (base) => ({
-            ...base,
-            width: menuWidth || 'auto',
-            minWidth: menuMinWidth,
-            whiteSpace: 'nowrap',
-            ...(align === 'left' && {
-              left: 0,
-              right: 'auto',
-            }),
-            ...(align === 'right' && {
-              right: 0,
-              left: 'auto',
-            }),
-          }),
-        }}
-      />
-    </div>
+        className="w-auto whitespace-nowrap"
+      >
+        {options.map((option) => (
+          <DropdownMenuItem
+            key={option.value}
+            onSelect={() => handleSelect(option.value)}
+          >
+            {option.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
+
 export default ButtonWithDropDown;

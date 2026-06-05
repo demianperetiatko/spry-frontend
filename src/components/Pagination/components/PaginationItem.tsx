@@ -1,6 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
-import styles from 'components/Pagination/Pagination.module.scss';
+import { cn } from 'globals/utils/cn';
 
 export const PaginationItem = ({
   className,
@@ -9,7 +8,7 @@ export const PaginationItem = ({
   return (
     <li
       data-slot="pagination-item"
-      className={classNames(styles.paginationItem, className)}
+      className={cn('flex items-center justify-center m-0 p-0', className)}
       {...props}
     />
   );
