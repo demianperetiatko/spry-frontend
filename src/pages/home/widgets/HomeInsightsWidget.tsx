@@ -39,7 +39,7 @@ export const HomeInsightsWidget = ({
                 <KPICard
                   key={`skeleton-${index}`}
                   isLoading={true}
-                  className="bg-neutral-15"
+                  className="bg-neutral-15 border-transparent hover:border-transparent"
                   skeletonClassName="shimmer-medium"
                 />
               ))
@@ -53,7 +53,7 @@ export const HomeInsightsWidget = ({
                 change={stat.change}
                 isLoading={false}
                 isPositive={stat.positive}
-                className="bg-neutral-15"
+                className="bg-neutral-15 border-transparent hover:border-transparent"
               />
             ))}
       </div>

@@ -11,6 +11,7 @@ export const SETTINGS_KEYS = {
   PERSONAL_START_DATE: 'personal_analytics_start_date',
   PERSONAL_END_DATE: 'personal_analytics_end_date',
   SIDEBAR_EXPANDED: 'sidebar_expanded',
+  INSIGHTS_OPEN: 'insights_open',
 } as const;
 
 function useSettings<T>(

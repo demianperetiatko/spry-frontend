@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from 'components/forms';
 import { PageContainer, PageHeader, Tooltip } from 'components';
+import InsightsButton from 'components/features/InsightsButton/InsightsButton';
+import { useInsights } from 'globals/context/InsightsContext';
 import { useContent } from 'globals/hooks/useContent';
 import { AnalyticsKPIs } from './AnalyticsKPIs';
 import { useTeamsList } from 'globals/hooks/useTeamsList';
@@ -44,6 +46,7 @@ const AnalyticsPage = (): JSX.Element => {
   const { membersList } = useMembers();
   const { data: members = [] } = membersList;
   const { hasPermission } = usePermissions();
+  const { setScopeLabel } = useInsights();
 
   const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
@@ -80,6 +83,11 @@ const AnalyticsPage = (): JSX.Element => {
     handleCustomDateApply,
     handleTeamChange,
   } = useTeamAnalyticsFilters({ teamsList, members });
+
+  useEffect(() => {
+    setScopeLabel(selectedTeam?.label ?? null);
+    return () => setScopeLabel(null);
+  }, [selectedTeam?.label]);
 
   const orgViewTypeOptions = useMemo(
     () => [
@@ -198,6 +206,7 @@ const AnalyticsPage = (): JSX.Element => {
         title={getContent('analytics.team.title')}
         actions={
           <div className={styles.headerActions}>
+            <InsightsButton />
             <Tooltip overlay={getContent('analytics.team.refreshTooltip')}>
               <Button
                 variant="tertiary"
@@ -211,6 +220,7 @@ const AnalyticsPage = (): JSX.Element => {
         }
         className={styles.pageHeader}
       />
+
       <PageContainer className={styles.pageContainer}>
         <AnalyticsFilters
           teamOptions={teamOptions}

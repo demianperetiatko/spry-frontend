@@ -11,6 +11,8 @@ type SidebarItemProps = {
   expanded: boolean;
   linkTo?: string;
   amplitudeEvent?: AmplitudeEvent;
+  onClick?: () => void;
+  isActive?: boolean;
 };
 
 const SidebarItem = ({
@@ -19,10 +21,12 @@ const SidebarItem = ({
   expanded,
   linkTo,
   amplitudeEvent,
+  onClick,
+  isActive: isActiveProp,
 }: SidebarItemProps): JSX.Element => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isActive = linkTo && location.pathname.includes(linkTo);
+  const isActive = isActiveProp ?? (linkTo ? location.pathname.includes(linkTo) : false);
 
   const renderIcon = () => {
     if (icon) {
@@ -37,8 +41,11 @@ const SidebarItem = ({
     if (amplitudeEvent) {
       logEventObject(amplitudeEvent);
     }
-
-    linkTo && navigate(linkTo);
+    if (onClick) {
+      onClick();
+    } else {
+      linkTo && navigate(linkTo);
+    }
   };
   return (
     <div

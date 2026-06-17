@@ -70,7 +70,7 @@ export const HomeDeepWorkWidget = ({
           : getContent('home.deepWork.description')}
       </div>
       {!isFetching && !!timeSlots?.length && (
-        <div className="flex items-center justify-between border border-neutral-25 rounded-lg bg-neutral-15 p-4">
+        <div className="flex items-center justify-between rounded-lg bg-neutral-15 p-4">
           <div>
             <div className="t-body2 font-medium! text-neutral-75">
               {`${displayTimeSlots.length} ${getContent('home.deepWork.timeSlots')} (${formatTime(

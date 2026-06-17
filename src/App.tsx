@@ -27,6 +27,7 @@ import ProfilePage from './pages/profile/ProfilePage';
 import ProfileSetupStep from 'pages/onboarding/ProfileSetupStep';
 import InviteMembersStep from 'pages/onboarding/InviteMembersStep';
 import MeetingsCostsPage from 'pages/meetingsCosts/MeetingsCostsPage';
+import InsightsSettingsPage from 'pages/settings/insights/InsightsSettingsPage';
 import { authService } from 'globals/services/authService';
 import { PROFILE_QUERY_KEY } from 'globals/hooks/useProfile';
 import CheckAccess from 'components/features/CheckAccess';
@@ -54,6 +55,31 @@ const RouterErrorElement = (): JSX.Element => {
       resetErrorBoundary={() => window.location.reload()}
     />
   );
+};
+
+const MOCK_PROFILE = {
+  id: 1,
+  email: 'demo@spry.com',
+  name: 'Demo User',
+  photo_url: undefined,
+  type: 'admin' as const,
+  permissions: [],
+};
+
+const MOCK_ORG_ID = 'mock-org-1';
+
+const MOCK_USER = {
+  id: 'mock-user-1',
+  email: 'demo@spry.com',
+  name: 'Demo User',
+  photo_url: '',
+  organizations: [
+    {
+      id: MOCK_ORG_ID,
+      organization_id: MOCK_ORG_ID,
+      name: 'Demo Organization',
+    },
+  ],
 };
 
 const queryClient = new QueryClient({
@@ -153,6 +179,10 @@ const router = createBrowserRouter([
                 ),
               },
               {
+                path: 'insights',
+                element: <InsightsSettingsPage />,
+              },
+              {
                 path: 'profile',
                 element: <ProfilePage />,
               },
@@ -195,11 +225,7 @@ async function loginLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
-
-    if (profile?.id) {
-      amplitude.setUserId(String(profile?.id));
-    }
-
+    if (profile?.id) amplitude.setUserId(String(profile?.id));
     return redirect('/');
   } catch (error) {
     return null;
@@ -209,24 +235,15 @@ async function loginLoader(): Promise<Response | null> {
 async function protectedLoader(): Promise<Response | null> {
   try {
     const profile = await authService.auth();
-
-    if (profile?.id) {
-      amplitude.setUserId(String(profile?.id));
-    }
-
+    if (profile?.id) amplitude.setUserId(String(profile?.id));
     queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
 
-    // Prefetch user data and organizations safely
     try {
       const userData = await userService.getUser();
       const organizations = userData?.organizations || [];
-
       queryClient.setQueryData([USER_QUERY_KEY], userData);
 
-      // Set initial selected organization ID if not already set
       const savedOrgId = sessionStorage.getItem('selected_organization_id');
-
-      // Try to find the best candidate for initial ID
       let initialOrgId: string | undefined = undefined;
 
       if (savedOrgId) {

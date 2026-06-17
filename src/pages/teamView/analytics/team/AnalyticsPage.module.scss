@@ -104,3 +104,26 @@
 .noTeamsCalloutInsights {
   margin: 68px auto;
 }
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageContainerNarrow {
+  padding-right: calc(444px + 32px);
+  transition: padding-right 0.2s ease;
+
+  .kpiGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .smallChartsRow {
+    flex-wrap: wrap;
+
+    .smallChart {
+      min-width: 280px;
+    }
+  }
+}

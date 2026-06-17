@@ -62,6 +62,11 @@ apiClient.interceptors.response.use(null, (error: AxiosError) => {
   const skipRedirect = error.config?.skipRedirect;
 
   if (status === 401 && !skipRedirect) {
+    // In dev/mock mode, don't redirect on 401
+    if (import.meta.env.VITE_MOCK_AUTH === 'true') {
+      return Promise.reject({ ...error, cancelled: true });
+    }
+
     const publicPaths = ['/login', '/signup'];
     const isPublicPath = publicPaths.some((path) =>
       window.location.pathname.startsWith(path),

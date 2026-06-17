@@ -18,6 +18,9 @@ import {
   AMPLITUDE_EVENT_NAMES,
   AMPLITUDE_EVENTS,
 } from 'globals/constants/amplitudeEvents';
+import InsightsPanel from 'components/layout/InsightsPanel/InsightsPanel';
+import InsightsButton from 'components/features/InsightsButton/InsightsButton';
+import useIsWide from 'globals/hooks/useIsWide';
 
 const HomePage = () => {
   const { getContent } = useContent();
@@ -136,12 +139,15 @@ const HomePage = () => {
     navigate('/personal-analytics');
   };
 
+  const isWide = useIsWide(1350);
+
   return (
     <>
       <PageHeader
         title={`${getContent('home.title.welcome')} ${profile?.name}`}
         actions={
-          <div className="flex mr-2">
+          <div className="flex items-center gap-2 mr-2">
+            {!isWide && <InsightsButton />}
             <Tooltip overlay={getContent('home.header.refresh')}>
               <Button
                 variant="tertiary"
@@ -155,27 +161,32 @@ const HomePage = () => {
         }
       />
       <PageContainer>
-        <div className="w-container mx-auto flex flex-col gap-6">
-          <HomeInsightsWidget
-            isFetching={homeKPIQuery.isFetching}
-            data={homeKPIQuery.data || []}
-            onMoreClick={onMoreClickHandler}
-          />
-          <HomeDeepWorkWidget
-            isFetching={timeSlotsQuery.isFetching}
-            timeSlots={timeSlotsQuery.data || []}
-            periods={periods}
-            onReserveClick={handleReserveSlots}
-          />
-          <HomeAgendaWidget
-            isFetching={meetingsQuery.isFetching}
-            meetingsQueryData={meetingsQuery.data}
-            periods={periods}
-            onAddAgenda={handleAddAgenda}
-            onRequestAgenda={handleRequestAgenda}
-          />
+        <div className="flex flex-row gap-6 items-start justify-center p-6 min-h-full">
+          <div className="w-container flex flex-col gap-6 flex-shrink-0">
+            <HomeInsightsWidget
+              isFetching={homeKPIQuery.isFetching}
+              data={homeKPIQuery.data || []}
+              onMoreClick={onMoreClickHandler}
+            />
+            <HomeDeepWorkWidget
+              isFetching={timeSlotsQuery.isFetching}
+              timeSlots={timeSlotsQuery.data || []}
+              periods={periods}
+              onReserveClick={handleReserveSlots}
+            />
+            <HomeAgendaWidget
+              isFetching={meetingsQuery.isFetching}
+              meetingsQueryData={meetingsQuery.data}
+              periods={periods}
+              onAddAgenda={handleAddAgenda}
+              onRequestAgenda={handleRequestAgenda}
+            />
+          </div>
+          {isWide && <InsightsPanel forHome />}
         </div>
       </PageContainer>
+      {/* Narrow-screen overlay (rendered outside PageContainer so it covers full viewport) */}
+      {!isWide && <InsightsPanel forHome />}
       {reserveModal}
       {agendaModal}
     </>

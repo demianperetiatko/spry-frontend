@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Button, Select, SelectOptionProps } from 'components/forms';
+import Avatar from 'components/Avatar/Avatar';
 import { DatePicker, PageContainer, PageHeader, Tooltip } from 'components';
 import { useContent } from 'globals/hooks/useContent';
 import { AnalyticsKPIs } from '../team/AnalyticsKPIs';
@@ -50,6 +52,8 @@ import { AMPLITUDE_EVENT_NAMES } from 'globals/constants/amplitudeEvents';
 import { logEvent } from 'globals/utils/amplitude';
 import getDateType from 'globals/utils/getDateType';
 import { FeedbackButton } from 'components/features/FeedbackDialog/FeedbackButton';
+import InsightsButton from 'components/features/InsightsButton/InsightsButton';
+import { useInsights } from 'globals/context/InsightsContext';
 
 const PersonalAnalyticsPage = (): JSX.Element => {
   const { getContent } = useContent();
@@ -95,6 +99,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
 
   const { profile } = useProfile();
   const { hasPermission } = usePermissions();
+  const { setScopeLabel, setScopePhotoUrl, setScopeIsSelf, isOpen: insightsOpen, open: openInsights } = useInsights();
+  const [searchParams] = useSearchParams();
 
   const [selectedMember, setSelectedMember] =
     useState<SelectOptionProps<number> | null>(null);
@@ -106,23 +112,57 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       .map((member) => ({
         label: `${member.name || member.email}${member.id === profile?.id ? ' (You)' : ''}`,
         value: member.id,
+        photoUrl: member.photo_url ?? null,
+        name: member.name || member.email,
+        showAvatar: true,
+        avatar: member.photo_url ?? null,
       }));
   }, [membersList, profile]);
 
   const { selectedOrgId } = useSelectedOrganizationId();
+  const memberFilterApplied = useRef(false);
 
   useEffect(() => {
+    memberFilterApplied.current = false;
     setSelectedMember(null);
   }, [selectedOrgId]);
 
   useEffect(() => {
-    const currentMember =
-      memberOptions.find((member) => member.value === profile?.id) ??
-      memberOptions[0];
-    if (currentMember && !selectedMember) {
-      setSelectedMember(currentMember);
+    if (!memberOptions?.length) return;
+
+    const memberId = searchParams.get('memberId');
+    const memberName = searchParams.get('member');
+
+    // Query param filter takes highest priority — apply once per mount
+    if ((memberId || memberName) && !memberFilterApplied.current) {
+      const match = memberId
+        ? memberOptions.find((m) => String(m.value) === memberId)
+        : memberOptions.find((m) => m.label.toLowerCase().includes(memberName!.toLowerCase()));
+      if (match) {
+        memberFilterApplied.current = true;
+        setSelectedMember(match);
+        openInsights();
+        return;
+      }
     }
-  }, [memberOptions, selectedMember, profile]);
+
+    // Default: select current user or first member
+    setSelectedMember((prev) => {
+      if (prev) return prev;
+      return (
+        memberOptions.find((m) => m.value === profile?.id) ??
+        memberOptions[0] ??
+        null
+      );
+    });
+  }, [memberOptions, searchParams]);
+
+  useEffect(() => {
+    setScopeLabel(selectedMember?.label ?? null);
+    setScopePhotoUrl((selectedMember as any)?.photoUrl ?? null);
+    setScopeIsSelf(selectedMember?.value === profile?.id);
+    return () => { setScopeLabel(null); setScopePhotoUrl(null); setScopeIsSelf(true); };
+  }, [selectedMember?.label, profile?.id]);
 
   const dateParams = useMemo(() => {
     const parsedStartDate = startDate ? new Date(startDate) : null;
@@ -263,7 +303,8 @@ const PersonalAnalyticsPage = (): JSX.Element => {
       <PageHeader
         title={getContent('analytics.personal.title')}
         actions={
-          <div className={styles.headerActions}>
+          <div className="flex items-center gap-2">
+            <InsightsButton />
             <Tooltip overlay={getContent('analytics.personal.refreshTooltip')}>
               <Button
                 variant="tertiary"
@@ -290,6 +331,12 @@ const PersonalAnalyticsPage = (): JSX.Element => {
               menuPlacement="bottom"
               menuPosition="fixed"
               isSearchable={false}
+              formatOptionLabel={(opt: any) => (
+                <div className="flex items-center gap-2">
+                  <Avatar src={opt.photoUrl} name={opt.name ?? opt.label} size="small" isRounded />
+                  <span>{opt.label}</span>
+                </div>
+              )}
             />
           </div>
           <div className={styles.datePickerSelect}>

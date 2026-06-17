@@ -55,6 +55,10 @@ const sidebarMenuConfig: SideBarMenu = [
         amplitudeEvent: AMPLITUDE_EVENTS.SETTINGS_MEETINGS_COSTS_SCREEN_OPENED,
       },
       {
+        label: 'Insights',
+        path: 'insights',
+      },
+      {
         label: 'Profile',
         path: 'profile',
         separate: true,
