@@ -233,6 +233,13 @@ async function loginLoader(): Promise<Response | null> {
 }
 
 async function protectedLoader(): Promise<Response | null> {
+  if (import.meta.env.VITE_MOCK_AUTH === 'true') {
+    queryClient.setQueryData(PROFILE_QUERY_KEY, MOCK_PROFILE);
+    queryClient.setQueryData([USER_QUERY_KEY], MOCK_USER);
+    queryClient.setQueryData(SELECTED_ORG_KEY, MOCK_ORG_ID);
+    setGlobalOrganizationId(MOCK_ORG_ID);
+    return null;
+  }
   try {
     const profile = await authService.auth();
     if (profile?.id) amplitude.setUserId(String(profile?.id));
