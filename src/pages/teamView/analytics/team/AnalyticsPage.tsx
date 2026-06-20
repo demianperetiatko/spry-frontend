@@ -46,7 +46,7 @@ const AnalyticsPage = (): JSX.Element => {
   const { membersList } = useMembers();
   const { data: members = [] } = membersList;
   const { hasPermission } = usePermissions();
-  const { setScopeLabel } = useInsights();
+  const { setScopeLabel, setScopeTeamId } = useInsights();
 
   const [activeChartTab, setActiveChartTab] = useState<'time' | 'cost'>('time');
   const [insightType, setInsightType] = useState<TeamInsightType>('attendees');
@@ -86,8 +86,12 @@ const AnalyticsPage = (): JSX.Element => {
 
   useEffect(() => {
     setScopeLabel(selectedTeam?.label ?? null);
-    return () => setScopeLabel(null);
-  }, [selectedTeam?.label]);
+    setScopeTeamId(selectedTeam?.value ? String(selectedTeam.value) : null);
+    return () => {
+      setScopeLabel(null);
+      setScopeTeamId(null);
+    };
+  }, [selectedTeam?.label, selectedTeam?.value]);
 
   const orgViewTypeOptions = useMemo(
     () => [

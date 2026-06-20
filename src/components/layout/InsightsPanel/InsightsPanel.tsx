@@ -9,6 +9,9 @@ import { cn } from 'globals/utils/cn';
 import { useInsights } from 'globals/context/InsightsContext';
 import { sampleInsights, InsightTab, InsightStatus, Insight } from './insightsData';
 import { useMembers } from 'globals/hooks/useMembers';
+import { usePersonalInsights } from 'globals/hooks/usePersonalInsights';
+import { useTeamInsights } from 'globals/hooks/useTeamInsights';
+import { useOrgInsights } from 'globals/hooks/useOrgInsights';
 import InsightCard from './InsightCard';
 
 const HOME_TABS: { label: string; value: InsightTab }[] = [
@@ -59,7 +62,12 @@ const PanelContent = ({ isHome, showClose, isOpen, close, count, scopeLabel, pat
   const moreRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const { setCount, scopePhotoUrl, scopeIsSelf } = useInsights();
+  const { setCount, scopePhotoUrl, scopeIsSelf, scopeTeamId } = useInsights();
+
+  // Real insights from the backend
+  const { data: realPersonalInsights } = usePersonalInsights();
+  const { data: realTeamInsights } = useTeamInsights(scopeTeamId);
+  const { data: realOrgInsights } = useOrgInsights();
 
   // Load real members to replace mock person data in insights
   const { membersList } = useMembers(true, 0, 50, '', undefined, true);
@@ -85,9 +93,14 @@ const PanelContent = ({ isHome, showClose, isOpen, close, count, scopeLabel, pat
   // Enrich insights: replace mock persons with real members (by position)
   const PERSON_COLORS = ['#4F7BF7', '#9B59B6', '#2ECC71', '#E67E22', '#E74C3C'];
   const enrichedSampleInsights: Insight[] = useMemo(() => {
-    if (!realMembers.length) return sampleInsights;
+    const personalInsights: Insight[] = realPersonalInsights ?? sampleInsights.filter((i) => i.tab === 'personal');
+    const teamInsights: Insight[] = realTeamInsights ?? sampleInsights.filter((i) => i.tab === 'teams');
+    const orgInsights: Insight[] = realOrgInsights ?? sampleInsights.filter((i) => i.tab === 'organization');
+    const baseInsights = [...personalInsights, ...teamInsights, ...orgInsights];
+
+    if (!realMembers.length) return baseInsights;
     let memberIdx = 0;
-    return sampleInsights.map((insight) => {
+    return baseInsights.map((insight) => {
       if (!insight.persons?.length) {
         return {
           ...insight,
@@ -117,7 +130,7 @@ const PanelContent = ({ isHome, showClose, isOpen, close, count, scopeLabel, pat
       const action = depersonalize(replaceName(insight.recommendation.action));
       return { ...insight, title, dataSignal, recommendation: { ...insight.recommendation, action }, persons };
     });
-  }, [realMembers, scopeIsSelf, scopeLabel]);
+  }, [realMembers, realPersonalInsights, scopeIsSelf, scopeLabel]);
 
   useEffect(() => {
     if (isOpen) setSessionKey((k) => k + 1);
@@ -382,14 +395,20 @@ const PanelContent = ({ isHome, showClose, isOpen, close, count, scopeLabel, pat
               ))
             ) : (
               <div className="flex flex-col items-center gap-3 py-8">
-                <p className="text-sm text-neutral-50 leading-5">No insights for this category</p>
-                <button
-                  onClick={handleRegenerate}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] text-sm text-neutral-60 border border-neutral-30 hover:bg-neutral-15 hover:text-neutral-80 transition-colors"
-                >
-                  <RiRefreshLine size={14} />
-                  Regenerate insights
-                </button>
+                {readInsights.length > 0 ? (
+                  <p className="text-sm text-neutral-50 leading-5">No unread insights</p>
+                ) : (
+                  <>
+                    <p className="text-sm text-neutral-50 leading-5">No insights for this category</p>
+                    <button
+                      onClick={handleRegenerate}
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] text-sm text-neutral-60 border border-neutral-30 hover:bg-neutral-15 hover:text-neutral-80 transition-colors"
+                    >
+                      <RiRefreshLine size={14} />
+                      Regenerate insights
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </div>

@@ -14,6 +14,8 @@ interface InsightsContextValue {
   setScopePhotoUrl: (url: string | null) => void;
   scopeIsSelf: boolean;
   setScopeIsSelf: (v: boolean) => void;
+  scopeTeamId: string | null;
+  setScopeTeamId: (id: string | null) => void;
 }
 
 const InsightsContext = createContext<InsightsContextValue>({
@@ -29,6 +31,8 @@ const InsightsContext = createContext<InsightsContextValue>({
   setScopePhotoUrl: () => {},
   scopeIsSelf: true,
   setScopeIsSelf: () => {},
+  scopeTeamId: null,
+  setScopeTeamId: () => {},
 });
 
 export const InsightsProvider = ({ children }: { children: React.ReactNode }) => {
@@ -37,6 +41,7 @@ export const InsightsProvider = ({ children }: { children: React.ReactNode }) =>
   const [scopeLabel, setScopeLabel] = useState<string | null>(null);
   const [scopePhotoUrl, setScopePhotoUrl] = useState<string | null>(null);
   const [scopeIsSelf, setScopeIsSelf] = useState(true);
+  const [scopeTeamId, setScopeTeamId] = useState<string | null>(null);
 
   return (
     <InsightsContext.Provider
@@ -53,6 +58,8 @@ export const InsightsProvider = ({ children }: { children: React.ReactNode }) =>
         setScopePhotoUrl,
         scopeIsSelf,
         setScopeIsSelf,
+        scopeTeamId,
+        setScopeTeamId,
       }}
     >
       {children}

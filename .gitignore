@@ -5,3 +5,4 @@ build
 dist
 storybook-static
 tailwind_migration.md
+.vercel

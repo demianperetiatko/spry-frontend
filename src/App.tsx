@@ -234,11 +234,44 @@ async function loginLoader(): Promise<Response | null> {
 
 async function protectedLoader(): Promise<Response | null> {
   if (import.meta.env.VITE_MOCK_AUTH === 'true') {
-    queryClient.setQueryData(PROFILE_QUERY_KEY, MOCK_PROFILE);
-    queryClient.setQueryData([USER_QUERY_KEY], MOCK_USER);
-    queryClient.setQueryData(SELECTED_ORG_KEY, MOCK_ORG_ID);
-    setGlobalOrganizationId(MOCK_ORG_ID);
-    return null;
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+    try {
+      const profile = await authService.auth();
+      if (profile?.id) {
+        queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
+        const userData = await userService.getUser();
+        queryClient.setQueryData([USER_QUERY_KEY], userData);
+        const orgs = userData?.organizations || [];
+        const firstOrg = orgs[0] as any;
+        const orgId = firstOrg?.organization_id || firstOrg?.id;
+        if (orgId) {
+          queryClient.setQueryData(SELECTED_ORG_KEY, orgId);
+          setGlobalOrganizationId(orgId);
+        }
+        return null;
+      }
+    } catch (_) {}
+    try {
+      await fetch(`${apiUrl}/auth/demo/?email=alice@spry.demo`, {
+        credentials: 'include',
+        redirect: 'manual',
+      });
+      const profile = await authService.auth();
+      if (profile?.id) {
+        queryClient.setQueryData(PROFILE_QUERY_KEY, profile);
+        const userData = await userService.getUser();
+        queryClient.setQueryData([USER_QUERY_KEY], userData);
+        const orgs = userData?.organizations || [];
+        const firstOrg = orgs[0] as any;
+        const orgId = firstOrg?.organization_id || firstOrg?.id;
+        if (orgId) {
+          queryClient.setQueryData(SELECTED_ORG_KEY, orgId);
+          setGlobalOrganizationId(orgId);
+        }
+        return null;
+      }
+    } catch (_) {}
+    return redirect(`${apiUrl}/auth/demo/?email=alice@spry.demo`);
   }
   try {
     const profile = await authService.auth();

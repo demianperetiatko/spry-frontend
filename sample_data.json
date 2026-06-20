@@ -1,0 +1,85 @@
+{
+  "organization": {
+    "name": "Acme Corp",
+    "period": { "start_date": "2026-06-01", "end_date": "2026-06-14" }
+  },
+
+  "kpi": [
+    { "key": "meetings_time", "name": "Time on meetings", "value": 142.5, "change": "+12%", "positive": false, "type_value": "time" },
+    { "key": "avg_daily_meetings_time", "name": "Avg. daily meetings time", "value": 2.3, "change": "-5%", "positive": true, "type_value": "time" },
+    { "key": "total_meetings_cost", "name": "Total meetings cost", "value": 18400, "change": "+8%", "positive": false, "type_value": "currency" },
+    { "key": "avg_daily_meetings_cost", "name": "Avg. daily meetings cost", "value": 1314, "change": "+8%", "positive": false, "type_value": "currency" }
+  ],
+
+  "time_and_cost": [
+    { "date": "2026-06-01", "recurring": 3.2, "one-time": 1.1, "external": 0.4, "ratio": 0.28 },
+    { "date": "2026-06-02", "recurring": 2.8, "one-time": 0.9, "external": 0.2, "ratio": 0.24 },
+    { "date": "2026-06-03", "recurring": 4.1, "one-time": 1.5, "external": 0.6, "ratio": 0.36 },
+    { "date": "2026-06-04", "recurring": 3.5, "one-time": 0.7, "external": 0.3, "ratio": 0.29 },
+    { "date": "2026-06-05", "recurring": 2.1, "one-time": 0.4, "external": 0.1, "ratio": 0.18 },
+    { "date": "2026-06-08", "recurring": 3.8, "one-time": 2.1, "external": 0.5, "ratio": 0.41 },
+    { "date": "2026-06-09", "recurring": 4.4, "one-time": 1.2, "external": 0.7, "ratio": 0.38 },
+    { "date": "2026-06-10", "recurring": 3.0, "one-time": 0.8, "external": 0.2, "ratio": 0.26 },
+    { "date": "2026-06-11", "recurring": 5.1, "one-time": 1.9, "external": 0.9, "ratio": 0.48 },
+    { "date": "2026-06-12", "recurring": 2.6, "one-time": 0.6, "external": 0.1, "ratio": 0.21 }
+  ],
+
+  "participants_distribution": [
+    { "key": "one_to_one", "title": "1-on-1", "value": { "hours": 28.4, "percent": 0.32 } },
+    { "key": "three_to_five", "title": "3–5 people", "value": { "hours": 41.2, "percent": 0.46 } },
+    { "key": "more_than_five", "title": "6+ people", "value": { "hours": 19.8, "percent": 0.22 } }
+  ],
+
+  "meetings_by_participants": [
+    { "key": "inside_team", "title": "Inside team", "value": { "hours": 52.1, "percent": 0.58 } },
+    { "key": "cross_team", "title": "Cross-team", "value": { "hours": 27.3, "percent": 0.30 } },
+    { "key": "external", "title": "External", "value": { "hours": 10.5, "percent": 0.12 } }
+  ],
+
+  "member_activity": {
+    "attendees": [
+      { "id": 1, "member_profile": { "id": "u1", "name": "Alice Kovalenko", "email": "alice@acme.com", "photo_url": null }, "time": 38.2, "cost": 4584, "ratio": 0.68 },
+      { "id": 2, "member_profile": { "id": "u2", "name": "Bob Marchenko", "email": "bob@acme.com", "photo_url": null }, "time": 29.5, "cost": 3540, "ratio": 0.52 },
+      { "id": 3, "member_profile": { "id": "u3", "name": "Carol Shevchenko", "email": "carol@acme.com", "photo_url": null }, "time": 18.1, "cost": 2172, "ratio": 0.32 },
+      { "id": 4, "member_profile": { "id": "u4", "name": "Dmytro Bondar", "email": "dmytro@acme.com", "photo_url": null }, "time": 22.7, "cost": 2724, "ratio": 0.40 },
+      { "id": 5, "member_profile": { "id": "u5", "name": "Elena Savchenko", "email": "elena@acme.com", "photo_url": null }, "time": 14.3, "cost": 1716, "ratio": 0.25 }
+    ],
+
+    "organizers": [
+      { "id": 1, "member_profile": { "id": "u1", "name": "Alice Kovalenko", "email": "alice@acme.com", "photo_url": null }, "avg_attendees": 7.2, "count": 23, "meetings_time": 38.2, "meetings_wo_agenda_percent": 0.48, "recurring_meetings_percent": 0.74 },
+      { "id": 2, "member_profile": { "id": "u2", "name": "Bob Marchenko", "email": "bob@acme.com", "photo_url": null }, "avg_attendees": 4.1, "count": 14, "meetings_time": 18.5, "meetings_wo_agenda_percent": 0.21, "recurring_meetings_percent": 0.57 },
+      { "id": 3, "member_profile": { "id": "u4", "name": "Dmytro Bondar", "email": "dmytro@acme.com", "photo_url": null }, "avg_attendees": 9.8, "count": 8, "meetings_time": 22.7, "meetings_wo_agenda_percent": 0.62, "recurring_meetings_percent": 0.88 }
+    ],
+
+    "teams_collab": [
+      { "id": 1, "team_name": "Engineering", "team_manager_profile": { "id": "u2", "name": "Bob Marchenko", "email": "bob@acme.com", "photo_url": null }, "collab_time": 14.2, "collab_cost": 1704 },
+      { "id": 2, "team_name": "Product", "team_manager_profile": { "id": "u3", "name": "Carol Shevchenko", "email": "carol@acme.com", "photo_url": null }, "collab_time": 9.8, "collab_cost": 1176 },
+      { "id": 3, "team_name": "Sales", "team_manager_profile": { "id": "u5", "name": "Elena Savchenko", "email": "elena@acme.com", "photo_url": null }, "collab_time": 6.1, "collab_cost": 732 },
+      { "id": 4, "team_name": "Design", "team_manager_profile": { "id": "u4", "name": "Dmytro Bondar", "email": "dmytro@acme.com", "photo_url": null }, "collab_time": 4.3, "collab_cost": 516 }
+    ],
+
+    "recurring_meetings": [
+      { "id": 1, "meeting_profile": { "name": "All-hands weekly", "duration": 60, "recurring_type": "weekly" }, "attendees": 34, "cancellation_rate": 0.08, "total_time": 22.7, "total_cost": 6800 },
+      { "id": 2, "meeting_profile": { "name": "Eng standup", "duration": 30, "recurring_type": "daily" }, "attendees": 9, "cancellation_rate": 0.04, "total_time": 11.2, "total_cost": 1344 },
+      { "id": 3, "meeting_profile": { "name": "Sprint planning", "duration": 120, "recurring_type": "biweekly" }, "attendees": 12, "cancellation_rate": 0.0, "total_time": 4.0, "total_cost": 1920 },
+      { "id": 4, "meeting_profile": { "name": "1:1 Alice–Bob", "duration": 30, "recurring_type": "weekly" }, "attendees": 2, "cancellation_rate": 0.15, "total_time": 1.0, "total_cost": 240 },
+      { "id": 5, "meeting_profile": { "name": "Quarterly business review", "duration": 180, "recurring_type": "monthly" }, "attendees": 21, "cancellation_rate": 0.0, "total_time": 3.0, "total_cost": 7560 }
+    ]
+  },
+
+  "productivity": {
+    "productivity": [
+      { "key": "meetings_time", "title": "Meetings time", "value": { "percent": 0.34, "hours": 19.2 }, "change": "+4%", "positive": false, "type_value": "productivity" },
+      { "key": "deep_work", "title": "Deep work", "value": { "percent": 0.41, "hours": 23.0 }, "change": "+7%", "positive": true, "type_value": "productivity" },
+      { "key": "transition_time", "title": "Transition time", "value": { "percent": 0.14, "hours": 7.8 }, "change": "-2%", "positive": true, "type_value": "productivity" },
+      { "key": "buffers", "title": "Buffers", "value": { "percent": 0.11, "hours": 6.2 }, "change": "-1%", "positive": true, "type_value": "productivity" }
+    ],
+    "data": [
+      { "id": "u1", "member_profile": { "id": "u1", "name": "Alice Kovalenko", "email": "alice@acme.com", "photo_url": null }, "meetings_time": { "percent": 0.68, "hours": 38.2 }, "deep_work": { "percent": 0.18, "hours": 10.1 }, "transition_time": { "percent": 0.08, "hours": 4.5 }, "buffers": { "percent": 0.06, "hours": 3.4 } },
+      { "id": "u2", "member_profile": { "id": "u2", "name": "Bob Marchenko", "email": "bob@acme.com", "photo_url": null }, "meetings_time": { "percent": 0.52, "hours": 29.5 }, "deep_work": { "percent": 0.31, "hours": 17.4 }, "transition_time": { "percent": 0.11, "hours": 6.2 }, "buffers": { "percent": 0.06, "hours": 3.4 } },
+      { "id": "u3", "member_profile": { "id": "u3", "name": "Carol Shevchenko", "email": "carol@acme.com", "photo_url": null }, "meetings_time": { "percent": 0.32, "hours": 18.1 }, "deep_work": { "percent": 0.51, "hours": 28.7 }, "transition_time": { "percent": 0.10, "hours": 5.6 }, "buffers": { "percent": 0.07, "hours": 3.9 } },
+      { "id": "u4", "member_profile": { "id": "u4", "name": "Dmytro Bondar", "email": "dmytro@acme.com", "photo_url": null }, "meetings_time": { "percent": 0.40, "hours": 22.7 }, "deep_work": { "percent": 0.42, "hours": 23.6 }, "transition_time": { "percent": 0.12, "hours": 6.7 }, "buffers": { "percent": 0.06, "hours": 3.4 } },
+      { "id": "u5", "member_profile": { "id": "u5", "name": "Elena Savchenko", "email": "elena@acme.com", "photo_url": null }, "meetings_time": { "percent": 0.25, "hours": 14.3 }, "deep_work": { "percent": 0.58, "hours": 32.6 }, "transition_time": { "percent": 0.10, "hours": 5.6 }, "buffers": { "percent": 0.07, "hours": 3.9 } }
+    ]
+  }
+}

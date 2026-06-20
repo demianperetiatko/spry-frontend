@@ -7,6 +7,10 @@ declare module 'axios' {
 }
 
 const getBaseUrl = () => {
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL;
+  }
+
   const env = import.meta.env.VITE_APP_ENV;
 
   if (env === 'production') {
@@ -20,11 +24,17 @@ const getBaseUrl = () => {
   return 'http://localhost:8000';
 };
 
+const demoHeaders =
+  import.meta.env.VITE_MOCK_AUTH === 'true'
+    ? { 'X-Demo-Key': 'spry-demo-2024' }
+    : {};
+
 const apiClient = axios.create({
   baseURL: getBaseUrl(),
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
+    ...demoHeaders,
   },
 });
 
